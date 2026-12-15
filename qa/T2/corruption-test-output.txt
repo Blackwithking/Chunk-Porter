@@ -1,0 +1,54 @@
+﻿T2 evidence: corruption test output
+
+Focused run: .\gradlew.bat --no-daemon --console=plain :core:test --tests "*Corrupt*"
+Exit code: 0
+
+--- console output of the focused run ---
+To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/8.4/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
+Daemon will be stopped at the end of the build 
+
+> Configure project :forge-1.20.1
+Java: 17.0.7, JVM: 17.0.7+8-LTS-224 (Oracle Corporation), Arch: amd64
+Neither the 'eclipse' nor the 'idea' plugins were found, but IDE resource copy has been enabled.
+
+> Task :core:compileJava UP-TO-DATE
+> Task :core:processResources NO-SOURCE
+> Task :core:classes UP-TO-DATE
+> Task :core:compileTestJava UP-TO-DATE
+> Task :core:processTestResources NO-SOURCE
+> Task :core:testClasses UP-TO-DATE
+> Task :core:test
+
+Deprecated Gradle features were used in this build, making it incompatible with Gradle 9.0.
+
+You can use '--warning-mode all' to show the individual deprecation warnings and determine if they come from your own scripts or plugins.
+
+For more on this, please refer to https://docs.gradle.org/8.4/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
+
+BUILD SUCCESSFUL in 13s
+3 actionable tasks: 1 executed, 2 up-to-date
+
+--- rejection messages printed by the corruption tests (JUnit system-out, full green run, committed under qa/T2/test-report/xml) ---
+[corrupt] no-data.cport -> Chunks[0].Data must be a TAG_Compound, found missing
+[corrupt] wrong-root.cport -> root compound must be named 'CPort', found 'NotCPort'
+[corrupt] no-radius.cport -> Radius must be a TAG_Int, found missing
+[corrupt] bad-range.cport -> unknown RangeMode 'circle' (expected 'radius' or 'rect')
+[corrupt] truncated.cport -> truncated NBT stream: input ended before the root compound was complete
+[corrupt] version2.cport -> unsupported FormatVersion 2 (this reader supports FormatVersion 1 only)
+[corrupt] plain.cport -> file is not a valid gzip stream: Not in GZIP format
+[corrupt] empty-mc.cport -> SourceMC must be a non-empty string
+[corrupt] no-chunks.cport -> Chunks must be a TAG_List, found missing
+[corrupt] bad-coord.cport -> unknown CoordMode 'relative' (expected 'original' or 'origin')
+[corrupt] TAG_Int as root tag -> root tag must be TAG_Compound (id 10), found id 3
+[corrupt] unknown tag id 99 -> unknown tag id 99 inside compound
+[corrupt] truncated stream -> truncated NBT stream: input ended before the root compound was complete
+[corrupt] list of TAG_End with length 3 -> a list of TAG_End must have length 0, found 3
+[corrupt] empty stream -> empty stream: expected a TAG_Compound root
+[corrupt] negative list length -> negative list length: -1
+[corrupt] trailing garbage after root -> trailing garbage after root compound (unexpected byte 0)
+[corrupt] negative int array length -> negative int array length: -3
+[corrupt] depth bomb -> NBT nesting deeper than 512 compounds/lists is rejected
+
+--- reader rejection of qa/T2/corrupt-sample.cport (jshell with the built core jar; a valid 359-byte container truncated to 60% = 216 bytes) ---
+valid file bytes=359, corrupt sample bytes=216
+Rejected as expected: CportFormatException: truncated NBT stream: input ended before the root compound was complete

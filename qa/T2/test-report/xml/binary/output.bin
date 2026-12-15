@@ -1,0 +1,20 @@
+	Q[corrupt] no-data.cport -> Chunks[0].Data must be a TAG_Compound, found missing
+	
+U[corrupt] wrong-root.cport -> root compound must be named 'CPort', found 'NotCPort'
+	F[corrupt] no-radius.cport -> Radius must be a TAG_Int, found missing
+	W[corrupt] bad-range.cport -> unknown RangeMode 'circle' (expected 'radius' or 'rect')
+	f[corrupt] truncated.cport -> truncated NBT stream: input ended before the root compound was complete
+	e[corrupt] version2.cport -> unsupported FormatVersion 2 (this reader supports FormatVersion 1 only)
+	N[corrupt] plain.cport -> file is not a valid gzip stream: Not in GZIP format
+	A[corrupt] empty-mc.cport -> SourceMC must be a non-empty string
+	G[corrupt] no-chunks.cport -> Chunks must be a TAG_List, found missing
+	][corrupt] bad-coord.cport -> unknown CoordMode 'relative' (expected 'original' or 'origin')
+"!T[corrupt] TAG_Int as root tag -> root tag must be TAG_Compound (id 10), found id 3
+"#B[corrupt] unknown tag id 99 -> unknown tag id 99 inside compound
+"$g[corrupt] truncated stream -> truncated NBT stream: input ended before the root compound was complete
+"%Z[corrupt] list of TAG_End with length 3 -> a list of TAG_End must have length 0, found 3
+"&F[corrupt] empty stream -> empty stream: expected a TAG_Compound root
+"'<[corrupt] negative list length -> negative list length: -1
+"(c[corrupt] trailing garbage after root -> trailing garbage after root compound (unexpected byte 0)
+")F[corrupt] negative int array length -> negative int array length: -3
++2Q[corrupt] depth bomb -> NBT nesting deeper than 512 compounds/lists is rejected

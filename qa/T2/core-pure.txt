@@ -1,0 +1,5 @@
+﻿Command: git grep -in "net.minecraft" -- core/src
+Working tree: chunk-porter/t2 (Chunk Porter-wt\t2)
+Exit code: 1 (1 = no matches)
+Matches:
+  (none) - core module is pure of Minecraft imports.
