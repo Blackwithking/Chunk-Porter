@@ -1,0 +1,6 @@
+﻿grep -r "net.minecraft" core/src --include=*.java
+HIT_COUNT=0
+No file under core/src references net.minecraft. core is pure Java with zero Minecraft dependency.
+Checked: 
+3
+ java files under core/src

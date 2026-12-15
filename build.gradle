@@ -1,0 +1,45 @@
+// Root build script: no plugins here. Shared repository configuration for all
+// subprojects (core, forge-1.20.1, tools) so ForgeGradle and JUnit resolve
+// through the China mirrors when enabled.
+
+def chinaMirrors = providers.gradleProperty('chinaMirrors').getOrElse('true').toBoolean()
+
+allprojects {
+    repositories {
+        // Default to China mirrors because they are much faster there. Set
+        // `chinaMirrors=false` in gradle.properties (or -PchinaMirrors=false)
+        // to use the official repositories only.
+        if (chinaMirrors) {
+            maven {
+                name = 'BMCLAPI'
+                url = 'https://bmclapi2.bangbang93.com/maven/'
+            }
+            maven {
+                name = 'Tencent'
+                url = 'https://mirrors.cloud.tencent.com/nexus/repository/maven-public/'
+            }
+            maven {
+                name = 'Aliyun'
+                url = 'https://maven.aliyun.com/repository/public/'
+            }
+        }
+        mavenCentral()
+    }
+}
+
+// ForgeGradle adds the official Forge Maven automatically. In China it is often
+// very slow, so rewrite it to BMCLAPI when chinaMirrors is enabled.
+if (chinaMirrors) {
+    allprojects {
+        repositories.all { repo ->
+            if (repo instanceof org.gradle.api.artifacts.repositories.MavenArtifactRepository && repo.url.toString().contains("maven.minecraftforge.net")) {
+                repo.url = uri("https://bmclapi2.bangbang93.com/maven/")
+            }
+        }
+        repositories.whenObjectAdded { repo ->
+            if (repo instanceof org.gradle.api.artifacts.repositories.MavenArtifactRepository && repo.url.toString().contains("maven.minecraftforge.net")) {
+                repo.url = uri("https://bmclapi2.bangbang93.com/maven/")
+            }
+        }
+    }
+}

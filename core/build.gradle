@@ -1,0 +1,25 @@
+plugins {
+    id 'java-library'
+}
+
+group = mod_group_id
+version = mod_version
+
+// The core module is pure Java with zero Minecraft dependency, so it can be
+// reused by every loader module (1.14 ~ 1.26 targets).
+java.toolchain.languageVersion = JavaLanguageVersion.of(17)
+
+// Hard plan decision: core ships as Java 8 bytecode (pure standard library).
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+    options.release = 8
+}
+
+dependencies {
+    testImplementation platform('org.junit:junit-bom:5.10.2')
+    testImplementation 'org.junit.jupiter:junit-jupiter'
+}
+
+test {
+    useJUnitPlatform()
+}

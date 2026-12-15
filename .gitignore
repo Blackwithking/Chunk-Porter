@@ -1,0 +1,27 @@
+# Gradle
+.gradle/
+build/
+
+# IDE
+.idea/
+*.iml
+out/
+bin/
+.settings/
+.classpath
+.project
+
+# Minecraft run directories
+run/
+run-data/
+
+# Misc
+dist/
+*.log
+
+# QA evidence logs must be tracked
+!qa/**/*.log
+
+# Agent / index artifacts
+.codegraph/
+.omo/

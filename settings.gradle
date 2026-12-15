@@ -1,0 +1,29 @@
+pluginManagement {
+    def chinaMirrors = providers.gradleProperty('chinaMirrors').getOrElse('true').toBoolean()
+    repositories {
+        if (chinaMirrors) {
+            maven {
+                name = 'BMCLAPI'
+                url = 'https://bmclapi2.bangbang93.com/maven/'
+            }
+            maven {
+                name = 'Tencent'
+                url = 'https://mirrors.cloud.tencent.com/nexus/repository/maven-public/'
+            }
+            maven {
+                name = 'Aliyun'
+                url = 'https://maven.aliyun.com/repository/public/'
+            }
+        }
+        gradlePluginPortal()
+        mavenCentral()
+        maven {
+            name = 'MinecraftForge'
+            url = 'https://maven.minecraftforge.net/'
+        }
+    }
+}
+
+rootProject.name = 'chunk-porter'
+
+include 'core', 'forge-1.20.1', 'tools'

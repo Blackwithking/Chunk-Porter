@@ -1,0 +1,167 @@
+﻿=====================================================================
+FAILURE-PATH QA for the scaffold build chain (T1)
+=====================================================================
+
+ATTEMPT 1: invalid Forge modid 'modId="chunk porter"' (space, per plan example)
+Result: BUILD SUCCESSFUL (exit 0) -- DEVIATION FROM PLAN ASSUMPTION.
+ForgeGradle 6.0.54 does NOT validate modid semantics at build time;
+that rule is enforced by Forge at mod-load runtime, not by any Gradle
+task. Raw output below.
+
+To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/8.4/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
+Daemon will be stopped at the end of the build 
+
+> Configure project :forge-1.20.1
+Java: 17.0.7, JVM: 17.0.7+8-LTS-224 (Oracle Corporation), Arch: amd64
+Neither the 'eclipse' nor the 'idea' plugins were found, but IDE resource copy has been enabled.
+
+> Task :core:compileJava UP-TO-DATE
+> Task :core:processResources NO-SOURCE
+> Task :core:classes UP-TO-DATE
+> Task :core:jar UP-TO-DATE
+> Task :core:assemble UP-TO-DATE
+> Task :core:compileTestJava UP-TO-DATE
+> Task :core:processTestResources NO-SOURCE
+> Task :core:testClasses UP-TO-DATE
+> Task :core:test UP-TO-DATE
+> Task :core:check UP-TO-DATE
+> Task :core:build UP-TO-DATE
+> Task :forge-1.20.1:compileJava UP-TO-DATE
+> Task :forge-1.20.1:processResources
+> Task :forge-1.20.1:classes
+> Task :forge-1.20.1:jar
+> Task :forge-1.20.1:downloadMcpConfig
+> Task :forge-1.20.1:extractSrg UP-TO-DATE
+> Task :forge-1.20.1:createMcpToSrg UP-TO-DATE
+> Task :forge-1.20.1:reobfJar
+> Task :forge-1.20.1:jarJar SKIPPED
+> Task :forge-1.20.1:reobfJarJar SKIPPED
+> Task :forge-1.20.1:assemble
+> Task :forge-1.20.1:compileTestJava NO-SOURCE
+> Task :forge-1.20.1:processTestResources NO-SOURCE
+> Task :forge-1.20.1:testClasses UP-TO-DATE
+> Task :forge-1.20.1:test NO-SOURCE
+> Task :forge-1.20.1:check UP-TO-DATE
+> Task :forge-1.20.1:build
+> Task :tools:compileJava UP-TO-DATE
+> Task :tools:processResources NO-SOURCE
+> Task :tools:classes UP-TO-DATE
+> Task :tools:jar UP-TO-DATE
+> Task :tools:assemble UP-TO-DATE
+> Task :tools:compileTestJava NO-SOURCE
+> Task :tools:processTestResources NO-SOURCE
+> Task :tools:testClasses UP-TO-DATE
+> Task :tools:test NO-SOURCE
+> Task :tools:check UP-TO-DATE
+> Task :tools:build UP-TO-DATE
+
+BUILD SUCCESSFUL in 14s
+13 actionable tasks: 4 executed, 9 up-to-date
+
+
+ATTEMPT 2: invalid modId written as unresolvable template property
+'modId=""'. This is the mods.toml failure mode the
+build chain actually catches: processResources Groovy template
+expansion. Result: BUILD FAILED (exit 1). Raw output below.
+
+To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/8.4/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
+Daemon will be stopped at the end of the build 
+
+> Configure project :forge-1.20.1
+Java: 17.0.7, JVM: 17.0.7+8-LTS-224 (Oracle Corporation), Arch: amd64
+Neither the 'eclipse' nor the 'idea' plugins were found, but IDE resource copy has been enabled.
+
+> Task :core:compileJava UP-TO-DATE
+> Task :core:processResources NO-SOURCE
+> Task :core:classes UP-TO-DATE
+> Task :core:jar UP-TO-DATE
+> Task :core:assemble UP-TO-DATE
+> Task :core:compileTestJava UP-TO-DATE
+> Task :core:processTestResources NO-SOURCE
+> Task :core:testClasses UP-TO-DATE
+> Task :core:test UP-TO-DATE
+> Task :core:check UP-TO-DATE
+> Task :core:build UP-TO-DATE
+> Task :forge-1.20.1:compileJava UP-TO-DATE
+> Task :forge-1.20.1:processResources FAILED
+gradlew.bat : 
+所在位置 行:1 字符: 90
++ ... $env:Path"; & .\gradlew.bat --no-daemon --console=plain build *>&1 |  ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+FAILURE: Build failed with an exception.
+
+* What went wrong:
+Execution failed for task ':forge-1.20.1:processResources'.
+> Could not copy file 'F:\vibecode事情\MC模组\Chunk Porter-wt\w0\forge-1.20.1\src\main\resources\META-INF\mods.toml' to 'F:
+\vibecode事情\MC模组\Chunk Porter-wt\w0\forge-1.20.1\build\resources\main\META-INF\mods.toml'.
+   > Missing property (invalid_mod_id) for Groovy template expansion. Defined keys [minecraft_version, minecraft_versio
+n_range, forge_version, forge_version_range, loader_version_range, mod_id, mod_name, mod_license, mod_version, mod_auth
+ors, mod_description, project].
+
+* Try:
+> Run with --stacktrace option to get the stack trace.
+> Run with --info or --debug option to get more log output.
+> Run with --scan to get full insights.
+> Get more help at https://help.gradle.org.
+
+BUILD FAILED in 11s
+6 actionable tasks: 1 executed, 5 up-to-date
+
+
+REVERT + GREEN REBUILD: mods.toml restored to modId="";
+'gradlew --no-daemon --console=plain build' re-run: BUILD SUCCESSFUL
+(exit 0). Raw tail below.
+
+To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/8.4/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
+Daemon will be stopped at the end of the build 
+
+> Configure project :forge-1.20.1
+Java: 17.0.7, JVM: 17.0.7+8-LTS-224 (Oracle Corporation), Arch: amd64
+Neither the 'eclipse' nor the 'idea' plugins were found, but IDE resource copy has been enabled.
+
+> Task :core:compileJava UP-TO-DATE
+> Task :core:processResources NO-SOURCE
+> Task :core:classes UP-TO-DATE
+> Task :core:jar UP-TO-DATE
+> Task :core:assemble UP-TO-DATE
+> Task :core:compileTestJava UP-TO-DATE
+> Task :core:processTestResources NO-SOURCE
+> Task :core:testClasses UP-TO-DATE
+> Task :core:test UP-TO-DATE
+> Task :core:check UP-TO-DATE
+> Task :core:build UP-TO-DATE
+> Task :forge-1.20.1:compileJava UP-TO-DATE
+> Task :forge-1.20.1:processResources
+> Task :forge-1.20.1:classes
+> Task :forge-1.20.1:jar
+> Task :forge-1.20.1:downloadMcpConfig
+> Task :forge-1.20.1:extractSrg UP-TO-DATE
+> Task :forge-1.20.1:createMcpToSrg UP-TO-DATE
+> Task :forge-1.20.1:reobfJar
+> Task :forge-1.20.1:jarJar SKIPPED
+> Task :forge-1.20.1:reobfJarJar SKIPPED
+> Task :forge-1.20.1:assemble
+> Task :forge-1.20.1:compileTestJava NO-SOURCE
+> Task :forge-1.20.1:processTestResources NO-SOURCE
+> Task :forge-1.20.1:testClasses UP-TO-DATE
+> Task :forge-1.20.1:test NO-SOURCE
+> Task :forge-1.20.1:check UP-TO-DATE
+> Task :forge-1.20.1:build
+> Task :tools:compileJava UP-TO-DATE
+> Task :tools:processResources NO-SOURCE
+> Task :tools:classes UP-TO-DATE
+> Task :tools:jar UP-TO-DATE
+> Task :tools:assemble UP-TO-DATE
+> Task :tools:compileTestJava NO-SOURCE
+> Task :tools:processTestResources NO-SOURCE
+> Task :tools:testClasses UP-TO-DATE
+> Task :tools:test NO-SOURCE
+> Task :tools:check UP-TO-DATE
+> Task :tools:build UP-TO-DATE
+
+BUILD SUCCESSFUL in 15s
+13 actionable tasks: 4 executed, 9 up-to-date
+
