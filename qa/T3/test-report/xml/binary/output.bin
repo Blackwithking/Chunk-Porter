@@ -1,0 +1,3 @@
+†[evidence] rect(0,0,39999,39999).enumChunks() -> IllegalStateException: chunk enumeration of 6250000 exceeds limit of 4000000 chunks
+[[evidence] radius(0,0,-1) -> IllegalArgumentException: radius r must be >= 0 but was r=-1
+[evidence] radius(0,0,1024).enumChunks() -> IllegalStateException: chunk enumeration of 4198401 exceeds limit of 4000000 chunks
