@@ -1,0 +1,56 @@
+T5 live QA method and deviation (2026-12-16)
+============================================
+
+Environment
+-----------
+- Client: 1.20.1-forge-47.4.28 (the installed instance), launch through the
+  minecraft-mod-mcp bridge, --gameDir C:\Users\18508\.minecraft.
+- World: the pre-existing local vanilla server localhost:25565 (the T4 test
+  server, flat/void world), joined with --quickPlayMultiplayer.
+- Mod jar: forge-1.20.1/build/libs/chunkporter-1.0.0-alpha.1.jar (the T5 tree).
+- Cache root: C:\Users\18508\.minecraft\chunkporter\cache (the default).
+
+Why the command was not typed into chat
+---------------------------------------
+The MCP bridge (minecraft-mcp 0.4.40) drives chat and keys by reflecting on
+official (mojmap) method names: open_chat needs Minecraft.setScreen and
+execute_command needs a LocalPlayer command method. On a production Forge
+runtime those methods are SRG-named (m_91152_, etc.), so the bridge answers
+"setScreen method not found" / "no command method found" and press_key has no
+effect. OS-level SendKeys reaches the game (F2 screenshots prove it), but a
+chat key opens a screen whose input is unreliable under the Chinese IME on
+this machine, and the MCP overlay/pause-screen interaction makes it worse.
+
+Deviation: a temporary, uncommitted QA harness
+----------------------------------------------
+To exercise the real command path without relying on the broken input bridge,
+a temporary class com.chunkporter.forge.command.QaHarness (NOT committed) was
+added to the QA build only. After the world loaded it ran the exact same code
+a chat line runs:
+
+    CommandParser.parse("/chunkporter " + args)  ->  new CacheExecutor().execute(command)
+
+It executed `cache info`, `cache clear`, `cache info` at 200-tick intervals
+driven by -Dchunkporter.qa=cache_info;cache_clear;cache_info. The harness file
+was deleted before the final clean build and commit; the committed jar and the
+jar now in mods/ contain no QaHarness class (verified with jar tf).
+
+Evidence mapping
+----------------
+- info.txt      session B /chunkporter cache info after a real client restart
+                (fresh DiskCaptureRepository over the same root): 1 bucket,
+                453 chunks, 30.0 MB, plus the per-bucket line. The ChatComponent
+                lines are the visible chat copies of the same text.
+- persist.txt   session 1 on-disk snapshot (453 entries, manifest id) followed
+                by the session B info output and the post-restart disk state.
+- mtime.txt     the same column (-10_-1) was received again in a later session:
+                mtime 17:26:21.720 -> 17:28:31.678, size unchanged.
+- clear.txt     info (453) -> clear (was 453) -> info ("cache is empty").
+- readonly.log  <gameDir>/chunkporter/cache was replaced by a regular file so
+                the root cannot be created; exactly one "cache root is not
+                writable" warning, no crash, capture kept working in memory and
+                cache info reported 453 in-memory chunks / 0 B.
+
+The client was killed at the end (kill_minecraft). The local server used for
+the join was already running before this task (started by T4 at 13:11) and is
+left as it was.

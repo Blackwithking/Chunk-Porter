@@ -12,6 +12,9 @@ import java.util.Set;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.atomic.AtomicLong;
 
+import com.chunkporter.core.cache.CacheInfo;
+import com.chunkporter.core.cache.CacheRepositoryListener;
+import com.chunkporter.core.cache.DiskCaptureRepository;
 import com.chunkporter.core.capture.CaptureSink;
 import com.chunkporter.core.capture.CaptureSource;
 import com.chunkporter.core.capture.ChunkBaseline;
@@ -83,6 +86,39 @@ public final class CaptureManager {
     private static final String UNMAPPED_BIOME = "chunkporter:unmapped_biome";
     private static final String UNKNOWN_SOURCE = "unknown";
     private static final String UNKNOWN_BLOCK_ENTITY = "chunkporter:unknown_block_entity";
+    private static final String DEBUG_SINK_PROPERTY = "chunkporter.capture.debug";
+    private static final String CACHE_DIR_PROPERTY = "chunkporter.cache.dir";
+
+    /** Bridges the cache repository's survivability notifications into the log. */
+    private static final CacheRepositoryListener CACHE_LISTENER = new CacheRepositoryListener() {
+        @Override
+        public void onLowDisk(long usableBytes) {
+            LOGGER.warn("[chunkporter] usable space at the cache root is low ({} MiB left);"
+                    + " recording continues, freeing space is advised", usableBytes >>> 20);
+        }
+
+        @Override
+        public void onDegraded(String reason) {
+            LOGGER.warn("[chunkporter] cache root is not writable ({});"
+                    + " capturing in memory only for this session", reason);
+        }
+
+        @Override
+        public void onWriteFailed(String description, Exception error) {
+            LOGGER.error("[chunkporter] cache write failed for " + description, error);
+        }
+
+        @Override
+        public void onCorruptEntrySkipped(String file, String reason) {
+            LOGGER.warn("[chunkporter] skipping unreadable cache entry {} ({})", file, reason);
+        }
+
+        @Override
+        public void onManifestUnreadable(String reason) {
+            LOGGER.warn("[chunkporter] cache manifest is unreadable ({});"
+                    + " rebuilding it from the cache directories", reason);
+        }
+    };
 
     private final AtomicLong sequence = new AtomicLong();
     private final ConcurrentHashMap<String, AtomicLong> generations = new ConcurrentHashMap<String, AtomicLong>();
@@ -130,7 +166,16 @@ public final class CaptureManager {
             snapshot = null;
             announced = false;
         }
-        if (current instanceof DebugDumpSink) {
+        if (current instanceof DiskCaptureRepository) {
+            // Closing on session end is safest for file handles; the next session
+            // opens a fresh repository over the same root and re-reads the entries.
+            DiskCaptureRepository repository = (DiskCaptureRepository) current;
+            long writes = repository.writes();
+            Path root = repository.root();
+            repository.close();
+            LOGGER.info("[chunkporter] chunk capture disarmed; {} chunk documents written to {}",
+                    writes, root);
+        } else if (current instanceof DebugDumpSink) {
             LOGGER.info("[chunkporter] chunk capture disarmed; {} debug chunk documents written",
                     ((DebugDumpSink) current).writes());
         } else {
@@ -400,6 +445,11 @@ public final class CaptureManager {
         return address == null ? null : address.toString();
     }
 
+    /**
+     * The active sink, created on first use. Default is the persistent disk cache at
+     * {@code <gameDir>/chunkporter/cache} (T5); the T4 debug dump sink stays available
+     * behind {@code -Dchunkporter.capture.debug=true}.
+     */
     private CaptureSink sink() {
         CaptureSink current = sink;
         if (current != null) {
@@ -407,10 +457,54 @@ public final class CaptureManager {
         }
         synchronized (this) {
             if (sink == null) {
-                Path root = new java.io.File(Minecraft.getInstance().gameDirectory, "chunkporter/debug").toPath();
-                sink = new DebugDumpSink(root);
+                if (Boolean.getBoolean(DEBUG_SINK_PROPERTY)) {
+                    Path root = new java.io.File(Minecraft.getInstance().gameDirectory,
+                            "chunkporter/debug").toPath();
+                    sink = new DebugDumpSink(root);
+                } else {
+                    sink = new DiskCaptureRepository(cacheRoot(), CACHE_LISTENER);
+                }
             }
             return sink;
+        }
+    }
+
+    /**
+     * The persistent cache root. Defaults to {@code <gameDir>/chunkporter/cache};
+     * {@code -Dchunkporter.cache.dir=<path>} overrides it so a test instance (or a
+     * user) can relocate the cache without waiting for the TOML config (T19).
+     * Relative overrides resolve against the game directory, never the JVM's
+     * working directory.
+     */
+    private static Path cacheRoot() {
+        String configured = System.getProperty(CACHE_DIR_PROPERTY);
+        if (configured != null && !configured.trim().isEmpty()) {
+            java.io.File path = new java.io.File(configured.trim());
+            if (!path.isAbsolute()) {
+                path = new java.io.File(Minecraft.getInstance().gameDirectory, configured.trim());
+            }
+            return path.toPath();
+        }
+        return new java.io.File(Minecraft.getInstance().gameDirectory, "chunkporter/cache").toPath();
+    }
+
+    /**
+     * Cache summary for {@code /chunkporter cache info}, or {@code null} when the
+     * debug sink is active (the persistent cache is not being written then).
+     */
+    public CacheInfo cacheInfo() {
+        CaptureSink target = sink();
+        if (target instanceof DiskCaptureRepository) {
+            return ((DiskCaptureRepository) target).info();
+        }
+        return null;
+    }
+
+    /** Clears the persistent cache ({@code /chunkporter cache clear}); debug mode: no-op. */
+    public void clearCache() {
+        CaptureSink target = sink();
+        if (target instanceof DiskCaptureRepository) {
+            ((DiskCaptureRepository) target).clear();
         }
     }
 

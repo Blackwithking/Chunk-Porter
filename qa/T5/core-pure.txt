@@ -1,0 +1,4 @@
+Command: git grep -in "net.minecraft" -- core/src
+Working tree: chunk-porter/t5
+
+Exit code: 1 (1 = no matches)

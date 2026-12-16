@@ -1,0 +1,16 @@
+﻿Read-only cache root test (unwritable root -> in-memory only, one warning, no crash)
+
+Setup: <gameDir>/chunkporter/cache was moved aside and replaced by a regular file, so the
+cache root cannot be created as a directory. The client joined the same local server and
+recorded normally; the repository degraded at construction.
+
+[1612��2026 17:29:43.469] [Render thread/INFO] [com.chunkporter.forge.capture.CaptureManager/]: [chunkporter] chunk capture armed
+[1612��2026 17:29:43.866] [Render thread/WARN] [com.chunkporter.forge.capture.CaptureManager/]: [chunkporter] cache root is not writable (java.nio.file.FileAlreadyExistsException: C:\Users\18508\.minecraft\chunkporter\cache); capturing in memory only for this session
+[1612��2026 17:29:43.918] [Render thread/INFO] [com.chunkporter.forge.capture.CaptureManager/]: [chunkporter] recording chunk packets for localhost:25565 / minecraft:overworld
+[1612��2026 17:29:53.605] [Render thread/WARN] [com.chunkporter.forge.command.QaHarness/]: [t5-qa] screen=net.minecraft.client.gui.screens.PauseScreen tick=200
+[1612��2026 17:29:53.606] [Render thread/WARN] [com.chunkporter.forge.command.QaHarness/]: [t5-qa] >>> /chunkporter cache info
+[1612��2026 17:29:53.610] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] [Chunk Porter] cache: 1 bucket, 453 chunks, 0 B
+[1612��2026 17:29:53.612] [Render thread/INFO] [com.chunkporter.forge.command.CacheExecutor/]: [Chunk Porter] cache: 1 bucket, 453 chunks, 0 B
+[1612��2026 17:29:53.614] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] [Chunk Porter]   localhost:25565 / minecraft:overworld - 453 chunks, 0 B
+[1612��2026 17:29:53.614] [Render thread/INFO] [com.chunkporter.forge.command.CacheExecutor/]: [Chunk Porter]   localhost:25565 / minecraft:overworld - 453 chunks, 0 B
+[1612��2026 17:29:53.615] [Render thread/WARN] [com.chunkporter.forge.command.QaHarness/]: [t5-qa] <<< done /chunkporter cache info
