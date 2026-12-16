@@ -1,0 +1,34 @@
+T9 LIVE QA DEFERRED
+===================
+
+What is deferred:
+  - In-game proof that "/chunkporter cache info" is handled locally and
+    leaves no trace in the server's logs/latest.log (plan QA happy path).
+  - In-game usage screenshot for "/chunkporter" (plan QA failure path,
+    qa/T9/usage.png).
+
+Why deferred:
+  - The single MCP Minecraft instance is owned by another worker while T9
+    runs (t4/t8 worktrees in flight). The T9 task explicitly forbids
+    launching Minecraft: doing so would collide with that instance.
+  - T9 is a framework-only todo (depends on T1); no world/server behavior
+    beyond chat interception is needed to validate the code itself.
+
+What was verified instead (this worktree, evidence in qa/T9/):
+  - Full `gradlew clean build` exit 0 (build.log).
+  - 31 new unit tests for the parser and matcher (31/31 green; 93 core
+    tests total, 0 failures) in test-report/.
+  - Static verification of the interception path against the actual Forge
+    47.3.0 mapped jar (javap): ClientChatEvent is posted only from
+    sendChat, slash input goes sendCommand -> Forge ClientCommandHandler
+    runCommand, and our RegisterClientCommandsEvent node executes before
+    ServerboundChatCommandPacket is built. See interception-wiring.txt.
+
+Where the live proof will land:
+  - qa/T9/server-log-absence.log and qa/T9/usage.png, captured during the
+    T17 automated regression run (harness output: qa/T17/server-log-absence/**),
+    following qa/T9/live-proof-plan.md exactly.
+
+Status: NOT YET PROVEN LIVE - do not mark T9's plan QA checkboxes on the
+strength of the build alone; the server-log absence assertion is the
+acceptance criterion and it needs the sequences in live-proof-plan.md.
