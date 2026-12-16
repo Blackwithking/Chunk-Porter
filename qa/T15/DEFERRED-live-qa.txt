@@ -1,0 +1,139 @@
+T15 live QA - DEFERRED
+======================
+
+Reason: the shared minecraft-mod-mcp instance is held by the T10 worker. Per the T15
+brief, no Minecraft client or server was launched from this worktree; only the
+automated build + core tests ran here.
+
+Environment for the live pass
+-----------------------------
+* Dedicated 1.20.1 Forge server loaded with forge-1.20.1/build/libs/chunkporter-<ver>.jar
+  (or an integrated server with the same jar).
+* RCON enabled (server.properties: enable-rcon=true, rcon.port, rcon.password) so the
+  console form can be driven without the game client, or type in the server console.
+* IMPORTANT: a client that has Chunk Porter installed intercepts `/chunkporter ...`
+  locally (T9/T16), so drive these commands from the SERVER CONSOLE/RCON, or connect
+  with a VANILLA 1.20.1 client that does not have the mod. This is documented in
+  docs/commands.md under "Server-side export (operators only)".
+* Save directory in the examples: <save> (the world folder). The command writes to
+  <save>/chunkporter/exports/.
+
+Artifacts to produce (all relative to the worktree root)
+--------------------------------------------------------
+qa/T15/export-radius.txt   successful OP export line (chunk + entity counts)
+qa/T15/server-export.cport copy of the successful radius export file
+qa/T15/cap.txt             over-cap error text
+qa/T15/denied.png          screenshot of the non-OP denial
+qa/T15/export-rect.txt     successful console rect export line (optional extra)
+qa/T15/jshell-probe.txt    CportReader inspection of server-export.cport
+
+Step 1 - seed entities far from spawn
+-------------------------------------
+In the server console (or RCON), pick a player name and move it far away:
+
+  execute in minecraft:overworld run tp <player> 10000 100 10000
+  execute in minecraft:overworld run summon minecraft:pig 10000 100 10000
+  execute in minecraft:overworld run summon minecraft:armor_stand 10000 100 10010
+  execute in minecraft:overworld run setblock 10000 100 10000 minecraft:chest
+  execute in minecraft:overworld run item replace block 10000 100 10000 container.0 with minecraft:diamond 3
+  execute in minecraft:overworld run summon minecraft:zombie 10010 100 10010
+
+Step 2 - OP radius export far from the player (happy path, entities included)
+----------------------------------------------------------------------------
+Run as the player from the console (keep the entity source so `radius` is centred):
+
+  execute as <player> at @s run chunkporter export radius 3
+
+Expected: a success line like
+
+  Chunk Porter: exported 49 chunk(s), 4 entities from minecraft:overworld to
+  <save>/chunkporter/exports/server-minecraft_overworld-r3_625_625-<ts>.cport (<n> ms)
+
+Copy that line (with the timestamped path) into qa/T15/export-radius.txt, then copy
+the file itself:
+
+  copy "<save>\chunkporter\exports\server-minecraft_overworld-r3_625_625-<ts>.cport" qa\T15\server-export.cport
+
+Inspect with jshell (core classes only, no game needed):
+
+  $env:JAVA_HOME='C:\Program Files\Java\jdk-17'
+  & "$env:JAVA_HOME\bin\jshell.exe" --class-path core/build/classes/java/main
+  jshell> import com.chunkporter.core.cport.*;
+  jshell> var c = CportReader.read(java.nio.file.Path.of("qa/T15/server-export.cport"));
+  jshell> System.out.println(c.header());
+  jshell> System.out.println("chunks=" + c.chunkCount());
+  jshell> var d = c.chunks().get(0).data();
+  jshell> System.out.println("first chunk entities=" + d.getList("Entities").size());
+  jshell> System.out.println("status=" + d.getString("Status") + " dataVersion=" + ((com.chunkporter.core.nbt.NbtInt) d.get("DataVersion")).value());
+
+Save the transcript as qa/T15/jshell-probe.txt. Expected: chunks=49; the sum of
+Entities lists is >= 4 (pig, armor stand, zombie plus any passengers); status=
+minecraft:full; dataVersion=3465. Also confirm the chest block entity is present in
+block_entities (same jshell session: d.getList("block_entities")).
+
+Step 3 - console rect export (no player source)
+-----------------------------------------------
+  chunkporter export rect 620 620 632 632
+
+Expected: 13 x 13 = 169 chunks in the message, file named
+server-minecraft_overworld-rect_620_620_632_632-<ts>.cport. Append the line to
+qa/T15/export-rect.txt (optional). Also check that `chunkporter export radius 3` typed
+in the console alone fails with the "needs a player position" message.
+
+Step 4 - non-OP denial
+----------------------
+  deop <player>
+  (as <player>, from a vanilla client) /chunkporter export rect 0 0 1 1
+
+Expected: vanilla's "You do not have permission to run this command" (permission
+level 2 required by both subcommands). Screenshot to qa/T15/denied.png, then:
+
+  op <player>
+
+Step 5 - over-cap rejection and the exact boundary
+--------------------------------------------------
+  chunkporter export rect 0 0 64 64
+
+Expected (save verbatim to qa/T15/cap.txt):
+
+  Chunk Porter: export of rect 0,0 to 64,64 covers 4225 chunks, over the current
+  limit of 4096 chunks (config key 'maxExportChunks' in chunkporter-server.toml)
+
+Then confirm the boundary is inclusive and still allowed:
+
+  chunkporter export rect 0 0 63 63
+
+Expected: succeeds with 4096 chunks (server-minecraft_overworld-rect_0_0_63_63-<ts>.cport).
+Also confirm the command did not load/generate chunks for the rejected request (no new
+region files, no <save>/chunkporter/exports file for 64 64).
+
+Step 6 - config key raises the cap
+----------------------------------
+Edit <save>/serverconfig/chunkporter-server.toml (or config/chunkporter-server.toml for a
+standalone server, depending on Forge layout):
+
+  maxExportChunks = 8192
+
+Run again (Forge reloads the SERVER config when the world starts; restart if the value
+was edited on disk after startup):
+
+  chunkporter export rect 0 0 64 64
+
+Expected: succeeds with 4225 chunks. Restore maxExportChunks = 4096 afterwards.
+
+Step 7 - no leaked forced chunks / handles
+------------------------------------------
+* Before step 2 run `forceload query` in the exported area (or note the ForcedChunks
+  set in level.dat). After the export, the chunks must NOT remain forced; run
+  `forceload query` again.
+* Confirm <save>/chunkporter/exports/ contains only .cport files (no .cport.tmp).
+* On Windows, after the command finishes, rename server-export.cport - success proves
+  no region/stream handle is still open on the export file.
+
+Notes
+-----
+* `radius` is centred on `CommandSourceStack#getEntity()`; the `execute as ... at @s`
+  form above gives the console a player source. Console-only export must use `rect`.
+* The rect arguments are chunk coordinates (not block coordinates).
+* Live evidence is deferred, not skipped: every check above has a named artifact so
+  T17 can replay it unchanged once the MCP instance is free.

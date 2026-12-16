@@ -1,6 +1,7 @@
 package com.chunkporter.forge;
 
 import com.chunkporter.forge.config.ImportConfig;
+import com.chunkporter.forge.config.ServerExportConfig;
 import com.mojang.logging.LogUtils;
 import net.minecraftforge.fml.ModLoadingContext;
 import net.minecraftforge.fml.common.Mod;
@@ -21,6 +22,7 @@ public class ChunkPorter {
 
     public ChunkPorter() {
         ModLoadingContext.get().registerConfig(ModConfig.Type.CLIENT, ImportConfig.SPEC);
+        ModLoadingContext.get().registerConfig(ModConfig.Type.SERVER, ServerExportConfig.SPEC);
         LOGGER.info("Chunk Porter (Forge 1.20.1) loaded");
     }
 }
