@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.chunkporter.core.world.ReturnTargetTest" tests="7" skipped="0" failures="0" errors="0" timestamp="2026-12-16T10:51:17" hostname="SINE" time="0.004">
+  <properties/>
+  <testcase name="serverMarkSelectsTheServerPath()" classname="com.chunkporter.core.world.ReturnTargetTest" time="0.003"/>
+  <testcase name="serverAndSaveTargetsDiffer()" classname="com.chunkporter.core.world.ReturnTargetTest" time="0.0"/>
+  <testcase name="presentOptionalIsResolved()" classname="com.chunkporter.core.world.ReturnTargetTest" time="0.0"/>
+  <testcase name="saveMarkSelectsTheSavePath()" classname="com.chunkporter.core.world.ReturnTargetTest" time="0.0"/>
+  <testcase name="noMarkMeansNoSplitAndNoTarget()" classname="com.chunkporter.core.world.ReturnTargetTest" time="0.0"/>
+  <testcase name="targetsWithSameFieldsAreEqual()" classname="com.chunkporter.core.world.ReturnTargetTest" time="0.0"/>
+  <testcase name="blankServerAddressStillProducesATarget()" classname="com.chunkporter.core.world.ReturnTargetTest" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

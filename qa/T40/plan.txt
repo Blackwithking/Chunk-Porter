@@ -1,0 +1,105 @@
+T40 pause-menu dual buttons — geometry and decision evidence
+============================================================
+
+1. DECISION (core, unit-tested)
+-------------------------------
+Input                                   Result
+--------------------------------------  ---------------------------------------------
+SourceMark absent (not an import)        ReturnTarget.from(Optional.empty()) = empty
+                                         -> PauseScreenButtons returns before touching a
+                                            single widget (vanilla pause screen untouched)
+SourceMark(kind=server, name, address)   ReturnTarget(kind=SERVER, name, address)
+                                         -> after save+close: ConnectScreen.startConnecting(
+                                            new TitleScreen(), mc,
+                                            ServerAddress.parseString(address),
+                                            new ServerData(name, address, false), false)
+SourceMark(kind=save, name)              ReturnTarget(kind=SAVE, name, saveName)
+                                         -> after save+close: mc.createWorldOpenFlows()
+                                            .loadLevel(new TitleScreen(), saveName)
+
+Tests: core/src/test/java/com/chunkporter/core/world/ReturnTargetTest.java
+  noMarkMeansNoSplitAndNoTarget
+  serverMarkSelectsTheServerPath
+  saveMarkSelectsTheSavePath
+  presentOptionalIsResolved
+  blankServerAddressStillProducesATarget
+  targetsWithSameFieldsAreEqual
+  serverAndSaveTargetsDiffer
+
+2. GEOMETRY (core, unit-tested)
+-------------------------------
+PauseButtonPlan.split(x, y, width, height):
+  left  = {x,                     y, width / 2,             height}
+  right = {x + width / 2,         y, width - width / 2,     height}
+
+The right (vanilla) half receives the odd pixel. Invariants checked for every
+width 2..400:
+  left.width + right.width == width      (covers the original rectangle)
+  right.x == left.x + left.width          (no gap, no overlap)
+  left.width <= right.width               (vanilla half never shrinks)
+  right.width - left.width <= 1
+  left.y == right.y, left.height == right.height
+
+Worked examples:
+  split(10, 20, 204, 20) -> left {10,20 102x20},  right {112,20 102x20}
+  split( 0,  0, 203, 20) -> left { 0, 0 101x20},  right {101, 0 102x20}
+  split( 0,  0,   2,  1) -> left { 0, 0   1x1 },  right {  1, 0   1x1 }
+  split(-5, -7, 100,  9) -> left {-5,-7  50x9 },  right { 45,-7  50x9 }
+
+Rejection: width < 2 and height < 1 throw IllegalArgumentException
+(width 1 cannot be cut in two usable buttons).
+
+Vanilla 1.20.1 layout in context: the local-server save-and-quit Button is 204x20
+centered at x = width/2 - 102. After the split the two 102x20 halves occupy the
+same row, same y, same height; the surrounding menu is not re-laid out.
+
+Tests: core/src/test/java/com/chunkporter/core/world/PauseButtonPlanTest.java
+  evenWidthSplitsIntoTwoEqualHalves
+  oddWidthGivesTheExtraPixelToTheVanillaRightHalf
+  minimumSplittableWidthWorks
+  negativeCoordinatesArePreserved
+  everyWidthCoversTheOriginalRectangleExactly  (widths 2..400)
+  widthBelowTwoIsRejected
+  nonPositiveHeightIsRejected
+
+3. WIDGET API (no AT, no reflection)
+------------------------------------
+Forge fires ScreenEvent.Init.Post on MinecraftForge.EVENT_BUS after
+PauseScreen.init(). The event exposes public:
+  getListenersList()      -> the screen's own children list (read-only view)
+  removeListener(widget)  -> Screen.removeWidget bookkeeping
+  addListener(widget)     -> Screen.addRenderableWidget bookkeeping
+                            (renderables + narratables + children)
+These are wired by Forge to the same consumers as the protected Screen methods,
+so no accesstransformer.cfg entry is required.
+
+4. RETURN FLOW AND FAILURE RECOVERY
+-----------------------------------
+Click (client thread):
+  1. preflight, world still open:
+       SAVE   -> LevelStorageSource.levelExists(saveName)
+       SERVER -> ServerAddress.parseString(address) != null
+     failure -> chat line + toast, no session lost
+  2. SourceSession.leave(mc): level.disconnect() + clearLevel(GenericDirtMessageScreen)
+     (the same "save and quit" sequence T12 uses; returns after the integrated
+     server has shut down)
+  3. assert getSingleplayerServer() == null && getConnection() == null;
+     otherwise report and go to TitleScreen (never connect beside a live server)
+  4. SERVER -> ConnectScreen.startConnecting(...) / SAVE -> WorldOpenFlows.loadLevel(...)
+
+Watcher (TickEvent.ClientTickEvent END):
+  success                 -> level != null && connection != null, stop watching
+  SERVER DisconnectedScreen or connect cancelled (TitleScreen/JoinMultiplayer)
+                          -> report + reopen imported world
+  SERVER 60 s timeout     -> report + reopen imported world
+  SAVE stuck on GenericDirtMessageScreen for 5 s
+                          -> report + reopen imported world
+  reopen impossible       -> TitleScreen (never a stuck loading screen)
+
+5. BUILD / TESTS
+----------------
+Full `gradlew.bat --no-daemon --console=plain clean build` exit 0: see build.log.
+Core suite: test-report/index.html; new classes
+  ReturnTargetTest        tests=7 failures=0
+  PauseButtonPlanTest     tests=7 failures=0
+Core purity: core-pure.txt (no net.minecraft reference; major version 52).

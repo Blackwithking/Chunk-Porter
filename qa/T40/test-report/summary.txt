@@ -1,0 +1,4 @@
+com.chunkporter.core.world.PauseButtonPlanTest: tests=7 failures=0 errors=0 skipped=0 time=0.004s
+com.chunkporter.core.world.ReturnTargetTest: tests=7 failures=0 errors=0 skipped=0 time=0.004s
+
+Full core suite: see index.html in this folder.
