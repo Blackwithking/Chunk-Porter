@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.chunkporter.core.world.WorldNamingTest" tests="14" skipped="0" failures="0" errors="0" timestamp="2026-12-16T09:04:11" hostname="SINE" time="0.011">
+  <properties/>
+  <testcase name="windowsIllegalCharsBecomeUnderscores()" classname="com.chunkporter.core.world.WorldNamingTest" time="0.004"/>
+  <testcase name="clashChainSkipsTakenSuffixes()" classname="com.chunkporter.core.world.WorldNamingTest" time="0.0"/>
+  <testcase name="blankSourceFallsBackToUnknown()" classname="com.chunkporter.core.world.WorldNamingTest" time="0.001"/>
+  <testcase name="sourceSegmentIsSanitised()" classname="com.chunkporter.core.world.WorldNamingTest" time="0.0"/>
+  <testcase name="controlCharsBecomeUnderscores()" classname="com.chunkporter.core.world.WorldNamingTest" time="0.0"/>
+  <testcase name="freeNameIsReturnedUnchanged()" classname="com.chunkporter.core.world.WorldNamingTest" time="0.0"/>
+  <testcase name="overrideIsCappedAtTheNameLimit()" classname="com.chunkporter.core.world.WorldNamingTest" time="0.0"/>
+  <testcase name="cjkSourceIsPreserved()" classname="com.chunkporter.core.world.WorldNamingTest" time="0.0"/>
+  <testcase name="longSourceIsCappedSoTheWholeNameStaysSafe()" classname="com.chunkporter.core.world.WorldNamingTest" time="0.001"/>
+  <testcase name="overrideRejectsBlankValues()" classname="com.chunkporter.core.world.WorldNamingTest" time="0.001"/>
+  <testcase name="generatedNameFollowsTheD21Shape()" classname="com.chunkporter.core.world.WorldNamingTest" time="0.0"/>
+  <testcase name="clashAppendsMinusTwo()" classname="com.chunkporter.core.world.WorldNamingTest" time="0.0"/>
+  <testcase name="overrideKeepsTextButSanitisesAndTrims()" classname="com.chunkporter.core.world.WorldNamingTest" time="0.0"/>
+  <testcase name="clashComparisonIsCaseInsensitive()" classname="com.chunkporter.core.world.WorldNamingTest" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

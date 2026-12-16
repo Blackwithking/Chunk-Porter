@@ -1,0 +1,3 @@
+core purity: scanned all .java under core/src for 'net.minecraft' => 0 matches (pure Java 8, no Minecraft dependency)
+command: Select-String -Path core/src/**/*.java -Pattern 'net\.minecraft' -SimpleMatch
+result: no matches

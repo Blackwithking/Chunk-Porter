@@ -1,0 +1,121 @@
+T12 live QA - DEFERRED
+======================
+
+Reason
+------
+The MCP client instance is held by another worker at the time T12 finished:
+`minecraft-mod-mcp_get_minecraft_status` reports
+{"connected": true, "port": 9876, "processAlive": true}, and
+`C:\Users\18508\.minecraft\screenshots\t5\` contains that worker's live
+screenshots (title/createworld/chat/f3). The T12 brief says: if a Minecraft
+process is alive, do NOT launch. T12 therefore stops at the code+build gate.
+No files under the running instance were modified by T12.
+
+Code + build gate (passed)
+--------------------------
+- `qa/T12/build.log`            clean build, BUILD SUCCESSFUL, exit 0
+- `qa/T12/core-pure.txt`        core/src has 0 `net.minecraft` references
+- `qa/T12/test-report/`         JUnit HTML+XML; 19 new world tests, 0 failures
+- `qa/T12/naming-clash.txt`     D21 names, clash chain, override, D20 roundtrip
+
+Exact sequence to run when the MCP instance is free
+---------------------------------------------------
+0. Prerequisites (all already true in this workspace):
+   - built jar: `forge-1.20.1/build/libs/chunkporter-1.0.0-alpha.1.jar`
+   - instance:  `1.20.1-forge-47.4.28` (game dir `C:\Users\18508\.minecraft`)
+   - the minecraft-mcp bridge jar in `<gameDir>/mods/`
+   - copy the built jar into `<gameDir>/mods/chunkporter-1.0.0-alpha.1.jar`
+   - dummy source file (T13 owns real reading; T12 only validates existence):
+       New-Item -ItemType Directory -Force 'C:\Users\18508\.minecraft\chunkporter\exports'
+       Set-Content 'C:\Users\18508\.minecraft\chunkporter\exports\t12-live.cport' 'T12 dummy cport'
+   - delete any previous `saves\t12-live*` and
+     `config\chunkporter-client.toml` from an earlier attempt.
+
+1. Launch: `launch_minecraft(version="1.20.1", loader="forge", memory=2048)`
+   (the launcher selects 47.4.28), wait for the title screen.
+
+2. Create the SOURCE world (saves/ is empty on this instance):
+   Singleplayer -> Create New World -> name `t12-source`, Game Mode
+   Creative, World Type Default -> Create.
+   Screenshot: `qa/T12/create-flow/01-source-world.png`
+
+3. Open chat (press T; the bridge also has `open_chat`/`type_text`) and run:
+       /chunkporter import t12-live.cport --name t12-live
+   Expected: the source world saves and exits ("Saving world"), a loading
+   screen appears, then the new world loads.
+   Screenshot during/after the transition:
+   `qa/T12/create-flow/02-leaving-source.png`,
+   `qa/T12/create-flow/03-created-world.png`
+
+4. Verify the created world in game:
+   - terrain is flat (superflat horizon, y=-60 area)
+   - creative mode (open inventory with E: creative tabs; player can fly)
+   - F3: `minecraft:overworld`, plains/flat column
+   - no crash; `logs/latest.log` contains
+     "Chunk Porter created world 't12-live' (minecraft:flat)"
+   Screenshot: `qa/T12/create-flow/04-flat-creative.png`
+
+5. Verify on disk:
+   - `saves\t12-live\` exists; folder name equals the D21/override name
+   - `saves\t12-live\level.dat`: LevelName == `t12-live`, GameType == 1
+     (creative), hardcore == 0, allowCommands == 1, and
+     Data.WorldGenSettings -> dimensions.minecraft:overworld.generator.type
+     == `minecraft:flat`
+   - `saves\t12-live\data\chunkporter_source.dat` exists and contains
+     SourceMark { Kind: "save", Name/SaveName: `t12-source`,
+     CapturedAt: <epoch millis> }
+   - `saves\t12-live\data\chunkporter_source.dat` is the D20 mark store;
+     1.20.1 has no level.dat ForgeData (documented in T12 learnings).
+   Write the exact NBT dump and folder listing to
+   `qa/T12/create-flow/05-level-data.txt`.
+
+6. World-name proof: pause -> "Save and Quit to Title"; the world list must
+   show `t12-live`.
+   Screenshot: `qa/T12/create-flow/06-world-list.png`
+
+7. Name-clash proof (D21 `-2` suffix, never overwrite):
+   - join `t12-live`
+   - run `/chunkporter import t12-live.cport --name t12-live` again
+   - expected new folder/world `t12-live-2`; `t12-live` is untouched
+   - list `saves\` to `qa/T12/name-clash.txt`
+   Screenshot: `qa/T12/create-flow/07-name-clash.png`
+   (Also checks the same name is reused from the *created* world as source;
+   the source mark must record `t12-live`.)
+
+8. Config generator proof:
+   - quit to title; edit `config/chunkporter-client.toml`:
+       worldGenerator = "minecraft:the_void"
+   - import again -> the overworld has no terrain at all
+   Screenshot: `qa/T12/create-flow/08-the-void.png`
+   Repeat with `worldGenerator = "minecraft:normal"` if time allows.
+
+9. `--into-current` stub and failure path:
+   - `/chunkporter import t12-live.cport --into-current`
+     -> "[Chunk Porter] --into-current is not available yet - implemented in T14."
+   - `/chunkporter import missing.cport`
+     -> ".cport file not found: ...", and no new save directory appears
+   Screenshots: `qa/T12/create-flow/09-into-current.png`,
+   `qa/T12/create-flow/10-missing-file.png`
+
+Expected artifacts after the run:
+  qa/T12/create-flow/01-source-world.png
+  qa/T12/create-flow/02-leaving-source.png
+  qa/T12/create-flow/03-created-world.png
+  qa/T12/create-flow/04-flat-creative.png
+  qa/T12/create-flow/05-level-data.txt
+  qa/T12/create-flow/06-world-list.png
+  qa/T12/create-flow/07-name-clash.png
+  qa/T12/create-flow/08-the-void.png
+  qa/T12/create-flow/09-into-current.png
+  qa/T12/create-flow/10-missing-file.png
+  qa/T12/name-clash.txt
+
+Notes
+-----
+- The writer is `NoopRegionWriter` by design (T13 owns real chunk writing).
+  Success here means: source session closed, world created unloaded, writer
+  seam called, world loaded through the vanilla chain, D20 mark stored.
+- If the bridge's in-world input is broken (known issue on this 1.20.1
+  instance: T4 notes `open_chat`/`press_key` failures), the command cannot be
+  typed; in that case T12 stays deferred and T13/T17 must run the live proof
+  with a working input path.

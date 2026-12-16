@@ -1,0 +1,41 @@
+== D21 generated names ==
+server  chunk_porter My Server 120,-340 20261216-0905
+cjk     chunk_porter 生存服 0,0 20261216-0905
+illegal chunk_porter a_b_c_d_e_f_g_h_i 0,0 20261216-0905
+blank   chunk_porter unknown 0,0 20261216-0905
+
+== clash chain ==
+existing = [chunk_porter My Server 120,-340 20261216-0905, chunk_porter My Server 120,-340 20261216-0905-2, chunk_porter My Server 120,-340 20261216-0905-4]
+resolved = chunk_porter My Server 120,-340 20261216-0905-3
+case-insensitive = MyWorld-2
+
+== --name override ==
+trim/sanitise = my_world
+blank rejected: world name override must not be blank
+
+== D20 mark roundtrip ==
+server SourceMark(server, My Server, play.example.com:25565, 1767000000000)
+save   SourceMark(save, 我的世界, 我的世界, 1767000000001)
+
+== JUnit suites ==
+com.chunkporter.core.world.SourceMarkTest: tests=5 failures=0 errors=0
+  PASS serverMarkRoundtripsThroughNbt()
+  PASS missingRequiredFieldsAreRejected()
+  PASS saveMarkRoundtripsThroughNbt()
+  PASS unknownKindIsRejected()
+  PASS blankSaveNameIsRejected()
+com.chunkporter.core.world.WorldNamingTest: tests=14 failures=0 errors=0
+  PASS windowsIllegalCharsBecomeUnderscores()
+  PASS clashChainSkipsTakenSuffixes()
+  PASS blankSourceFallsBackToUnknown()
+  PASS sourceSegmentIsSanitised()
+  PASS controlCharsBecomeUnderscores()
+  PASS freeNameIsReturnedUnchanged()
+  PASS overrideIsCappedAtTheNameLimit()
+  PASS cjkSourceIsPreserved()
+  PASS longSourceIsCappedSoTheWholeNameStaysSafe()
+  PASS overrideRejectsBlankValues()
+  PASS generatedNameFollowsTheD21Shape()
+  PASS clashAppendsMinusTwo()
+  PASS overrideKeepsTextButSanitisesAndTrims()
+  PASS clashComparisonIsCaseInsensitive()

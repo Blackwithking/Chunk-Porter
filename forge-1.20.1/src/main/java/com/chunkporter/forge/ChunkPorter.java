@@ -1,7 +1,10 @@
 package com.chunkporter.forge;
 
+import com.chunkporter.forge.config.ImportConfig;
 import com.mojang.logging.LogUtils;
+import net.minecraftforge.fml.ModLoadingContext;
 import net.minecraftforge.fml.common.Mod;
+import net.minecraftforge.fml.config.ModConfig;
 import org.slf4j.Logger;
 
 /**
@@ -17,6 +20,7 @@ public class ChunkPorter {
     private static final Logger LOGGER = LogUtils.getLogger();
 
     public ChunkPorter() {
+        ModLoadingContext.get().registerConfig(ModConfig.Type.CLIENT, ImportConfig.SPEC);
         LOGGER.info("Chunk Porter (Forge 1.20.1) loaded");
     }
 }
