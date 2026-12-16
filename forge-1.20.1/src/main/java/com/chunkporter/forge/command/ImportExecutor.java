@@ -3,7 +3,8 @@ package com.chunkporter.forge.command;
 import com.chunkporter.core.command.CommandLine;
 import com.chunkporter.core.world.WorldNaming;
 import com.chunkporter.forge.config.ImportConfig;
-import com.chunkporter.forge.world.NoopRegionWriter;
+import com.chunkporter.forge.world.RegionWriterImpl;
+import com.chunkporter.forge.world.RelightWaiter;
 import com.chunkporter.forge.world.WorldCreator;
 import com.chunkporter.forge.world.WorldGenerator;
 import com.mojang.logging.LogUtils;
@@ -19,10 +20,10 @@ import org.slf4j.Logger;
  * for the "create a new world" path (T12).
  *
  * <p>{@code --into-current} belongs to T14 and answers with an explicit stub.
- * File reading belongs to T13 - this executor only validates that the
- * {@code .cport} exists and hands its path (through the future region writer) to
- * {@link WorldCreator}. Until T13 lands, {@link NoopRegionWriter} runs so the
- * four-phase lifecycle is exercisable end to end.</p>
+ * The {@code .cport} is read and written into the created save by
+ * {@link RegionWriterImpl} (T13); the pre-join hook waits for the target light
+ * engine through {@link RelightWaiter} and fails the import explicitly if the
+ * imported chunks do not reach {@code isLightOn = true} in time.</p>
  */
 final class ImportExecutor implements SubcommandExecutor {
 
@@ -98,8 +99,10 @@ final class ImportExecutor implements SubcommandExecutor {
                 + " world from " + file.getFileName() + " ...");
         running = true;
         try {
-            new WorldCreator(minecraft, NoopRegionWriter.INSTANCE).importToNewWorld(
-                    file, nameOverride, centerX, centerZ, generator, toOrigin, null);
+            RegionWriterImpl writer = new RegionWriterImpl();
+            Runnable relight = writer.relightHook(minecraft, RelightWaiter.DEFAULT_TIMEOUT_MILLIS);
+            new WorldCreator(minecraft, writer).importToNewWorld(
+                    file, nameOverride, centerX, centerZ, generator, toOrigin, relight);
         } catch (Exception e) {
             LOGGER.error("Chunk Porter import failed for {}", file, e);
             ChatFeedback.line("[Chunk Porter] import failed: " + e.getMessage());

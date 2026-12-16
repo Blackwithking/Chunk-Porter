@@ -1,0 +1,74 @@
+Chunk Porter T13 - DEFERRED live QA (import engine: canonical -> region files)
+
+STATUS: deferred. The minecraft-mod-mcp instance is held by the T10 worker, and T13
+must not launch Minecraft. Everything that does not need a running game is verified
+offline under `gradlew build` (see qa/T13/nbtdiff.txt, missing-biome.txt, spawn.txt).
+
+ARTIFACTS THIS PLAN MUST PRODUCE
+- qa/T13/imported.png   screenshot of the player inside the imported area
+- qa/T13/relight.txt    log excerpt proving isLightOn converged for every imported chunk
+- qa/T13/import-sample.cport  already generated offline by the test (3 real cached
+                              chunks of minecraft:overworld: 0,0 / 1,0 / 0,1)
+
+PRECONDITIONS
+1. `gradlew build` jar: forge-1.20.1/build/libs/chunkporter-1.0.0-alpha.1.jar in the
+   1.20.1 Forge instance's mods/ directory (single jar, core is bundled).
+2. Copy qa/T13/import-sample.cport to:
+       <gameDir>/chunkporter/exports/import-sample.cport
+   (`import` resolves relative names against <gameDir>/chunkporter/exports/).
+3. The recording cache (C:\Users\18508\.minecraft\chunkporter\cache) is only used by
+   the offline test to build that .cport; the live run reads the .cport.
+
+EXACT SEQUENCE
+1. Launch the instance and join any world or server first (import needs a source
+   session to close; the created world is a separate save).
+2. Run in chat:
+       /chunkporter import import-sample.cport --name t13-import
+3. Expected chat/log lines (logs/latest.log):
+   - "Chunk Porter: creating a new flat world from import-sample.cport ..."
+   - "Chunk Porter: wrote 3 chunk(s) of minecraft:overworld into <save> (shift 0,0
+     chunks, CoordMode=original)"
+   - "Chunk Porter: spawn set to 8,-63,8 for 3 imported chunk(s)"
+   - "Chunk Porter: waiting for the light engine to relight 3 imported chunk(s) in
+     minecraft:overworld (timeout 60000 ms)"
+   - "Chunk Porter: relight converged: 3/3 chunk(s) isLightOn, no pending light work
+     in minecraft:overworld"
+4. After the new world has loaded, the player must be inside the imported range:
+   - save is `<saves>/t13-import`, region at `region/r.0.0.mca` and
+     `region/r.-1.0.mca` (chunks 0,0 / 1,0 / 0,1), spawn (8,-63,8).
+   - chunks (0,0) and (1,0) contain one oak sign block entity at (1,-60,1) and
+     (21,-60,1); chunk (0,1) has none. Glass and stone are visible.
+   - press F2 after stepping back from the sign: copy the screenshot to
+     qa/T13/imported.png
+5. Relight evidence: copy the lines between "waiting for the light engine" and
+   "relight converged" (including the "3/3 chunk(s) isLightOn, no pending light
+   work" assertion) into qa/T13/relight.txt. A timeout instead prints
+   "Chunk Porter: light engine did not converge ... import aborted" and the import
+   throws an explicit error; that is a FAIL, not a pass.
+6. Optional --to-origin run (second world):
+       /chunkporter import import-sample.cport --to-origin --name t13-origin
+   the same three chunks must appear around the origin (range centre chunk (0,0) ->
+   chunk (0,0); the exported range already straddles the origin, so shift is (-0,-0)
+   for this sample; use a .cport exported far from the origin to exercise a real
+   shift). The log line must say `CoordMode=origin`.
+
+KNOWN LIMITATIONS TO WATCH LIVE
+- WorldCreator calls the pre-join hook after Minecraft#doWorldLoad, which has already
+  started the local login handshake. The hook blocks on the client thread with
+  managedBlock (client task queue still pumped), so the client may finish joining
+  while lighting converges. The hard guarantee is: the import reports success only
+  after every imported chunk is loaded with isLightOn=true and no pending light work;
+  on timeout it throws and never reports success.
+- Only chunks whose canonical chunk carries an Entities list produce an entry in
+  entities/r.X.Z.mca; the recording cache used here stores no entities, so the live
+  sample has an empty entities/ directory. Entity-region writing is covered offline
+  (entitiesGoToTheEntitiesRegionAndNotIntoTheChunk, entityMergeKeepsExisting...).
+- The creation path only builds vanilla overworld/nether/end stems (T12); an import
+  whose Dim is not one of those fails the section-window check explicitly.
+
+OFFLINE EVIDENCE ALREADY COLLECTED
+- qa/T13/nbtdiff.txt      real cache -> .cport -> RegionFile -> read back, 0 differences
+- qa/T13/missing-biome.txt missing biome -> explicit error naming it, nothing written
+- qa/T13/spawn.txt        centre-column scan result (spawn 8,-63,8)
+- qa/T13/build.log        clean build exit 0
+- qa/T13/test-report/     7 integration tests, 0 failures
