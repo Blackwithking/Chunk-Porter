@@ -7,6 +7,11 @@ version = mod_version
 
 java.toolchain.languageVersion = JavaLanguageVersion.of(17)
 
+dependencies {
+    // Pure-Java format, NBT and geometry code shared with the mod modules.
+    implementation project(':core')
+}
+
 tasks.withType(JavaCompile).configureEach {
     options.encoding = 'UTF-8'
 }

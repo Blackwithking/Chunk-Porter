@@ -1,0 +1,20 @@
+Forge 1.20.1 client run (12:50:56 - 12:51:xx), mod jar: chunkporter-1.0.0-alpha.1.jar
+sources: C:\Users\18508\AppData\Roaming\.minecraft\mcp_launcher\game\logs\latest.log (INFO) and C:\Users\18508\AppData\Roaming\.minecraft\mcp_launcher\game\logs\debug.log (DEBUG)
+
+== mixin config registration and preparation ==
+[1612��2026 12:50:57.256] [main/DEBUG] [mixin/]: Registering mixin config: chunkporter.mixins.json
+[1612��2026 12:50:57.266] [main/DEBUG] [mixin/]: Compatibility level JAVA_17 specified by chunkporter.mixins.json is higher than the maximum level supported by this version of mixin (JAVA_13).
+[1612��2026 12:50:57.269] [main/INFO] [mixin/]: Compatibility level set to JAVA_17
+[1612��2026 12:50:57.332] [main/DEBUG] [mixin/]: Selecting config chunkporter.mixins.json
+[1612��2026 12:50:57.334] [main/DEBUG] [mixin/]: Preparing chunkporter.mixins.json (2)
+
+Note: the JAVA_13 maximum-level warning is emitted by the stock mixin 0.8.5 that
+Forge 47.4.28 installs. It is a config validation notice, not an apply failure: the
+log then reports 'Compatibility level set to JAVA_17' and both mixins prepare.
+
+== failure scan over the same debug log ==
+no 'Mixin apply failed', 'Critical injection failure', 'InjectionError' or ERROR line mentions chunkporter (0 matches)
+
+== proof the injectors and the accessor actually applied ==
+chunk documents written from live packets: 453 (multiplayer) + 313 (singleplayer)
+rawSectionBytes in a dump: 2266 (LevelChunkPacketDataAccessor.buffer), heightmaps [MOTION_BLOCKING, WORLD_SURFACE], registry snapshot 6db1be722d20 / 24135 states / 64 biomes

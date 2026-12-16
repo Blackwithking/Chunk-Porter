@@ -1,0 +1,2 @@
+grep -r "net.minecraft" core/src
+=> no matches (exit 1 from grep, 0 matches)

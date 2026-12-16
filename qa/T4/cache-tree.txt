@@ -1,0 +1,23 @@
+debug capture buckets under C:\Users\18508\.minecraft\chunkporter\debug
+
+127.0.0.1_25565/minecraft_overworld/  -> 453 files, 0.19 MiB
+capture_test/minecraft_overworld/  -> 313 files, 0.13 MiB
+
+sample bucket listing (first 8 of 127.0.0.1_25565/minecraft_overworld):
+  0_0.nbt.gz  606 bytes
+  0_1.nbt.gz  438 bytes
+  0_-1.nbt.gz  438 bytes
+  0_10.nbt.gz  434 bytes
+  0_-10.nbt.gz  441 bytes
+  0_11.nbt.gz  435 bytes
+  0_-11.nbt.gz  440 bytes
+  0_2.nbt.gz  437 bytes
+
+sample bucket listing (first 4 of capture_test/minecraft_overworld):
+  0_0.nbt.gz  428 bytes
+  0_1.nbt.gz  424 bytes
+  0_-1.nbt.gz  428 bytes
+  0_-10.nbt.gz  433 bytes
+
+total files: 766
+naming: <x>_<z>.nbt.gz, one gzip NBT document per chunk column (baseline + delta log)

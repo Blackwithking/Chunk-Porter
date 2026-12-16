@@ -1,0 +1,11 @@
+qa/T1 jar-load evidence - client run started 2026-12-16 12:43 (Forge 1.20.1 / 47.4.28, offline account ChunkTester)
+log: C:\Users\18508\AppData\Roaming\.minecraft\mcp_launcher\game\logs\latest.log
+
+== lines mentioning the mod or its mixin config ==
+[1612月2026 12:43:39.364] [main/INFO] [cpw.mods.modlauncher.Launcher/MODLAUNCHER]: ModLauncher running: args [--username, ChunkTester, --version, 1.20.1-forge-47.4.28, --gameDir, C:\Users\18508\.minecraft, --assetsDir, C:\Users\18508\AppData\Roaming\.minecraft\assets, --assetIndex, 5, --uuid, 4d0fe56c-4d0f-a56c-fcf7-31f833ded6b2, --accessToken, ????????, --clientId, , --xuid, , --userType, legacy, --versionType, release, --launchTarget, forgeclient, --fml.forgeVersion, 47.4.28, --fml.mcVersion, 1.20.1, --fml.forgeGroup, net.minecraftforge, --fml.mcpVersion, 20230612.114412]
+[1612月2026 12:43:40.747] [main/INFO] [mixin/]: Compatibility level set to JAVA_17
+[1612月2026 12:43:50.466] [modloading-worker-0/INFO] [com.chunkporter.forge.ChunkPorter/]: Chunk Porter (Forge 1.20.1) loaded
+[1612月2026 12:43:50.491] [modloading-worker-0/INFO] [net.minecraftforge.common.ForgeMod/FORGEMOD]: Forge mod loading, version 47.4.28, for MC 1.20.1 with MCP 20230612.114412
+
+== ERROR/FATAL lines mentioning chunkporter or its mixin config ==
+(none)

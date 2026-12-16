@@ -1,0 +1,34 @@
+Singleplayer capture evidence (integrated server, no dedicated server involved)
+
+bucket: C:\Users\18508\.minecraft\chunkporter\debug\capture_test\minecraft_overworld
+files: 313
+source id: capture_test  (the save-directory name; the world was loaded from saves/capture_test)
+dimension: minecraft:overworld
+
+client log lines for this session:
+[1612��2026 12:51:02.191] [modloading-worker-0/INFO] [com.chunkporter.forge.ChunkPorter/]: Chunk Porter (Forge 1.20.1) loaded
+[1612��2026 12:51:06.271] [Render thread/INFO] [com.chunkporter.forge.capture.CaptureManager/]: [chunkporter] chunk capture disarmed
+[1612��2026 12:51:08.871] [Render thread/INFO] [com.chunkporter.forge.capture.CaptureManager/]: [chunkporter] chunk capture armed
+[1612��2026 12:51:09.022] [Render thread/INFO] [com.chunkporter.forge.capture.CaptureManager/]: [chunkporter] registry snapshot 6db1be722d20 (24135 block states, 64 biomes)
+[1612��2026 12:51:09.026] [Render thread/INFO] [com.chunkporter.forge.capture.CaptureManager/]: [chunkporter] recording chunk packets for capture_test / minecraft:overworld
+
+InspectCapture on 0_0.nbt.gz:
+file            : C:\Users\18508\.minecraft\chunkporter\debug\capture_test\minecraft_overworld\0_0.nbt.gz
+root            : ChunkPorterCapture
+formatVersion   : 1
+dumpKind        : chunkporter-capture-debug
+source          : capture_test
+dimension       : minecraft:overworld
+capturedAt      : 1797396669260
+chunkX          : 0
+chunkZ          : 0
+generation      : 1
+receivedAt      : 1797396669260
+rawSectionBytes : 2266
+heightmaps      : [MOTION_BLOCKING, WORLD_SURFACE]
+blockEntityCount: 0
+snapshotHash    : 6db1be722d20cd42bc12cb8a787deff7428880fded565aea46b6bf987d9e542d
+snapshotStates  : 24135
+snapshotBiomes  : 64
+deltaCount      : 0
+deltaSequences  : []

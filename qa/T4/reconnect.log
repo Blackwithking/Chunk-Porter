@@ -1,0 +1,47 @@
+Reconnect evidence - Forge 1.20.1 client (chunkporter-1.0.0-alpha.1.jar) against the local vanilla 1.20.1 server
+client logs: C:\Users\18508\AppData\Roaming\.minecraft\mcp_launcher\game\logs
+server logs: C:\Users\18508\AppData\Roaming\.minecraft\mcp_launcher\server\1.20.1-forge-47.4.28-vanilla\logs
+
+== client: session 1, joined 12:38:07 ==
+[1612��2026 12:38:07.206] [Netty Client IO #0/INFO] [com.chunkporter.forge.capture.CaptureManager/]: [chunkporter] recording chunk packets for 127.0.0.1:25565 / minecraft:overworld
+[1612��2026 12:38:07.274] [Render thread/INFO] [com.chunkporter.forge.capture.CaptureManager/]: [chunkporter] chunk capture armed
+[1612��2026 12:39:40.954] [Render thread/INFO] [com.chunkporter.forge.capture.CaptureManager/]: [chunkporter] chunk capture disarmed; 483 debug chunk documents written
+
+== the server process was then stopped. The client stayed alive on the DisconnectedScreen
+   (screenshot OCR: 'Connection Lost / Internal Exception: java.net.SocketException:
+   Connection reset / Back to Server List') and the capture session was torn down with
+   its document count. No crash report was written. ==
+
+== client: session 2, reconnected through the multiplayer server list at 12:45:56 ==
+[1612��2026 12:45:56.344] [Netty Client IO #1/INFO] [com.chunkporter.forge.capture.CaptureManager/]: [chunkporter] recording chunk packets for 127.0.0.1:25565 / minecraft:overworld
+[1612��2026 12:45:56.432] [Render thread/INFO] [com.chunkporter.forge.capture.CaptureManager/]: [chunkporter] chunk capture armed
+[1612��2026 12:47:17.660] [Render thread/INFO] [com.chunkporter.forge.capture.CaptureManager/]: [chunkporter] chunk capture disarmed; 488 debug chunk documents written
+
+== client: session 3, reconnected again at 12:49:36 after a server restart ==
+[1612��2026 12:49:36.883] [Render thread/INFO] [net.minecraft.client.gui.screens.ConnectScreen/]: Connecting to 127.0.0.1, 25565
+[1612��2026 12:49:37.223] [Netty Client IO #1/INFO] [com.chunkporter.forge.capture.CaptureManager/]: [chunkporter] recording chunk packets for 127.0.0.1:25565 / minecraft:overworld
+[1612��2026 12:49:37.403] [Render thread/INFO] [com.chunkporter.forge.capture.CaptureManager/]: [chunkporter] chunk capture armed
+
+== server side: every join/leave of this sequence ==
+-- 2026-12-16-2.log.gz
+[12:27:25] [Server thread/INFO]: ChunkTester joined the game
+-- 2026-12-16-4.log.gz
+[12:32:54] [Server thread/INFO]: ChunkTester joined the game
+[12:35:38] [Server thread/INFO]: ChunkTester lost connection: Disconnected
+[12:35:38] [Server thread/INFO]: ChunkTester left the game
+[12:36:01] [Server thread/INFO]: ChunkTester joined the game
+[12:37:43] [Server thread/INFO]: ChunkTester lost connection: Disconnected
+[12:37:43] [Server thread/INFO]: ChunkTester left the game
+[12:38:06] [Server thread/INFO]: ChunkTester joined the game
+-- 2026-12-16-5.log.gz
+[12:41:27] [Server thread/INFO]: ChunkTester joined the game
+[12:41:57] [Server thread/INFO]: ChunkTester lost connection: Disconnected
+[12:41:57] [Server thread/INFO]: ChunkTester left the game
+[12:45:56] [Server thread/INFO]: ChunkTester joined the game
+-- latest.log
+[12:49:37] [Server thread/INFO]: ChunkTester joined the game
+[12:50:48] [Server thread/INFO]: ChunkTester lost connection: Disconnected
+[12:50:48] [Server thread/INFO]: ChunkTester left the game
+
+== crashes ==
+crash-reports/ is empty
