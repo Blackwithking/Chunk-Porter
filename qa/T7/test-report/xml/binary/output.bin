@@ -1,0 +1,32 @@
+pGOLDEN block-entity /golden/block-entity-0_0.nbt.gz: sections=24 blockEntities=1 blockPalette=4 biomePalette=2
+kGOLDEN delta /golden/delta-1_0.nbt.gz: sections=24 deltas=6 blockPalette=4 biomePalette=2 blockEntities=1
+OGOLDEN plain /golden/plain--4_-1.nbt.gz: sections=24 blockEntities=0 deltas=0
+	vMALFORMED truncated palette: truncated section bytes: need 1 byte(s) for unsigned byte at offset 5 but only 0 remain
+	
+çMALFORMED CanonicalChunkParser truncated baseline: truncated section bytes: need 2 byte(s) for unsigned short at offset 0 but only 1 remain
+	OMALFORMED blockCount 4097: section 0: non-empty block count 4097 exceeds 4096
+	ÄMALFORMED palette index out of range: block_states: palette index 2 at cell 0 is out of range for a palette of 1 entry/entries
+	~MALFORMED truncated section header: truncated section bytes: need 2 byte(s) for unsigned short at offset 0 but only 1 remain
+	TMALFORMED trailing bytes: trailing bytes after 1 section(s): 1 byte(s) at offset 8
+WVQ[corrupt] no-data.cport -> Chunks[0].Data must be a TAG_Compound, found missing
+WXU[corrupt] wrong-root.cport -> root compound must be named 'CPort', found 'NotCPort'
+WYF[corrupt] no-radius.cport -> Radius must be a TAG_Int, found missing
+WZW[corrupt] bad-range.cport -> unknown RangeMode 'circle' (expected 'radius' or 'rect')
+W[f[corrupt] truncated.cport -> truncated NBT stream: input ended before the root compound was complete
+W\e[corrupt] version2.cport -> unsupported FormatVersion 2 (this reader supports FormatVersion 1 only)
+W]N[corrupt] plain.cport -> file is not a valid gzip stream: Not in GZIP format
+W^A[corrupt] empty-mc.cport -> SourceMC must be a non-empty string
+W_G[corrupt] no-chunks.cport -> Chunks must be a TAG_List, found missing
+W`][corrupt] bad-coord.cport -> unknown CoordMode 'relative' (expected 'original' or 'origin')
+ÇÑÜ[evidence] rect(0,0,39999,39999).enumChunks() -> IllegalStateException: chunk enumeration of 6250000 exceeds limit of 4000000 chunks
+ÇÖ[[evidence] radius(0,0,-1) -> IllegalArgumentException: radius r must be >= 0 but was r=-1
+ÇáÅ[evidence] radius(0,0,1024).enumChunks() -> IllegalStateException: chunk enumeration of 4198401 exceeds limit of 4000000 chunks
+êèT[corrupt] TAG_Int as root tag -> root tag must be TAG_Compound (id 10), found id 3
+êëB[corrupt] unknown tag id 99 -> unknown tag id 99 inside compound
+êíg[corrupt] truncated stream -> truncated NBT stream: input ended before the root compound was complete
+êìZ[corrupt] list of TAG_End with length 3 -> a list of TAG_End must have length 0, found 3
+êîF[corrupt] empty stream -> empty stream: expected a TAG_Compound root
+êï<[corrupt] negative list length -> negative list length: -1
+êñc[corrupt] trailing garbage after root -> trailing garbage after root compound (unexpected byte 0)
+êóF[corrupt] negative int array length -> negative int array length: -3
+ô†Q[corrupt] depth bomb -> NBT nesting deeper than 512 compounds/lists is rejected

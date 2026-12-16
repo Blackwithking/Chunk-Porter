@@ -1,0 +1,12 @@
+﻿Command: Get-ChildItem core\src -Recurse -Include *.java | Select-String "net\.minecraft"
+Working tree: chunk-porter/t7 (Chunk Porter-wt\t7)
+Matches: 0
+  (none) - core module is pure of Minecraft imports.
+
+Command: Get-ChildItem core\src -Recurse -Include *.java | Select-String "com\.mojang"
+Matches: 0
+  (none) - no Mojang library usage.
+
+Command: javap -verbose -cp core/build/classes/java/main com.chunkporter.core.anvil.CanonicalChunkParser | Select-String "major version"
+  major version: 52
+  major version 52 = Java 8 bytecode (core/build.gradle sets options.release = 8).

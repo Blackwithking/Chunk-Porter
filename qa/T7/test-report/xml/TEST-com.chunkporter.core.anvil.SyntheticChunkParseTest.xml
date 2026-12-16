@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.chunkporter.core.anvil.SyntheticChunkParseTest" tests="8" skipped="0" failures="0" errors="0" timestamp="2026-12-16T05:18:14" hostname="SINE" time="0.008">
+  <properties/>
+  <testcase name="chunkBiomesReplacesContainers()" classname="com.chunkporter.core.anvil.SyntheticChunkParseTest" time="0.001"/>
+  <testcase name="blockUpdateAddsPaletteEntryAndRePacks()" classname="com.chunkporter.core.anvil.SyntheticChunkParseTest" time="0.001"/>
+  <testcase name="outOfOrderSequencesAreRejected()" classname="com.chunkporter.core.anvil.SyntheticChunkParseTest" time="0.001"/>
+  <testcase name="fullCanonicalParseOfOneSectionColumn()" classname="com.chunkporter.core.anvil.SyntheticChunkParseTest" time="0.001"/>
+  <testcase name="paletteGrowthCrossesBitWidthAndRePacks()" classname="com.chunkporter.core.anvil.SyntheticChunkParseTest" time="0.0"/>
+  <testcase name="blockEntityDataAppendsUnknownEntityWithPacketType()" classname="com.chunkporter.core.anvil.SyntheticChunkParseTest" time="0.001"/>
+  <testcase name="untouchedSectionDataIsPassedThroughVerbatim()" classname="com.chunkporter.core.anvil.SyntheticChunkParseTest" time="0.001"/>
+  <testcase name="blockEntityDataMergesByIdAndCoordinates()" classname="com.chunkporter.core.anvil.SyntheticChunkParseTest" time="0.001"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

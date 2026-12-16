@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.chunkporter.core.geometry.RectSpecTest" tests="6" skipped="0" failures="0" errors="0" timestamp="2026-12-16T05:18:15" hostname="SINE" time="0.001">
+  <properties/>
+  <testcase name="cornerOrderDoesNotMatter()" classname="com.chunkporter.core.geometry.RectSpecTest" time="0.0"/>
+  <testcase name="fromChunkBoundsMatchesEquivalentRectangle()" classname="com.chunkporter.core.geometry.RectSpecTest" time="0.0"/>
+  <testcase name="negativeCoordinateRectangleUsesFloorDivision()" classname="com.chunkporter.core.geometry.RectSpecTest" time="0.0"/>
+  <testcase name="enumerationOrderIsAscendingZThenAscendingX()" classname="com.chunkporter.core.geometry.RectSpecTest" time="0.0"/>
+  <testcase name="crossQuadrantRectangleCoversMinus2To1OnBothAxes()" classname="com.chunkporter.core.geometry.RectSpecTest" time="0.0"/>
+  <testcase name="blockOnChunkBoundaryIsIncluded()" classname="com.chunkporter.core.geometry.RectSpecTest" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>
