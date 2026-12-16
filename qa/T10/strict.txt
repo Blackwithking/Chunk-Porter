@@ -1,0 +1,24 @@
+T10 live QA - strict refusal (unopened chest)
+=============================================
+
+Command:
+  /chunkporter export --radius 4 --strict
+
+Setup:
+  A chest at 9,-64,9 (chunk 0,0, inside the radius-4 range around the player)
+  was placed with items server-side and was NOT opened by the player.
+
+Client log (latest.log, Render thread):
+  [System] [CHAT] [Chunk Porter] unsynced NOT_SYNCED minecraft:chest at 9, -64, 9
+  [System] [CHAT] [Chunk Porter] export preflight: 1 unsynced/unknown container(s) in range.
+  [System] [CHAT] [Chunk Porter] export refused (strict): 1 unsynced container(s) in range; no file written. Search for 'export refused (strict)'.
+
+No file was produced. Exports directory after the refusal (newest first):
+  cport-minecraft_overworld-20261216-180011.cport   1877  2026-12-16 18:00:11
+  cport-minecraft_overworld-20261216-180008.cport   3851  2026-12-16 18:00:08
+  cport-minecraft_overworld-20261216-175817.cport   1805  2026-12-16 17:58:17
+  cport-minecraft_overworld-20261216-175815.cport   1805  2026-12-16 17:58:15
+  cport-minecraft_overworld-20261216-175810.cport   3771  2026-12-16 17:58:10
+  cport-minecraft_overworld-20261216-175807.cport   3771  2026-12-16 17:58:07
+
+Screenshot evidence: qa/T10/strict-refused.png (chat HUD shows the refusal).

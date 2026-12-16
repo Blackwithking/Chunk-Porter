@@ -196,6 +196,9 @@ public final class ContainerCaptureManager {
      * unbound and later content is recorded as position-unknown.
      */
     public void onOpenScreen(final ClientPacketListener listener, final ClientboundOpenScreenPacket packet) {
+        if (!onClientThread()) {
+            return;
+        }
         guard("handleOpenScreen", new Runnable() {
             @Override
             public void run() {
@@ -217,6 +220,9 @@ public final class ContainerCaptureManager {
      * the owning chunk.
      */
     public void onContainerContent(final ClientPacketListener listener, final ClientboundContainerSetContentPacket packet) {
+        if (!onClientThread()) {
+            return;
+        }
         guard("handleContainerContent", new Runnable() {
             @Override
             public void run() {
@@ -272,6 +278,9 @@ public final class ContainerCaptureManager {
      * existing valid snapshot. Stale or absent snapshots are not resurrected.
      */
     public void onContainerSetSlot(final ClientPacketListener listener, final ClientboundContainerSetSlotPacket packet) {
+        if (!onClientThread()) {
+            return;
+        }
         guard("handleContainerSetSlot", new Runnable() {
             @Override
             public void run() {
@@ -319,6 +328,9 @@ public final class ContainerCaptureManager {
      * block-entity-delta and session rules are for).
      */
     public void onContainerClose(final ClientboundContainerClosePacket packet) {
+        if (!onClientThread()) {
+            return;
+        }
         guard("handleContainerClose", new Runnable() {
             @Override
             public void run() {
@@ -331,6 +343,9 @@ public final class ContainerCaptureManager {
 
     /** A new full chunk packet replaces the baseline: snapshots of that chunk captured under an older generation die. */
     public void onLevelChunkWithLight(final ClientPacketListener listener, final ClientboundLevelChunkWithLightPacket packet) {
+        if (!onClientThread()) {
+            return;
+        }
         guard("handleLevelChunkWithLight", new Runnable() {
             @Override
             public void run() {
@@ -349,6 +364,9 @@ public final class ContainerCaptureManager {
 
     /** A block change at a position invalidates the container mark there (the container may have been replaced). */
     public void onBlockUpdate(final ClientPacketListener listener, final ClientboundBlockUpdatePacket packet) {
+        if (!onClientThread()) {
+            return;
+        }
         guard("handleBlockUpdate", new Runnable() {
             @Override
             public void run() {
@@ -360,6 +378,9 @@ public final class ContainerCaptureManager {
 
     /** Every block change of a section batch invalidates the marks at those positions. */
     public void onSectionBlocksUpdate(final ClientPacketListener listener, final ClientboundSectionBlocksUpdatePacket packet) {
+        if (!onClientThread()) {
+            return;
+        }
         guard("handleChunkBlocksUpdate", new Runnable() {
             @Override
             public void run() {
@@ -370,6 +391,9 @@ public final class ContainerCaptureManager {
 
     /** A block-entity data delta may carry changed container content: invalidate the mark at that position. */
     public void onBlockEntityData(final ClientPacketListener listener, final ClientboundBlockEntityDataPacket packet) {
+        if (!onClientThread()) {
+            return;
+        }
         guard("handleBlockEntityData", new Runnable() {
             @Override
             public void run() {
@@ -571,6 +595,15 @@ public final class ContainerCaptureManager {
             return canonicalHostPort(inet.getHostString() + ":" + inet.getPort());
         }
         return address == null ? null : address.toString();
+    }
+
+    /** Packet handlers run once on the network thread and again on the render thread
+     * after {@code PacketUtils.ensureRunningOnSameThread} re-dispatches the packet.
+     * Only the render-thread pass actually applies it, so the hooks act only there.
+     */
+    private static boolean onClientThread() {
+        Minecraft minecraft = Minecraft.getInstance();
+        return minecraft != null && minecraft.isSameThread();
     }
 
     private void guard(String where, Runnable action) {

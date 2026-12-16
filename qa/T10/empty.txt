@@ -1,0 +1,15 @@
+T10 live QA - empty cache for the requested range
+=================================================
+
+Command:
+  /chunkporter export --rect 1000000 1000000 1000000 1000000
+
+This selects chunk 62500,62500, far outside the recorded region of
+localhost:25565 / minecraft:overworld, so the whole range has no cache entry.
+
+Client log (rotated log 2026-12-16-14.log.gz, 17:58:22 and 17:58:24):
+  [chat] [Chunk Porter] export: nothing written - no recorded chunks in this range.
+  [chat] [Chunk Porter] warning: no recorded chunks for minecraft:overworld in the requested range
+
+No .cport file was created for this run (the exports directory listing in
+qa/T10/strict.txt shows no file at 17:58:22/17:58:24).

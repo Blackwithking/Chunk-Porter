@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.chunkporter.core.cache.CacheBucketTest" tests="10" skipped="0" failures="0" errors="0" timestamp="2026-12-16T10:36:59" hostname="SINE" time="0.007">
+  <properties/>
+  <testcase name="emptyEscapeNeverProducesDotDotDirectory()" classname="com.chunkporter.core.cache.CacheBucketTest" time="0.0"/>
+  <testcase name="trailingDotAndSpaceAreEscapedBecauseWindowsStripsThem()" classname="com.chunkporter.core.cache.CacheBucketTest" time="0.0"/>
+  <testcase name="separatorInsideAFieldCannotConfuseTheBucketName()" classname="com.chunkporter.core.cache.CacheBucketTest" time="0.001"/>
+  <testcase name="fromEncodedNameRejectsASeparatorlessName()" classname="com.chunkporter.core.cache.CacheBucketTest" time="0.0"/>
+  <testcase name="cjkSaveNameStaysLiteralAndRoundTrips()" classname="com.chunkporter.core.cache.CacheBucketTest" time="0.0"/>
+  <testcase name="hostPortEncodesTheColonAndRoundTrips()" classname="com.chunkporter.core.cache.CacheBucketTest" time="0.001"/>
+  <testcase name="everyForbiddenAndControlCharacterIsEscaped()" classname="com.chunkporter.core.cache.CacheBucketTest" time="0.0"/>
+  <testcase name="bucketNameRoundTripsForHostPortCjkAndDotSaveNames()" classname="com.chunkporter.core.cache.CacheBucketTest" time="0.0"/>
+  <testcase name="bucketsDifferWhenAnyFieldDiffers()" classname="com.chunkporter.core.cache.CacheBucketTest" time="0.001"/>
+  <testcase name="decodeRejectsMalformedEscapes()" classname="com.chunkporter.core.cache.CacheBucketTest" time="0.001"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

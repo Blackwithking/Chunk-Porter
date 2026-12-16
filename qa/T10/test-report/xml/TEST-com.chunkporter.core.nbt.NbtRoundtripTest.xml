@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.chunkporter.core.nbt.NbtRoundtripTest" tests="8" skipped="0" failures="0" errors="0" timestamp="2026-12-16T10:37:00" hostname="SINE" time="0.004">
+  <properties/>
+  <testcase name="byteArrayIntAndLongArraysRoundtrip()" classname="com.chunkporter.core.nbt.NbtRoundtripTest" time="0.001"/>
+  <testcase name="emptyCompoundRoundtrips()" classname="com.chunkporter.core.nbt.NbtRoundtripTest" time="0.0"/>
+  <testcase name="listHomogeneityIsEnforcedAtAddTime()" classname="com.chunkporter.core.nbt.NbtRoundtripTest" time="0.0"/>
+  <testcase name="allScalarTypesRoundtrip()" classname="com.chunkporter.core.nbt.NbtRoundtripTest" time="0.001"/>
+  <testcase name="emptyListRoundtripsAsEndElementType()" classname="com.chunkporter.core.nbt.NbtRoundtripTest" time="0.0"/>
+  <testcase name="nonAsciiStringsRoundtrip()" classname="com.chunkporter.core.nbt.NbtRoundtripTest" time="0.0"/>
+  <testcase name="deeplyNestedCompoundRoundtrips()" classname="com.chunkporter.core.nbt.NbtRoundtripTest" time="0.001"/>
+  <testcase name="nestingBeyondTheLimitIsRejected()" classname="com.chunkporter.core.nbt.NbtRoundtripTest" time="0.001"/>
+  <system-out><![CDATA[[corrupt] depth bomb -> NBT nesting deeper than 512 compounds/lists is rejected
+]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

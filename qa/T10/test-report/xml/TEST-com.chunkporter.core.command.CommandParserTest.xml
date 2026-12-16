@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.chunkporter.core.command.CommandParserTest" tests="23" skipped="0" failures="0" errors="0" timestamp="2026-12-16T10:37:00" hostname="SINE" time="0.013">
+  <properties/>
+  <testcase name="unknownSubcommandNamesTheToken()" classname="com.chunkporter.core.command.CommandParserTest" time="0.002"/>
+  <testcase name="importIntoCurrentWithAtParses()" classname="com.chunkporter.core.command.CommandParserTest" time="0.001"/>
+  <testcase name="rectWithNonIntegerValueIsNamed()" classname="com.chunkporter.core.command.CommandParserTest" time="0.0"/>
+  <testcase name="rectWithOnlyThreeArgsIsArityError()" classname="com.chunkporter.core.command.CommandParserTest" time="0.001"/>
+  <testcase name="cacheClearKeepsPositionalArgs()" classname="com.chunkporter.core.command.CommandParserTest" time="0.0"/>
+  <testcase name="radiusWithoutValueIsArityError()" classname="com.chunkporter.core.command.CommandParserTest" time="0.001"/>
+  <testcase name="atPlusToOriginIsConflictError()" classname="com.chunkporter.core.command.CommandParserTest" time="0.0"/>
+  <testcase name="otherCommandsAreNotOurs()" classname="com.chunkporter.core.command.CommandParserTest" time="0.001"/>
+  <testcase name="importToOriginWithNameParses()" classname="com.chunkporter.core.command.CommandParserTest" time="0.0"/>
+  <testcase name="unknownFlagNamesTheFlag()" classname="com.chunkporter.core.command.CommandParserTest" time="0.0"/>
+  <testcase name="leadingSlashIsOptional()" classname="com.chunkporter.core.command.CommandParserTest" time="0.0"/>
+  <testcase name="missingSubcommandIsUsageError()" classname="com.chunkporter.core.command.CommandParserTest" time="0.001"/>
+  <testcase name="leadingSpacesAreIgnored()" classname="com.chunkporter.core.command.CommandParserTest" time="0.0"/>
+  <testcase name="radiusWithNonIntegerIsNamed()" classname="com.chunkporter.core.command.CommandParserTest" time="0.001"/>
+  <testcase name="preflightWithRadiusAndStrict()" classname="com.chunkporter.core.command.CommandParserTest" time="0.0"/>
+  <testcase name="parseNeverThrowsOnHostileInput()" classname="com.chunkporter.core.command.CommandParserTest" time="0.001"/>
+  <testcase name="exportWithRadiusNameAndStrict()" classname="com.chunkporter.core.command.CommandParserTest" time="0.0"/>
+  <testcase name="flagNotAllowedOnThisSubcommandIsUnknownFlag()" classname="com.chunkporter.core.command.CommandParserTest" time="0.0"/>
+  <testcase name="chunkporterxIsNotOurs()" classname="com.chunkporter.core.command.CommandParserTest" time="0.001"/>
+  <testcase name="cacheInfoKeepsPositionalArgs()" classname="com.chunkporter.core.command.CommandParserTest" time="0.0"/>
+  <testcase name="infoKeepsFileArgument()" classname="com.chunkporter.core.command.CommandParserTest" time="0.0"/>
+  <testcase name="emptyInputIsHandled()" classname="com.chunkporter.core.command.CommandParserTest" time="0.001"/>
+  <testcase name="exportWithRectConsumesFourIntegersIncludingNegatives()" classname="com.chunkporter.core.command.CommandParserTest" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

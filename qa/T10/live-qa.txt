@@ -1,0 +1,63 @@
+T10 live QA - export pipeline on the 1.20.1 Forge client
+=======================================================
+
+Environment
+  Client: 1.20.1-forge-47.4.28, gameDir C:\Users\18508\.minecraft
+  Server: localhost:25565 (the world the 453-chunk cache was recorded from)
+  Cache: C:\Users\18508\.minecraft\chunkporter\cache
+         localhost%3A25565%%minecraft%3Aoverworld (453 chunks)
+  Render distance was reduced to 2 for the QA joins; the export range is read
+  from the cache, so this does not affect the exported data.
+
+Runs (client log lines)
+  1. /chunkporter export --radius 4
+     export wrote 81 chunks (0 missing, 0 merged containers, 0 unsynced)
+     -> cport-minecraft_overworld-20261216-175807.cport (3771 bytes)
+
+  2. /chunkporter export --rect 0 0 64 64
+     export wrote 25 chunks (0 missing, 0 merged containers, 0 unsynced)
+     -> cport-minecraft_overworld-20261216-175815.cport (1805 bytes)
+
+  3. /chunkporter export --rect 1000000 1000000 1000000 1000000
+     nothing written - no recorded chunks in this range (see empty.txt)
+
+  4. /chunkporter export --radius 4 --strict with an unopened chest in range
+     export refused (strict): 1 unsynced container(s) in range; no file written
+     (see strict.txt / strict-refused.png)
+
+  5. /chunkporter export --radius 4 after the chest had been placed with items
+     unsynced NOT_SYNCED minecraft:chest at 9, -64, 9
+     -> the preflight lists content-bearing containers that were not opened,
+        exactly the --strict refusal condition.
+
+Container data in the produced container
+  header.txt is the DumpCportHeader output for the radius-4 file:
+  FormatVersion 1, SourceMC 1.20.1, SourceLoader forge, Dim minecraft:overworld,
+  RangeMode radius, CenterX/CenterZ 0/0, Radius 4, CoordMode original, 81 chunks.
+  Every chunk has 24 sections, Status minecraft:full, DataVersion 3465, i.e. the
+  overworld dimension window (-4, 24) was used for every chunk.
+
+Notes / deviations
+  - The MCP bridge 0.4.40 input reflection (open_chat, execute_command,
+    press_key) does not work against the SRG production runtime, so a temporary
+    QaHarness (same command path as the chat command) drove the commands during
+    the QA launches. It was removed before the final clean build; the shipped
+    classes are the feature only.
+  - While verifying container sync, the container capture hooks were found to run
+    twice per packet (network thread + re-dispatched render thread). The
+    ContainerCaptureManager now acts only on the client thread and keeps an
+    already-bound menu position; without that, every snapshot was recorded as
+    position-unknown and invalidated by the duplicate chunk pass. This is the
+    prerequisite for merging captured Items into block entities during export.
+  - The open-chest QA interaction generated block updates at the container
+    position, which by design invalidate a synced mark; the strict refusal proof
+    does not depend on that interaction.
+
+Screenshots / artifacts
+  export-summary.png   chat summary of the radius/rect exports (rect visible)
+  strict-refused.png   chat refusal for the unopened chest + --strict
+  header.txt           DumpCportHeader of the produced 81-chunk container
+  cport-minecraft_overworld-20261216-175807.cport  a produced container
+  build.log            clean build (exit 0)
+  core-pure.txt        no net.minecraft references in core/src
+  test-report/         JUnit HTML + XML (263 tests, 0 failures)

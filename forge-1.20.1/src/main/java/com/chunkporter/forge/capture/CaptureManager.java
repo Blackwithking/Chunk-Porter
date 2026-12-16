@@ -508,6 +508,29 @@ public final class CaptureManager {
         }
     }
 
+    /**
+     * The capture identity of the current world, or {@code null} outside a world.
+     * Resolved by the same {@code source(...)} logic the capture handlers use, so
+     * an export reads exactly the bucket its chunk packets were written under.
+     */
+    public CaptureSource currentSource() {
+        Minecraft minecraft = Minecraft.getInstance();
+        if (minecraft.level == null) {
+            return null;
+        }
+        return source(minecraft.level, minecraft.getConnection());
+    }
+
+    /**
+     * The persistent cache repository in use, or {@code null} when the debug sink
+     * is active (the persistent cache is not being written then). The export
+     * pipeline reads recorded chunks through this instance.
+     */
+    public DiskCaptureRepository currentRepository() {
+        CaptureSink target = sink();
+        return target instanceof DiskCaptureRepository ? (DiskCaptureRepository) target : null;
+    }
+
     private RegistrySnapshot snapshot(ClientLevel level) {
         RegistryAccess access = level.registryAccess();
         RegistrySnapshot current = snapshot;

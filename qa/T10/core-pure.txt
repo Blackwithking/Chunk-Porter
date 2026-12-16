@@ -1,0 +1,1 @@
+﻿no net.minecraft references in core/src (git grep exit 1)

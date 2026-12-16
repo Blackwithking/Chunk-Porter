@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.chunkporter.core.anvil.GoldenCaptureParseTest" tests="3" skipped="0" failures="0" errors="0" timestamp="2026-12-16T10:36:59" hostname="SINE" time="0.042">
+  <properties/>
+  <testcase name="blockEntityDumpKeepsAbsoluteBlockEntity()" classname="com.chunkporter.core.anvil.GoldenCaptureParseTest" time="0.025"/>
+  <testcase name="deltaDumpReplaysBlocksBiomesAndBlockEntity()" classname="com.chunkporter.core.anvil.GoldenCaptureParseTest" time="0.007"/>
+  <testcase name="plainDumpParsesToCanonicalChunk()" classname="com.chunkporter.core.anvil.GoldenCaptureParseTest" time="0.009"/>
+  <system-out><![CDATA[GOLDEN block-entity /golden/block-entity-0_0.nbt.gz: sections=24 blockEntities=1 blockPalette=4 biomePalette=2
+GOLDEN delta /golden/delta-1_0.nbt.gz: sections=24 deltas=6 blockPalette=4 biomePalette=2 blockEntities=1
+GOLDEN plain /golden/plain--4_-1.nbt.gz: sections=24 blockEntities=0 deltas=0
+]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>
