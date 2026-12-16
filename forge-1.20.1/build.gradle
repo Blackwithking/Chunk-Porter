@@ -58,6 +58,23 @@ dependencies {
     // Compile-time validation of the mixin injectors/accessors (targets, handlers).
     // Mixin itself is supplied by Forge at runtime, so it is not a runtime dependency.
     annotationProcessor 'org.spongepowered:mixin:0.8.5:processor'
+
+    // The import engine (T13) is verified against real Minecraft classes
+    // (RegionFile) plus the pure-Java core codec, so the tests run on the same
+    // deobfuscated classpath the mod compiles against. No game bootstrap is
+    // needed: region I/O touches no registry or client state.
+    testImplementation platform('org.junit:junit-bom:5.10.2')
+    testImplementation 'org.junit.jupiter:junit-jupiter'
+}
+
+test {
+    useJUnitPlatform()
+    // Tests publish their evidence reports into the workspace QA directory.
+    systemProperty 'chunkporter.qaDir', rootProject.file('qa/T13').absolutePath
+    testLogging {
+        events 'passed', 'failed', 'skipped'
+        showStandardStreams = true
+    }
 }
 
 // The Mixin annotation processor writes chunkporter.refmap.json into build/mixin

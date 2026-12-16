@@ -1,0 +1,2 @@
+command: git grep -n net.minecraft -- core/src
+no matches: core/src imports no net.minecraft class
