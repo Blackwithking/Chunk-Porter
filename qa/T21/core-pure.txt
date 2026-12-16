@@ -1,0 +1,24 @@
+﻿T21 core purity evidence
+generated: 2026-12-16T17:48:53.5350562+08:00
+
+== forbidden-reference scan over core/src/main/java ==
+patterns: net.minecraft | net.fabricmc | net.minecraftforge | org.spongepowered
+NO_HITS (0 files reference a loader or Minecraft type)
+
+== core build/test in the T21 clean build ==
+> Task :core:compileJava
+> Task :core:jar
+> Task :core:testClasses
+> Task :core:test
+BUILD SUCCESSFUL in 22s
+
+core jar: F:\vibecode事情\MC模组\Chunk Porter-wt\t21\core\build\libs\core-1.0.0-alpha.1.jar (142232 bytes)
+core jar class count: 91
+core jar loader/Minecraft package entries: 0
+
+== core bytecode rule (unchanged by T21) ==
+java.toolchain.languageVersion = JavaLanguageVersion.of(17)
+options.release = 8
+
+Conclusion: T21 added no core source edit and no loader dependency to core;
+core still compiles to Java 8 bytecode and contains zero Minecraft classes.

@@ -137,3 +137,68 @@ The full `RegistrySnapshot` is deliberately *not* inlined per chunk: it is one l
 mapping shared by every chunk of a session, and duplicating it per file would dwarf
 the chunk data. The dump carries its hash and sizes so a future compaction step can
 store one snapshot per source/dimension bucket.
+
+## 6. Fabric 1.20.1 target (`fabric-1.20.1`)
+
+The Fabric module reuses the whole `core` module and mirrors the Forge glue; it is
+loader glue only and imports no Forge class. The Forge module remains untouched.
+
+### 6.1 Mixin wiring differs from Forge
+
+- **No hand-written refmap and no `mixin-mappings.tsrg`.** Fabric Loom 1.5.8 runs
+  its Mixin annotation processor by default: it validates the `@Inject`/`@Accessor`
+  targets at compile time and generates `chunkporter-refmap.json` mapping official
+  (named) members to intermediary runtime names. `remapJar` adds
+  `"refmap": "chunkporter-refmap.json"` to the packaged `chunkporter.mixins.json`
+  and remaps the mixin bytecode. The checked-in
+  `src/main/resources/chunkporter.mixins.json` therefore has **no** `refmap`
+  property, and the generated refmap is never checked in.
+- **No jar manifest `MixinConfigs` attribute.** Fabric Loader discovers configs
+  from the `mixins` array in `fabric.mod.json`; Forge 47.x used the manifest
+  attribute instead.
+- Targets are identical to Forge (same vanilla members), so the capture code did
+  not change. Generated refmap entries verified in `qa/T21/jar-contents.txt`:
+  `handleLevelChunkWithLight -> method_11128`, `buffer -> field_34864`,
+  `container1/container2 -> field_5769/field_5771`, plus the container handlers.
+
+### 6.2 Client command
+
+- `ClientCommandRegistrationCallback.EVENT` + `ClientCommandManager.literal` /
+  `ClientCommandManager.argument` replace Forge's `RegisterClientCommandsEvent` +
+  `Commands.literal`. A matched line executes in the client dispatcher and is
+  never sent to the server.
+- `ClientCommands` (the later facade named in the 26.x plan note) does **not**
+  exist in Fabric API 0.92.x for 1.20.1; `ClientCommandManager` is its equivalent
+  there. The callback is used as required.
+
+### 6.3 Events and config
+
+- `ClientPlayConnectionEvents.JOIN` / `DISCONNECT` replace Forge's
+  `ClientPlayerNetworkEvent.LoggingIn` / `LoggingOut`.
+- `UseBlockCallback` replaces `PlayerInteractEvent.RightClickBlock`; only the main
+  hand and `level.isClientSide()` are observed.
+- `ForgeConfigSpec` is replaced by `config/chunkporter.properties`
+  (`worldGenerator`, default `minecraft:flat`) loaded from Fabric's config
+  directory; an unknown value falls back to flat and is logged.
+
+### 6.4 Networking seam
+
+- `net/ChunkPorterNetworking` declares channel `chunkporter:capture` and registers
+  a no-op `ClientPlayNetworking` receiver. The server half
+  (`ServerPlayNetworking`) is reserved for T16. Forge's `SimpleChannel` has no
+  direct Fabric analogue, so the seam is channel-based.
+- Fabric API is a required dependency (`"fabric-api": "*"` in `fabric.mod.json`),
+  the documented ecosystem-standard-library exemption.
+
+### 6.5 Packaging
+
+- The `jar` task bundles the `core` output exactly like Forge's; `remapJar`
+  produces the production jar. `fabric.mod.json` sets `environment: "client"` and
+  both `main` and `client` entrypoints.
+
+### 6.6 Vanilla access difference
+
+- Forge widens `Entity#getEncodeId()` to `public`; vanilla 1.20.1 keeps it
+  `protected`. The Fabric `ClientEntitySnapshotter` reproduces the same rule via
+  `EntityType#canSerialize()` + `BuiltInRegistries.ENTITY_TYPE.getKey(...)`
+  instead of widening vanilla (no extra accessor mixin).
