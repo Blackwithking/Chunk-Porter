@@ -1,0 +1,205 @@
+﻿T21 Fabric 1.20.1 jar contents
+generated: 2026-12-16T17:48:50.5710880+08:00
+jar: F:\vibecode事情\MC模组\Chunk Porter-wt\t21\fabric-1.20.1\build\libs\chunkporter-1.0.0-alpha.1.jar
+size: 242613 bytes
+sha256: A133CF1D8D356EE9F3A5D575F64DC7C78A6E09AAA64E9124D468719FBF65289A
+
+== entries (core classes collapsed) ==
+chunkporter.mixins.json
+chunkporter-refmap.json
+com/
+com/chunkporter/
+com/chunkporter/fabric/
+com/chunkporter/fabric/capture/
+com/chunkporter/fabric/capture/CaptureManager$1.class
+com/chunkporter/fabric/capture/CaptureManager$2.class
+com/chunkporter/fabric/capture/CaptureManager$3.class
+com/chunkporter/fabric/capture/CaptureManager$4.class
+com/chunkporter/fabric/capture/CaptureManager$5.class
+com/chunkporter/fabric/capture/CaptureManager$6.class
+com/chunkporter/fabric/capture/CaptureManager$7.class
+com/chunkporter/fabric/capture/CaptureManager.class
+com/chunkporter/fabric/capture/ClientCaptureEvents.class
+com/chunkporter/fabric/capture/DebugDumpSink.class
+com/chunkporter/fabric/capture/McNbt.class
+com/chunkporter/fabric/ChunkPorter.class
+com/chunkporter/fabric/ChunkPorterClient.class
+com/chunkporter/fabric/command/
+com/chunkporter/fabric/command/CacheExecutor.class
+com/chunkporter/fabric/command/ChatFeedback.class
+com/chunkporter/fabric/command/ClientCommandHandler.class
+com/chunkporter/fabric/command/ExportExecutor.class
+com/chunkporter/fabric/command/ImportExecutor.class
+com/chunkporter/fabric/command/InfoExecutor.class
+com/chunkporter/fabric/command/PreflightExecutor.class
+com/chunkporter/fabric/command/SubcommandExecutor.class
+com/chunkporter/fabric/config/
+com/chunkporter/fabric/config/ImportConfig.class
+com/chunkporter/fabric/container/
+com/chunkporter/fabric/container/ContainerCaptureEvents.class
+com/chunkporter/fabric/container/ContainerCaptureManager$1.class
+com/chunkporter/fabric/container/ContainerCaptureManager$2.class
+com/chunkporter/fabric/container/ContainerCaptureManager$3.class
+com/chunkporter/fabric/container/ContainerCaptureManager$4.class
+com/chunkporter/fabric/container/ContainerCaptureManager$5.class
+com/chunkporter/fabric/container/ContainerCaptureManager$6.class
+com/chunkporter/fabric/container/ContainerCaptureManager$7.class
+com/chunkporter/fabric/container/ContainerCaptureManager$8.class
+com/chunkporter/fabric/container/ContainerCaptureManager$9.class
+com/chunkporter/fabric/container/ContainerCaptureManager$MenuBinding.class
+com/chunkporter/fabric/container/ContainerCaptureManager$PendingInteraction.class
+com/chunkporter/fabric/container/ContainerCaptureManager.class
+com/chunkporter/fabric/entity/
+com/chunkporter/fabric/entity/ClientEntitySnapshotter$1.class
+com/chunkporter/fabric/entity/ClientEntitySnapshotter$CaptureLog.class
+com/chunkporter/fabric/entity/ClientEntitySnapshotter.class
+com/chunkporter/fabric/entity/VanillaNbtConverter.class
+com/chunkporter/fabric/mixin/
+com/chunkporter/fabric/mixin/ChunkPacketCaptureMixin.class
+com/chunkporter/fabric/mixin/CompoundContainerAccessor.class
+com/chunkporter/fabric/mixin/ContainerCaptureMixin.class
+com/chunkporter/fabric/mixin/LevelChunkPacketDataAccessor.class
+com/chunkporter/fabric/net/
+com/chunkporter/fabric/net/ChunkPorterNetworking.class
+com/chunkporter/fabric/world/
+com/chunkporter/fabric/world/CreatedWorld.class
+com/chunkporter/fabric/world/NoopRegionWriter.class
+com/chunkporter/fabric/world/RegionWriter.class
+com/chunkporter/fabric/world/SourceMarkData.class
+com/chunkporter/fabric/world/SourceMarkStore.class
+com/chunkporter/fabric/world/SourceSession.class
+com/chunkporter/fabric/world/WorldCreator$1.class
+com/chunkporter/fabric/world/WorldCreator.class
+com/chunkporter/fabric/world/WorldGenerator.class
+fabric.mod.json
+META-INF/
+META-INF/MANIFEST.MF
+core class entries: 91
+
+== required markers ==
+fabric.mod.json present: True
+mixin config present: True
+generated refmap present: True
+
+== fabric.mod.json (packaged, expanded) ==
+{
+  "schemaVersion": 1,
+  "id": "chunkporter",
+  "version": "1.0.0-alpha.1",
+  "name": "Chunk Porter",
+  "description": "Portable chunk and structure data: export, import and port chunks between Minecraft worlds and versions.",
+  "authors": [
+    "Future Gadgets Team"
+  ],
+  "license": "MIT",
+  "environment": "client",
+  "entrypoints": {
+    "main": [
+      "com.chunkporter.fabric.ChunkPorter"
+    ],
+    "client": [
+      "com.chunkporter.fabric.ChunkPorterClient"
+    ]
+  },
+  "mixins": [
+    "chunkporter.mixins.json"
+  ],
+  "depends": {
+    "fabricloader": ">=0.15.0",
+    "fabric-api": "*",
+    "minecraft": "~1.20.1",
+    "java": ">=17"
+  }
+}
+
+== chunkporter.mixins.json (packaged; refmap injected by Loom) ==
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "com.chunkporter.fabric.mixin",
+  "compatibilityLevel": "JAVA_17",
+  "client": [
+    "ChunkPacketCaptureMixin",
+    "ContainerCaptureMixin",
+    "CompoundContainerAccessor",
+    "LevelChunkPacketDataAccessor"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  },
+  "refmap": "chunkporter-refmap.json"
+}
+== chunkporter-refmap.json (generated by Loom Mixin AP) ==
+{
+  "mappings": {
+    "com/chunkporter/fabric/mixin/ChunkPacketCaptureMixin": {
+      "handleBlockEntityData": "Lnet/minecraft/class_634;method_11094(Lnet/minecraft/class_2622;)V",
+      "handleBlockUpdate": "Lnet/minecraft/class_634;method_11136(Lnet/minecraft/class_2626;)V",
+      "handleChunkBlocksUpdate": "Lnet/minecraft/class_634;method_11100(Lnet/minecraft/class_2637;)V",
+      "handleChunksBiomes": "Lnet/minecraft/class_634;method_49631(Lnet/minecraft/class_8212;)V",
+      "handleForgetLevelChunk": "Lnet/minecraft/class_634;method_11107(Lnet/minecraft/class_2666;)V",
+      "handleLevelChunkWithLight": "Lnet/minecraft/class_634;method_11128(Lnet/minecraft/class_2672;)V"
+    },
+    "com/chunkporter/fabric/mixin/CompoundContainerAccessor": {
+      "container1": "field_5769:Lnet/minecraft/class_1263;",
+      "container2": "field_5771:Lnet/minecraft/class_1263;"
+    },
+    "com/chunkporter/fabric/mixin/ContainerCaptureMixin": {
+      "handleBlockEntityData": "Lnet/minecraft/class_634;method_11094(Lnet/minecraft/class_2622;)V",
+      "handleBlockUpdate": "Lnet/minecraft/class_634;method_11136(Lnet/minecraft/class_2626;)V",
+      "handleChunkBlocksUpdate": "Lnet/minecraft/class_634;method_11100(Lnet/minecraft/class_2637;)V",
+      "handleContainerClose": "Lnet/minecraft/class_634;method_11102(Lnet/minecraft/class_2645;)V",
+      "handleContainerContent": "Lnet/minecraft/class_634;method_11153(Lnet/minecraft/class_2649;)V",
+      "handleContainerSetSlot": "Lnet/minecraft/class_634;method_11109(Lnet/minecraft/class_2653;)V",
+      "handleLevelChunkWithLight": "Lnet/minecraft/class_634;method_11128(Lnet/minecraft/class_2672;)V",
+      "handleOpenScreen": "Lnet/minecraft/class_634;method_17587(Lnet/minecraft/class_3944;)V"
+    },
+    "com/chunkporter/fabric/mixin/LevelChunkPacketDataAccessor": {
+      "buffer": "field_34864:[B"
+    }
+  },
+  "data": {
+    "named:intermediary": {
+      "com/chunkporter/fabric/mixin/ChunkPacketCaptureMixin": {
+        "handleBlockEntityData": "Lnet/minecraft/class_634;method_11094(Lnet/minecraft/class_2622;)V",
+        "handleBlockUpdate": "Lnet/minecraft/class_634;method_11136(Lnet/minecraft/class_2626;)V",
+        "handleChunkBlocksUpdate": "Lnet/minecraft/class_634;method_11100(Lnet/minecraft/class_2637;)V",
+        "handleChunksBiomes": "Lnet/minecraft/class_634;method_49631(Lnet/minecraft/class_8212;)V",
+        "handleForgetLevelChunk": "Lnet/minecraft/class_634;method_11107(Lnet/minecraft/class_2666;)V",
+        "handleLevelChunkWithLight": "Lnet/minecraft/class_634;method_11128(Lnet/minecraft/class_2672;)V"
+      },
+      "com/chunkporter/fabric/mixin/CompoundContainerAccessor": {
+        "container1": "field_5769:Lnet/minecraft/class_1263;",
+        "container2": "field_5771:Lnet/minecraft/class_1263;"
+      },
+      "com/chunkporter/fabric/mixin/ContainerCaptureMixin": {
+        "handleBlockEntityData": "Lnet/minecraft/class_634;method_11094(Lnet/minecraft/class_2622;)V",
+        "handleBlockUpdate": "Lnet/minecraft/class_634;method_11136(Lnet/minecraft/class_2626;)V",
+        "handleChunkBlocksUpdate": "Lnet/minecraft/class_634;method_11100(Lnet/minecraft/class_2637;)V",
+        "handleContainerClose": "Lnet/minecraft/class_634;method_11102(Lnet/minecraft/class_2645;)V",
+        "handleContainerContent": "Lnet/minecraft/class_634;method_11153(Lnet/minecraft/class_2649;)V",
+        "handleContainerSetSlot": "Lnet/minecraft/class_634;method_11109(Lnet/minecraft/class_2653;)V",
+        "handleLevelChunkWithLight": "Lnet/minecraft/class_634;method_11128(Lnet/minecraft/class_2672;)V",
+        "handleOpenScreen": "Lnet/minecraft/class_634;method_17587(Lnet/minecraft/class_3944;)V"
+      },
+      "com/chunkporter/fabric/mixin/LevelChunkPacketDataAccessor": {
+        "buffer": "field_34864:[B"
+      }
+    }
+  }
+}
+== manifest ==
+Manifest-Version: 1.0
+Fabric-Jar-Type: classes
+Fabric-Loom-Mixin-Remap-Type: mixin
+Fabric-Gradle-Version: 8.4
+Fabric-Loom-Version: 1.5.8
+Fabric-Mixin-Compile-Extensions-Version: 0.6.0
+Fabric-Minecraft-Version: 1.20.1
+Fabric-Tiny-Remapper-Version: 0.10.0
+Fabric-Loader-Version: 0.16.14
+Fabric-Mixin-Version: 0.15.5+mixin.0.8.7
+Fabric-Mixin-Group: net.fabricmc
+Fabric-Mapping-Namespace: intermediary
+
+

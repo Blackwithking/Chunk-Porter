@@ -15,6 +15,13 @@ pluginManagement {
                 url = 'https://maven.aliyun.com/repository/public/'
             }
         }
+        // Fabric Loom is published on the Fabric Maven; kept after the China
+        // mirrors so the plugin itself resolves through the same fast path when
+        // those mirrors carry it.
+        maven {
+            name = 'Fabric'
+            url = 'https://maven.fabricmc.net/'
+        }
         gradlePluginPortal()
         mavenCentral()
         maven {
@@ -27,3 +34,4 @@ pluginManagement {
 rootProject.name = 'chunk-porter'
 
 include 'core', 'forge-1.20.1', 'tools'
+include 'fabric-1.20.1'

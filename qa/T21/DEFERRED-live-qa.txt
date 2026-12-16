@@ -1,0 +1,100 @@
+T21 - Fabric 1.20.1 live QA (DEFERRED)
+=====================================
+
+Why deferred
+------------
+The MCP Minecraft instance is held by the T10 worker at the time T21 was built.
+Do not kill or reconfigure it until T10 releases the instance.
+
+Prerequisite
+------------
+The export pipeline is T10; on the T21 branch `/chunkporter export` is still a
+stub. Merge/rebase the branch under test with T10 (and T13 for the region writer)
+before running this script, otherwise step 8 cannot produce a real `.cport`.
+
+Artifacts under test
+--------------------
+- Mod jar (remapped production jar, NOT a `-dev` jar):
+  fabric-1.20.1/build/libs/chunkporter-1.0.0-alpha.1.jar
+- Fabric API 0.92.13+1.20.1:
+  https://maven.fabricmc.net/net/fabricmc/fabric-api/fabric-api/0.92.13+1.20.1/fabric-api-0.92.13+1.20.1.jar
+- Versions from gradle.properties: Minecraft 1.20.1, Fabric Loader 0.16.14.
+- Java 17 (`C:\Program Files\Java\jdk-17`).
+
+Exact sequence (MCP tools)
+--------------------------
+1. Confirm the instance is free and stop any stale client:
+   minecraft-mod-mcp_get_minecraft_status()
+   minecraft-mod-mcp_kill_minecraft()
+
+2. Install the Fabric 1.20.1 client:
+   minecraft-mod-mcp_install_version(version="1.20.1", loader="fabric")
+
+3. Put both mods in the instance `mods/` directory:
+   mods/chunkporter-1.0.0-alpha.1.jar
+     <- fabric-1.20.1/build/libs/chunkporter-1.0.0-alpha.1.jar
+   mods/fabric-api-0.92.13+1.20.1.jar
+     <- downloaded from the URL above
+   Do not copy `build/libs/*-dev.jar`; `remapJar` output is the only runnable one.
+
+4. Start a vanilla 1.20.1 server (offline mode for a local client):
+   minecraft-mod-mcp_install_server(
+       version="1.20.1", server_type="vanilla", online_mode=false,
+       level_type="normal", gamemode="creative", difficulty="peaceful",
+       motd="Chunk Porter T21 live QA")
+   minecraft-mod-mcp_launch_server(
+       version="1.20.1", server_type="vanilla", memory=2048)
+
+5. Launch the Fabric client auto-connected to the server:
+   minecraft-mod-mcp_launch_minecraft(
+       version="1.20.1", loader="fabric", memory=3072,
+       server="localhost", server_port=25565)
+
+6. Wait for the world, then take control:
+   minecraft-mod-mcp_wait(seconds=30)
+   minecraft-mod-mcp_enter_control_mode()
+   minecraft-mod-mcp_get_player_info()   # expect dimension minecraft:overworld
+
+7. Generate the three capture streams:
+   a) chunk baselines: teleport to a few positions and wait for chunk load
+      minecraft-mod-mcp_execute_command("gamemode creative")
+      minecraft-mod-mcp_execute_command("tp @s 100 70 100")
+      minecraft-mod-mcp_wait(seconds=5)
+      minecraft-mod-mcp_execute_command("tp @s 116 70 116")
+      minecraft-mod-mcp_wait(seconds=5)
+   b) deltas: place/break a block
+      minecraft-mod-mcp_execute_command("setblock 100 70 100 minecraft:stone")
+      minecraft-mod-mcp_execute_command("setblock 100 70 100 minecraft:air")
+   c) container capture: give and open a chest next to the player
+      minecraft-mod-mcp_execute_command("setblock 101 70 100 minecraft:chest")
+      minecraft-mod-mcp_execute_command("tp @s 100 70 101")
+      aim at the chest and right-click it (open the menu, then close it);
+      the `UseBlockCallback` + container mixins must record a synced snapshot.
+
+8. Run the T10 export over the touched chunks:
+   minecraft-mod-mcp_execute_command("chunkporter export --radius 2")
+   Expected output file: `<gameDir>/chunkporter/exports/<name>.cport`.
+
+9. Evidence and checks:
+   - minecraft-mod-mcp_screenshot_to_file(path="qa/T21/live-export.png")
+   - latest.log must contain:
+       "[chunkporter] chunk capture armed"
+       "[chunkporter] registry snapshot ... (N block states, M biomes)"
+       "[chunkporter] recording chunk packets for localhost:25565 / minecraft:overworld"
+     and no mixin failure lines: "Mixin apply failed", "InvalidInjectionException",
+     "No refMap" or "Critical injection failure".
+   - `<gameDir>/chunkporter/exports/*.cport` exists and is non-trivial in size.
+   - Re-open it through `/chunkporter info`/the import preflight or with the
+     `tools` InspectCapture utility; a round-trip that parses the header without
+     `CportFormatException` is the pass bar.
+
+10. Cleanup:
+    minecraft-mod-mcp_kill_minecraft()
+    stop the server process started in step 4.
+
+Pass criteria
+-------------
+- The Loom-generated `chunkporter-refmap.json` applies on the real intermediary
+  runtime (no refmap/mixin errors at startup).
+- Chunk baselines, block/container deltas and the export file are produced.
+- No exception with `com.chunkporter.fabric.` in `logs/latest.log`.
