@@ -1,0 +1,21 @@
+T6 live QA is DEFERRED.
+
+Reason: the single minecraft-mod-mcp instance is owned by another worker
+while T6 is in flight; launching a game in parallel is not possible.
+
+Unit-level evidence delivered instead (this commit):
+- qa/T6/build.log             gradle clean build, exit 0
+- qa/T6/core-pure.txt         zero net.minecraft references in core/src
+- qa/T6/generation-invalidate.txt  all 46 container-package JUnit tests PASS,
+                               including the generation-invalidation matrix
+                               (newBaselineGenerationInvalidatesOlderSnapshotsInThatChunk,
+                               generationInvalidationSparesOtherChunksSourcesAndCurrentGeneration,
+                               invalidateAtDropsTheMarkButKeepsStaleHistory,
+                               sessionChangeClearsEverything, ...)
+- qa/T6/test-report/          JUnit HTML report
+
+Where the live proof will land: qa/T17/containers/** (the T17 automated
+regression tooling owns the game instance; scenarios are written out in
+qa/T6/live-proof-plan.md — opened vs. closed chest Items match, read-only BE
+no-crash, generation invalidation, BE-delta invalidation, reconnect session
+clear, double-chest slot attribution).

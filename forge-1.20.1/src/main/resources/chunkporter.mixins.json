@@ -7,6 +7,8 @@
   "mixins": [],
   "client": [
     "ChunkPacketCaptureMixin",
+    "ContainerCaptureMixin",
+    "CompoundContainerAccessor",
     "LevelChunkPacketDataAccessor"
   ],
   "injectors": {

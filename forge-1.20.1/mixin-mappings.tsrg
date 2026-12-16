@@ -5,5 +5,12 @@ net/minecraft/client/multiplayer/ClientPacketListener net/minecraft/client/multi
 	handleBlockEntityData (Lnet/minecraft/network/protocol/game/ClientboundBlockEntityDataPacket;)V m_7545_
 	handleChunksBiomes (Lnet/minecraft/network/protocol/game/ClientboundChunksBiomesPacket;)V m_274374_
 	handleForgetLevelChunk (Lnet/minecraft/network/protocol/game/ClientboundForgetLevelChunkPacket;)V m_5729_
+	handleOpenScreen (Lnet/minecraft/network/protocol/game/ClientboundOpenScreenPacket;)V m_5980_
+	handleContainerContent (Lnet/minecraft/network/protocol/game/ClientboundContainerSetContentPacket;)V m_6837_
+	handleContainerSetSlot (Lnet/minecraft/network/protocol/game/ClientboundContainerSetSlotPacket;)V m_5735_
+	handleContainerClose (Lnet/minecraft/network/protocol/game/ClientboundContainerClosePacket;)V m_7776_
 net/minecraft/network/protocol/game/ClientboundLevelChunkPacketData net/minecraft/network/protocol/game/ClientboundLevelChunkPacketData
 	buffer f_195648_
+net/minecraft/world/CompoundContainer net/minecraft/world/CompoundContainer
+	container1 f_18910_
+	container2 f_18911_

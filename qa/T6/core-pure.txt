@@ -1,0 +1,3 @@
+﻿grep -r 'net\.minecraft' core/src --include='*.java'
+matches: 0
+PASS: core module has zero net.minecraft references (pure Java, Minecraft-free)
