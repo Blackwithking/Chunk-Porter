@@ -1,0 +1,12 @@
+T15 core test summary
+=====================
+classes : 33
+tests   : 268
+failures: 0
+errors  : 0
+skipped : 0
+
+New T15 classes (25 tests):
+  com.chunkporter.core.geometry.ExportCapTest
+  com.chunkporter.core.anvil.AnvilChunkConverterTest
+  com.chunkporter.core.anvil.AnvilRegionReaderTest

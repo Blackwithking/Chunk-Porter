@@ -113,6 +113,40 @@ range whose contents have not been synchronized from the server yet.
 /chunkporter preflight --rect -64 -64 64 64 --strict
 ```
 
+## Server-side export (operators only)
+
+In addition to the client-local commands above, the server registers an
+operator-only export that reads the save directly:
+
+```
+/chunkporter export radius <r>
+/chunkporter export rect <x1> <z1> <x2> <z2>
+```
+
+Both forms require permission level 2 (OP). `radius` is centered on the
+executing player's chunk and therefore needs a player source; `rect` takes
+**chunk coordinates** and also works from the server console.
+
+The server export force-loads each chunk, serializes it with vanilla's
+`ChunkSerializer` (block states, biomes, block entities, scheduled ticks,
+structures, heightmaps and every other persistent field), and adds the
+chunk's entities from the dimension's `entities/` region — plus any still-live
+entity not yet flushed — before writing the canonical `.cport` chunk. The
+file lands in `<save>/chunkporter/exports/` as
+`server-<dimension>-<range>-<timestamp>.cport`, and the command source gets
+a summary with the chunk and entity counts.
+
+The range is capped by `maxExportChunks` in `chunkporter-server.toml`
+(default `4096`, a 64×64 chunk area). An over-cap request is rejected before
+any chunk is loaded, and the error names the actual chunk count, the current
+limit and the config key.
+
+**Known limitation:** a client that has the mod installed claims
+`/chunkporter ...` locally before the server sees it (see the interception
+rules above), so this server form is currently reachable from the server
+console or a client without the mod. Passing server-owned forms through the
+client dispatcher is part of the command-wiring work (T16).
+
 ## Errors
 
 All errors are printed locally, followed by the usage block:

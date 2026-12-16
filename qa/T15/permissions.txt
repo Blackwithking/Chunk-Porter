@@ -1,0 +1,47 @@
+T15 permission predicate evidence (compiled bytecode)
+=====================================================
+Class: com.chunkporter.forge.server.ServerExportCommand
+
+1) Declared constant:
+#350 = Utf8               EXPORT_PERMISSION_LEVEL
+    #349 = Utf8               ()Lorg/slf4j/Logger;
+    #351 = Utf8               ConstantValue
+private static final int EXPORT_PERMISSION_LEVEL;
+    {
+    descriptor: I
+ConstantValue: int 2
+    flags: (0x001a) ACC_PRIVATE, ACC_STATIC, ACC_FINAL
+    
+
+2) Both radius/rect requires-predicates compile to iconst_2 + hasPermission(I):
+1: iconst_2
+    Code:
+    0: aload_0
+    2: invokevirtual #338                // Method net/minecraft/commands/CommandSourceStack.hasPermission:(I)Z
+2: invokevirtual #338                // Method net/minecraft/commands/CommandSourceStack.hasPermission:(I)Z
+    0: aload_0
+    1: iconst_2
+    5: ireturn
+1: iconst_2
+    Code:
+    0: aload_0
+    2: invokevirtual #338                // Method net/minecraft/commands/CommandSourceStack.hasPermission:(I)Z
+2: invokevirtual #338                // Method net/minecraft/commands/CommandSourceStack.hasPermission:(I)Z
+    0: aload_0
+    1: iconst_2
+    5: ireturn
+
+3) Command literals and argument names in the registration method:
+11: ldc           #21                 // String export
+27: ldc           #33                 // String radius
+43: ldc           #33                 // String radius
+69: ldc           #61                 // String rect
+85: ldc           #64                 // String x1
+93: ldc           #69                 // String z1
+101: ldc           #71                 // String x2
+109: ldc           #73                 // String z2
+29: ldc           #33                 // String radius
+9: ldc           #64                 // String x1
+16: ldc           #69                 // String z1
+23: ldc           #71                 // String x2
+31: ldc           #73                 // String z2

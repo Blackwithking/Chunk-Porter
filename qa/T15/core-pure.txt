@@ -1,0 +1,10 @@
+core purity check (T15)
+==========================================
+Pattern: net\.minecraft  Scope: core/src/**/*.java (including new T15 files)
+
+RESULT: no matches -- core is Minecraft-free
+
+core bytecode (must be Java 8 / major 52):
+com.chunkporter.core.geometry.ExportCap -> major version: 52
+com.chunkporter.core.anvil.AnvilChunkConverter -> major version: 52
+com.chunkporter.core.anvil.AnvilRegionReader -> major version: 52
