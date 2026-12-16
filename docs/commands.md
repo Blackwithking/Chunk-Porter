@@ -1,0 +1,130 @@
+# Chunk Porter command reference
+
+Every `/chunkporter ...` line runs **entirely on your client**. It works on
+any server, including vanilla servers with no mods installed, and the server
+is never told you typed it.
+
+## The command never reaches the server
+
+Forge 1.20.1 splits chat input before anything else sees it: lines starting
+with `/` go to `ClientPacketListener#sendCommand`, everything else to
+`#sendChat`. Chunk Porter registers a `chunkporter` node in Forge's
+**client** command dispatcher (`RegisterClientCommandsEvent`). When your
+line matches, Forge's `ClientCommandHandler#runCommand` executes it
+locally and `sendCommand` returns before the outgoing
+`ServerboundChatCommandPacket` is ever constructed — so the server's
+`logs/latest.log` contains no trace of the command. Lines that are not
+`/chunkporter ...` are untouched and behave exactly like vanilla.
+
+## Subcommands
+
+| Subcommand | Purpose | Implementation |
+|---|---|---|
+| `export` | Export recorded chunks to a `.cport` file | T10 (stub in T9) |
+| `cache` | Inspect or clear the recording cache | T5 (stub in T9) |
+| `info` | Show the header of a `.cport` file | T11 (stub in T9) |
+| `import` | Import a `.cport` file into a world | T13/T14 (stub in T9) |
+| `preflight` | List unsynced containers in a range | T6/T10 (stub in T9) |
+
+T9 delivers the framework itself: parsing, validation, usage errors and
+routing. Each subcommand currently answers with an honest
+"not available yet" line naming the todo that implements it.
+
+### `export`
+
+```
+/chunkporter export --radius <r> | --rect <x1> <z1> <x2> <z2> [--name <name>] [--strict]
+```
+
+| Flag | Values | Meaning |
+|---|---|---|
+| `--radius <r>` | 1 integer | Square range of radius `r` chunks around the current position |
+| `--rect <x1> <z1> <x2> <z2>` | 4 integers | Block-coordinate rectangle (corner order irrelevant) |
+| `--name <name>` | 1 token | Output file name (no spaces) |
+| `--strict` | none | Refuse the export while unsynced containers exist |
+
+Exactly one of `--radius` / `--rect` selects the range.
+
+```
+/chunkporter export --radius 4
+/chunkporter export --rect 0 0 15 15 --name my_base --strict
+```
+
+### `cache`
+
+```
+/chunkporter cache info
+/chunkporter cache clear
+```
+
+No flags. `info` reports the recording cache; `clear` empties it.
+
+### `info`
+
+```
+/chunkporter info <file>
+```
+
+No flags. `<file>` is a `.cport` file in `.minecraft/chunkporter/exports/`.
+
+```
+/chunkporter info cport-overworld.cport
+```
+
+### `import`
+
+```
+/chunkporter import <file> [--into-current] [--at <x> <z> | --to-origin] [--name <name>]
+```
+
+| Flag | Values | Meaning |
+|---|---|---|
+| `--into-current` | none | Import into the currently open world instead of creating a new one |
+| `--at <x> <z>` | 2 integers | Place the range center at this block coordinate |
+| `--to-origin` | none | Translate the range center to the new world's origin |
+| `--name <name>` | 1 token | World/file name override (no spaces) |
+
+**`--at` and `--to-origin` are mutually exclusive.** Giving both is a
+parse error (`error.flag_conflict`), reported before anything runs.
+
+```
+/chunkporter import cport-overworld.cport
+/chunkporter import cport-overworld.cport --into-current --at 100 -50
+/chunkporter import cport-overworld.cport --into-current --to-origin --name moved_base
+```
+
+### `preflight`
+
+```
+/chunkporter preflight --radius <r> | --rect <x1> <z1> <x2> <z2> [--strict]
+```
+
+Same range flags as `export`, plus `--strict`. Lists containers in the
+range whose contents have not been synchronized from the server yet.
+
+```
+/chunkporter preflight --radius 8
+/chunkporter preflight --rect -64 -64 64 64 --strict
+```
+
+## Errors
+
+All errors are printed locally, followed by the usage block:
+
+- missing subcommand (`/chunkporter` alone) → usage
+- unknown subcommand → the offending token is named
+- unknown flag (or a flag not allowed on that subcommand) → the flag is named
+- `--rect` with fewer than 4 values, `--at` with fewer than 2, a
+  non-integer where an integer is required → the flag and value are named
+- `--at` together with `--to-origin` → conflict error
+
+## Limitations (v1)
+
+- **No tab completion.** The command accepts a free-form tail; v1 provides
+  no suggestions. Documented as a known gap, not an oversight.
+- Usage/error text is English fallback only. Message keys are stable, so
+  zh_cn/en_us localization lands with the i18n work (T19) without parser
+  changes.
+- Case sensitive: type `/chunkporter` in lowercase. `/Chunkporter` and
+  `/chunkporterx` are not claimed and pass through to the server like any
+  other unknown command.

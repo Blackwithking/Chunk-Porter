@@ -1,0 +1,62 @@
+T9 interception wiring — static verification against the real Forge jar
+=======================================================================
+
+Question: does Forge 1.20.1's ClientChatEvent see "/chunkporter ..." lines?
+
+Jar examined (the exact artifact this project compiles against):
+  C:\Users\18508\.gradle\caches\forge_gradle\minecraft_user_repo\
+    net\minecraftforge\forge\1.20.1-47.3.0_mapped_official_1.20.1\
+    forge-1.20.1-47.3.0_mapped_official_1.20.1.jar
+Forge sources: forge-1.20.1-47.3.0-sources.jar (maven_downloader cache).
+Tool: JDK 17 javap -p -c plus constant-pool byte scan for method names.
+
+Findings
+--------
+1. ClientChatEvent is posted from exactly one place:
+   ForgeHooksClient.onClientSendMessage(String) — posts the event; when
+   cancelled it returns "" and the caller drops the message.
+   Callers of onClientSendMessage in the whole jar: exactly ONE —
+   net/minecraft/client/multiplayer/ClientPacketListener, inside
+   sendChat(String) ONLY.
+
+2. ChatScreen.handleChatInput(String, boolean) splits input BEFORE any
+   event:
+     if (input.startsWith("/")) connection.sendCommand(input.substring(1));
+     else                       connection.sendChat(input);
+   => slash-prefixed lines NEVER reach sendChat, therefore NEVER post
+   ClientChatEvent. A ClientChatEvent subscriber cannot observe
+   "/chunkporter ..." at all. (The plan text's "listen to ClientChatEvent
+   and cancel the /chunkporter prefix" cannot work on 1.20.1.)
+
+3. ClientPacketListener.sendCommand(String) instead starts with:
+     if (net.minecraftforge.client.ClientCommandHandler.runCommand(cmd))
+         return;   // consumed locally — no packet built
+     ... build and send ServerboundChatCommandPacket ...
+   runCommand executes against the CLIENT dispatcher, which is populated
+   from RegisterClientCommandsEvent (posted by
+   ClientCommandHandler.mergeServerCommands on login and on every server
+   command-tree merge; init() is called from MinecraftForge static init).
+
+4. Therefore the interception used by T9:
+   - subscribe RegisterClientCommandsEvent (main Forge bus, Dist.CLIENT),
+     register literal "chunkporter" + greedy-string tail;
+   - the greedy tail feeds the raw input to core CommandParser;
+   - match => runCommand returns true => sendCommand returns before any
+     packet is built => server never sees the line (this — not event
+     cancellation — is what keeps the server unaware);
+   - no match (e.g. "/chunkporterx", "/help") => runCommand returns false
+     => line travels to the server exactly as vanilla would send it.
+
+5. APIs confirmed present with these exact signatures (official mappings):
+   - RegisterClientCommandsEvent.getDispatcher()
+       -> CommandDispatcher<CommandSourceStack>
+   - Commands.literal(String), Commands.argument(String, ArgumentType)
+   - Minecraft.gui (public final Gui), Gui.getChat() -> ChatComponent,
+     ChatComponent.addMessage(Component), Component.literal(String)
+   - ClientChatEvent: getMessage()/setMessage(), @Cancelable (unused by T9)
+
+Reproduce
+--------
+  javap -classpath <mapped-jar> -p -c net.minecraft.client.multiplayer.ClientPacketListener | findstr /C:sendChat /C:sendCommand /C:onClientSendMessage /C:runCommand
+  javap -classpath <mapped-jar> -p -c net.minecraft.client.gui.screens.ChatScreen | findstr /C:sendChat /C:sendCommand /C:startsWith
+  javap -classpath <mapped-jar> -p -c net.minecraftforge.client.ForgeHooksClient | findstr /C:ClientChatEvent

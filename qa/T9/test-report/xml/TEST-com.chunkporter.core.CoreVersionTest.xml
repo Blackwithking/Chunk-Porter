@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.chunkporter.core.CoreVersionTest" tests="2" skipped="0" failures="0" errors="0" timestamp="2026-12-16T04:09:43" hostname="SINE" time="0.013">
+  <properties/>
+  <testcase name="versionMatchesModVersion()" classname="com.chunkporter.core.CoreVersionTest" time="0.011"/>
+  <testcase name="nameIsNotEmpty()" classname="com.chunkporter.core.CoreVersionTest" time="0.001"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>
