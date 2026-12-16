@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.chunkporter.forge.world.IntoCurrentOfflineProofTest" tests="3" skipped="0" failures="0" errors="0" timestamp="2026-12-16T10:54:56" hostname="SINE" time="0.509">
+  <properties/>
+  <testcase name="aFailingBackupAbortsBeforeAnyRegionFileIsTouched()" classname="com.chunkporter.forge.world.IntoCurrentOfflineProofTest" time="0.455"/>
+  <testcase name="atPlacesTheImportedRangeMinCornerAtTheBlockPosition()" classname="com.chunkporter.forge.world.IntoCurrentOfflineProofTest" time="0.01"/>
+  <testcase name="backupThenRewriteThenRollbackRestoresTheSaveByteForByte()" classname="com.chunkporter.forge.world.IntoCurrentOfflineProofTest" time="0.042"/>
+  <system-out><![CDATA[2026-12-16 18:54:56,547 Test worker WARN Advanced terminal features are not available in this environment
+]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

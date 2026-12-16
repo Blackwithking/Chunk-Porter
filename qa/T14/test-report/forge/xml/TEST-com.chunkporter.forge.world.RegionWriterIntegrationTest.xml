@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.chunkporter.forge.world.RegionWriterIntegrationTest" tests="7" skipped="0" failures="0" errors="0" timestamp="2026-12-16T10:54:56" hostname="SINE" time="0.607">
+  <properties/>
+  <testcase name="offlineRoundTripMatchesCanonical()" classname="com.chunkporter.forge.world.RegionWriterIntegrationTest" time="0.27"/>
+  <testcase name="toOriginTranslatesChunksBlockEntitiesEntitiesAndTicks()" classname="com.chunkporter.forge.world.RegionWriterIntegrationTest" time="0.009"/>
+  <testcase name="entitiesGoToTheEntitiesRegionAndNotIntoTheChunk()" classname="com.chunkporter.forge.world.RegionWriterIntegrationTest" time="0.012"/>
+  <testcase name="entityMergeKeepsExistingAndSkipsDuplicateUuids()" classname="com.chunkporter.forge.world.RegionWriterIntegrationTest" time="0.01"/>
+  <testcase name="missingBiomeFailsWithNamesAndWritesNothing()" classname="com.chunkporter.forge.world.RegionWriterIntegrationTest" time="0.094"/>
+  <testcase name="atFlagMovesTheRangeCentreToTheGivenColumn()" classname="com.chunkporter.forge.world.RegionWriterIntegrationTest" time="0.002"/>
+  <testcase name="spawnSitsOnTopOfTheHighestBlockAboveTheRangeCentre()" classname="com.chunkporter.forge.world.RegionWriterIntegrationTest" time="0.206"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

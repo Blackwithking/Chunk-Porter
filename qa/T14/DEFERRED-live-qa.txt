@@ -1,0 +1,70 @@
+Chunk Porter T14 - LIVE QA DEFERRED (MCP bridge is held by the T17 worker)
+
+Why deferred
+------------
+The T14 implementation is complete and proven offline (see the artifact list below). The
+in-game confirmation needs the minecraft-mod-mcp bridge, which the T17 worker owns for its
+automated export/import regression harness. Writing this file instead of racing another
+worker for the bridge: nothing below has been executed yet.
+
+Exact sequence to run once the bridge is free
+---------------------------------------------
+Environment: Minecraft 1.20.1 + Forge 47.4.28 client, chunkporter jar from
+`forge-1.20.1/build/libs/chunkporter-<ver>.jar`, one flat world for source and target.
+
+ 1. minecraft-mod-mcp_launch_server  version=1.20.1 loader=forge  (optional; a local
+    singleplayer world is enough and is what `--into-current` targets)
+ 2. minecraft-mod-mcp_launch_minecraft version=1.20.1 loader=forge memory=4096
+ 3. In-game, create the target world (flat, creative) and note the spawn column.
+    Build a marker: a chest with 3 dirt at block (100, -60, 100), a torch at
+    (101, -60, 100), one zombie with a name tag at (102.5, -59, 100.5).
+ 4. Save and quit to title (vanilla), then reopen the world (this is the "current world"
+    the import will rewrite).
+ 5. `/chunkporter export --rect 96 96 128 128`  ->  writes
+    `<gameDir>/chunkporter/exports/cport-overworld-<stamp>.cport` (9 chunks).
+    Copy the exact file name.
+ 6. `/chunkporter import <that file>.cport --into-current --at 200 0`
+    Expected chat, in order: "--into-current: saving and closing the world ...", then
+    after the rejoin "imported 9 chunk(s) into <world> (minecraft:overworld), shift ...",
+    "region backup: <world>/region-backup-<yyyyMMdd-HHmmss>", "reopening <world> ...".
+    The world must reopen by itself; no title screen, no crash.
+ 7. `/tp @s 208 -58 8`  -> the marker blocks/chest/zombie must be there, the imported range
+    min corner is block (200,0) / chunk (12,0), i.e. 9 chunks of the source rect.
+ 8. Repeat step 6 once with the same file: the zombie must NOT be duplicated (entities are
+    merged by UUID) and the chest must still hold its items.
+ 9. Check `<world>/region-backup-*/`: one directory per import, each with `manifest.txt`
+    plus the previous `region/r.*.mca` and `entities/r.*.mca` copies.
+10. Rollback proof in game: copy the newest `region-backup-*/region` and
+    `entities` files over the world's (world closed), reopen, land at (208,-58,8) and
+    confirm the marker-imported terrain is gone again. (Programmatic equivalent:
+    `IntoCurrentImporter.rollback(worldDir, backupDir)`, already covered offline.)
+11. Failure path: before step 6, create `<world>/region-backup-<now>` yourself, then run
+    the import -> it must abort at the backup step with "refusing to reuse the existing
+    backup directory ... import aborted, no region file was touched" and the world must
+    reopen untouched (the importer rolls nothing back because nothing was written).
+12. Conflict path: `/chunkporter import x.cport --into-current --at 1 2 --to-origin` ->
+    one chat line "--at cannot be combined with --to-origin" plus the usage block.
+
+Artifacts to write when it runs (T17 owns the directory)
+--------------------------------------------------------
+qa/T17/into-current/01-before.png           target world before the import
+qa/T17/into-current/02-import-chat.txt      the chat lines of step 6 (screenshot + log)
+qa/T17/into-current/03-after-tp.png         imported terrain at (208,-58,8)
+qa/T17/into-current/04-second-import.png    no duplicated zombie (step 8)
+qa/T17/into-current/05-backup-dir.txt       tree of every region-backup-* directory
+qa/T17/into-current/06-rollback.png         pre-import terrain after the rollback
+qa/T17/into-current/07-backup-abort.txt     step 11 message + untouched world
+qa/T17/into-current/08-flag-conflict.png    step 12 chat
+qa/T17/into-current/live-qa.txt             pass/fail summary + jar sha256
+qa/T17/into-current/client-log.txt          the game log lines containing "Chunk Porter:"
+
+Evidence that exists NOW instead (offline, no game)
+---------------------------------------------------
+qa/T14/build.log            clean build exit 0
+qa/T14/test-report/         JUnit HTML + XML (core + forge modules)
+qa/T14/core-pure.txt        core module has no net.minecraft reference
+qa/T14/backup-tree.txt      backup directory tree + manifest after a real backup
+qa/T14/rollback.txt         per-file byte compare: save restored byte-for-byte
+qa/T14/backup-abort.txt     simulated full disk: import aborted, no region touched
+qa/T14/placement.txt        default / --at / --to-origin placement math
+qa/T14/flag-conflict.txt    real parser conflict message

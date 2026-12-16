@@ -71,6 +71,8 @@ test {
     useJUnitPlatform()
     // Tests publish their evidence reports into the workspace QA directory.
     systemProperty 'chunkporter.qaDir', rootProject.file('qa/T13').absolutePath
+    // T14's into-current backup/rollback proof keeps its own evidence directory.
+    systemProperty 'chunkporter.t14QaDir', rootProject.file('qa/T14').absolutePath
     testLogging {
         events 'passed', 'failed', 'skipped'
         showStandardStreams = true

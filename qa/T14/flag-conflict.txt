@@ -1,0 +1,21 @@
+Chunk Porter T14 --at / --to-origin conflict (real CommandParser + UsageText, core classes)
+command line prefix used by ClientCommandHandler: /chunkporter <subcommand> <rest>
+
+command: /chunkporter import cport-overworld.cport --into-current --at 100 -50 --to-origin
+  key    : error.flag_conflict
+  detail : --at cannot be combined with --to-origin
+  printed: --at cannot be combined with --to-origin
+
+command: /chunkporter import cport-overworld.cport --at 100 -50 --to-origin --into-current
+  key    : error.flag_conflict
+  detail : --at cannot be combined with --to-origin
+  printed: --at cannot be combined with --to-origin
+
+command: /chunkporter import cport-overworld.cport --into-current --at 100 -50
+  printed: accepted (the executor runs --into-current)
+
+command: /chunkporter import cport-overworld.cport --into-current
+  printed: accepted (the executor runs --into-current)
+
+RESULT: the parser rejects --at with --to-origin before any executor runs;
+the message is error.flag_conflict and is printed once by ClientCommandHandler.

@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.chunkporter.core.container.ContainerSnapshotTest" tests="9" skipped="0" failures="0" errors="0" timestamp="2026-12-16T10:54:44" hostname="SINE" time="0.004">
+  <properties/>
+  <testcase name="nullArgumentsAreRejected()" classname="com.chunkporter.core.container.ContainerSnapshotTest" time="0.001"/>
+  <testcase name="slotsListIsUnmodifiable()" classname="com.chunkporter.core.container.ContainerSnapshotTest" time="0.0"/>
+  <testcase name="chunkCoordinatesAreFloorDivided()" classname="com.chunkporter.core.container.ContainerSnapshotTest" time="0.001"/>
+  <testcase name="slotEntriesCompareByValue()" classname="com.chunkporter.core.container.ContainerSnapshotTest" time="0.0"/>
+  <testcase name="itemFindsByContainerSlot()" classname="com.chunkporter.core.container.ContainerSnapshotTest" time="0.0"/>
+  <testcase name="positionUnknownFactoryFixesCoordinatesAndGeneration()" classname="com.chunkporter.core.container.ContainerSnapshotTest" time="0.0"/>
+  <testcase name="withSlotReplacesExistingSlotWithoutMutatingTheOriginal()" classname="com.chunkporter.core.container.ContainerSnapshotTest" time="0.0"/>
+  <testcase name="withSlotPreservesGenerationAndKeying()" classname="com.chunkporter.core.container.ContainerSnapshotTest" time="0.0"/>
+  <testcase name="withSlotAppendsUnknownSlotAndKeepsCompleteness()" classname="com.chunkporter.core.container.ContainerSnapshotTest" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

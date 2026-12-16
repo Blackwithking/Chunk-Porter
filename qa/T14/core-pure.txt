@@ -1,0 +1,5 @@
+Chunk Porter T14 core purity check
+scan: every .java under core/src for the literal "net.minecraft"
+core java files scanned: 126 (87 main, 39 test)
+net.minecraft references found: 0
+RESULT: PASS - core is Minecraft-free (Java 8 target, no new dependencies)
