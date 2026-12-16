@@ -1,0 +1,48 @@
+﻿T7 - 1.20.1 packet bytes -> canonical chunk NBT (golden round-trip evidence)
+branch: chunk-porter/t7
+commit: f4db137
+
+== com.chunkporter.core.anvil.GoldenCaptureParseTest : tests=3 failures=0 errors=0 time=0.043s
+   PASS blockEntityDumpKeepsAbsoluteBlockEntity()
+   PASS deltaDumpReplaysBlocksBiomesAndBlockEntity()
+   PASS plainDumpParsesToCanonicalChunk()
+   | GOLDEN block-entity /golden/block-entity-0_0.nbt.gz: sections=24 blockEntities=1 blockPalette=4 biomePalette=2
+   | GOLDEN delta /golden/delta-1_0.nbt.gz: sections=24 deltas=6 blockPalette=4 biomePalette=2 blockEntities=1
+   | GOLDEN plain /golden/plain--4_-1.nbt.gz: sections=24 blockEntities=0 deltas=0
+
+== com.chunkporter.core.anvil.MalformedSectionTest : tests=7 failures=0 errors=0 time=0.007s
+   PASS truncatedPaletteIsRejected()
+   PASS publicEntryPointRejectsMalformedBaseline()
+   PASS blockCountAbove4096IsRejected()
+   PASS paletteIndexOutOfRangeIsRejected()
+   PASS truncatedBytesAreRejected()
+   PASS trailingNonZeroBytesAreRejected()
+   PASS trailingZeroBufferPaddingIsTolerated()
+   | MALFORMED truncated palette: truncated section bytes: need 1 byte(s) for unsigned byte at offset 5 but only 0 remain
+   | MALFORMED CanonicalChunkParser truncated baseline: truncated section bytes: need 2 byte(s) for unsigned short at offset 0 but only 1 remain
+   | MALFORMED blockCount 4097: section 0: non-empty block count 4097 exceeds 4096
+   | MALFORMED palette index out of range: block_states: palette index 2 at cell 0 is out of range for a palette of 1 entry/entries
+   | MALFORMED truncated section header: truncated section bytes: need 2 byte(s) for unsigned short at offset 0 but only 1 remain
+   | MALFORMED trailing bytes: trailing bytes after 1 section(s): 1 byte(s) at offset 8
+
+== com.chunkporter.core.anvil.PalettedContainerCodecTest : tests=9 failures=0 errors=0 time=0.012s
+   PASS packAndUnpackRoundTripAtFiveBits()
+   PASS newPaletteEntryGrowsAndRePacks()
+   PASS directBiomePaletteIsConvertedToCanonicalPalette()
+   PASS singleValuedContainerReadsValueAndZeroLengthArray()
+   PASS zeroLengthIndirectPaletteIsRejected()
+   PASS paletteIndexOutOfRangeIsRejected()
+   PASS wrongLongCountIsRejected()
+   PASS singleValuedNonZeroDataLengthIsRejected()
+   PASS multiValuedContainerReadsPaletteAndPacking()
+
+== com.chunkporter.core.anvil.SyntheticChunkParseTest : tests=8 failures=0 errors=0 time=0.008s
+   PASS chunkBiomesReplacesContainers()
+   PASS blockUpdateAddsPaletteEntryAndRePacks()
+   PASS outOfOrderSequencesAreRejected()
+   PASS fullCanonicalParseOfOneSectionColumn()
+   PASS paletteGrowthCrossesBitWidthAndRePacks()
+   PASS blockEntityDataAppendsUnknownEntityWithPacketType()
+   PASS untouchedSectionDataIsPassedThroughVerbatim()
+   PASS blockEntityDataMergesByIdAndCoordinates()
+

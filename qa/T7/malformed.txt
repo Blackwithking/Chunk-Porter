@@ -1,0 +1,11 @@
+﻿T7 - malformed 1.20.1 section payloads -> CportFormatException
+branch: chunk-porter/t7
+
+MALFORMED truncated palette: truncated section bytes: need 1 byte(s) for unsigned byte at offset 5 but only 0 remain
+MALFORMED CanonicalChunkParser truncated baseline: truncated section bytes: need 2 byte(s) for unsigned short at offset 0 but only 1 remain
+MALFORMED blockCount 4097: section 0: non-empty block count 4097 exceeds 4096
+MALFORMED palette index out of range: block_states: palette index 2 at cell 0 is out of range for a palette of 1 entry/entries
+MALFORMED truncated section header: truncated section bytes: need 2 byte(s) for unsigned short at offset 0 but only 1 remain
+MALFORMED trailing bytes: trailing bytes after 1 section(s): 1 byte(s) at offset 8
+
+tolerated: trailing all-zero buffer padding (vanilla calculateChunkSize over-estimate), asserted by trailingZeroBufferPaddingIsTolerated.
