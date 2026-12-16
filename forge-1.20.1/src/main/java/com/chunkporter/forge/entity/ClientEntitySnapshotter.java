@@ -13,10 +13,8 @@ import com.chunkporter.core.geometry.RangeSpec;
 import com.chunkporter.core.nbt.NbtCompound;
 import com.mojang.logging.LogUtils;
 import net.minecraft.client.multiplayer.ClientLevel;
-import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.ListTag;
-import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.player.Player;
 import org.slf4j.Logger;
@@ -50,16 +48,22 @@ import org.slf4j.Logger;
  *
  * <h2>What is rebuilt</h2>
  * <p>Each entity is saved with {@link Entity#saveWithoutId(CompoundTag)} — the
- * exact serializer vanilla uses for chunk storage — and the registry id is
- * written into {@code id}. {@code Pos}/{@code Motion}/{@code Rotation} are
- * always written by that method in 1.20.1 (verified against the mapped
- * bytecode), so no filler values are injected. The vanilla {@code Passengers}
- * list is discarded and rebuilt recursively from the live passenger list,
- * keeping only passengers inside the range, never a player, bounded by
- * {@link EntitySnapshotRules#MAX_PASSENGER_DEPTH} and an identity-based cycle
- * guard. Everything else — synced {@code EntityData}: health, equipment,
- * custom name, leash, saddle, container items the client has — is whatever the
- * client knew at export time; see {@code docs/fidelity.md}.</p>
+ * exact serializer vanilla uses for chunk storage, writing into (and returning)
+ * the tag passed in — and the registry id from {@link Entity#getEncodeId()} is
+ * written into {@code id}, which that method does not write. ({@code getEncodeId}
+ * is vanilla's own lookup and returns {@code null} for a type that cannot be
+ * serialized, so a non-serializable passenger is skipped rather than half-written.)
+ * {@code Pos}/{@code Motion}/{@code Rotation}/{@code UUID}
+ * are always written by it in 1.20.1 (verified against the mapped bytecode), so
+ * no filler values are injected. The vanilla {@code Passengers} list it appends
+ * is discarded and rebuilt recursively from the live passenger list: only
+ * passengers inside the range and never a player are nested as full entities,
+ * bounded by {@link EntitySnapshotRules#MAX_PASSENGER_DEPTH} and an identity-based
+ * cycle guard. A passenger outside the range becomes a {@code UUID}-only stub, so
+ * the reference is recorded but nothing can be spawned outside the exported area.
+ * Everything else — synced {@code EntityData}: health, equipment, custom name,
+ * leash, saddle, container items the client has — is whatever the client knew at
+ * export time; see {@code docs/fidelity.md}.</p>
  *
  * <h2>Failure policy</h2>
  * <p>This class never throws into the export path. A candidate that cannot be
@@ -128,17 +132,26 @@ public final class ClientEntitySnapshotter {
         }
 
         for (Entity entity : candidates) {
-            if (entity.isRemoved()) {
+            CompoundTag tag;
+            try {
+                if (entity.isRemoved()) {
+                    continue;
+                }
+                if (!passengerGraphSafe(entity)) {
+                    log.skip("skipping " + describe(entity)
+                            + ": cyclic or deeper-than-" + EntitySnapshotRules.MAX_PASSENGER_DEPTH
+                            + " passenger graph", null);
+                    continue;
+                }
+                tag = captureTag(entity, rules, 0,
+                        Collections.newSetFromMap(new IdentityHashMap<Entity, Boolean>()), log);
+            } catch (RuntimeException e) {
+                // A modded entity can throw from any accessor used by the walk above,
+                // including getPassengers() and getType(). One bad candidate must never
+                // abort the export.
+                log.skip("could not inspect " + describe(entity), e);
                 continue;
             }
-            if (!passengerGraphSafe(entity)) {
-                log.skip("skipping " + describe(entity)
-                        + ": cyclic or deeper-than-" + EntitySnapshotRules.MAX_PASSENGER_DEPTH
-                        + " passenger graph", null);
-                continue;
-            }
-            CompoundTag tag = captureTag(entity, rules, 0,
-                    Collections.newSetFromMap(new IdentityHashMap<Entity, Boolean>()), log);
             if (tag == null) {
                 continue;
             }
@@ -181,12 +194,12 @@ public final class ClientEntitySnapshotter {
             return null;
         }
 
-        ResourceLocation id = BuiltInRegistries.ENTITY_TYPE.getKey(entity.getType());
+        String id = entity.getEncodeId();
         if (id == null) {
-            log.skip("skipping " + describe(entity) + ": its type is not in the entity registry", null);
+            log.skip("skipping " + describe(entity) + ": its type is not serializable", null);
             return null;
         }
-        tag.putString("id", id.toString());
+        tag.putString("id", id);
 
         tag.remove("Passengers");
         if (!EntitySnapshotRules.passengerDepthAllowed(depth + 1)) {
@@ -198,9 +211,11 @@ public final class ClientEntitySnapshotter {
                 continue;
             }
             if (!rules.chunkInRange(passenger.chunkPosition().x, passenger.chunkPosition().z)) {
-                // Deliberately dropped: 1.20.1 can only recreate a passenger from a
-                // nested compound, and nesting an out-of-range entity would spawn it
-                // outside the exported area. See docs/fidelity.md.
+                // Only the reference survives: a compound with the UUID and no "id"
+                // is never instantiated by the importer (EntityType.create returns
+                // empty without an id), so the passenger cannot appear outside the
+                // exported area, but tools still see that the vehicle had one.
+                passengers.add(uuidStub(passenger));
                 continue;
             }
             if (!visited.add(passenger)) {
@@ -216,6 +231,17 @@ public final class ClientEntitySnapshotter {
             tag.put("Passengers", passengers);
         }
         return tag;
+    }
+
+    /**
+     * A reference-only entry for a passenger whose chunk is outside the export
+     * range: {@code UUID} and nothing else. Deliberately no {@code id} and no
+     * {@code Pos}, so no loader can turn it into an entity.
+     */
+    private static CompoundTag uuidStub(Entity passenger) {
+        CompoundTag stub = new CompoundTag();
+        stub.putUUID("UUID", passenger.getUUID());
+        return stub;
     }
 
     /**
@@ -243,10 +269,15 @@ public final class ClientEntitySnapshotter {
     }
 
     private static String describe(Entity entity) {
-        ResourceLocation id = BuiltInRegistries.ENTITY_TYPE.getKey(entity.getType());
-        return (id == null ? entity.getClass().getName() : id.toString())
-                + "[" + entity.getUUID() + "] at chunk "
-                + entity.chunkPosition().x + "," + entity.chunkPosition().z;
+        try {
+            String id = entity.getEncodeId();
+            return (id == null ? entity.getClass().getName() : id)
+                    + "[" + entity.getUUID() + "] at chunk "
+                    + entity.chunkPosition().x + "," + entity.chunkPosition().z;
+        } catch (RuntimeException e) {
+            // describe() is only called on failure paths; it must not throw itself.
+            return entity.getClass().getName();
+        }
     }
 
     /** Logs the first skip with its cause and the remaining ones as a count. */
