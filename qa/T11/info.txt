@@ -1,0 +1,42 @@
+﻿T11 offline info evidence - real artifact read through the same core CportSummary path as /chunkporter info
+artifact: F:\vibecode事情\MC模组\Chunk Porter-wt\t11\qa\T10\cport-minecraft_overworld-20261216-175807.cport
+
+== Run 1: no current fingerprint (UNKNOWN branch - check skipped, non-fatal) ==
+info F:\vibecode事情\MC模组\Chunk Porter-wt\t11\qa\T10\cport-minecraft_overworld-20261216-175807.cport
+  FormatVersion: 1
+  SourceMC: 1.20.1
+  SourceLoader: forge
+  Dim: minecraft:overworld
+  Range: radius 4 around chunk (0, 0)
+  Chunks: 81
+  CoordMode: original
+  ModFingerprint: 5a3b4d8a81d5...
+  Full fingerprint: 5a3b4d8a81d545e1a96ac0033c050827c78b1322de366e8eab84192c190ecdc2
+note: this instance's mod fingerprint is unavailable, so the fingerprint check was skipped.
+
+== Run 2: current fingerprint equal to the file (MATCH branch) ==
+info F:\vibecode事情\MC模组\Chunk Porter-wt\t11\qa\T10\cport-minecraft_overworld-20261216-175807.cport
+  FormatVersion: 1
+  SourceMC: 1.20.1
+  SourceLoader: forge
+  Dim: minecraft:overworld
+  Range: radius 4 around chunk (0, 0)
+  Chunks: 81
+  CoordMode: original
+  ModFingerprint: 5a3b4d8a81d5...
+  Full fingerprint: 5a3b4d8a81d545e1a96ac0033c050827c78b1322de366e8eab84192c190ecdc2
+mod fingerprint: match
+
+== Run 3: deliberately different current fingerprint (MISMATCH branch) ==
+   (the second argument is a placeholder for this offline proof; it exercises the yellow-warning text, never a refusal)
+info F:\vibecode事情\MC模组\Chunk Porter-wt\t11\qa\T10\cport-minecraft_overworld-20261216-175807.cport
+  FormatVersion: 1
+  SourceMC: 1.20.1
+  SourceLoader: forge
+  Dim: minecraft:overworld
+  Range: radius 4 around chunk (0, 0)
+  Chunks: 81
+  CoordMode: original
+  ModFingerprint: 5a3b4d8a81d5...
+  Full fingerprint: 5a3b4d8a81d545e1a96ac0033c050827c78b1322de366e8eab84192c190ecdc2
+WARNING: mod fingerprint differs - file 5a3b4d8a81d5..., this instance 000000000000...; the import may miss mods (unknown registry entries are reported when importing).

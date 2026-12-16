@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.chunkporter.core.geometry.RangeSpecFailurePathTest" tests="6" skipped="0" failures="0" errors="0" timestamp="2026-12-16T10:44:28" hostname="SINE" time="0.006">
+  <properties/>
+  <testcase name="sizeGuardAllowsAtCapAndRejectsAboveCap()" classname="com.chunkporter.core.geometry.RangeSpecFailurePathTest" time="0.002"/>
+  <testcase name="reversedButValidRectDoesNotThrow()" classname="com.chunkporter.core.geometry.RangeSpecFailurePathTest" time="0.001"/>
+  <testcase name="oversizedRectThrowsIllegalStateExceptionOnEnumeration()" classname="com.chunkporter.core.geometry.RangeSpecFailurePathTest" time="0.001"/>
+  <testcase name="negativeRadiusThrowsIllegalArgumentNamingTheValue()" classname="com.chunkporter.core.geometry.RangeSpecFailurePathTest" time="0.001"/>
+  <testcase name="negativeRadiusOnConstructorThrowsToo()" classname="com.chunkporter.core.geometry.RangeSpecFailurePathTest" time="0.0"/>
+  <testcase name="oversizedRadiusThrowsIllegalStateExceptionOnEnumeration()" classname="com.chunkporter.core.geometry.RangeSpecFailurePathTest" time="0.001"/>
+  <system-out><![CDATA[[evidence] rect(0,0,39999,39999).enumChunks() -> IllegalStateException: chunk enumeration of 6250000 exceeds limit of 4000000 chunks
+[evidence] radius(0,0,-1) -> IllegalArgumentException: radius r must be >= 0 but was r=-1
+[evidence] radius(0,0,1024).enumChunks() -> IllegalStateException: chunk enumeration of 4198401 exceeds limit of 4000000 chunks
+]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

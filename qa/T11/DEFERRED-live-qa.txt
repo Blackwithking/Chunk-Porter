@@ -1,0 +1,69 @@
+T11 live QA - DEFERRED (in-game /chunkporter info screenshot)
+============================================================
+
+Deferred artifact
+-----------------
+qa/T11/info.png  (NOT produced by T11)
+
+Reason
+------
+T11 is a code + build gate. The in-game screenshot needs the shared Minecraft
+instance that the T17 harness owns; per the T11 brief the `qa/T11/info.png`
+capture is deferred to the T17 harness so this worktree does not contend for
+the MCP client. No Minecraft process was launched or touched by T11.
+
+Code + build gate (passed)
+--------------------------
+- qa/T11/build.log        clean `gradlew --no-daemon --console=plain clean build`,
+                          BUILD SUCCESSFUL, exit 0 (core + forge + tools + fabric)
+- qa/T11/core-pure.txt    core/src/main/java has 0 net.minecraft / net.fabricmc /
+                          net.minecraftforge / org.spongepowered references;
+                          CportSummary bytecode is major version 52 (Java 8)
+- qa/T11/test-report/     JUnit HTML + XML: 295 tests, 0 failures, 0 errors;
+                          CportSummaryTest adds 7 (lines/range/verdict contract)
+- qa/T11/info.txt         the real qa/T10 artifact read through the same core
+                          CportSummary path the command uses: every header field,
+                          UNKNOWN / MATCH / MISMATCH fingerprint branches
+- qa/T11/corrupt.txt      a truncated copy of the same artifact: one-line
+                          "not a valid .cport file: ... - truncated NBT stream: ..."
+                          error, exit 1, no stack trace
+
+What T17 must capture in game
+-----------------------------
+Prerequisites:
+  - built jar: forge-1.20.1/build/libs/chunkporter-1.0.0-alpha.1.jar
+  - copy it into <gameDir>/mods/
+  - place the T10 export artifact at
+      <gameDir>/chunkporter/exports/cport-minecraft_overworld-20261216-175807.cport
+    (or any valid .cport produced by export)
+
+Steps (after the T17 harness has joined a world):
+  1. chat: /chunkporter info cport-minecraft_overworld-20261216-175807.cport
+     Expected: "info <resolved absolute path>" then one line per field:
+       FormatVersion: 1
+       SourceMC: 1.20.1
+       SourceLoader: forge
+       Dim: minecraft:overworld
+       Range: radius 4 around chunk (0, 0)
+       Chunks: 81
+       CoordMode: original
+       ModFingerprint: 5a3b4d8a81d5...
+       Full fingerprint: 5a3b4d8a81d545e1a96ac0033c050827c78b1322de366e8eab84192c190ecdc2
+     Capture the chat HUD:  qa/T11/info.png
+  2. fingerprint mismatch (yellow, non-blocking): import the file on an instance
+     whose mod list differs from the export instance and run info again; the
+     last chat line must be yellow:
+       "warning: mod fingerprint differs - file <12hex>, this instance <12hex>;
+        the import may miss mods ..."
+     The command must NOT refuse. Capture: qa/T11/info-mismatch.png
+  3. corrupt file: copy any file into
+       <gameDir>/chunkporter/exports/broken.cport
+     and run /chunkporter info broken.cport; expected one chat line
+       "not a valid .cport file: <path> - <CportFormatException message>"
+     Capture: qa/T11/info-corrupt.png
+  4. missing file: /chunkporter info nope.cport ->
+       ".cport file not found: <resolved absolute path>"
+     Capture: qa/T11/info-missing.png
+
+Expected new artifacts: qa/T11/info.png, info-mismatch.png, info-corrupt.png,
+info-missing.png. Nothing else is outstanding for T11.

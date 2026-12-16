@@ -1,6 +1,7 @@
 package com.chunkporter.forge.command;
 
 import com.chunkporter.core.command.UsageText;
+import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
 import net.minecraft.network.chat.Component;
 
@@ -16,6 +17,12 @@ final class ChatFeedback {
 
     static void line(String text) {
         Minecraft.getInstance().gui.getChat().addMessage(Component.literal(text));
+    }
+
+    /** One yellow chat line; used for non-blocking warnings (never refusals). */
+    static void warning(String text) {
+        Minecraft.getInstance().gui.getChat().addMessage(
+                Component.literal(text).withStyle(ChatFormatting.YELLOW));
     }
 
     /** One-line error message followed by the full usage block. */

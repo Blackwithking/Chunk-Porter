@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.chunkporter.core.capture.CaptureStoreTest" tests="6" skipped="0" failures="0" errors="0" timestamp="2026-12-16T10:44:28" hostname="SINE" time="0.005">
+  <properties/>
+  <testcase name="noopSinkAcceptsEverythingAndStoresNothing()" classname="com.chunkporter.core.capture.CaptureStoreTest" time="0.001"/>
+  <testcase name="deltaWithoutBaselineIsIgnored()" classname="com.chunkporter.core.capture.CaptureStoreTest" time="0.001"/>
+  <testcase name="sourcesWithSameCoordinatesAreIsolated()" classname="com.chunkporter.core.capture.CaptureStoreTest" time="0.0"/>
+  <testcase name="deltaSequenceMustStrictlyIncrease()" classname="com.chunkporter.core.capture.CaptureStoreTest" time="0.0"/>
+  <testcase name="newBaselineReplacesBaselineAndClearsDeltas()" classname="com.chunkporter.core.capture.CaptureStoreTest" time="0.0"/>
+  <testcase name="unloadRemovesEntry()" classname="com.chunkporter.core.capture.CaptureStoreTest" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

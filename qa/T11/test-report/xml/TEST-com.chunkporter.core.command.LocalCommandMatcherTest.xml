@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.chunkporter.core.command.LocalCommandMatcherTest" tests="8" skipped="0" failures="0" errors="0" timestamp="2026-12-16T10:44:28" hostname="SINE" time="0.003">
+  <properties/>
+  <testcase name="rejectsEmptyAndNull()" classname="com.chunkporter.core.command.LocalCommandMatcherTest" time="0.0"/>
+  <testcase name="rejectsSpaceAfterSlash()" classname="com.chunkporter.core.command.LocalCommandMatcherTest" time="0.0"/>
+  <testcase name="rejectsOtherCommands()" classname="com.chunkporter.core.command.LocalCommandMatcherTest" time="0.0"/>
+  <testcase name="matchesSurroundingWhitespace()" classname="com.chunkporter.core.command.LocalCommandMatcherTest" time="0.0"/>
+  <testcase name="matchesWithArgsAndFlags()" classname="com.chunkporter.core.command.LocalCommandMatcherTest" time="0.0"/>
+  <testcase name="rejectsChunkporterx()" classname="com.chunkporter.core.command.LocalCommandMatcherTest" time="0.0"/>
+  <testcase name="matchesBareCommand()" classname="com.chunkporter.core.command.LocalCommandMatcherTest" time="0.001"/>
+  <testcase name="rejectsSlashlessMentions()" classname="com.chunkporter.core.command.LocalCommandMatcherTest" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

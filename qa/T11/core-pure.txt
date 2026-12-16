@@ -1,0 +1,22 @@
+﻿T11 core purity evidence
+generated: 2026-12-16T18:44:53.0971483+08:00
+
+== forbidden-reference scan over core/src/main/java ==
+patterns: net.minecraft | net.fabricmc | net.minecraftforge | org.spongepowered
+NO_HITS (0 files reference a loader or Minecraft type)
+
+== core classes in the T11 clean build ==
+> Task :core:compileJava
+> Task :core:jar
+> Task :core:test
+> Task :fabric-1.20.1:compileJava (Fabric module also compiles against core in the same build)
+BUILD SUCCESSFUL in 44s
+
+core jar: F:\vibecode事情\MC模组\Chunk Porter-wt\t11\core\build\libs\core-1.0.0-alpha.1.jar (161436 bytes)
+CportSummary bytecode: major version: 52
+
+== core Java 8 rule (unchanged by T11) ==
+core/build.gradle: options.release = 8 (toolchain 17 compiler); CportSummary is Java 8 source
+
+Conclusion: T11 added only pure Java 8 core code (CportSummary) with zero loader or
+Minecraft references; the new class compiles to major version 52.
