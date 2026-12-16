@@ -1,0 +1,23 @@
+	Q[corrupt] no-data.cport -> Chunks[0].Data must be a TAG_Compound, found missing
+	
+U[corrupt] wrong-root.cport -> root compound must be named 'CPort', found 'NotCPort'
+	F[corrupt] no-radius.cport -> Radius must be a TAG_Int, found missing
+	W[corrupt] bad-range.cport -> unknown RangeMode 'circle' (expected 'radius' or 'rect')
+	f[corrupt] truncated.cport -> truncated NBT stream: input ended before the root compound was complete
+	e[corrupt] version2.cport -> unsupported FormatVersion 2 (this reader supports FormatVersion 1 only)
+	N[corrupt] plain.cport -> file is not a valid gzip stream: Not in GZIP format
+	A[corrupt] empty-mc.cport -> SourceMC must be a non-empty string
+	G[corrupt] no-chunks.cport -> Chunks must be a TAG_List, found missing
+	][corrupt] bad-coord.cport -> unknown CoordMode 'relative' (expected 'original' or 'origin')
+46†[evidence] rect(0,0,39999,39999).enumChunks() -> IllegalStateException: chunk enumeration of 6250000 exceeds limit of 4000000 chunks
+47[[evidence] radius(0,0,-1) -> IllegalArgumentException: radius r must be >= 0 but was r=-1
+49[evidence] radius(0,0,1024).enumChunks() -> IllegalStateException: chunk enumeration of 4198401 exceeds limit of 4000000 chunks
+BAT[corrupt] TAG_Int as root tag -> root tag must be TAG_Compound (id 10), found id 3
+BCB[corrupt] unknown tag id 99 -> unknown tag id 99 inside compound
+BDg[corrupt] truncated stream -> truncated NBT stream: input ended before the root compound was complete
+BEZ[corrupt] list of TAG_End with length 3 -> a list of TAG_End must have length 0, found 3
+BFF[corrupt] empty stream -> empty stream: expected a TAG_Compound root
+BG<[corrupt] negative list length -> negative list length: -1
+BHc[corrupt] trailing garbage after root -> trailing garbage after root compound (unexpected byte 0)
+BIF[corrupt] negative int array length -> negative int array length: -3
+KRQ[corrupt] depth bomb -> NBT nesting deeper than 512 compounds/lists is rejected

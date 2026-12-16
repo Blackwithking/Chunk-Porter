@@ -1,0 +1,11 @@
+Command: git grep -in "net.minecraft" -- core/src
+Working tree: chunk-porter/t8 (Chunk Porter-wt\t8)
+Exit code: 1 (1 = no matches)
+Matches:
+  (none) - core module is pure of Minecraft imports.
+
+The only Minecraft-aware code added by T8 lives outside core:
+  forge-1.20.1/src/main/java/com/chunkporter/forge/entity/ClientEntitySnapshotter.java
+  forge-1.20.1/src/main/java/com/chunkporter/forge/entity/VanillaNbtConverter.java
+The pure rules it delegates to are in core:
+  core/src/main/java/com/chunkporter/core/entity/EntitySnapshotRules.java

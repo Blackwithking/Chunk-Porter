@@ -1,0 +1,18 @@
+Live entity QA is deferred to the T17 automation harness (with the F3 release phase),
+not skipped. The T8 plan asks for a screenshot-backed round trip (qa/T8/entities.png,
+maid.log), but a round trip needs the T13 importer, which does not exist yet: the
+exporter can be made to run today (single MCP instance, another worker owns it), but
+once the file is written there is nothing that puts it back into a world, so the
+"imported entity appears in place / player absent after import" half of the check
+cannot be executed and a screenshot of it would prove nothing. Rather than produce a
+half-run dressed up as a full one, this task ships the exact executable sequence in
+qa/T8/live-proof-plan.md — placement commands with literal NBT, the export call, the
+file-level assertions that already work without an importer (A1–A8: entity count, no
+player id, no mover UUID anywhere, stand/pig/leash fidelity, range, no throw) and the
+post-import assertions and screenshots for when T13 lands. When T17 runs it, every
+artifact (setup log, chat log, export summary, NBT dumps, PASS/FAIL lines, the four
+screenshots and the modded-entity non-crash log) goes to qa/T17/entities/**, per the
+paths listed at the top of that plan. What this task does prove on its own: core's
+selection rules are unit-tested (EntitySnapshotRulesTest, 8 tests, green), core stays
+Minecraft-free (qa/T8/core-pure.txt), and the whole workspace builds from clean
+(qa/T8/build.log, exit 0) with the snapshotter wired into the Forge module.
