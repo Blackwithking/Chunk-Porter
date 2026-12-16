@@ -2,6 +2,7 @@ package com.chunkporter.forge.capture;
 
 import java.io.ByteArrayInputStream;
 import java.io.ByteArrayOutputStream;
+import java.io.DataInputStream;
 import java.io.DataOutputStream;
 import java.io.IOException;
 
@@ -10,6 +11,7 @@ import com.chunkporter.core.nbt.NbtCompound;
 import com.chunkporter.core.nbt.NbtInt;
 import com.chunkporter.core.nbt.NbtReader;
 import com.chunkporter.core.nbt.NbtString;
+import com.chunkporter.core.nbt.NbtWriter;
 import net.minecraft.core.BlockPos;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -46,6 +48,23 @@ public final class McNbt {
             throw new IllegalStateException("failed to re-encode a vanilla NBT tag", e);
         } catch (CportFormatException e) {
             throw new IllegalStateException("failed to re-read a re-encoded vanilla NBT tag", e);
+        }
+    }
+
+    /**
+     * Converts a core compound into a vanilla {@link CompoundTag} through the same
+     * binary NBT round-trip. Used for small persistence payloads (the D20 source
+     * mark), never on chunk hot paths.
+     */
+    public static CompoundTag toVanilla(NbtCompound compound) {
+        ByteArrayOutputStream buffer = new ByteArrayOutputStream(256);
+        try {
+            NbtWriter.writeRoot(buffer, "", compound);
+            return NbtIo.read(new DataInputStream(new ByteArrayInputStream(buffer.toByteArray())));
+        } catch (IOException e) {
+            throw new IllegalStateException("failed to encode a core NBT tag as a vanilla tag", e);
+        } catch (CportFormatException e) {
+            throw new IllegalStateException("failed to encode a core NBT tag", e);
         }
     }
 

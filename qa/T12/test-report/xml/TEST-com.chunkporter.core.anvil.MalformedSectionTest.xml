@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.chunkporter.core.anvil.MalformedSectionTest" tests="7" skipped="0" failures="0" errors="0" timestamp="2026-12-16T09:04:11" hostname="SINE" time="0.007">
+  <properties/>
+  <testcase name="truncatedPaletteIsRejected()" classname="com.chunkporter.core.anvil.MalformedSectionTest" time="0.002"/>
+  <testcase name="publicEntryPointRejectsMalformedBaseline()" classname="com.chunkporter.core.anvil.MalformedSectionTest" time="0.001"/>
+  <testcase name="blockCountAbove4096IsRejected()" classname="com.chunkporter.core.anvil.MalformedSectionTest" time="0.001"/>
+  <testcase name="paletteIndexOutOfRangeIsRejected()" classname="com.chunkporter.core.anvil.MalformedSectionTest" time="0.001"/>
+  <testcase name="truncatedBytesAreRejected()" classname="com.chunkporter.core.anvil.MalformedSectionTest" time="0.0"/>
+  <testcase name="trailingNonZeroBytesAreRejected()" classname="com.chunkporter.core.anvil.MalformedSectionTest" time="0.001"/>
+  <testcase name="trailingZeroBufferPaddingIsTolerated()" classname="com.chunkporter.core.anvil.MalformedSectionTest" time="0.0"/>
+  <system-out><![CDATA[MALFORMED truncated palette: truncated section bytes: need 1 byte(s) for unsigned byte at offset 5 but only 0 remain
+MALFORMED CanonicalChunkParser truncated baseline: truncated section bytes: need 2 byte(s) for unsigned short at offset 0 but only 1 remain
+MALFORMED blockCount 4097: section 0: non-empty block count 4097 exceeds 4096
+MALFORMED palette index out of range: block_states: palette index 2 at cell 0 is out of range for a palette of 1 entry/entries
+MALFORMED truncated section header: truncated section bytes: need 2 byte(s) for unsigned short at offset 0 but only 1 remain
+MALFORMED trailing bytes: trailing bytes after 1 section(s): 1 byte(s) at offset 8
+]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>
