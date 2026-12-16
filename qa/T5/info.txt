@@ -1,0 +1,17 @@
+﻿In-game /chunkporter cache info (live client, persistent cache on disk)
+
+Client: 1.20.1-forge-47.4.28, local server localhost:25565, world minecraft:overworld.
+Session B: fresh client process, new DiskCaptureRepository over the same root; the bucket
+and manifest were written by the previous session. Output is the CacheExecutor logging each
+line it also sends to chat (ChatComponent lines are the visible chat copy).
+
+[1612��2026 17:28:28.460] [Render thread/INFO] [com.chunkporter.forge.capture.CaptureManager/]: [chunkporter] chunk capture disarmed
+[1612��2026 17:28:30.982] [Render thread/INFO] [com.chunkporter.forge.capture.CaptureManager/]: [chunkporter] chunk capture armed
+[1612��2026 17:28:31.492] [Render thread/INFO] [com.chunkporter.forge.capture.CaptureManager/]: [chunkporter] recording chunk packets for localhost:25565 / minecraft:overworld
+[1612��2026 17:28:54.787] [Render thread/WARN] [com.chunkporter.forge.command.QaHarness/]: [t5-qa] screen=null tick=200
+[1612��2026 17:28:54.789] [Render thread/WARN] [com.chunkporter.forge.command.QaHarness/]: [t5-qa] >>> /chunkporter cache info
+[1612��2026 17:28:54.812] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] [Chunk Porter] cache: 1 bucket, 453 chunks, 30.0 MB
+[1612��2026 17:28:54.813] [Render thread/INFO] [com.chunkporter.forge.command.CacheExecutor/]: [Chunk Porter] cache: 1 bucket, 453 chunks, 30.0 MB
+[1612��2026 17:28:54.814] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] [Chunk Porter]   localhost:25565 / minecraft:overworld - 453 chunks, 30.0 MB
+[1612��2026 17:28:54.814] [Render thread/INFO] [com.chunkporter.forge.command.CacheExecutor/]: [Chunk Porter]   localhost:25565 / minecraft:overworld - 453 chunks, 30.0 MB
+[1612��2026 17:28:54.814] [Render thread/WARN] [com.chunkporter.forge.command.QaHarness/]: [t5-qa] <<< done /chunkporter cache info

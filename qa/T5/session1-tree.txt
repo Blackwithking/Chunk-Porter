@@ -1,0 +1,14 @@
+﻿Persistent cache snapshot (session 1, before the client restart)
+root: C:\Users\18508\.minecraft\chunkporter\cache
+manifest: True
+buckets: 1
+  localhost%3A25565%%minecraft%3Aoverworld: 453 chunk files, 31479317 bytes
+entries: 453
+total bytes: 31479317
+
+manifest.json:
+{"localhost%3A25565%%minecraft%3Aoverworld":{"sourceId":"localhost:25565","dimensionId":"minecraft:overworld","lastWriteMillis":1797411542569}}
+
+sample entry mtimes (session 1):
+  localhost%3A25565%%minecraft%3Aoverworld\-10_-1.nbt.gz mtime=2026-12-16 16:58:37.152 size=69494
+  localhost%3A25565%%minecraft%3Aoverworld\-10_-2.nbt.gz mtime=2026-12-16 16:58:37.078 size=69491

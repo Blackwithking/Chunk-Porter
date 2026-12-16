@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.chunkporter.core.geometry.MissingChunksTest" tests="3" skipped="0" failures="0" errors="0" timestamp="2026-12-16T09:31:43" hostname="SINE" time="0.001">
+  <properties/>
+  <testcase name="emptyLoadedSetReturnsAllCoveredChunks()" classname="com.chunkporter.core.geometry.MissingChunksTest" time="0.0"/>
+  <testcase name="fullyLoadedSetReturnsEmptySetNotNull()" classname="com.chunkporter.core.geometry.MissingChunksTest" time="0.0"/>
+  <testcase name="halfLoadedReturnsExactlyTheComplement()" classname="com.chunkporter.core.geometry.MissingChunksTest" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

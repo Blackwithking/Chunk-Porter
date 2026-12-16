@@ -1,0 +1,11 @@
+﻿mtime test - session A (before the restart)
+entry: C:\Users\18508\.minecraft\chunkporter\cache\localhost%3A25565%%minecraft%3Aoverworld\-10_-1.nbt.gz
+mtime A: 2026-12-16 17:26:21.720
+size: 69492
+entries in bucket: 453
+
+After restart (session B, new repository instance) the same column was received again:
+mtime B: 2026-12-16 17:28:31.678
+size: 69492
+entries in bucket: 453
+mtime advanced: True

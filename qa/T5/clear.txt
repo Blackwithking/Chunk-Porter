@@ -1,0 +1,23 @@
+﻿In-game cache clear then cache info (same client session)
+
+Sequence: cache info (453 chunks on disk) -> cache clear -> cache info (empty).
+The bucket directory, the entries and manifest.json are deleted; recording starts
+filling the cache again on the next received chunk.
+
+[1612��2026 17:23:18.951] [Render thread/INFO] [com.chunkporter.forge.capture.CaptureManager/]: [chunkporter] chunk capture disarmed
+[1612��2026 17:23:22.341] [Render thread/INFO] [com.chunkporter.forge.capture.CaptureManager/]: [chunkporter] chunk capture armed
+[1612��2026 17:23:22.802] [Render thread/INFO] [com.chunkporter.forge.capture.CaptureManager/]: [chunkporter] recording chunk packets for localhost:25565 / minecraft:overworld
+[1612��2026 17:23:45.874] [Render thread/WARN] [com.chunkporter.forge.command.QaHarness/]: [t5-qa] >>> /chunkporter cache info
+[1612��2026 17:23:45.897] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] [Chunk Porter] cache: 1 bucket, 453 chunks, 30.0 MB
+[1612��2026 17:23:45.898] [Render thread/INFO] [com.chunkporter.forge.command.CacheExecutor/]: [Chunk Porter] cache: 1 bucket, 453 chunks, 30.0 MB
+[1612��2026 17:23:45.900] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] [Chunk Porter]   localhost:25565 / minecraft:overworld - 453 chunks, 30.0 MB
+[1612��2026 17:23:45.900] [Render thread/INFO] [com.chunkporter.forge.command.CacheExecutor/]: [Chunk Porter]   localhost:25565 / minecraft:overworld - 453 chunks, 30.0 MB
+[1612��2026 17:23:45.900] [Render thread/WARN] [com.chunkporter.forge.command.QaHarness/]: [t5-qa] <<< done /chunkporter cache info
+[1612��2026 17:23:55.872] [Render thread/WARN] [com.chunkporter.forge.command.QaHarness/]: [t5-qa] >>> /chunkporter cache clear
+[1612��2026 17:23:55.986] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] [Chunk Porter] cache cleared (was: 1 bucket, 453 chunks, 30.0 MB)
+[1612��2026 17:23:55.986] [Render thread/INFO] [com.chunkporter.forge.command.CacheExecutor/]: [Chunk Porter] cache cleared (was: 1 bucket, 453 chunks, 30.0 MB)
+[1612��2026 17:23:55.987] [Render thread/WARN] [com.chunkporter.forge.command.QaHarness/]: [t5-qa] <<< done /chunkporter cache clear
+[1612��2026 17:24:05.873] [Render thread/WARN] [com.chunkporter.forge.command.QaHarness/]: [t5-qa] >>> /chunkporter cache info
+[1612��2026 17:24:05.873] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] [Chunk Porter] cache is empty
+[1612��2026 17:24:05.874] [Render thread/INFO] [com.chunkporter.forge.command.CacheExecutor/]: [Chunk Porter] cache is empty
+[1612��2026 17:24:05.874] [Render thread/WARN] [com.chunkporter.forge.command.QaHarness/]: [t5-qa] <<< done /chunkporter cache info

@@ -1,0 +1,37 @@
+﻿Cross-session persistence (session 1 -> client restart, new repository instance)
+
+A. Snapshot written by session 1 (before the first restart):
+   Persistent cache snapshot (session 1, before the client restart)
+   root: C:\Users\18508\.minecraft\chunkporter\cache
+   manifest: True
+   buckets: 1
+     localhost%3A25565%%minecraft%3Aoverworld: 453 chunk files, 31479317 bytes
+   entries: 453
+   total bytes: 31479317
+   
+   manifest.json:
+   {"localhost%3A25565%%minecraft%3Aoverworld":{"sourceId":"localhost:25565","dimensionId":"minecraft:overworld","lastWriteMillis":1797411542569}}
+   
+   sample entry mtimes (session 1):
+     localhost%3A25565%%minecraft%3Aoverworld\-10_-1.nbt.gz mtime=2026-12-16 16:58:37.152 size=69494
+     localhost%3A25565%%minecraft%3Aoverworld\-10_-2.nbt.gz mtime=2026-12-16 16:58:37.078 size=69491
+
+B. Fresh client process (session B) after restart - /chunkporter cache info, live log:
+   [1612��2026 17:28:30.982] [Render thread/INFO] [com.chunkporter.forge.capture.CaptureManager/]: [chunkporter] chunk capture armed
+   [1612��2026 17:28:31.492] [Render thread/INFO] [com.chunkporter.forge.capture.CaptureManager/]: [chunkporter] recording chunk packets for localhost:25565 / minecraft:overworld
+   [1612��2026 17:28:54.787] [Render thread/WARN] [com.chunkporter.forge.command.QaHarness/]: [t5-qa] screen=null tick=200
+   [1612��2026 17:28:54.789] [Render thread/WARN] [com.chunkporter.forge.command.QaHarness/]: [t5-qa] >>> /chunkporter cache info
+   [1612��2026 17:28:54.812] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] [Chunk Porter] cache: 1 bucket, 453 chunks, 30.0 MB
+   [1612��2026 17:28:54.813] [Render thread/INFO] [com.chunkporter.forge.command.CacheExecutor/]: [Chunk Porter] cache: 1 bucket, 453 chunks, 30.0 MB
+   [1612��2026 17:28:54.814] [Render thread/WARN] [com.chunkporter.forge.command.QaHarness/]: [t5-qa] <<< done /chunkporter cache info
+
+C. Disk state after the restart session:
+   Cache root after the restart session (restored after the read-only test):
+     C:\Users\18508\.minecraft\chunkporter\cache
+     localhost%3A25565%%minecraft%3Aoverworld: 453 chunk documents
+       sample -10_-1.nbt.gz mtime=2026-12-16 17:28:31.678 size=69492
+     manifest.json:
+       {"localhost%3A25565%%minecraft%3Aoverworld":{"sourceId":"localhost:25565","dimensionId":"minecraft:overworld","lastWriteMillis":1797413325186}}
+
+D. The same chunk column was received again in session B:
+   mtime advanced from 2026-12-16 17:26:21.720 to 2026-12-16 17:28:31.678 (qa/T5/mtime.txt).

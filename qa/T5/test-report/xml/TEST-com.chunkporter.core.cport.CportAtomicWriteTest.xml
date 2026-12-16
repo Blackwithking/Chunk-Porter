@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.chunkporter.core.cport.CportAtomicWriteTest" tests="3" skipped="0" failures="0" errors="0" timestamp="2026-12-16T09:31:43" hostname="SINE" time="0.025">
+  <properties/>
+  <testcase name="sameContainerWrittenTwiceIsByteIdentical(Path)" classname="com.chunkporter.core.cport.CportAtomicWriteTest" time="0.009"/>
+  <testcase name="writeCreatesMissingParentDirectories(Path)" classname="com.chunkporter.core.cport.CportAtomicWriteTest" time="0.007"/>
+  <testcase name="overwritingAnExistingFileLeavesAReadableFileAndNoTmpLeftover(Path)" classname="com.chunkporter.core.cport.CportAtomicWriteTest" time="0.008"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

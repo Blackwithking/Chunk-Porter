@@ -21,7 +21,7 @@ locally and `sendCommand` returns before the outgoing
 | Subcommand | Purpose | Implementation |
 |---|---|---|
 | `export` | Export recorded chunks to a `.cport` file | T10 (stub in T9) |
-| `cache` | Inspect or clear the recording cache | T5 (stub in T9) |
+| `cache` | Inspect or clear the recording cache | T5 |
 | `info` | Show the header of a `.cport` file | T11 (stub in T9) |
 | `import` | Import a `.cport` file into a world | T13/T14 (stub in T9) |
 | `preflight` | List unsynced containers in a range | T6/T10 (stub in T9) |
@@ -57,7 +57,13 @@ Exactly one of `--radius` / `--rect` selects the range.
 /chunkporter cache clear
 ```
 
-No flags. `info` reports the recording cache; `clear` empties it.
+No flags. `info` reports the persistent recording cache: bucket count, chunk
+count, total size on disk, and one line per bucket with its source, dimension,
+chunk count and size (at most 8 bucket lines, then a count of the rest).
+`clear` empties the cache — every bucket directory and the manifest — and
+reports what was removed; `info` then reports an empty cache. Chunks recorded
+after a clear start filling it again. With `-Dchunkporter.capture.debug=true`
+the persistent cache is disabled and both commands say so.
 
 ### `info`
 
