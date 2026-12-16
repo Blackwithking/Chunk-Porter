@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.chunkporter.core.anvil.PalettedContainerCodecTest" tests="9" skipped="0" failures="0" errors="0" timestamp="2026-12-16T10:54:31" hostname="SINE" time="0.012">
+  <properties/>
+  <testcase name="packAndUnpackRoundTripAtFiveBits()" classname="com.chunkporter.core.anvil.PalettedContainerCodecTest" time="0.005"/>
+  <testcase name="newPaletteEntryGrowsAndRePacks()" classname="com.chunkporter.core.anvil.PalettedContainerCodecTest" time="0.001"/>
+  <testcase name="directBiomePaletteIsConvertedToCanonicalPalette()" classname="com.chunkporter.core.anvil.PalettedContainerCodecTest" time="0.0"/>
+  <testcase name="singleValuedContainerReadsValueAndZeroLengthArray()" classname="com.chunkporter.core.anvil.PalettedContainerCodecTest" time="0.001"/>
+  <testcase name="zeroLengthIndirectPaletteIsRejected()" classname="com.chunkporter.core.anvil.PalettedContainerCodecTest" time="0.001"/>
+  <testcase name="paletteIndexOutOfRangeIsRejected()" classname="com.chunkporter.core.anvil.PalettedContainerCodecTest" time="0.0"/>
+  <testcase name="wrongLongCountIsRejected()" classname="com.chunkporter.core.anvil.PalettedContainerCodecTest" time="0.0"/>
+  <testcase name="singleValuedNonZeroDataLengthIsRejected()" classname="com.chunkporter.core.anvil.PalettedContainerCodecTest" time="0.001"/>
+  <testcase name="multiValuedContainerReadsPaletteAndPacking()" classname="com.chunkporter.core.anvil.PalettedContainerCodecTest" time="0.001"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

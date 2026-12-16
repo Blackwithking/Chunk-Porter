@@ -40,6 +40,16 @@ final class ExportExecutor implements SubcommandExecutor {
     @Override
     public void execute(CommandLine command) {
         if (!command.args().isEmpty()) {
+            String serverCommand = serverExportCommand(command);
+            if (serverCommand != null) {
+                LocalPlayer player = Minecraft.getInstance().player;
+                if (player == null || player.connection == null) {
+                    feedback("[Chunk Porter] join a world before requesting a server export.");
+                    return;
+                }
+                player.connection.sendCommand(serverCommand);
+                return;
+            }
             usage("export takes no positional arguments.");
             return;
         }
@@ -174,6 +184,39 @@ final class ExportExecutor implements SubcommandExecutor {
         feedback("[Chunk Porter] " + message);
         for (String line : UsageText.usageLines()) {
             feedback(line);
+        }
+    }
+
+    /**
+     * Recognizes the server-owned forms {@code export radius <r>} and
+     * {@code export rect <x1> <z1> <x2> <z2>} (no flags) and returns the
+     * command to forward. The client dispatcher claims every
+     * {@code /chunkporter} line, so without this forwarding the operator
+     * command could never reach the server from a modded client.
+     */
+    private static String serverExportCommand(CommandLine command) {
+        if (!command.flags().isEmpty()) {
+            return null;
+        }
+        List<String> args = command.args();
+        if (args.size() == 2 && "radius".equals(args.get(0)) && isInt(args.get(1))) {
+            return "chunkporter export radius " + args.get(1);
+        }
+        if (args.size() == 5 && "rect".equals(args.get(0))
+                && isInt(args.get(1)) && isInt(args.get(2))
+                && isInt(args.get(3)) && isInt(args.get(4))) {
+            return "chunkporter export rect " + args.get(1) + " " + args.get(2)
+                    + " " + args.get(3) + " " + args.get(4);
+        }
+        return null;
+    }
+
+    private static boolean isInt(String token) {
+        try {
+            Integer.parseInt(token);
+            return true;
+        } catch (NumberFormatException e) {
+            return false;
         }
     }
 

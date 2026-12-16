@@ -1,0 +1,12 @@
+core purity check (T16)
+==========================================
+Pattern: net\.minecraft  Scope: core/src/**/*.java (including new transfer/ files)
+
+RESULT: no matches -- core is Minecraft-free
+
+core bytecode (must be Java 8 / major 52):
+com.chunkporter.core.transfer.TransferFrame -> major version: 52
+com.chunkporter.core.transfer.TransferAssembler -> major version: 52
+com.chunkporter.core.transfer.PartFileLifecycle -> major version: 52
+com.chunkporter.core.transfer.TransferHash -> major version: 52
+com.chunkporter.core.transfer.TransferException -> major version: 52

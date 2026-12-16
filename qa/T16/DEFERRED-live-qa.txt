@@ -1,0 +1,114 @@
+T16 - live server-to-client streaming QA (DEFERRED)
+===================================================
+
+Why deferred
+------------
+The MCP Minecraft instance is held by the T17 worker while T16 is built.
+Do not kill, reinstall or reconfigure the MCP instance until T17 releases it.
+All offline evidence for T16 is already in this directory; this file is the
+exact live sequence to run afterwards.
+
+Target artifacts
+----------------
+Write every live artifact under `qa/T17/streaming/`:
+  qa/T17/streaming/export-success.png
+  qa/T17/streaming/received-chat.png
+  qa/T17/streaming/client-exports.txt
+  qa/T17/streaming/hash-match.txt
+  qa/T17/streaming/killed-part.txt
+  qa/T17/streaming/after-cleanup.txt
+  qa/T17/streaming/server.log.snippet
+  qa/T17/streaming/client.log.snippet
+  qa/T17/streaming/verdict.txt
+
+Mod jar under test
+------------------
+ForgeGradle's remapped production jar (NOT a `-dev` jar):
+  forge-1.20.1/build/libs/chunkporter-1.0.0-alpha.1.jar
+
+Exact sequence (MCP tools)
+--------------------------
+1. Confirm the instance is free:
+   minecraft-mod-mcp_get_minecraft_status()
+   minecraft-mod-mcp_kill_minecraft()      # only if a stale process remains
+
+2. Install Forge 1.20.1 on both sides (loader matching gradle.properties):
+   minecraft-mod-mcp_install_server(
+       version="1.20.1", server_type="forge", loader="forge",
+       online_mode=false, level_type="normal", gamemode="creative",
+       difficulty="peaceful", motd="Chunk Porter T16 streaming QA")
+   minecraft-mod-mcp_install_version(version="1.20.1", loader="forge")
+
+3. Copy the production jar into the server and client `mods/` directories:
+   mods/chunkporter-1.0.0-alpha.1.jar
+     <- forge-1.20.1/build/libs/chunkporter-1.0.0-alpha.1.jar
+   Do not copy any `*-dev.jar`.
+
+4. Start the server, then the client auto-connected to it:
+   minecraft-mod-mcp_launch_server(version="1.20.1", server_type="forge",
+       loader="forge", memory=4096)
+   minecraft-mod-mcp_launch_minecraft(version="1.20.1", loader="forge",
+       memory=4096, server="localhost", server_port=25565)
+
+5. Wait for the world and grant the test player OP (server console):
+   minecraft-mod-mcp_wait(seconds=40)
+   minecraft-mod-mcp_enter_control_mode()
+   minecraft-mod-mcp_get_player_info()      # expect minecraft:overworld
+   server console: op <player name>
+
+6. Small transfer (proves forwarding + window + verification):
+   minecraft-mod-mcp_execute_command("chunkporter export radius 4")
+   Expected chat, in order:
+     - server: "Chunk Porter: exported N chunk(s) ... to <save>/chunkporter/exports/..."
+     - client: "[Chunk Porter] server export received: server-....cport (...,
+       SHA-256 verified). Import with /chunkporter import server-....cport"
+   Screenshot: qa/T17/streaming/export-success.png and received-chat.png.
+
+7. Hash equality (both machines):
+   client: Get-FileHash -Algorithm SHA256 "<gameDir>\chunkporter\exports\<file>.cport"
+   server: Get-FileHash -Algorithm SHA256 "<server>\world\chunkporter\exports\<file>.cport"
+   Both digests must be identical. Record in qa/T17/streaming/hash-match.txt.
+   Also run `/chunkporter info <file>` on the client: it must parse the header.
+
+8. Large transfer (>= 100 MB target):
+   Raise `maxExportChunks` in `<server>/config/chunkporter-server.toml`
+   (e.g. 20000), restart the server, then run a radius that yields a large file
+   (radius 20 = 1681 chunks; radius 30 = 3721 chunks). Watch the server log for
+   "Chunk Porter: streaming server-....cport (N data frame(s), B bytes)".
+   Confirm the client still reports SHA-256 verified and hashes match.
+
+9. Kill-mid-transfer check (policy: part files older than 6 hours are removed):
+   Start a transfer large enough to run for several seconds, then kill the
+   client process (minecraft-mod-mcp_kill_minecraft()) while the server log
+   still shows a non-zero frame count.
+   - Immediately after the kill, the client exports directory contains a
+     `tmp/<name>.<id>.part` and NO `<name>.cport`. Record the listing:
+     qa/T17/streaming/killed-part.txt
+   - The documented threshold is 6 hours. To prove startup cleanup without
+     waiting, backdate the part file's last-write time by 7 hours:
+       $p = "<gameDir>\chunkporter\exports\tmp\<name>.<id>.part"
+       (Get-Item -LiteralPath $p).LastWriteTime = (Get-Date).AddHours(-7)
+   - Restart the client. At client setup the log must say
+     "startup cleanup removed 1 stale transfer part file(s)"; `tmp/` must be
+     empty and no final `.cport` may exist for that name. Record:
+     qa/T17/streaming/after-cleanup.txt
+   - A part younger than 6 hours is intentionally kept (another game instance
+     might still be writing it); this is documented in docs/transfer.md.
+
+10. Log checks:
+    server log contains, and client log contains, no:
+      "Chunk Porter: streaming .* aborted"
+      "server transfer failed"
+      "Mixin apply failed" / "InvalidInjectionException" / "No refMap"
+    Save both snippets into qa/T17/streaming/.
+
+11. Cleanup: minecraft-mod-mcp_kill_minecraft(); stop the server process.
+
+Pass criteria
+-------------
+- The modded client's `export radius|rect` reaches the server (forwarding).
+- The client receives a final `.cport`, parses it with `/chunkporter info`
+  and the SHA-256 equals the server file exactly (small and >= 100 MB).
+- A killed transfer leaves only a `.part` in `tmp/`, never a final `.cport`;
+  startup cleanup removes it after the 6-hour threshold (backdated in QA).
+- No transfer aborts, mixin/refmap failures or uncaught exceptions in either log.

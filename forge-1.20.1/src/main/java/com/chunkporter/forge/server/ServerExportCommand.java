@@ -10,6 +10,7 @@ import com.chunkporter.core.geometry.RangeSpec;
 import com.chunkporter.core.geometry.RangeSpecs;
 import com.chunkporter.forge.ChunkPorter;
 import com.chunkporter.forge.config.ServerExportConfig;
+import com.chunkporter.forge.network.ChunkPorterChannel;
 import com.mojang.brigadier.CommandDispatcher;
 import com.mojang.brigadier.arguments.IntegerArgumentType;
 import com.mojang.brigadier.context.CommandContext;
@@ -18,6 +19,7 @@ import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.level.ChunkPos;
 import net.minecraftforge.event.RegisterCommandsEvent;
@@ -148,6 +150,12 @@ public final class ServerExportCommand {
                     + " (" + result.elapsedMillis() + " ms)";
             source.sendSuccess(() -> Component.literal(message), false);
             LOGGER.info(message);
+            // The file also streams back to the requesting player (T16). A console
+            // export has no player; a modless client is skipped inside the channel.
+            ServerPlayer player = source.getPlayer();
+            if (player != null) {
+                ChunkPorterChannel.sendExport(player, result.file());
+            }
             return result.chunkCount();
         } catch (IOException | CportFormatException e) {
             return fail(source, description, e);

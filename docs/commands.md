@@ -1,10 +1,12 @@
 # Chunk Porter command reference
 
-Every `/chunkporter ...` line runs **entirely on your client**. It works on
-any server, including vanilla servers with no mods installed, and the server
-is never told you typed it.
+Every `/chunkporter ...` line is handled by your client first, and works on
+any server, including vanilla servers with no mods installed. The one
+exception is the operator form `export radius ...` / `export rect ...` (no
+flags), which the client forwards to a server that runs the mod; see
+"Server-side export" below.
 
-## The command never reaches the server
+## The command is handled locally
 
 Forge 1.20.1 splits chat input before anything else sees it: lines starting
 with `/` go to `ClientPacketListener#sendCommand`, everything else to
@@ -12,9 +14,10 @@ with `/` go to `ClientPacketListener#sendCommand`, everything else to
 **client** command dispatcher (`RegisterClientCommandsEvent`). When your
 line matches, Forge's `ClientCommandHandler#runCommand` executes it
 locally and `sendCommand` returns before the outgoing
-`ServerboundChatCommandPacket` is ever constructed — so the server's
-`logs/latest.log` contains no trace of the command. Lines that are not
-`/chunkporter ...` are untouched and behave exactly like vanilla.
+`ServerboundChatCommandPacket` is ever constructed — so for everything
+except the operator form below, the server's `logs/latest.log` contains no
+trace of the command. Lines that are not `/chunkporter ...` are untouched
+and behave exactly like vanilla.
 
 ## Subcommands
 
@@ -141,11 +144,18 @@ The range is capped by `maxExportChunks` in `chunkporter-server.toml`
 any chunk is loaded, and the error names the actual chunk count, the current
 limit and the config key.
 
-**Known limitation:** a client that has the mod installed claims
-`/chunkporter ...` locally before the server sees it (see the interception
-rules above), so this server form is currently reachable from the server
-console or a client without the mod. Passing server-owned forms through the
-client dispatcher is part of the command-wiring work (T16).
+From a client that has the mod installed, the positional forms above are
+forwarded to the server automatically: the client dispatcher recognizes
+`export radius <r>` and `export rect <x1> <z1> <x2> <z2>` (no flags) and sends
+the line to the server, so the operator command is reachable without typing it
+in the server console. The flag forms (`--radius`, `--rect`, ...) remain
+client-local.
+
+After the export completes, the server streams the file to the requesting
+player (8-frame ack window, SHA-256 verified) and the client reports
+`server export received: <file> ... Import with /chunkporter import <file>`.
+See `docs/transfer.md`. A console export, or a client without the mod, leaves
+the file only on the server at `<save>/chunkporter/exports/`.
 
 ## Errors
 
