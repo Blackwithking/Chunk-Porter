@@ -1,0 +1,83 @@
+T40 DEFERRED live visual QA
+===========================
+
+Reason: the minecraft-mod-mcp bridge is held by the T17 worker for this wave, so
+the in-game visual / multi-instance checks cannot run from this worktree yet.
+Build, unit tests and the code-level evidence are complete (build.log,
+test-report/, plan.txt, core-pure.txt). The exact sequence below must be run when
+the MCP bridge is free; every artifact lands in qa/T40/.
+
+Environment
+-----------
+- Forge 1.20.1 client with the built jar (forge-1.20.1/build/libs/chunkporter-*.jar)
+- Two sessions: (A) a source server or a second client hosting LAN; (B) the test client
+- Have a .cport file exported from A (e.g. `/chunkporter export radius 4`)
+
+Sequence
+--------
+1. PAUSE DUAL (multiplayer source)
+   a. In client B, join server A.
+   b. Run: /chunkporter import <file>
+      - expected: B saves+quits A, creates the imported world, and loads it.
+   c. Press ESC.
+      - expected: the original 204x20 "Save and Quit to Title" row is now two
+        102x20 buttons with no gap:
+          left  = "Return to Server or World"
+          right = "Save and Quit to Title"
+      - capture: qa/T40/pause-dual.png
+   d. Resize the window and press ESC again.
+      - expected: still two halves covering the same row (rebuild path).
+
+2. RETURN TO SERVER
+   a. From step 1's pause screen click the left button.
+      - expected: world saves and fully closes, then B connects to A; the player
+        is at the disconnect position on A.
+      - capture: qa/T40/return-server.png
+   b. Check the log: "Chunk Porter: imported world closed, returning to
+      ReturnTarget(server, ...)" and no "still running" error.
+
+3. RETURN TO SAVE (singleplayer source)
+   a. Repeat the import from a singleplayer save, then press ESC.
+   b. Click the left button.
+      - expected: the imported world closes and the original save reopens at the
+        location where the import was started.
+      - capture: qa/T40/return-save.png
+
+4. VANILLA UNTOUCHED (control)
+   a. Open any world that was NOT created by an import (no chunkporter_source.dat).
+   b. Press ESC.
+      - expected: one full-width "Save and Quit to Title" button, layout and text
+        identical to vanilla.
+      - capture: qa/T40/vanilla-untouched.png
+      - pixel-compare this screenshot against the same screen with the mod removed.
+
+5. FAILURE: MISSING SOURCE SAVE
+   a. Import from a singleplayer save, then move/delete that source save folder
+      from the saves directory while the imported world is open.
+   b. Press ESC and click "Return to Server or World".
+      - expected: explicit error ("Cannot return to ...: the source world no
+        longer exists") via chat+toast; the imported world stays open and usable
+        (no connection, no crash, no half state).
+      - capture: qa/T40/return-missing.txt (log excerpt + note; screenshot if the
+        toast is still visible)
+   c. Also verify the corrupter variant: delete the save between the click and
+      the load completes (harder; the tick watcher must reopen the imported
+      world instead of leaving the Saving world screen).
+
+6. FAILURE: UNREACHABLE SERVER
+   a. Import from server A, stop server A, then press ESC and click the left button.
+      - expected: the world closes, the connect fails, an explicit error is shown,
+        and the imported world is reopened automatically.
+      - capture: qa/T40/return-missing.txt (append this case) or a dedicated
+        qa/T40/return-unreachable.png
+
+Expected artifacts (all under qa/T40/)
+---------------------------------------
+  pause-dual.png
+  return-server.png
+  return-save.png
+  vanilla-untouched.png
+  return-missing.txt
+
+Note: the two failure paths above also exercise the tick watcher
+(SERVER_WATCH_TICKS / SAVE_STUCK_TICKS / DisconnectedScreen detection).

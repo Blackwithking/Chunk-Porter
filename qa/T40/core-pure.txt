@@ -1,0 +1,12 @@
+T40 core purity evidence
+generated: 2026-12-16T18:51:56.0719486+08:00
+
+[1] Pattern "net.minecraft" over core/src (must be empty)
+(no matches)
+
+[2] Bytecode major version of the new core classes (52 = Java 8)
+  com.chunkporter.core.world.ReturnTarget -> major version: 52
+  com.chunkporter.core.world.PauseButtonPlan -> major version: 52
+
+[3] core compile options (core/build.gradle)
+  tasks.withType(JavaCompile) { options.release = 8 }
