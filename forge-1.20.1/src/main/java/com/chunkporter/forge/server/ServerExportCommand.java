@@ -50,9 +50,6 @@ public final class ServerExportCommand {
     /** Operators and the console. */
     private static final int EXPORT_PERMISSION_LEVEL = 2;
 
-    private static final String USAGE = "usage: /chunkporter export radius <r>"
-            + " | /chunkporter export rect <x1> <z1> <x2> <z2> (chunk coordinates)";
-
     private static final Logger LOGGER = LogUtils.getLogger();
 
     private ServerExportCommand() {
@@ -64,7 +61,8 @@ public final class ServerExportCommand {
         dispatcher.register(Commands.literal("chunkporter")
                 .then(Commands.literal("export")
                         .executes(context -> {
-                            context.getSource().sendFailure(Component.literal("Chunk Porter: " + USAGE));
+                            context.getSource().sendFailure(
+                                    Component.translatable("commands.chunkporter.server.usage"));
                             return 0;
                         })
                         .then(Commands.literal("radius")
@@ -84,8 +82,8 @@ public final class ServerExportCommand {
         CommandSourceStack source = context.getSource();
         Entity entity = source.getEntity();
         if (entity == null) {
-            source.sendFailure(Component.literal("Chunk Porter: a radius export needs a player"
-                    + " position; use /chunkporter export rect <x1> <z1> <x2> <z2> from the console"));
+            source.sendFailure(Component.translatable(
+                    "commands.chunkporter.server.radius_needs_player"));
             return 0;
         }
 
@@ -144,12 +142,13 @@ public final class ServerExportCommand {
                         + System.currentTimeMillis() + ".cport");
         try {
             ServerExporter.Result result = ServerExporter.export(level, range, header, file);
-            String message = "Chunk Porter: exported " + result.chunkCount() + " chunk(s), "
-                    + result.entityCount() + (result.entityCount() == 1 ? " entity" : " entities")
-                    + " from " + dimension + " to " + result.file().toAbsolutePath()
-                    + " (" + result.elapsedMillis() + " ms)";
-            source.sendSuccess(() -> Component.literal(message), false);
-            LOGGER.info(message);
+            Component message = Component.translatable("commands.chunkporter.server.exported",
+                    result.chunkCount(), result.entityCount(), dimension,
+                    result.file().toAbsolutePath(), result.elapsedMillis());
+            source.sendSuccess(() -> message, false);
+            LOGGER.info("Chunk Porter: exported {} chunk(s), {} entity(ies) from {} to {} ({} ms)",
+                    result.chunkCount(), result.entityCount(), dimension,
+                    result.file().toAbsolutePath(), result.elapsedMillis());
             // The file also streams back to the requesting player (T16). A console
             // export has no player; a modless client is skipped inside the channel.
             ServerPlayer player = source.getPlayer();
@@ -163,18 +162,22 @@ public final class ServerExportCommand {
     }
 
     private static boolean checkCap(CommandSourceStack source, long chunkCount, String description) {
-        String violation = ServerExportConfig.cap().violation(chunkCount, description);
-        if (violation == null) {
+        ExportCap cap = ServerExportConfig.cap();
+        if (cap.allows(chunkCount)) {
             return true;
         }
-        source.sendFailure(Component.literal("Chunk Porter: " + violation));
+        // Rebuilt here (not via ExportCap.violation's English text) so the message can
+        // be translated; the wording and the config-key name match the core contract.
+        source.sendFailure(Component.translatable("commands.chunkporter.server.cap_exceeded",
+                description, chunkCount, cap.maxChunks(), ExportCap.CONFIG_KEY));
         return false;
     }
 
     private static int fail(CommandSourceStack source, String description, Exception failure) {
         LOGGER.error("Chunk Porter: export of {} failed", description, failure);
-        source.sendFailure(Component.literal("Chunk Porter: export of " + description
-                + " failed: " + failure.getMessage()));
+        source.sendFailure(Component.translatable("commands.chunkporter.server.export_failed",
+                description, failure.getMessage() == null
+                        ? failure.getClass().getSimpleName() : failure.getMessage()));
         return 0;
     }
 

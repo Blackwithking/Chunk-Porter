@@ -10,7 +10,6 @@ final class PreflightExecutor implements SubcommandExecutor {
         if (!ChatFeedback.requireWorld()) {
             return;
         }
-        ChatFeedback.line("[Chunk Porter] preflight is not available yet"
-                + " - implemented in T6/T10.");
+        ChatFeedback.line("commands.chunkporter.preflight.unavailable");
     }
 }

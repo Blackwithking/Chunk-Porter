@@ -5,7 +5,6 @@ import java.util.List;
 import java.util.Locale;
 
 import com.chunkporter.core.command.CommandLine;
-import com.chunkporter.core.command.UsageText;
 import com.chunkporter.core.export.ExportRequest;
 import com.chunkporter.core.export.ExportResult;
 import com.chunkporter.core.geometry.ChunkPos;
@@ -13,10 +12,12 @@ import com.chunkporter.core.geometry.RangeSpec;
 import com.chunkporter.core.geometry.RangeSpecs;
 import com.chunkporter.core.container.PreflightRules;
 import com.chunkporter.core.cport.CportFormatException;
+import com.chunkporter.forge.config.ClientConfig;
 import com.chunkporter.forge.export.ExportPipeline;
 import com.mojang.logging.LogUtils;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.player.LocalPlayer;
+import net.minecraft.network.chat.Component;
 import org.slf4j.Logger;
 
 /**
@@ -44,19 +45,19 @@ final class ExportExecutor implements SubcommandExecutor {
             if (serverCommand != null) {
                 LocalPlayer player = Minecraft.getInstance().player;
                 if (player == null || player.connection == null) {
-                    feedback("[Chunk Porter] join a world before requesting a server export.");
+                    feedback("commands.chunkporter.export.join_first_server_export");
                     return;
                 }
                 player.connection.sendCommand(serverCommand);
                 return;
             }
-            usage("export takes no positional arguments.");
+            usage("commands.chunkporter.export.error_positional");
             return;
         }
         boolean hasRadius = command.hasFlag("radius");
         boolean hasRect = command.hasFlag("rect");
         if (hasRadius == hasRect) {
-            usage("export needs exactly one of --radius or --rect.");
+            usage("commands.chunkporter.export.error_range_flag");
             return;
         }
 
@@ -78,7 +79,8 @@ final class ExportExecutor implements SubcommandExecutor {
                         Integer.parseInt(corners.get(2)), Integer.parseInt(corners.get(3)));
             }
         } catch (IllegalArgumentException e) {
-            usage(e.getMessage());
+            feedback("commands.chunkporter.export.invalid_range", e.getMessage());
+            ChatFeedback.printUsageBlock();
             return;
         }
 
@@ -86,18 +88,18 @@ final class ExportExecutor implements SubcommandExecutor {
                 ? command.flagValues("name").get(0) : null;
         ExportRequest request = new ExportRequest(range,
                 minecraft.level.dimension().location().toString(), name,
-                command.hasFlag("strict"));
+                command.hasFlag("strict") || ClientConfig.preflightStrictDefault());
 
         try {
             report(ExportPipeline.run(request));
         } catch (IllegalStateException e) {
-            feedback("[Chunk Porter] export failed: " + e.getMessage());
+            failed(e.getMessage());
         } catch (IOException | CportFormatException e) {
             LOGGER.error("[chunkporter] export failed", e);
-            feedback("[Chunk Porter] export failed: " + e.getMessage());
+            failed(e.getMessage());
         } catch (RuntimeException e) {
             LOGGER.error("[chunkporter] export failed", e);
-            feedback("[Chunk Porter] export failed: " + e.getMessage());
+            failed(e.getMessage());
         }
     }
 
@@ -107,51 +109,45 @@ final class ExportExecutor implements SubcommandExecutor {
         int shown = 0;
         for (PreflightRules.PreflightEntry entry : unsynced) {
             if (shown++ == MAX_UNSYNCED_SHOWN) {
-                feedback("[Chunk Porter]   ... and " + (unsynced.size() - shown + 1)
-                        + " more unsynced container(s)");
+                feedback("commands.chunkporter.export.more_unsynced",
+                        unsynced.size() - shown + 1);
                 break;
             }
-            feedback("[Chunk Porter] unsynced " + describe(entry));
+            feedback("commands.chunkporter.export.unsynced", describe(entry));
         }
         if (!unsynced.isEmpty()) {
-            feedback("[Chunk Porter] export preflight: " + unsynced.size()
-                    + " unsynced/unknown container(s) in range.");
+            feedback("commands.chunkporter.export.preflight_summary", unsynced.size());
         }
 
         if (!result.written()) {
             if (!unsynced.isEmpty()) {
-                feedback("[Chunk Porter] export refused (strict): " + unsynced.size()
-                        + " unsynced container(s) in range; no file written. Search for"
-                        + " 'export refused (strict)'.");
+                feedback("commands.chunkporter.export.refused_strict", unsynced.size());
             } else {
-                feedback("[Chunk Porter] export: nothing written - no recorded chunks"
-                        + " in this range.");
+                feedback("commands.chunkporter.export.nothing_recorded");
             }
             for (String warning : result.warnings()) {
                 if (!warning.startsWith("strict mode refused")) {
-                    feedback("[Chunk Porter] warning: " + warning);
+                    feedback("commands.chunkporter.warning_line", warning);
                 }
             }
             return;
         }
 
-        feedback("[Chunk Porter] exported " + result.chunkCount() + " chunk"
-                + (result.chunkCount() == 1 ? "" : "s")
-                + (result.missingChunks().isEmpty() ? "" : ", " + result.missingChunks().size()
-                        + " missing")
-                + " to " + result.writtenPath() + " (" + humanBytes(result.byteSize()) + ")");
-        if (!result.missingChunks().isEmpty()) {
-            feedback("[Chunk Porter] warning: " + result.missingChunks().size()
-                    + " chunk(s) in range had no recorded data: "
-                    + describeMissing(result.missingChunks()));
+        if (result.missingChunks().isEmpty()) {
+            feedback("commands.chunkporter.export.summary",
+                    result.chunkCount(), result.writtenPath(), humanBytes(result.byteSize()));
+        } else {
+            feedback("commands.chunkporter.export.summary_missing",
+                    result.chunkCount(), result.missingChunks().size(),
+                    result.writtenPath(), humanBytes(result.byteSize()));
+            feedback("commands.chunkporter.export.missing_data",
+                    result.missingChunks().size(), describeMissing(result.missingChunks()));
         }
         for (String warning : result.warnings()) {
-            feedback("[Chunk Porter] warning: " + warning);
+            feedback("commands.chunkporter.warning_line", warning);
         }
         if (result.historical()) {
-            feedback("[Chunk Porter] warning: this range includes chunk(s) recorded earlier"
-                    + " that are not loaded right now; entities in those chunks are not"
-                    + " in the export.");
+            feedback("commands.chunkporter.export.historical");
         }
     }
 
@@ -179,11 +175,13 @@ final class ExportExecutor implements SubcommandExecutor {
         return out.toString();
     }
 
-    private void usage(String message) {
-        feedback("[Chunk Porter] " + message);
-        for (String line : UsageText.usageLines()) {
-            feedback(line);
-        }
+    private void usage(String messageKey) {
+        feedback(messageKey);
+        ChatFeedback.printUsageBlock();
+    }
+
+    private void failed(String detail) {
+        feedback("commands.chunkporter.export.failed", detail);
     }
 
     /**
@@ -220,9 +218,9 @@ final class ExportExecutor implements SubcommandExecutor {
     }
 
     /** One chat line, echoed to the log so the command leaves evidence there too. */
-    private void feedback(String line) {
-        ChatFeedback.line(line);
-        LOGGER.info(line);
+    private static void feedback(String key, Object... args) {
+        ChatFeedback.line(key, args);
+        LOGGER.info(Component.translatable(key, args).getString());
     }
 
     private static String humanBytes(long bytes) {

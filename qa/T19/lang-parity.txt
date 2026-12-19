@@ -1,0 +1,6 @@
+T19 lang parity report
+en_us.json keys: 83
+zh_cn.json keys: 83
+missing in zh_cn: (none)
+missing in en_us: (none)
+verdict: PARITY OK (83 identical keys, placeholders match)

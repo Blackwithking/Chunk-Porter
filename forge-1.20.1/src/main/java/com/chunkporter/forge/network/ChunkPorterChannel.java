@@ -13,6 +13,7 @@ import java.util.function.Supplier;
 import com.chunkporter.core.transfer.TransferException;
 import com.chunkporter.core.transfer.TransferFrame;
 import com.chunkporter.forge.ChunkPorter;
+import com.chunkporter.forge.config.ServerExportConfig;
 import com.mojang.logging.LogUtils;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerPlayer;
@@ -38,9 +39,10 @@ import org.slf4j.Logger;
  * form, so the frame layout (and its 32 KiB payload ceiling) lives in exactly
  * one place.</p>
  *
- * <p><b>Flow control:</b> the server keeps at most {@value #WINDOW_FRAMES}
- * data frames in flight. The client acks each frame after writing it to the
- * part file; every ack lets the server dispatch the next frame. The transfer
+ * <p><b>Flow control:</b> the server keeps at most
+ * {@code chunkporter-server.toml}'s {@code streamWindowFrames} (default 8) data
+ * frames in flight. The client acks each frame after writing it to the part
+ * file; every ack lets the server dispatch the next frame. The transfer
  * therefore runs at the client's disk/network pace and a slow client never
  * makes the server buffer a whole export.</p>
  *
@@ -57,9 +59,6 @@ public final class ChunkPorterChannel {
 
     /** Bumped when the frame/channel layout changes incompatibly. */
     public static final String PROTOCOL_VERSION = "1";
-
-    /** Data frames the server may have unacknowledged at any moment. */
-    public static final int WINDOW_FRAMES = 8;
 
     /** A session that receives no ack for this long is abandoned. */
     public static final long ACK_TIMEOUT_MILLIS = 30_000L;
@@ -134,7 +133,8 @@ public final class ChunkPorterChannel {
         }
         ServerTransferSession session = null;
         try {
-            session = new ServerTransferSession(player, file);
+            session = new ServerTransferSession(player, file,
+                    ServerExportConfig.frameSizeBytes());
             ServerTransferSession previous = SESSIONS.put(player.getUUID(), session);
             if (previous != null) {
                 previous.close();
@@ -158,8 +158,9 @@ public final class ChunkPorterChannel {
     private static void pump(ServerTransferSession session)
             throws IOException, TransferException {
         ServerPlayer player = session.player();
+        int window = ServerExportConfig.streamWindowFrames();
         while (!session.ended()
-                && session.outstanding() < WINDOW_FRAMES
+                && session.outstanding() < window
                 && session.nextIndex() < session.totalFrames()) {
             TransferFrame frame = session.nextDataFrame();
             CHANNEL.send(PacketDistributor.PLAYER.with(() -> player),

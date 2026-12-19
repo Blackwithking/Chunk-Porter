@@ -1,28 +1,42 @@
 package com.chunkporter.forge.command;
 
-import com.chunkporter.core.command.UsageText;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
 import net.minecraft.network.chat.Component;
 
 /**
- * Chat HUD output for the client-local command. Each usage line is added
- * as its own message because the chat renderer does not split embedded
- * newlines.
+ * Chat HUD output for the client-local command. Each line is added as its own
+ * message because the chat renderer does not split embedded newlines.
+ *
+ * <p>Every user-facing line is a translatable key from
+ * {@code assets/chunkporter/lang/{en_us,zh_cn}.json} (documented in
+ * {@code docs/i18n-keys.md}); command syntax is language-neutral and shared
+ * through the {@code chunkporter.syntax.*} keys.</p>
  */
 final class ChatFeedback {
+
+    /** The usage block, one chat-safe line per entry (mirrors core's UsageText). */
+    private static final String[] USAGE_KEYS = {
+            "commands.chunkporter.usage.header",
+            "commands.chunkporter.usage.export",
+            "commands.chunkporter.usage.cache",
+            "commands.chunkporter.usage.info",
+            "commands.chunkporter.usage.import",
+            "commands.chunkporter.usage.preflight",
+            "commands.chunkporter.usage.note",
+    };
 
     private ChatFeedback() {
     }
 
-    static void line(String text) {
-        Minecraft.getInstance().gui.getChat().addMessage(Component.literal(text));
+    static void line(String key, Object... args) {
+        Minecraft.getInstance().gui.getChat().addMessage(Component.translatable(key, args));
     }
 
     /** One yellow chat line; used for non-blocking warnings (never refusals). */
-    static void warning(String text) {
+    static void warning(String key, Object... args) {
         Minecraft.getInstance().gui.getChat().addMessage(
-                Component.literal(text).withStyle(ChatFormatting.YELLOW));
+                Component.translatable(key, args).withStyle(ChatFormatting.YELLOW));
     }
 
     /**
@@ -34,7 +48,7 @@ final class ChatFeedback {
     static boolean requireWorld() {
         Minecraft minecraft = Minecraft.getInstance();
         if (minecraft.level == null || minecraft.player == null) {
-            line("[Chunk Porter] you must be inside a world to run this command");
+            line("commands.chunkporter.error.requires_world");
             return false;
         }
         return true;
@@ -42,9 +56,29 @@ final class ChatFeedback {
 
     /** One-line error message followed by the full usage block. */
     static void printError(String messageKey, String detail) {
-        line(UsageText.message(messageKey, detail));
-        for (String usageLine : UsageText.usageLines()) {
-            line(usageLine);
+        line(errorKey(messageKey), detail == null ? "" : detail);
+        printUsageBlock();
+    }
+
+    /** The seven usage lines, as their own chat messages. */
+    static void printUsageBlock() {
+        for (String usageKey : USAGE_KEYS) {
+            line(usageKey);
         }
+    }
+
+    /**
+     * Maps a core parser message key ({@code error.*}) to its lang key
+     * ({@code commands.chunkporter.error.*}). Unknown keys fall back to the key
+     * itself so a new parser error surfaces instead of vanishing.
+     */
+    private static String errorKey(String messageKey) {
+        if (messageKey == null) {
+            return "commands.chunkporter.error.empty";
+        }
+        if (messageKey.startsWith("error.")) {
+            return "commands.chunkporter." + messageKey;
+        }
+        return messageKey;
     }
 }
