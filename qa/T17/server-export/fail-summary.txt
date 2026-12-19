@@ -1,0 +1,13 @@
+INFO L3 wait 40 :: waiting 40 tick(s)
+INFO L4 log T15: OP4 console export of rect 0 0 3 3 (16 chunks) :: T15: OP4 console export of rect 0 0 3 3 (16 chunks)
+FAIL L5 run-up chunkporter export rect 0 0 3 3 :: expected result > 0, got 0
+INFO L6 wait 20 :: waiting 20 tick(s)
+INFO L7 log T15: permission-0 source must be denied :: T15: permission-0 source must be denied
+PASS L8 run-low chunkporter export rect 0 0 1 1 :: non-OP source was denied (result=0)
+INFO L9 wait 20 :: waiting 20 tick(s)
+INFO L10 log T15: 101x101 chunk rect exceeds the default 4096 cap and must be refused :: T15: 101x101 chunk rect exceeds the default 4096 cap and must be refused
+PASS L11 run-down chunkporter export rect 0 0 100 100 :: result=0 as expected
+INFO L12 wait 20 :: waiting 20 tick(s)
+INFO L13 log server export checks done :: server export checks done
+SUMMARY passed=2 failed=1 info=8
+HARNESS-FAIL

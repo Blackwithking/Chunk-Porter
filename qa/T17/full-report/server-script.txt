@@ -1,0 +1,14 @@
+# T17 dedicated-server-side script (driven by forge-qa-harness)
+# Exercises the OP-only disk export (T15): success, non-OP denial, over-cap refusal.
+wait 40
+log T15: OP4 console export of rect 40 40 43 43 (unloaded far chunks)
+run-up chunkporter export rect 40 40 43 43
+wait 20
+log T15: permission-0 source must be denied
+run-low chunkporter export rect 0 0 1 1
+wait 20
+log T15: 101x101 chunk rect exceeds the default 4096 cap and must be refused
+run-down chunkporter export rect 0 0 100 100
+wait 20
+log server export checks done
+finish

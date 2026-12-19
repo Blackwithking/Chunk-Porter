@@ -1,0 +1,35 @@
+# T17 containers (topic: containers) - client script for forge-qa-harness.
+#
+# The WIP run's container verdict was inconclusive (NPE before the chest was
+# ever opened). This script opens the baseline chest FIRST (so its Items are
+# in the client recording cache) and then checks the export summary lines:
+# the opened chest is MERGED (absent from the unsynced list), the closed one
+# at 11,-64,9 must be listed as unsynced.
+#
+# Artifacts: qa/T17/containers/ (client-summary.txt, qa-containers.cport,
+# screenshots; the unsynced lines carry the merge evidence).
+connect localhost 25565
+wait-world 2400
+wait 200
+send gamerule doMobSpawning false
+send tp @s 9.5 -63 10.5 180 0
+wait 20
+
+log containers: open the chest at 9,-64,9, then export
+use 9 -64 9
+wait 30
+cmd chunkporter cache info
+wait 10
+screenshot t17-containers-chest-open
+
+cmd chunkporter export --radius 4 --name qa-containers.cport
+assert-file chunkporter/exports/qa-containers.cport 400
+wait 20
+
+log the opened chest must be merged; the closed one at 11,-64,9 must be unsynced
+assert-log-contains C:\Users\18508\AppData\Roaming\.minecraft\mcp_launcher\game\logs\latest.log minecraft:chest at 11, -64, 9
+assert-log-absent C:\Users\18508\AppData\Roaming\.minecraft\mcp_launcher\game\logs\latest.log minecraft:chest at 9, -64, 9
+screenshot t17-containers-export
+
+finish
+stop
