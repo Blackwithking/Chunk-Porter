@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.chunkporter.core.cache.DiskCaptureRepositoryTest" tests="14" skipped="0" failures="0" errors="0" timestamp="2026-12-16T10:54:31" hostname="SINE" time="0.252">
+  <properties/>
+  <testcase name="lowDiskBelowOneGiBThresholdByDefault()" classname="com.chunkporter.core.cache.DiskCaptureRepositoryTest" time="0.002"/>
+  <testcase name="deltaSequenceRegressionIsSkippedWithOneNotification()" classname="com.chunkporter.core.cache.DiskCaptureRepositoryTest" time="0.018"/>
+  <testcase name="unwritableRootDegradesToInMemoryOnlyButKeepsCapturing()" classname="com.chunkporter.core.cache.DiskCaptureRepositoryTest" time="0.004"/>
+  <testcase name="aNewRepositoryInstanceReadsThePreviousSession()" classname="com.chunkporter.core.cache.DiskCaptureRepositoryTest" time="0.018"/>
+  <testcase name="closedRepositoryIgnoresFurtherEvents()" classname="com.chunkporter.core.cache.DiskCaptureRepositoryTest" time="0.011"/>
+  <testcase name="baselineAndDeltasRoundTripThroughDisk()" classname="com.chunkporter.core.cache.DiskCaptureRepositoryTest" time="0.018"/>
+  <testcase name="infoCountsBucketsEntriesAndBytes()" classname="com.chunkporter.core.cache.DiskCaptureRepositoryTest" time="0.023"/>
+  <testcase name="overwriteUpdatesSavedAtAndDropsOldDeltas()" classname="com.chunkporter.core.cache.DiskCaptureRepositoryTest" time="0.048"/>
+  <testcase name="clearRemovesBucketsManifestAndEntries()" classname="com.chunkporter.core.cache.DiskCaptureRepositoryTest" time="0.027"/>
+  <testcase name="deltaWithoutAnyBaselineIsIgnored()" classname="com.chunkporter.core.cache.DiskCaptureRepositoryTest" time="0.007"/>
+  <testcase name="lowDiskIsNotifiedOncePerInstance()" classname="com.chunkporter.core.cache.DiskCaptureRepositoryTest" time="0.021"/>
+  <testcase name="corruptManifestFallsBackToDecodingDirectoryNames()" classname="com.chunkporter.core.cache.DiskCaptureRepositoryTest" time="0.019"/>
+  <testcase name="corruptEntryIsSkippedWithAWarningAndIsNotFatal()" classname="com.chunkporter.core.cache.DiskCaptureRepositoryTest" time="0.018"/>
+  <testcase name="onChunkUnloadedKeepsTheFileButDropsTheLiveEntry()" classname="com.chunkporter.core.cache.DiskCaptureRepositoryTest" time="0.013"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.chunkporter.forge.world.RegionWriterIntegrationTest" tests="7" skipped="0" failures="0" errors="0" timestamp="2026-12-16T10:54:42" hostname="SINE" time="1.341">
+  <properties/>
+  <testcase name="offlineRoundTripMatchesCanonical()" classname="com.chunkporter.forge.world.RegionWriterIntegrationTest" time="0.97"/>
+  <testcase name="toOriginTranslatesChunksBlockEntitiesEntitiesAndTicks()" classname="com.chunkporter.forge.world.RegionWriterIntegrationTest" time="0.013"/>
+  <testcase name="entitiesGoToTheEntitiesRegionAndNotIntoTheChunk()" classname="com.chunkporter.forge.world.RegionWriterIntegrationTest" time="0.015"/>
+  <testcase name="entityMergeKeepsExistingAndSkipsDuplicateUuids()" classname="com.chunkporter.forge.world.RegionWriterIntegrationTest" time="0.014"/>
+  <testcase name="missingBiomeFailsWithNamesAndWritesNothing()" classname="com.chunkporter.forge.world.RegionWriterIntegrationTest" time="0.12"/>
+  <testcase name="atFlagMovesTheRangeCentreToTheGivenColumn()" classname="com.chunkporter.forge.world.RegionWriterIntegrationTest" time="0.002"/>
+  <testcase name="spawnSitsOnTopOfTheHighestBlockAboveTheRangeCentre()" classname="com.chunkporter.forge.world.RegionWriterIntegrationTest" time="0.203"/>
+  <system-out><![CDATA[2026-12-16 18:54:42,925 Test worker WARN Advanced terminal features are not available in this environment
+]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

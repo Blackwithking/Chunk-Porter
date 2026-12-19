@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.chunkporter.core.cport.ModFingerprintTest" tests="7" skipped="0" failures="0" errors="0" timestamp="2026-12-16T10:54:31" hostname="SINE" time="0.002">
+  <properties/>
+  <testcase name="emptyModListHashesTheEmptyString()" classname="com.chunkporter.core.cport.ModFingerprintTest" time="0.0"/>
+  <testcase name="fingerprintIsOrderIndependent()" classname="com.chunkporter.core.cport.ModFingerprintTest" time="0.0"/>
+  <testcase name="fingerprintChangesWhenAModVersionChanges()" classname="com.chunkporter.core.cport.ModFingerprintTest" time="0.0"/>
+  <testcase name="fingerprintChangesWhenAModIsAdded()" classname="com.chunkporter.core.cport.ModFingerprintTest" time="0.0"/>
+  <testcase name="duplicatesArePreservedAndChangeTheHash()" classname="com.chunkporter.core.cport.ModFingerprintTest" time="0.0"/>
+  <testcase name="emptyEntryIsRejected()" classname="com.chunkporter.core.cport.ModFingerprintTest" time="0.001"/>
+  <testcase name="fingerprintIs64LowercaseHexChars()" classname="com.chunkporter.core.cport.ModFingerprintTest" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

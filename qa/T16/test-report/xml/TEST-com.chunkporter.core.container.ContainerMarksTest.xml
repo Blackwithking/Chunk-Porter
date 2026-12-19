@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.chunkporter.core.container.ContainerMarksTest" tests="17" skipped="0" failures="0" errors="0" timestamp="2026-12-16T10:54:31" hostname="SINE" time="0.009">
+  <properties/>
+  <testcase name="invalidateAtTwiceIsIdempotent()" classname="com.chunkporter.core.container.ContainerMarksTest" time="0.001"/>
+  <testcase name="nullArgumentsAreRejected()" classname="com.chunkporter.core.container.ContainerMarksTest" time="0.0"/>
+  <testcase name="slotUpdateOnUnknownPositionIsIgnored()" classname="com.chunkporter.core.container.ContainerMarksTest" time="0.001"/>
+  <testcase name="clearSourceDropsOnlyThatSource()" classname="com.chunkporter.core.container.ContainerMarksTest" time="0.0"/>
+  <testcase name="reopeningAfterInvalidationReestablishesSync()" classname="com.chunkporter.core.container.ContainerMarksTest" time="0.0"/>
+  <testcase name="positionUnknownSnapshotsAreStoredSeparatelyAndNeverMarkAPosition()" classname="com.chunkporter.core.container.ContainerMarksTest" time="0.001"/>
+  <testcase name="samePositionDifferentSourcesAreIndependent()" classname="com.chunkporter.core.container.ContainerMarksTest" time="0.0"/>
+  <testcase name="defaultStateIsNotSynced()" classname="com.chunkporter.core.container.ContainerMarksTest" time="0.001"/>
+  <testcase name="keyedBySourceDimensionAndPosition()" classname="com.chunkporter.core.container.ContainerMarksTest" time="0.0"/>
+  <testcase name="invalidateAtDropsTheMarkButKeepsStaleHistory()" classname="com.chunkporter.core.container.ContainerMarksTest" time="0.0"/>
+  <testcase name="slotUpdateReplacesTheSlotOfTheValidSnapshot()" classname="com.chunkporter.core.container.ContainerMarksTest" time="0.0"/>
+  <testcase name="incompleteSnapshotDoesNotCountAsSynced()" classname="com.chunkporter.core.container.ContainerMarksTest" time="0.0"/>
+  <testcase name="generationInvalidationSparesOtherChunksSourcesAndCurrentGeneration()" classname="com.chunkporter.core.container.ContainerMarksTest" time="0.0"/>
+  <testcase name="newBaselineGenerationInvalidatesOlderSnapshotsInThatChunk()" classname="com.chunkporter.core.container.ContainerMarksTest" time="0.0"/>
+  <testcase name="sessionChangeClearsEverything()" classname="com.chunkporter.core.container.ContainerMarksTest" time="0.0"/>
+  <testcase name="recordThenReadBack()" classname="com.chunkporter.core.container.ContainerMarksTest" time="0.001"/>
+  <testcase name="slotUpdateOnStaleSnapshotIsIgnored()" classname="com.chunkporter.core.container.ContainerMarksTest" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

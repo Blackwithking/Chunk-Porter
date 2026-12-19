@@ -1,0 +1,13 @@
+T16 killed-transfer proof (unit test)
+======================================
+source file         : C:\Users\18508\AppData\Local\Temp\junit4281988046367230524\killed-source.cport
+source SHA-256      : 82319600dce9bc92ee4e4a4eed72049d600ae17454cf5b8c856e8c57b8fce07f
+payload bytes       : 307200
+frames fed before kill: 4 (1 header + 3 data, no END)
+part file (before)  : C:\Users\18508\AppData\Local\Temp\junit4281988046367230524\exports\tmp\killed.cport.2.part (exists=true)
+final target (before): C:\Users\18508\AppData\Local\Temp\junit4281988046367230524\exports\killed.cport (exists=false)
+.part files before  : 1
+.part files deleted : 1
+.part files after   : 0
+final target (after): exists=false
+RESULT: PASS - no partial .cport is exposed and no .part survives cleanup

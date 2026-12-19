@@ -1,0 +1,15 @@
+T16 offline transfer proof (unit test)
+=====================================
+source file         : C:\Users\18508\AppData\Local\Temp\junit10355088131037196378\source.cport
+source SHA-256      : dac58a0649dd6d2333dbae39851326e22b08ea9459d29295e0a0178a2a34c3f8
+payload bytes       : 1048699
+frames total        : 35
+  header frames     : 1
+  data frames       : 33
+  end frames        : 1
+assembled SHA-256   : dac58a0649dd6d2333dbae39851326e22b08ea9459d29295e0a0178a2a34c3f8
+committed target    : C:\Users\18508\AppData\Local\Temp\junit10355088131037196378\exports\offline-proof.cport
+target bytes        : 1048699
+.part files left    : 0
+SHA-256 equal       : true
+RESULT: PASS
