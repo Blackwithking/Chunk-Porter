@@ -61,11 +61,10 @@ final class ExportExecutor implements SubcommandExecutor {
         }
 
         Minecraft minecraft = Minecraft.getInstance();
-        LocalPlayer player = minecraft.player;
-        if (minecraft.level == null || player == null) {
-            feedback("[Chunk Porter] join a world before exporting.");
+        if (!ChatFeedback.requireWorld()) {
             return;
         }
+        LocalPlayer player = minecraft.player;
 
         RangeSpec range;
         try {

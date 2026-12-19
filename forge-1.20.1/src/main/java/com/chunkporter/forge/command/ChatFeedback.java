@@ -25,6 +25,21 @@ final class ChatFeedback {
                 Component.literal(text).withStyle(ChatFormatting.YELLOW));
     }
 
+    /**
+     * Guards executors that need a live level/player: outside a world it prints
+     * the standard refusal line and returns {@code false}, so the caller returns
+     * without throwing. {@code info} and {@code cache} stay usable outside a
+     * world and must not call this.
+     */
+    static boolean requireWorld() {
+        Minecraft minecraft = Minecraft.getInstance();
+        if (minecraft.level == null || minecraft.player == null) {
+            line("[Chunk Porter] you must be inside a world to run this command");
+            return false;
+        }
+        return true;
+    }
+
     /** One-line error message followed by the full usage block. */
     static void printError(String messageKey, String detail) {
         line(UsageText.message(messageKey, detail));

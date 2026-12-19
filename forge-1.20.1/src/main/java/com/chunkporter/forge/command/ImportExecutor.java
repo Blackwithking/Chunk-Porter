@@ -45,6 +45,9 @@ final class ImportExecutor implements SubcommandExecutor {
 
     @Override
     public void execute(CommandLine command) {
+        if (!ChatFeedback.requireWorld()) {
+            return;
+        }
         if (command.hasFlag("into-current")) {
             executeIntoCurrent(command);
             return;
