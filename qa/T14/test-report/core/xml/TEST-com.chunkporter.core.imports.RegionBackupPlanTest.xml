@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.chunkporter.core.imports.RegionBackupPlanTest" tests="16" skipped="0" failures="0" errors="0" timestamp="2026-12-16T10:54:44" hostname="SINE" time="0.092">
+  <properties/>
+  <testcase name="rollbackFailsLoudlyWhenABackupCopyNoLongerMatchesTheManifest()" classname="com.chunkporter.core.imports.RegionBackupPlanTest" time="0.016"/>
+  <testcase name="backupCopiesEveryTouchedFileVerifiesItAndWritesTheManifest()" classname="com.chunkporter.core.imports.RegionBackupPlanTest" time="0.012"/>
+  <testcase name="touchedFilesUseArithmeticRegionShiftsForNegativeCoordinates()" classname="com.chunkporter.core.imports.RegionBackupPlanTest" time="0.001"/>
+  <testcase name="rollbackRestoresFilesByteForByteAndDeletesFilesTheImportCreated()" classname="com.chunkporter.core.imports.RegionBackupPlanTest" time="0.018"/>
+  <testcase name="entityChunksAddTheEntitiesRegionFileAndDimensionPrefix()" classname="com.chunkporter.core.imports.RegionBackupPlanTest" time="0.001"/>
+  <testcase name="backupDirectoryNameIsTheDocumentedTimestampFormat()" classname="com.chunkporter.core.imports.RegionBackupPlanTest" time="0.001"/>
+  <testcase name="planDirectoriesSitUnderTheWorldRoot()" classname="com.chunkporter.core.imports.RegionBackupPlanTest" time="0.001"/>
+  <testcase name="aFailingCopyAbortsTheWholeImportAndLeavesNoBackup()" classname="com.chunkporter.core.imports.RegionBackupPlanTest" time="0.01"/>
+  <testcase name="malformedDimensionIdsAreRejected()" classname="com.chunkporter.core.imports.RegionBackupPlanTest" time="0.002"/>
+  <testcase name="rollbackRefusesADirectoryWithoutManifest()" classname="com.chunkporter.core.imports.RegionBackupPlanTest" time="0.001"/>
+  <testcase name="manifestTextRoundTripsThroughTheParser()" classname="com.chunkporter.core.imports.RegionBackupPlanTest" time="0.002"/>
+  <testcase name="aCopyThatDoesNotReadBackIdenticallyAbortsTheImport()" classname="com.chunkporter.core.imports.RegionBackupPlanTest" time="0.007"/>
+  <testcase name="dimensionDirectoriesFollowTheVanillaSaveLayout()" classname="com.chunkporter.core.imports.RegionBackupPlanTest" time="0.001"/>
+  <testcase name="backupRefusesToReuseAnExistingBackupDirectory()" classname="com.chunkporter.core.imports.RegionBackupPlanTest" time="0.006"/>
+  <testcase name="malformedManifestsAreRejected()" classname="com.chunkporter.core.imports.RegionBackupPlanTest" time="0.002"/>
+  <testcase name="anIOErrorWhileReadingTheSourceIsWrappedAsAnAbort()" classname="com.chunkporter.core.imports.RegionBackupPlanTest" time="0.005"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

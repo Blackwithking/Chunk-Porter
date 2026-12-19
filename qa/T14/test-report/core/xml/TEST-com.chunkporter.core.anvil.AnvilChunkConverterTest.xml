@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.chunkporter.core.anvil.AnvilChunkConverterTest" tests="9" skipped="0" failures="0" errors="0" timestamp="2026-12-16T10:54:43" hostname="SINE" time="0.01">
+  <properties/>
+  <testcase name="stripsLightingAndRewritesStatusAndDataVersion()" classname="com.chunkporter.core.anvil.AnvilChunkConverterTest" time="0.002"/>
+  <testcase name="passesUnrelatedPersistentFieldsThrough()" classname="com.chunkporter.core.anvil.AnvilChunkConverterTest" time="0.001"/>
+  <testcase name="nullArgumentsAreRejected()" classname="com.chunkporter.core.anvil.AnvilChunkConverterTest" time="0.001"/>
+  <testcase name="passesBlockPalettePropertiesAndBiomeStringsThroughVerbatim()" classname="com.chunkporter.core.anvil.AnvilChunkConverterTest" time="0.0"/>
+  <testcase name="missingSectionsOrPaletteNameIsRejected()" classname="com.chunkporter.core.anvil.AnvilChunkConverterTest" time="0.001"/>
+  <testcase name="dropsLightOnlySectionsAroundBuildLimits()" classname="com.chunkporter.core.anvil.AnvilChunkConverterTest" time="0.001"/>
+  <testcase name="absentEntitiesBecomeAnEmptyList()" classname="com.chunkporter.core.anvil.AnvilChunkConverterTest" time="0.001"/>
+  <testcase name="mergesEntityListIntoCanonicalEntities()" classname="com.chunkporter.core.anvil.AnvilChunkConverterTest" time="0.001"/>
+  <testcase name="numericBiomePaletteIsRejected()" classname="com.chunkporter.core.anvil.AnvilChunkConverterTest" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

@@ -85,10 +85,10 @@ No flags. `<file>` is a `.cport` file in `.minecraft/chunkporter/exports/`.
 
 | Flag | Values | Meaning |
 |---|---|---|
-| `--into-current` | none | Import into the currently open world instead of creating a new one |
-| `--at <x> <z>` | 2 integers | Place the range center at this block coordinate |
-| `--to-origin` | none | Translate the range center to the new world's origin |
-| `--name <name>` | 1 token | World/file name override (no spaces) |
+| `--into-current` | none | Import into the currently open singleplayer save instead of creating a new one |
+| `--at <x> <z>` | 2 integers | New world: place the range center there. `--into-current`: place the imported range's min corner there |
+| `--to-origin` | none | New world: translate the range center to the origin. `--into-current`: place the imported range's min corner at block `(0, 0)` |
+| `--name <name>` | 1 token | New-world name override (no spaces); ignored by `--into-current`, which keeps the open world's name |
 
 **`--at` and `--to-origin` are mutually exclusive.** Giving both is a
 parse error (`error.flag_conflict`), reported before anything runs.
@@ -96,8 +96,31 @@ parse error (`error.flag_conflict`), reported before anything runs.
 ```
 /chunkporter import cport-overworld.cport
 /chunkporter import cport-overworld.cport --into-current --at 100 -50
-/chunkporter import cport-overworld.cport --into-current --to-origin --name moved_base
+/chunkporter import cport-overworld.cport --into-current --to-origin
+/chunkporter import cport-overworld.cport --name moved_base
 ```
+
+#### `--into-current` is a transaction
+
+`--into-current` rewrites the save the player is standing in, so it runs as one
+all-or-nothing step:
+
+1. The `.cport`, its dimension, biomes and section window are validated **while the
+   world is still open**, so a bad file never costs the session.
+2. The client saves and quits, and waits until the integrated server has fully shut
+   down - no region file is touched while a chunk map is loading or saving it.
+3. Every `region/` and `entities/` file the import will touch (and only those) is
+   copied into `<world>/region-backup-<yyyyMMdd-HHmmss>/`, and every copy is checked
+   against the original by size and SHA-256. **If any copy fails, the import is
+   aborted before a single region file is modified.**
+4. The chunks are written offline by the same writer the new-world import uses.
+5. The world is reopened.
+
+If step 4 fails half way, the verified backup is restored before the failure is
+reported, so the save is either fully imported or exactly as it was. The backup
+directory is **never deleted automatically**; it stays next to the save for manual
+recovery (restoring it is `RegionBackupPlan.rollback(worldDir, backupDir)`, exposed
+for a future restore command).
 
 ### `preflight`
 

@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.chunkporter.core.nbt.NbtCorruptionTest" tests="8" skipped="0" failures="0" errors="0" timestamp="2026-12-16T10:54:44" hostname="SINE" time="0.003">
+  <properties/>
+  <testcase name="rootTagMustBeCompound()" classname="com.chunkporter.core.nbt.NbtCorruptionTest" time="0.001"/>
+  <testcase name="badTagIdInsideCompoundIsRejected()" classname="com.chunkporter.core.nbt.NbtCorruptionTest" time="0.0"/>
+  <testcase name="truncatedStreamIsRejected()" classname="com.chunkporter.core.nbt.NbtCorruptionTest" time="0.001"/>
+  <testcase name="listOfEndWithPositiveLengthIsRejected()" classname="com.chunkporter.core.nbt.NbtCorruptionTest" time="0.0"/>
+  <testcase name="emptyStreamIsRejected()" classname="com.chunkporter.core.nbt.NbtCorruptionTest" time="0.0"/>
+  <testcase name="negativeListLengthIsRejected()" classname="com.chunkporter.core.nbt.NbtCorruptionTest" time="0.0"/>
+  <testcase name="trailingGarbageAfterRootIsRejected()" classname="com.chunkporter.core.nbt.NbtCorruptionTest" time="0.001"/>
+  <testcase name="negativeArrayLengthIsRejected()" classname="com.chunkporter.core.nbt.NbtCorruptionTest" time="0.0"/>
+  <system-out><![CDATA[[corrupt] TAG_Int as root tag -> root tag must be TAG_Compound (id 10), found id 3
+[corrupt] unknown tag id 99 -> unknown tag id 99 inside compound
+[corrupt] truncated stream -> truncated NBT stream: input ended before the root compound was complete
+[corrupt] list of TAG_End with length 3 -> a list of TAG_End must have length 0, found 3
+[corrupt] empty stream -> empty stream: expected a TAG_Compound root
+[corrupt] negative list length -> negative list length: -1
+[corrupt] trailing garbage after root -> trailing garbage after root compound (unexpected byte 0)
+[corrupt] negative int array length -> negative int array length: -3
+]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

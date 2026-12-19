@@ -1,0 +1,44 @@
+Chunk Porter T14 JUnit report (2026-12-16 18:55)
+
+core   com.chunkporter.core.anvil.AnvilChunkConverterTest           tests=9 failures=0 errors=0 skipped=0
+core   com.chunkporter.core.anvil.AnvilRegionReaderTest             tests=10 failures=0 errors=0 skipped=0
+core   com.chunkporter.core.anvil.GoldenCaptureParseTest            tests=3 failures=0 errors=0 skipped=0
+core   com.chunkporter.core.anvil.MalformedSectionTest              tests=7 failures=0 errors=0 skipped=0
+core   com.chunkporter.core.anvil.PalettedContainerCodecTest        tests=9 failures=0 errors=0 skipped=0
+core   com.chunkporter.core.anvil.SyntheticChunkParseTest           tests=8 failures=0 errors=0 skipped=0
+core   com.chunkporter.core.cache.CacheBucketTest                   tests=10 failures=0 errors=0 skipped=0
+core   com.chunkporter.core.cache.CacheEntryCodecTest               tests=6 failures=0 errors=0 skipped=0
+core   com.chunkporter.core.cache.CacheManifestTest                 tests=8 failures=0 errors=0 skipped=0
+core   com.chunkporter.core.cache.DiskCaptureRepositoryTest         tests=14 failures=0 errors=0 skipped=0
+core   com.chunkporter.core.capture.CaptureModelRoundtripTest       tests=6 failures=0 errors=0 skipped=0
+core   com.chunkporter.core.capture.CaptureStoreTest                tests=6 failures=0 errors=0 skipped=0
+core   com.chunkporter.core.command.CommandParserTest               tests=23 failures=0 errors=0 skipped=0
+core   com.chunkporter.core.command.LocalCommandMatcherTest         tests=8 failures=0 errors=0 skipped=0
+core   com.chunkporter.core.container.ContainerMarksTest            tests=17 failures=0 errors=0 skipped=0
+core   com.chunkporter.core.container.ContainerSnapshotTest         tests=9 failures=0 errors=0 skipped=0
+core   com.chunkporter.core.container.PreflightRulesTest            tests=14 failures=0 errors=0 skipped=0
+core   com.chunkporter.core.container.SlotFilterTest                tests=6 failures=0 errors=0 skipped=0
+core   com.chunkporter.core.CoreVersionTest                         tests=2 failures=0 errors=0 skipped=0
+core   com.chunkporter.core.cport.CportAtomicWriteTest              tests=3 failures=0 errors=0 skipped=0
+core   com.chunkporter.core.cport.CportCorruptionTest               tests=10 failures=0 errors=0 skipped=0
+core   com.chunkporter.core.cport.CportRoundtripTest                tests=5 failures=0 errors=0 skipped=0
+core   com.chunkporter.core.cport.ModFingerprintTest                tests=7 failures=0 errors=0 skipped=0
+core   com.chunkporter.core.entity.EntitySnapshotRulesTest          tests=8 failures=0 errors=0 skipped=0
+core   com.chunkporter.core.export.ExportPlannerTest                tests=20 failures=0 errors=0 skipped=0
+core   com.chunkporter.core.geometry.ExportCapTest                  tests=6 failures=0 errors=0 skipped=0
+core   com.chunkporter.core.geometry.MissingChunksTest              tests=3 failures=0 errors=0 skipped=0
+core   com.chunkporter.core.geometry.RadiusSpecTest                 tests=4 failures=0 errors=0 skipped=0
+core   com.chunkporter.core.geometry.RangeSpecFailurePathTest       tests=6 failures=0 errors=0 skipped=0
+core   com.chunkporter.core.geometry.RectSpecTest                   tests=6 failures=0 errors=0 skipped=0
+core   com.chunkporter.core.imports.RegionBackupPlanTest            tests=16 failures=0 errors=0 skipped=0
+core   com.chunkporter.core.nbt.NbtCorruptionTest                   tests=8 failures=0 errors=0 skipped=0
+core   com.chunkporter.core.nbt.NbtRoundtripTest                    tests=8 failures=0 errors=0 skipped=0
+core   com.chunkporter.core.world.SourceMarkTest                    tests=5 failures=0 errors=0 skipped=0
+core   com.chunkporter.core.world.WorldNamingTest                   tests=14 failures=0 errors=0 skipped=0
+forge  com.chunkporter.forge.world.IntoCurrentOfflineProofTest      tests=3 failures=0 errors=0 skipped=0
+forge  com.chunkporter.forge.world.RegionWriterIntegrationTest      tests=7 failures=0 errors=0 skipped=0
+
+TOTAL tests=314 failures=0 errors=0 skipped=0
+RESULT: PASS
+
+HTML: core/html/index.html, forge/html/index.html (raw Gradle reports)
