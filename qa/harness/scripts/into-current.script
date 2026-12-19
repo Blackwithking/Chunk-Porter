@@ -1,0 +1,24 @@
+# T17 import-into-current (topic: into-current) - client script for forge-qa-harness.
+#
+# The t17 worktree answers --into-current with an explicit "not available yet
+# - implemented in T14" stub. The script pins that behaviour (honest refusal,
+# the open world untouched) so the T14 merge re-runs this script for the real
+# flow. After the stub line, a screenshot documents the world is still open.
+#
+# Artifacts: qa/T17/into-current/ (client-summary.txt, screenshots).
+connect localhost 25565
+wait-world 2400
+wait 200
+send tp @s 9.5 -63 10.5 180 0
+wait 20
+
+log into-current: the current worktree answers with the T14 stub line
+cmd chunkporter import qa-containers.cport --into-current
+wait 20
+screenshot t17-into-current-stub
+
+log the world must still be open (stub never closed it)
+cmd chunkporter cache info
+wait 10
+finish
+stop

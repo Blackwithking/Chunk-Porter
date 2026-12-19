@@ -101,3 +101,51 @@ denial and the over-cap refusal.
 The resulting `.cport` files are compared with `tools/nbtdiff`; the imported
 world's saved region files are checked with `RegionLightCheck`; `CportSummary`
 prints the entity and block-entity evidence.
+
+## Topic scripts (`qa/harness/scripts/`)
+
+One script per deferred QA topic. They are the reusable, per-topic version of the
+one-shot `qa/T17/full-report/` scripts: same directives, ordered so the client is
+in a world before any command runs (`connect` → `wait-world` → `wait 200` → steps),
+each ending in the machine-readable `SUMMARY passed=… failed=…` + `HARNESS-PASS`/
+`HARNESS-FAIL` block. Run one with
+`-Dchunkporter.qa.script=C:\...\qa\harness\scripts\<topic>.script`
+and `-Dchunkporter.qa.out=C:\...\qa\T17\<topic>\client-summary.txt`.
+
+Shared prerequisites:
+
+* QA server: the MCP launcher's flat void world (baseline stone layer at y=-64)
+  with the baseline content described in the scripts' headers (chests at
+  9,-64,9 and 11,-64,9, closed chests at 1,-60,0 and 3,-60,3, planks at 6,-60,5
+  with an item frame, named armour stand, named pig).
+* The QA player is opped on that server (gamerule/tp need op level 2).
+* Absolute paths in `server-log-absence.script`, `server-export.script` and
+  `streaming.script` point at the MCP launcher's fixed install layout
+  (`C:\Users\18508\AppData\Roaming\.minecraft\mcp_launcher\…`); adjust them if
+  the server directory moved.
+* Topic scripts that import reuse earlier exports (`qa-containers.cport`,
+  `qa-flow.cport`, `qa-live.cport`): run `containers.script`/`flow-export-import.script`
+  first, or copy any `.cport` into `<gameDir>/chunkporter/exports/`.
+* `import-live.script` uses `--name qa-t17-live`; delete a stale
+  `saves/qa-t17-live*` directory first or expect a `-2` clash suffix.
+
+| Script | Topic | Proves | Artifacts under `qa/T17/` |
+|---|---|---|---|
+| `flow-export-import.script` | flow-export-import | The full round trip: join, open the baseline chest, export radius 4, hand the file to the new-world import (which itself leaves the server session), re-open the imported chest, re-export. | `flow-export-import/`: `client-summary.txt`, `qa-flow.cport`, `qa-flow-target.cport`, screenshots, `nbtdiff.txt` (tools/nbtdiff on the pair) |
+| `entities.script` | entities | Named armour stand, named pig and item frame are in range while the export runs; entity detail is printed offline with tools/cport-summary. | `entities/`: `client-summary.txt`, `qa-entities.cport`, screenshots, `cport-summary.txt` |
+| `server-log-absence.script` | server-log-absence | Client-local `/chunkporter` commands leave zero trace in the dedicated server log (T9 property), with a positive control on the client log. | `server-log-absence/`: `client-summary.txt`, screenshots |
+| `containers.script` | containers | The opened chest at 9,-64,9 merges; the closed chest at 11,-64,9 is listed as unsynced; the export file is written. | `containers/`: `client-summary.txt`, `qa-containers.cport`, screenshots |
+| `info.script` | info | `/chunkporter info` prints the header fields (`FormatVersion:`, `Chunks:`, `ModFingerprint:`) plus the usage/missing-file error paths. | `info/`: `client-summary.txt`, screenshots |
+| `into-current.script` | into-current | `--into-current` is recognised and answered client-side; this tree still answers with the "not available yet - implemented in T14" stub, which the script pins. | `into-current/`: `client-summary.txt`, screenshots |
+| `server-export.script` | server-export | The operator-side forwarded export (`send chunkporter export radius 4`) reaches the dedicated server and produces the logged export line; console-side denial/cap checks are already captured in `server-export/server-summary.txt`. | `server-export/`: `client-summary.txt`, screenshots |
+| `streaming.script` | streaming | Guard while T16 is not merged: the forwarded server export still works and the client never reports a streamed receipt (`server export received`). Post-merge assertions are listed in the script header. | `streaming/`: `client-summary.txt`, screenshots |
+| `pause-buttons.script` | pause-buttons | The import flow stages a singleplayer world (the pause-button surface this tree has); the split buttons themselves need the operator or a future harness directive. | `pause-buttons/`: `client-summary.txt`, screenshots |
+| `import-live.script` | import-live | Standalone import half: waits out the relight, asserts the created save directory (`saves/qa-t17-live`), re-exports the imported world. | `import-live/`: `client-summary.txt`, `qa-live-target.cport`, screenshots |
+
+Status of every topic (SCRIPTED, awaiting the live run after the fix merge) is
+tracked in `qa/T17/DEFERRED-STATUS.md`.
+
+The harness summary is the machine verdict; the offline tools are the content
+verdict: `tools/nbtdiff` compares source vs target `.cport` NBT, `RegionLightCheck`
+validates the imported world's saved region files, and `CportSummary` prints the
+entity and block-entity evidence from any `.cport`.

@@ -1,0 +1,28 @@
+# T17 info (topic: info) - client script for forge-qa-harness.
+#
+# /chunkporter info prints the header fields of a .cport file and compares the
+# file's mod fingerprint with the running instance (yellow, non-blocking
+# warning on a mismatch). Run after containers.script so its export exists.
+#
+# Artifacts: qa/T17/info/ (client-summary.txt, screenshots with the info chat
+# lines visible).
+connect localhost 25565
+wait-world 2400
+wait 200
+send tp @s 9.5 -63 10.5 180 0
+wait 20
+
+log info: read back the containers export
+cmd chunkporter info qa-containers.cport
+wait 20
+screenshot t17-info-summary
+
+log info: usage and error paths (no file named, then a missing file)
+cmd chunkporter info
+wait 10
+cmd chunkporter info does-not-exist.cport
+wait 10
+screenshot t17-info-errors
+
+finish
+stop

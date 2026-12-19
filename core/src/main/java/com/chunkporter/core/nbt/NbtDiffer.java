@@ -61,6 +61,8 @@ public final class NbtDiffer {
      * statement. A container's {@code Items} is absent from a chunk packet and
      * written as an empty list by the server serializer; both mean "no captured
      * contents", which the plan explicitly allows ({@code Items} absent or empty).
+     * Only the absent-vs-empty-list pair is collapsed; a non-empty list on one
+     * side is always reported.
      */
     public static final Set<String> DEFAULT_ABSENT_EQUALS_EMPTY =
             Collections.unmodifiableSet(new LinkedHashSet<String>(Arrays.asList("Items")));
@@ -312,7 +314,20 @@ public final class NbtDiffer {
                 if (options.ignoredKeys().contains(key)) {
                     continue;
                 }
-                walk(child(path, key), key, left.get(key), right.get(key));
+                NbtTag leftValue = left.get(key);
+                NbtTag rightValue = right.get(key);
+                if (leftValue == null ^ rightValue == null
+                        && options.absentEqualsEmpty().contains(key)) {
+                    NbtTag present = leftValue != null ? leftValue : rightValue;
+                    // Deliberate asymmetry: absent and EMPTY LIST both mean
+                    // "no contents" (Items absent in a chunk packet vs an empty
+                    // Items list from the server serializer). A non-empty list
+                    // on one side is still a real difference.
+                    if (present.type() == NbtType.LIST && ((NbtList) present).isEmpty()) {
+                        continue;
+                    }
+                }
+                walk(child(path, key), key, leftValue, rightValue);
             }
         }
 
