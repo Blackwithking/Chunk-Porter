@@ -105,11 +105,14 @@ public final class ClientTransferReceiver {
             TransferResult result = current.complete();
             Path target = PartFileLifecycle.commit(current.partFile(),
                     PartFileLifecycle.targetFile(exportsDirectory(), result.fileName()));
-            String line = "[Chunk Porter] server export received: " + target.getFileName()
-                    + " (" + humanBytes(result.byteSize()) + ", SHA-256 verified)."
-                    + " Import with /chunkporter import " + target.getFileName();
+            Component line = Component.translatable("commands.chunkporter.transfer.received",
+                    target.getFileName(), humanBytes(result.byteSize()));
             chat(line);
-            LOGGER.info(line);
+            LOGGER.info("[Chunk Porter] server export received: {} ({} bytes, SHA-256 verified)",
+                    target.getFileName(), result.byteSize());
+            Component hint = Component.translatable("commands.chunkporter.transfer.import_hint",
+                    target.getFileName());
+            chat(hint);
         } catch (Exception e) {
             current.abort();
             fail(name, e);
@@ -120,7 +123,7 @@ public final class ClientTransferReceiver {
         boolean hadTransfer = assembler != null;
         discardCurrent("the server aborted the transfer");
         if (hadTransfer) {
-            chat("[Chunk Porter] server transfer aborted: " + reason);
+            chat(Component.translatable("commands.chunkporter.transfer.aborted", reason));
         }
         LOGGER.warn("Chunk Porter: server transfer aborted: {}", reason);
     }
@@ -138,16 +141,19 @@ public final class ClientTransferReceiver {
     private void fail(String context, Exception cause) {
         String detail = cause.getMessage() == null
                 ? cause.getClass().getSimpleName() : cause.getMessage();
-        String line = "[Chunk Porter] server transfer failed"
-                + (context == null ? "" : " (" + context + ")") + ": " + detail;
+        Component line = context == null
+                ? Component.translatable("commands.chunkporter.transfer.failed", detail)
+                : Component.translatable("commands.chunkporter.transfer.failed_context",
+                        context, detail);
         chat(line);
-        LOGGER.warn(line, cause);
+        LOGGER.warn("[Chunk Porter] server transfer failed"
+                + (context == null ? "" : " (" + context + ")") + ": " + detail, cause);
     }
 
-    private static void chat(String line) {
+    private static void chat(Component line) {
         Minecraft minecraft = Minecraft.getInstance();
         if (minecraft.gui != null) {
-            minecraft.gui.getChat().addMessage(Component.literal(line));
+            minecraft.gui.getChat().addMessage(line);
         }
     }
 

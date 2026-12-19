@@ -1,0 +1,13 @@
+T19 core purity evidence
+generated: 2026-12-19T23:30:01+08:00
+
+[1] Pattern 'net.minecraft' over core/src (must be empty): (no matches)
+No file under core/src references net.minecraft. core is pure Java.
+
+[2] Bytecode major version of the core classes touched by T19 (52 = Java 8; core unchanged by T19, spot-check via ExportCap/CportSummary)
+  com.chunkporter.core.geometry.ExportCap ->   major version: 52
+  com.chunkporter.core.cport.CportSummary ->   major version: 52
+  com.chunkporter.core.cport.ModFingerprint ->   major version: 52
+
+[3] core compile options (core/build.gradle)
+  tasks.withType(JavaCompile) { options.release = 8 }

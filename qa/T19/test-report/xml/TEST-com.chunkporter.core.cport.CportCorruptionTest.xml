@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.chunkporter.core.cport.CportCorruptionTest" tests="10" skipped="0" failures="0" errors="0" timestamp="2026-12-19T15:34:16" hostname="SINE" time="0.041">
+  <properties/>
+  <testcase name="chunkEntryMissingDataIsRejected()" classname="com.chunkporter.core.cport.CportCorruptionTest" time="0.003"/>
+  <testcase name="wrongRootNameIsRejected()" classname="com.chunkporter.core.cport.CportCorruptionTest" time="0.004"/>
+  <testcase name="missingRangeFieldIsRejected()" classname="com.chunkporter.core.cport.CportCorruptionTest" time="0.004"/>
+  <testcase name="unknownRangeModeIsRejected()" classname="com.chunkporter.core.cport.CportCorruptionTest" time="0.004"/>
+  <testcase name="truncatedGzipFileIsRejected()" classname="com.chunkporter.core.cport.CportCorruptionTest" time="0.006"/>
+  <testcase name="wrongFormatVersionIsRejected()" classname="com.chunkporter.core.cport.CportCorruptionTest" time="0.004"/>
+  <testcase name="nonGzipBytesAreRejected()" classname="com.chunkporter.core.cport.CportCorruptionTest" time="0.004"/>
+  <testcase name="emptyRequiredHeaderStringIsRejected()" classname="com.chunkporter.core.cport.CportCorruptionTest" time="0.004"/>
+  <testcase name="missingChunksListIsRejected()" classname="com.chunkporter.core.cport.CportCorruptionTest" time="0.003"/>
+  <testcase name="unknownCoordModeIsRejected()" classname="com.chunkporter.core.cport.CportCorruptionTest" time="0.003"/>
+  <system-out><![CDATA[[corrupt] no-data.cport -> Chunks[0].Data must be a TAG_Compound, found missing
+[corrupt] wrong-root.cport -> root compound must be named 'CPort', found 'NotCPort'
+[corrupt] no-radius.cport -> Radius must be a TAG_Int, found missing
+[corrupt] bad-range.cport -> unknown RangeMode 'circle' (expected 'radius' or 'rect')
+[corrupt] truncated.cport -> truncated NBT stream: input ended before the root compound was complete
+[corrupt] version2.cport -> unsupported FormatVersion 2 (this reader supports FormatVersion 1 only)
+[corrupt] plain.cport -> file is not a valid gzip stream: Not in GZIP format
+[corrupt] empty-mc.cport -> SourceMC must be a non-empty string
+[corrupt] no-chunks.cport -> Chunks must be a TAG_List, found missing
+[corrupt] bad-coord.cport -> unknown CoordMode 'relative' (expected 'original' or 'origin')
+]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

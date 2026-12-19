@@ -2,7 +2,7 @@ package com.chunkporter.forge.command;
 
 import com.chunkporter.core.command.CommandLine;
 import com.chunkporter.core.world.WorldNaming;
-import com.chunkporter.forge.config.ImportConfig;
+import com.chunkporter.forge.config.ClientConfig;
 import com.chunkporter.forge.world.IntoCurrentImporter;
 import com.chunkporter.forge.world.RegionWriterImpl;
 import com.chunkporter.forge.world.RelightWaiter;
@@ -14,6 +14,7 @@ import java.nio.file.Path;
 import java.util.List;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.screens.TitleScreen;
+import net.minecraft.network.chat.Component;
 import org.slf4j.Logger;
 
 /**
@@ -50,7 +51,7 @@ final class ImportExecutor implements SubcommandExecutor {
             return;
         }
         if (running) {
-            ChatFeedback.line("[Chunk Porter] an import is already in progress.");
+            feedback("commands.chunkporter.import.already_running");
             return;
         }
         Path file = requireImportFile(command);
@@ -64,7 +65,7 @@ final class ImportExecutor implements SubcommandExecutor {
             try {
                 nameOverride = WorldNaming.override(nameOverride);
             } catch (IllegalArgumentException e) {
-                ChatFeedback.line("[Chunk Porter] " + e.getMessage());
+                feedback("commands.chunkporter.import.bad_name", e.getMessage());
                 return;
             }
         }
@@ -77,11 +78,10 @@ final class ImportExecutor implements SubcommandExecutor {
             centerZ = Integer.parseInt(at.get(1));
         }
         boolean toOrigin = command.hasFlag("to-origin");
-        WorldGenerator generator = ImportConfig.generator();
+        WorldGenerator generator = ClientConfig.generator();
         String label = file.getFileName().toString();
 
-        ChatFeedback.line("[Chunk Porter] creating a new " + generator.label()
-                + " world from " + label + " ...");
+        feedback("commands.chunkporter.import.creating", generator.label(), label);
         running = true;
         try {
             RegionWriterImpl writer = new RegionWriterImpl();
@@ -91,7 +91,7 @@ final class ImportExecutor implements SubcommandExecutor {
                     file, nameOverride, centerX, centerZ, generator, toOrigin, relight);
         } catch (Exception e) {
             LOGGER.error("Chunk Porter import failed for {}", file, e);
-            ChatFeedback.line("[Chunk Porter] import failed: " + e.getMessage());
+            feedback("commands.chunkporter.import.failed", e.getMessage());
             if (Minecraft.getInstance().level == null) {
                 Minecraft.getInstance().setScreen(new TitleScreen());
             }
@@ -108,11 +108,9 @@ final class ImportExecutor implements SubcommandExecutor {
     private void executeIntoCurrent(CommandLine command) {
         Minecraft minecraft = Minecraft.getInstance();
         if (minecraft.getSingleplayerServer() == null) {
-            ChatFeedback.line(minecraft.getCurrentServer() != null
-                    ? "[Chunk Porter] --into-current rewrites a local save, but this world"
-                            + " is hosted on a server."
-                    : "[Chunk Porter] --into-current needs an open singleplayer world:"
-                            + " join a local world first.");
+            feedback(minecraft.getCurrentServer() != null
+                    ? "commands.chunkporter.import.into_current_hosted"
+                    : "commands.chunkporter.import.into_current_need_world");
             return;
         }
         Path file = requireImportFile(command);
@@ -120,12 +118,11 @@ final class ImportExecutor implements SubcommandExecutor {
             return;
         }
         if (running) {
-            ChatFeedback.line("[Chunk Porter] an import is already in progress.");
+            feedback("commands.chunkporter.import.already_running");
             return;
         }
         if (command.hasFlag("name")) {
-            ChatFeedback.line("[Chunk Porter] --name is ignored with --into-current:"
-                    + " the open world keeps its name.");
+            feedback("commands.chunkporter.import.name_ignored");
         }
         boolean placeAt = command.hasFlag("at");
         int atX = 0;
@@ -137,20 +134,19 @@ final class ImportExecutor implements SubcommandExecutor {
         }
         boolean toOrigin = command.hasFlag("to-origin");
 
-        ChatFeedback.line("[Chunk Porter] --into-current: saving and closing the world"
-                + " before rewriting its region files ...");
+        feedback("commands.chunkporter.import.saving_closing");
         running = true;
         try {
             IntoCurrentImporter.Result result = new IntoCurrentImporter(minecraft)
                     .importIntoCurrent(file, placeAt, atX, atZ, toOrigin);
-            ChatFeedback.line("[Chunk Porter] imported " + result.chunkCount()
-                    + " chunk(s) into " + result.levelId() + " (" + result.dimensionId()
-                    + "), shift " + result.shiftX() + "," + result.shiftZ() + " chunks.");
-            ChatFeedback.line("[Chunk Porter] region backup: " + result.backupDir());
-            ChatFeedback.line("[Chunk Porter] reopening " + result.levelId() + " ...");
+            feedback("commands.chunkporter.import.into_current_done",
+                    result.chunkCount(), result.levelId(), result.dimensionId(),
+                    result.shiftX(), result.shiftZ());
+            feedback("commands.chunkporter.import.backup", result.backupDir());
+            feedback("commands.chunkporter.import.reopening", result.levelId());
         } catch (Exception e) {
             LOGGER.error("Chunk Porter --into-current failed for {}", file, e);
-            ChatFeedback.line("[Chunk Porter] --into-current failed: " + e.getMessage());
+            feedback("commands.chunkporter.import.into_current_failed", e.getMessage());
             if (minecraft.level == null && minecraft.screen == null) {
                 minecraft.setScreen(new TitleScreen());
             }
@@ -168,31 +164,27 @@ final class ImportExecutor implements SubcommandExecutor {
     private static Path requireImportFile(CommandLine command) {
         List<String> args = command.args();
         if (args.isEmpty()) {
-            ChatFeedback.line("[Chunk Porter] import needs a .cport file:"
-                    + " /chunkporter import <file> [--into-current]"
-                    + " [--at <x> <z> | --to-origin] [--name <name>]");
+            feedback("commands.chunkporter.import.need_file");
             return null;
         }
         if (args.size() > 1) {
-            ChatFeedback.line("[Chunk Porter] import takes exactly one .cport file, got "
-                    + args.size() + " arguments.");
+            feedback("commands.chunkporter.import.one_file", args.size());
             return null;
         }
         Minecraft minecraft = Minecraft.getInstance();
         if (minecraft.getSingleplayerServer() == null && minecraft.getCurrentServer() == null) {
-            ChatFeedback.line("[Chunk Porter] import needs a source session:"
-                    + " join a world or a server first.");
+            feedback("commands.chunkporter.import.need_session");
             return null;
         }
         Path file;
         try {
             file = resolveFile(minecraft, args.get(0));
         } catch (IllegalArgumentException e) {
-            ChatFeedback.line("[Chunk Porter] " + e.getMessage());
+            feedback("commands.chunkporter.import.invalid_file", e.getMessage());
             return null;
         }
         if (!Files.isRegularFile(file)) {
-            ChatFeedback.line("[Chunk Porter] .cport file not found: " + file);
+            feedback("commands.chunkporter.import.file_not_found", file);
             return null;
         }
         return file;
@@ -208,5 +200,11 @@ final class ImportExecutor implements SubcommandExecutor {
                 .resolve(raw)
                 .normalize();
         return path;
+    }
+
+    /** One chat line, echoed to the log so the command leaves evidence there too. */
+    private static void feedback(String key, Object... args) {
+        ChatFeedback.line(key, args);
+        LOGGER.info(Component.translatable(key, args).getString());
     }
 }

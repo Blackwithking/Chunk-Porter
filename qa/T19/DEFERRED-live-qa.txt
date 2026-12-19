@@ -1,0 +1,63 @@
+T19 DEFERRED live visual QA (language switch)
+=============================================
+
+Reason: the minecraft-mod-mcp bridge is held by the T17 worker for this wave,
+so the in-game language-switch screenshots cannot run from this worktree yet.
+Build, unit tests and code-level evidence are complete (build.log,
+test-report/, lang-parity.txt, invalid-config.txt, core-pure.txt). The exact
+sequence below must be run with the T17 harness run; every artifact lands in
+qa/T17/i18n/** (referenced from here).
+
+Environment
+-----------
+- Forge 1.20.1 client with the built jar
+  (forge-1.20.1/build/libs/chunkporter-1.0.0-alpha.1.jar)
+- Minecraft language set to English (US), then to 简体中文 (China) — the two
+  shipped resource bundles.
+
+Sequence
+--------
+1. ENGLISH (en_us)
+   a. Options > Language > English (US), enter any world.
+   b. Run /chunkporter (bare)            -> usage block + "Nothing to parse..."
+   c. Run /chunkporter cache info        -> "cache: N bucket(s), ..."
+   d. Run /chunkporter info <file>       -> header + summary fields
+   e. /chunkporter export --rect 0 0 2 2 (in a recorded world)
+   f. Server console: /chunkporter export radius 8
+      -> success line names chunks/entities/file
+   g. /chunkporter export radius 64      -> cap message names maxExportChunks
+      capture: qa/T17/i18n/en-usage.png, en-cache.png, en-info.png,
+               en-export.png, en-cap.png
+
+2. CHINESE (zh_cn)
+   a. Options > Language > 简体中文 (China); restart if asked.
+   b. Repeat 1b-1g; every line must render natural Chinese (命令用法：,
+      缓存：, 导出完成 wording per docs/i18n-keys.md), no raw keys, no
+      untranslated frames.
+      capture: qa/T17/i18n/zh-usage.png, zh-cache.png, zh-info.png,
+               zh-export.png, zh-cap.png
+   c. Pause menu on an imported world: left button reads 返回服务器或存档.
+      capture: qa/T17/i18n/zh-pause.png
+
+3. CONFIG (any language)
+   a. config/chunkporter-client.toml: worldGenerator=the_void,
+      cacheDirectory=different/dir, lowDiskThresholdMiB=0 -> import creates a
+      void world, cache moves (log line shows the new root), low-disk warnings
+      disabled.
+      evidence: log excerpt -> qa/T17/i18n/config-effective.log
+   b. config/chunkporter-server.toml: maxExportChunks=32 ->
+      /chunkporter export radius 8 (289 chunks) is REFUSED naming the key and
+      the 32 limit.
+      evidence: screenshot/log -> qa/T17/i18n/cap-32.png
+   c. INVALID values: maxExportChunks=-1, streamWindowFrames=0,
+      frameSizeKiB=2048, worldGenerator=nonsense, lowDiskThresholdMiB=-5 ->
+      game starts normally (no crash); startup log carries Forge's correction
+      warnings for the in-range violations and the sanitize warnings for the
+      others; behaviour uses the documented defaults.
+      evidence: log excerpt -> qa/T17/i18n/invalid-startup.log (mirrors the
+      unit-level qa/T19/invalid-config.txt)
+
+Expected artifacts (all under qa/T17/i18n/)
+-------------------------------------------
+  en-*.png, zh-*.png (language switch)
+  config-effective.log, cap-32.png, invalid-startup.log (config wiring)

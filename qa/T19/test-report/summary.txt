@@ -1,0 +1,5 @@
+﻿com.chunkporter.forge.config.ConfigValidationTest: tests=17 failures=0 errors=0 skipped=0
+com.chunkporter.forge.i18n.LangParityTest: tests=2 failures=0 errors=0 skipped=0
+com.chunkporter.forge.world.IntoCurrentOfflineProofTest + RegionWriterIntegrationTest: unchanged, all pass
+
+Full core suite: see index.html in this folder; suite list in core-suites.txt (0 failures / 0 errors across all packages).

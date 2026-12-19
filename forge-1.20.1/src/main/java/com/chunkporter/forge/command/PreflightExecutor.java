@@ -7,7 +7,6 @@ final class PreflightExecutor implements SubcommandExecutor {
 
     @Override
     public void execute(CommandLine command) {
-        ChatFeedback.line("[Chunk Porter] preflight is not available yet"
-                + " - implemented in T6/T10.");
+        ChatFeedback.line("commands.chunkporter.preflight.unavailable");
     }
 }
