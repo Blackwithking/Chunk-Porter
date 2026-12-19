@@ -1,8 +1,8 @@
 Chunk Porter T13 offline round trip
 source: real recording cache (C:\Users\18508\.minecraft\chunkporter\cache)
-interchange file: F:\vibecode事情\MC模组\Chunk Porter-wt\t13\qa\T13\import-sample.cport (963 bytes)
+interchange file: F:\vibecode事情\MC模组\Chunk Porter-wt\t17\qa\T13\import-sample.cport (1028 bytes)
 
-chunk (0,0): 24 sections, 1 block entities, Compound(2 entries) -> OK
+chunk (0,0): 24 sections, 2 block entities, Compound(2 entries) -> OK
 chunk (1,0): 24 sections, 1 block entities, Compound(2 entries) -> OK
 chunk (0,1): 24 sections, 0 block entities, Compound(2 entries) -> OK
 
