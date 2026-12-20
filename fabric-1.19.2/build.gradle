@@ -1,5 +1,5 @@
 plugins {
-    id 'fabric-loom' version '1.5.8'
+    id 'fabric-loom' version '1.10.5'
 }
 
 // T23: Chunk Porter for Minecraft 1.19.2 (Fabric). Thin loader glue only; all

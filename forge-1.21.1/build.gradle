@@ -1,0 +1,119 @@
+plugins {
+    id 'net.minecraftforge.gradle' version '6.0.54'
+}
+
+// Keep `--configure-on-demand` usable: this module reads :core's source set
+// output in its jar task.
+evaluationDependsOn(':core')
+
+// T25: Chunk Porter for Minecraft 1.21.1 (Forge 52.x). Thin loader glue only;
+// all logic lives in the shared core module, exactly like forge-1.20.1.
+//
+// Version constants are declared locally instead of reading the root
+// gradle.properties, which still describes the 1.20.1 targets.
+
+def mc_version_1211 = '1.21.1'
+def mc_range_1211 = '[1.21.1,1.22)'
+def forge_version_1211 = '52.1.20'
+def forge_range_1211 = '[52,)'
+def loader_range_1211 = '[0,)'
+def mapping_channel_1211 = 'official'
+def mapping_version_1211 = '1.21.1'
+
+version = mod_version
+group = mod_group_id
+
+base {
+    archivesName = mod_id
+}
+
+// Minecraft 1.21.1 ships Java 21 to end users, so this Forge module targets
+// Java 21 while the shared core stays Java 8 bytecode.
+java.toolchain.languageVersion = JavaLanguageVersion.of(21)
+
+println "Java: ${System.getProperty 'java.version'}, JVM: ${System.getProperty 'java.vm.version'} (${System.getProperty 'java.vendor'}), Arch: ${System.getProperty 'os.arch'}"
+
+minecraft {
+    // Official field/method names from Mojang mapping files, resolved for 1.21.1.
+    mappings channel: mapping_channel_1211, version: mapping_version_1211
+
+    copyIdeResources = true
+
+    runs {
+        client {
+            workingDirectory project.file('run')
+
+            property 'forge.logging.console.level', 'debug'
+
+            mods {
+                "${mod_id}" {
+                    source sourceSets.main
+                }
+            }
+        }
+    }
+}
+
+repositories {
+    maven {
+        name = 'SpongePowered'
+        url = 'https://repo.spongepowered.org/repository/maven-public/'
+    }
+}
+
+dependencies {
+    minecraft "net.minecraftforge:forge:${mc_version_1211}-${forge_version_1211}"
+
+    implementation project(':core')
+
+    testImplementation platform('org.junit:junit-bom:5.10.2')
+    testImplementation 'org.junit.jupiter:junit-jupiter'
+}
+
+test {
+    useJUnitPlatform()
+    systemProperty 'chunkporter.qaDir', rootProject.file('qa/T25/forge-tests/t13').absolutePath
+    systemProperty 'chunkporter.t14QaDir', rootProject.file('qa/T25/forge-tests/t14').absolutePath
+    systemProperty 'chunkporter.t19QaDir', rootProject.file('qa/T25/forge-tests/t19').absolutePath
+    testLogging {
+        events 'passed', 'failed', 'skipped'
+        showStandardStreams = true
+    }
+}
+
+tasks.named('processResources', ProcessResources).configure {
+    filteringCharset = 'UTF-8'
+    var replaceProperties = [
+            minecraft_version: mc_version_1211, minecraft_version_range: mc_range_1211,
+            forge_version: forge_version_1211, forge_version_range: forge_range_1211,
+            loader_version_range: loader_range_1211,
+            mod_id: mod_id, mod_name: mod_name, mod_license: mod_license, mod_version: mod_version,
+            mod_authors: mod_authors, mod_description: mod_description,
+    ]
+    inputs.properties replaceProperties
+
+    filesMatching(['META-INF/mods.toml', 'pack.mcmeta']) {
+        expand replaceProperties + [project: project]
+    }
+}
+
+tasks.named('jar', Jar).configure {
+    from(project(':core').sourceSets.main.output)
+
+    manifest {
+        attributes([
+                'Specification-Title'     : mod_id,
+                'Specification-Vendor'    : mod_authors,
+                'Specification-Version'   : '1',
+                'Implementation-Title'    : project.name,
+                'Implementation-Version'  : project.jar.archiveVersion,
+                'Implementation-Vendor'   : mod_authors,
+                'Implementation-Timestamp': new Date().format("yyyy-MM-dd'T'HH:mm:ssZ"),
+                'MixinConfigs'            : 'chunkporter.mixins.json'
+        ])
+    }
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+}

@@ -1,0 +1,84 @@
+# T25 notes amendment log
+
+Rule from the plan: when T25 discovers a point missing from `docs/era-1.21.md`,
+amend `docs/era-1.21.md` first, then fix the code.
+
+The T25 implementation found that the T24 document (written from NeoForge 21.1.192)
+did not cover the Forge 1.21.1 and Fabric 1.21.1 specifics below. All of them were
+verified against real artifacts before being written into `docs/era-1.21.md`
+section 11, and the glue was then aligned with the amended notes.
+
+## Gaps found and amended in docs/era-1.21.md, section 11
+
+1. **Forge 1.21.1 runtime is OFFICIAL-mapped, not SRG (unlike Forge 1.20.1).**
+   The initial attempt followed the forge-1.20.1 pattern (mixin-mappings.tsrg +
+   Mixin AP refmap + `finalizedBy 'reobfJar'`). That failed in two independent ways:
+   - `:forge-1.21.1:jar` reported `Task with path 'reobfJar' not found` (FG 6.0.54
+     creates no reobf task for 1.21.1);
+   - `javap` on the production artifact `forge-1.21.1-52.1.20-universal.jar` shows
+     `FriendlyByteBuf.readVarInt()` / `isReadable()` (official names), while only the
+     FG userdev intermediate `universal-srg.jar` / `-injected.jar` uses SRG names
+     (`m_130242_`, `m_183388_`, ...). Forge switched production to Mojang official
+     mappings in 1.20.6.
+   -> `forge-1.21.1` needs NO reobf, NO `mixin-mappings.tsrg`, NO refmap and no Mixin
+   AP; mixin configs target official names directly, exactly like `neoforge-1.21.1`.
+   Evidence: `qa/T25/forge-javap.txt`.
+
+2. **Forge 1.21.1 networking is not NeoForge's payload registrar, and not the
+   Forge 1.20.1 `NetworkRegistry.newSimpleChannel` either.**
+   Forge 52.1.20 exposes `ChannelBuilder` -> `SimpleChannel`. Messages stay plain
+   classes (`encode/decode(FriendlyByteBuf)`); handlers take
+   `net.minecraftforge.event.network.CustomPayloadEvent.Context`; send is
+   `CHANNEL.send(msg, PacketDistributor.PLAYER.with(player))`; client acks use
+   `PacketDistributor.SERVER.noArg()`. `ChannelBuilder.optional()` (with
+   `Channel.VersionTest.exact(1)`) keeps vanilla/modded cross-connections working,
+   and `isRemotePresent` still gates streaming.
+
+3. **Forge 1.21.1 API differences from NeoForge 21.1.192** (verified via the Forge
+   1.21.1 `sources.jar` and javap on `fmlcore`/`javafml`/`forgespi`):
+   `ForgeConfigSpec` (not `ModConfigSpec`); `FMLJavaModLoadingContext` constructor
+   injection + `registerConfig`; `@Mod.EventBusSubscriber` with `Bus.FORGE` /
+   `Bus.MOD` only (no `GAME`); `net.minecraftforge.event.TickEvent.ClientTickEvent.Post`
+   / `TickEvent.ServerTickEvent`; `mods.toml` with `mandatory=true` and manifest
+   `MixinConfigs` (no `[[mixins]]`); `loaderVersion="[0,)"` as in the 1.21.1 MDK;
+   `IModInfo#getVersion()` returns `ArtifactVersion`; `ForgeVersion` lives in
+   `net.minecraftforge.versions.forge.ForgeVersion`.
+
+4. **1.21.1 vanilla access changes hit the Forge glue.**
+   `new ResourceLocation(ns, path)` is private -> `ResourceLocation.fromNamespaceAndPath`.
+   `ServerCommonPacketListenerImpl.connection` is protected ->
+   `player.connection.getConnection()`.
+
+5. **Fabric 1.21.1 toolchain and daemon JVM.**
+   - Fabric API 1.21.1 (`0.116.19+1.21.1`, and even the first 1.21.1 builds) was
+     built with Loom 1.6.11, which Loom 1.5.8 refuses to consume.
+   - Loom 1.6.11 / 1.7.4 crash under Gradle 8.14.3 (`Problems.forNamespace` was
+     removed); Loom 1.10.5 is the compatible release.
+   - Loom 1.10.5 enforces "Minecraft 1.21.1 requires Java 21 but Gradle is using 17"
+     on the Gradle JVM itself (`JavaVersion.current()`; a Java toolchain does not
+     satisfy it). Added `gradle/gradle-daemon-jvm.properties` with
+     `toolchainVersion=21`; the wrapper still launches on JDK 17 and Gradle 8.14.3
+     daemon JVM discovery starts the daemon on the installed JDK 21.
+   - The other Fabric modules (`1.18.2/1.19.2/1.20.1`) were bumped from Loom 1.5.8
+     to 1.10.5: with mixed Loom versions in one build, `remapJar` of the 1.21.1
+     module failed with `LoomGradleExtensionImpl_Decorated cannot be cast to
+     LoomGradleExtension`.
+   - Fabric API 0.116.x `ClientCommandRegistrationCallback` still takes two
+     parameters, but the second is now `CommandBuildContext` (the lambda is
+     unchanged); `ClientPlayNetworking.registerGlobalReceiver(ResourceLocation, ...)`
+     is gone, so the Fabric T16 stub stays a no-op; `Entity#getEncodeId()` stays
+     protected under Fabric official mappings, so the 1.20.1 registry-lookup helper
+     is kept.
+
+6. **Fabric feature scope.** `fabric-1.21.1` keeps `fabric-1.20.1`'s scope
+   (export/info/preflight stubs, `NoopRegionWriter`, no pause-menu return / no
+   server transfer for Fabric). The 1.21.1 drift fixes were applied on top of it.
+
+## Order of work
+
+The gaps were first hit as compile/AP/configure failures against the real 1.21.1
+jars and Forge 1.21.1 / Fabric 1.21.1 APIs. `docs/era-1.21.md` section 11 was
+written from that evidence (and corrected once the production-vs-dev naming
+evidence was checked with javap), then the glue and build files were aligned with
+it. Final verification is recorded in `qa/T25/build.log` and summarised in
+`qa/T25/DEFERRED-STATUS.md`.
