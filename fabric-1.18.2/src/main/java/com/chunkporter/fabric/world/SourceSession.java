@@ -12,6 +12,7 @@ import net.minecraft.client.gui.screens.GenericDirtMessageScreen;
 import net.minecraft.client.multiplayer.ServerData;
 import net.minecraft.client.server.IntegratedServer;
 import net.minecraft.network.chat.Component;
+import net.minecraft.network.chat.TranslatableComponent;
 import net.minecraft.world.level.storage.LevelResource;
 
 /**
@@ -68,7 +69,7 @@ public final class SourceSession {
         minecraft.level.disconnect();
         if (local) {
             minecraft.clearLevel(new GenericDirtMessageScreen(
-                    Component.translatable("menu.savingLevel")));
+                    new TranslatableComponent("menu.savingLevel")));
         } else {
             minecraft.clearLevel();
         }

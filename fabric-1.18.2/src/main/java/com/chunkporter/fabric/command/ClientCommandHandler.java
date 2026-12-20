@@ -7,22 +7,20 @@ import com.chunkporter.core.command.Subcommand;
 import com.mojang.brigadier.arguments.StringArgumentType;
 import java.util.EnumMap;
 import java.util.Map;
-import net.fabricmc.fabric.api.client.command.v2.ClientCommandManager;
-import net.fabricmc.fabric.api.client.command.v2.ClientCommandRegistrationCallback;
+import net.fabricmc.fabric.api.client.command.v1.ClientCommandManager;
 
 /**
  * Client-side entry point for /chunkporter: registers the command into the client
  * command dispatcher and routes parsed input to the per-subcommand executors. The
  * server never sees any of it.
  *
- * <p><b>Why the callback:</b> {@link ClientCommandRegistrationCallback} is the
- * supported way to add a client command (the Forge equivalent is
- * {@code RegisterClientCommandsEvent}); it fires whenever the client dispatcher is
- * (re)built. The 1.20.1 Fabric API exposes {@code ClientCommandManager} as the
- * Brigadier facade - the later {@code ClientCommands} class does not exist in
- * 0.92.x, so the callback plus {@code ClientCommandManager} is the equivalent
- * combination here. The dispatcher only routes into the client-local dispatcher:
- * a matched line never becomes a {@code ServerboundChatCommandPacket}.</p>
+ * <p><b>Why the v1 API:</b> Fabric API 0.77.x for 1.18.2 only ships the v1 client
+ * command API ({@link ClientCommandManager#DISPATCHER}); the
+ * {@code client.command.v2} package with {@code ClientCommandRegistrationCallback}
+ * arrives in 1.19. Registering on the v1 {@code DISPATCHER} in the client
+ * entrypoint is the supported 1.18.2 way. The dispatcher only routes into the
+ * client-local dispatcher: a matched line never becomes a
+ * {@code ServerboundChatPacket}.</p>
  *
  * <p>Brigadier is used only as the catch-all hook: a greedy string argument hands
  * the raw tail to {@link CommandParser}, which owns the real grammar, validation
@@ -46,19 +44,19 @@ public final class ClientCommandHandler {
     }
 
     /**
-     * Registers the callback that installs {@code /chunkporter} (bare, plus a
-     * greedy tail for everything after it). Registration is idempotent because
+     * Registers {@code /chunkporter} (bare, plus a greedy tail for everything after
+     * it) on the client command dispatcher once. Registration is idempotent because
      * Brigadier replaces same-named children.
      */
+    @SuppressWarnings("unchecked")
     public static void register() {
-        ClientCommandRegistrationCallback.EVENT.register((dispatcher, registryAccess) ->
-                dispatcher.register(
-                        ClientCommandManager.literal(CommandParser.COMMAND_NAME)
-                                .executes(ctx -> dispatch(""))
-                                .then(ClientCommandManager.argument("rest",
-                                                StringArgumentType.greedyString())
-                                        .executes(ctx -> dispatch(
-                                                StringArgumentType.getString(ctx, "rest"))))));
+        ClientCommandManager.DISPATCHER.register(
+                ClientCommandManager.literal(CommandParser.COMMAND_NAME)
+                        .executes(ctx -> dispatch(""))
+                        .then(ClientCommandManager.argument("rest",
+                                        StringArgumentType.greedyString())
+                                .executes(ctx -> dispatch(
+                                        StringArgumentType.getString(ctx, "rest")))));
     }
 
     /**

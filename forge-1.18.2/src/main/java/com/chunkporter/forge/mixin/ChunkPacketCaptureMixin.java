@@ -4,7 +4,6 @@ import com.chunkporter.forge.capture.CaptureManager;
 import net.minecraft.client.multiplayer.ClientPacketListener;
 import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket;
 import net.minecraft.network.protocol.game.ClientboundBlockUpdatePacket;
-import net.minecraft.network.protocol.game.ClientboundChunksBiomesPacket;
 import net.minecraft.network.protocol.game.ClientboundForgetLevelChunkPacket;
 import net.minecraft.network.protocol.game.ClientboundLevelChunkWithLightPacket;
 import net.minecraft.network.protocol.game.ClientboundSectionBlocksUpdatePacket;
@@ -27,9 +26,12 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
  * handleChunkBlocksUpdate(ClientboundSectionBlocksUpdatePacket)        m_5771_
  * handleBlockUpdate(ClientboundBlockUpdatePacket)                      m_6773_
  * handleBlockEntityData(ClientboundBlockEntityDataPacket)              m_7545_
- * handleChunksBiomes(ClientboundChunksBiomesPacket)                    m_274374_
  * handleForgetLevelChunk(ClientboundForgetLevelChunkPacket)            m_5729_
  * </pre>
+ *
+ * <p>1.18.2 drift: {@code ClientboundChunksBiomesPacket} / {@code handleChunksBiomes}
+ * do not exist yet (they arrive in 1.19); in 1.18.2 biomes are part of the chunk
+ * column payload, so the baseline capture already covers them.</p>
  */
 @Mixin(ClientPacketListener.class)
 public class ChunkPacketCaptureMixin {
@@ -52,11 +54,6 @@ public class ChunkPacketCaptureMixin {
     @Inject(method = "handleBlockEntityData", at = @At("HEAD"), cancellable = false)
     private void chunkporter$captureBlockEntityData(ClientboundBlockEntityDataPacket packet, CallbackInfo ci) {
         CaptureManager.get().onBlockEntityData((ClientPacketListener) (Object) this, packet);
-    }
-
-    @Inject(method = "handleChunksBiomes", at = @At("HEAD"), cancellable = false)
-    private void chunkporter$captureChunkBiomes(ClientboundChunksBiomesPacket packet, CallbackInfo ci) {
-        CaptureManager.get().onChunkBiomes((ClientPacketListener) (Object) this, packet);
     }
 
     @Inject(method = "handleForgetLevelChunk", at = @At("HEAD"), cancellable = false)

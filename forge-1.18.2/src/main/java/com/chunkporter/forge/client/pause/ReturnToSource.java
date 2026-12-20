@@ -10,6 +10,8 @@ import net.minecraft.client.gui.screens.TitleScreen;
 import net.minecraft.client.multiplayer.ServerData;
 import net.minecraft.client.multiplayer.resolver.ServerAddress;
 import net.minecraft.network.chat.Component;
+import net.minecraft.network.chat.TextComponent;
+import net.minecraft.network.chat.TranslatableComponent;
 import org.slf4j.Logger;
 
 /**
@@ -30,9 +32,10 @@ import org.slf4j.Logger;
  *       never a live integrated server next to a new connection.</li>
  *   <li><b>return</b> - multiplayer: {@link ConnectScreen#startConnecting} with
  *       the recorded {@link ServerData}; singleplayer: the vanilla
- *       {@code WorldOpenFlows#loadLevel} path, which is the same
- *       {@code LevelStorageAccess -> PackRepository -> WorldLoader -> WorldStem}
- *       chain T12 loads an imported world through.</li>
+ *       {@code Minecraft#loadLevel(String)} path, which reads the saved level.dat
+ *       through {@code LevelStorageAccess -> PackRepository -> WorldStem} - the same
+ *       vanilla path T12 loads an imported world through (in 1.18.2 there is no
+ *       {@code WorldOpenFlows}, and {@code startConnecting} takes no extra flag).</li>
  *   <li><b>failure recovery</b> - {@link PauseScreenButtons} watches the client
  *       tick: a connection error, a cancelled connect, or a save that never opens
  *       reports the problem and reopens the just-saved imported world. The
@@ -56,8 +59,8 @@ public final class ReturnToSource {
     static void start(Minecraft minecraft, ReturnTarget target, String importedLevelId) {
         String problemKey = preflight(minecraft, target);
         if (problemKey != null) {
-            report(minecraft, Component.translatable("gui.chunkporter.return_unavailable",
-                    Component.literal(target.name()), Component.translatable(problemKey)));
+            report(minecraft, new TranslatableComponent("gui.chunkporter.return_unavailable",
+                    new TextComponent(target.name()), new TranslatableComponent(problemKey)));
             return;
         }
 
@@ -67,7 +70,7 @@ public final class ReturnToSource {
             // Refuse to connect anyway instead of leaving a half-closed session.
             LOGGER.error("Chunk Porter: not returning to {} while the imported server is still running",
                     target);
-            report(minecraft, Component.translatable("gui.chunkporter.return_busy"));
+            report(minecraft, new TranslatableComponent("gui.chunkporter.return_busy"));
             minecraft.setScreen(new TitleScreen());
             return;
         }
@@ -110,24 +113,24 @@ public final class ReturnToSource {
         ServerAddress parsed = parseAddress(address);
         if (parsed == null) {
             failAndReopen(minecraft, importedLevelId,
-                    Component.translatable("gui.chunkporter.return_bad_address"));
+                    new TranslatableComponent("gui.chunkporter.return_bad_address"));
             return;
         }
         // Watch before connecting: the connection can finish (successfully or
         // not) before the next tick, and the watcher must see the outcome.
         PauseScreenButtons.watchConnection(importedLevelId, target.name());
         ServerData serverData = new ServerData(target.name(), address, false);
-        ConnectScreen.startConnecting(new TitleScreen(), minecraft, parsed, serverData, false);
+        ConnectScreen.startConnecting(new TitleScreen(), minecraft, parsed, serverData);
     }
 
     private static void openSave(Minecraft minecraft, String saveName, String importedLevelId) {
         PauseScreenButtons.watchSave(importedLevelId, saveName);
         try {
-            minecraft.createWorldOpenFlows().loadLevel(new TitleScreen(), saveName);
+            minecraft.loadLevel(saveName);
         } catch (RuntimeException e) {
             LOGGER.error("Chunk Porter: could not open the source save '{}'", saveName, e);
             failAndReopen(minecraft, importedLevelId,
-                    Component.translatable("gui.chunkporter.return_failed", saveName));
+                    new TranslatableComponent("gui.chunkporter.return_failed", saveName));
         }
     }
 
@@ -143,14 +146,14 @@ public final class ReturnToSource {
         if (importedLevelId == null || importedLevelId.isEmpty()
                 || !minecraft.getLevelSource().levelExists(importedLevelId)) {
             LOGGER.error("Chunk Porter: cannot reopen the imported world '{}'", importedLevelId);
-            report(minecraft, Component.translatable("gui.chunkporter.return_failed",
+            report(minecraft, new TranslatableComponent("gui.chunkporter.return_failed",
                     importedLevelId == null ? "" : importedLevelId));
             minecraft.setScreen(new TitleScreen());
             return;
         }
         LOGGER.info("Chunk Porter: reopening the imported world '{}'", importedLevelId);
         try {
-            minecraft.createWorldOpenFlows().loadLevel(new TitleScreen(), importedLevelId);
+            minecraft.loadLevel(importedLevelId);
         } catch (RuntimeException e) {
             LOGGER.error("Chunk Porter: reopening the imported world '{}' failed", importedLevelId, e);
             minecraft.setScreen(new TitleScreen());
@@ -164,7 +167,7 @@ public final class ReturnToSource {
             minecraft.gui.getChat().addMessage(message);
         }
         SystemToast.add(minecraft.getToasts(), SystemToast.SystemToastIds.PERIODIC_NOTIFICATION,
-                Component.translatable("gui.chunkporter.title"), message);
+                new TranslatableComponent("gui.chunkporter.title"), message);
     }
 
     private static ServerAddress parseAddress(String address) {

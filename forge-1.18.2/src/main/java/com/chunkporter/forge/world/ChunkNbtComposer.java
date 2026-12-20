@@ -45,8 +45,8 @@ import java.util.Map;
  */
 final class ChunkNbtComposer {
 
-    /** 1.20.1 data version, as documented for the canonical format. */
-    static final int DATA_VERSION = 3465;
+    /** 1.18.2 data version (SharedConstants 1.18.2 = 2975). */
+    static final int DATA_VERSION = 2975;
 
     private ChunkNbtComposer() {
     }

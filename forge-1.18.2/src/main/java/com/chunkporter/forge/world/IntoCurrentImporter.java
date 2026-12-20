@@ -17,10 +17,8 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.screens.TitleScreen;
 import net.minecraft.client.server.IntegratedServer;
 import net.minecraft.core.Registry;
-import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
@@ -60,7 +58,8 @@ import org.slf4j.Logger;
  *       before the method reports the failure, so the save is either fully imported or
  *       exactly as it was.</li>
  *   <li><b>Reopen the world</b> through vanilla's own "open save" path
- *       ({@code WorldOpenFlows#loadLevel}) so the game reloads the fresh regions.</li>
+ *       ({@code Minecraft#loadLevel(String)} in 1.18.2) so the game reloads the
+ *       fresh regions.</li>
  * </ol>
  *
  * <p>Placement: without a flag the imported range keeps its own coordinates (the
@@ -248,7 +247,7 @@ public final class IntoCurrentImporter {
     }
 
     private void reopen(String levelId) {
-        minecraft.createWorldOpenFlows().loadLevel(new TitleScreen(), levelId);
+        minecraft.loadLevel(levelId);
     }
 
     // --------------------------------------------------------------- validation
@@ -268,11 +267,11 @@ public final class IntoCurrentImporter {
             throw new IllegalArgumentException("invalid dimension id in the .cport: '"
                     + dimensionId + "'");
         }
-        return ResourceKey.create(Registries.DIMENSION, location);
+        return ResourceKey.create(Registry.DIMENSION_REGISTRY, location);
     }
 
     private static Set<String> biomeNames(ServerLevel level) {
-        Registry<Biome> registry = level.registryAccess().registryOrThrow(Registries.BIOME);
+        Registry<Biome> registry = level.registryAccess().registryOrThrow(Registry.BIOME_REGISTRY);
         Set<String> names = new HashSet<String>();
         registry.keySet().forEach(location -> names.add(location.toString()));
         return names;

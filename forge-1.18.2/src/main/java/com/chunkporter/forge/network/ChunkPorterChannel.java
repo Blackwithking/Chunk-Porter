@@ -13,6 +13,7 @@ import java.util.function.Supplier;
 import com.chunkporter.core.transfer.TransferException;
 import com.chunkporter.core.transfer.TransferFrame;
 import com.chunkporter.forge.ChunkPorter;
+import com.chunkporter.forge.config.ServerExportConfig;
 import com.mojang.logging.LogUtils;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerPlayer;
@@ -38,9 +39,10 @@ import org.slf4j.Logger;
  * form, so the frame layout (and its 32 KiB payload ceiling) lives in exactly
  * one place.</p>
  *
- * <p><b>Flow control:</b> the server keeps at most {@value #WINDOW_FRAMES}
- * data frames in flight. The client acks each frame after writing it to the
- * part file; every ack lets the server dispatch the next frame. The transfer
+ * <p><b>Flow control:</b> the server keeps at most
+ * {@code chunkporter-server.toml}'s {@code streamWindowFrames} (default 8) data
+ * frames in flight. The client acks each frame after writing it to the part
+ * file; every ack lets the server dispatch the next frame. The transfer
  * therefore runs at the client's disk/network pace and a slow client never
  * makes the server buffer a whole export.</p>
  *
@@ -57,9 +59,6 @@ public final class ChunkPorterChannel {
 
     /** Bumped when the frame/channel layout changes incompatibly. */
     public static final String PROTOCOL_VERSION = "1";
-
-    /** Data frames the server may have unacknowledged at any moment. */
-    public static final int WINDOW_FRAMES = 8;
 
     /** A session that receives no ack for this long is abandoned. */
     public static final long ACK_TIMEOUT_MILLIS = 30_000L;
@@ -92,30 +91,32 @@ public final class ChunkPorterChannel {
             return;
         }
         registered = true;
+        // 1.18.2's MessageBuilder has no consumerMainThread (added in a later
+        // Forge); each handler enqueues its body onto the main thread itself.
         CHANNEL.messageBuilder(TransferHeaderMessage.class, ID_HEADER, NetworkDirection.PLAY_TO_CLIENT)
                 .encoder(TransferHeaderMessage::encode)
                 .decoder(TransferHeaderMessage::decode)
-                .consumerMainThread(ChunkPorterChannel::handleHeader)
+                .consumer(ChunkPorterChannel::handleHeader)
                 .add();
         CHANNEL.messageBuilder(TransferDataMessage.class, ID_DATA, NetworkDirection.PLAY_TO_CLIENT)
                 .encoder(TransferDataMessage::encode)
                 .decoder(TransferDataMessage::decode)
-                .consumerMainThread(ChunkPorterChannel::handleData)
+                .consumer(ChunkPorterChannel::handleData)
                 .add();
         CHANNEL.messageBuilder(TransferEndMessage.class, ID_END, NetworkDirection.PLAY_TO_CLIENT)
                 .encoder(TransferEndMessage::encode)
                 .decoder(TransferEndMessage::decode)
-                .consumerMainThread(ChunkPorterChannel::handleEnd)
+                .consumer(ChunkPorterChannel::handleEnd)
                 .add();
         CHANNEL.messageBuilder(TransferAckMessage.class, ID_ACK, NetworkDirection.PLAY_TO_SERVER)
                 .encoder(TransferAckMessage::encode)
                 .decoder(TransferAckMessage::decode)
-                .consumerMainThread(ChunkPorterChannel::handleAck)
+                .consumer(ChunkPorterChannel::handleAck)
                 .add();
         CHANNEL.messageBuilder(TransferAbortMessage.class, ID_ABORT, NetworkDirection.PLAY_TO_CLIENT)
                 .encoder(TransferAbortMessage::encode)
                 .decoder(TransferAbortMessage::decode)
-                .consumerMainThread(ChunkPorterChannel::handleAbort)
+                .consumer(ChunkPorterChannel::handleAbort)
                 .add();
     }
 
@@ -134,7 +135,8 @@ public final class ChunkPorterChannel {
         }
         ServerTransferSession session = null;
         try {
-            session = new ServerTransferSession(player, file);
+            session = new ServerTransferSession(player, file,
+                    ServerExportConfig.frameSizeBytes());
             ServerTransferSession previous = SESSIONS.put(player.getUUID(), session);
             if (previous != null) {
                 previous.close();
@@ -158,8 +160,9 @@ public final class ChunkPorterChannel {
     private static void pump(ServerTransferSession session)
             throws IOException, TransferException {
         ServerPlayer player = session.player();
+        int window = ServerExportConfig.streamWindowFrames();
         while (!session.ended()
-                && session.outstanding() < WINDOW_FRAMES
+                && session.outstanding() < window
                 && session.nextIndex() < session.totalFrames()) {
             TransferFrame frame = session.nextDataFrame();
             CHANNEL.send(PacketDistributor.PLAYER.with(() -> player),
@@ -180,22 +183,24 @@ public final class ChunkPorterChannel {
                                    Supplier<NetworkEvent.Context> context) {
         NetworkEvent.Context ctx = context.get();
         ctx.setPacketHandled(true);
-        ServerPlayer player = ctx.getSender();
+        final ServerPlayer player = ctx.getSender();
         if (player == null) {
             return;
         }
-        ServerTransferSession session = SESSIONS.get(player.getUUID());
-        if (session == null || !session.ack(message.index())) {
-            return;
-        }
-        try {
-            pump(session);
-            if (session.ended() && session.outstanding() == 0) {
-                finish(player, session);
+        ctx.enqueueWork(() -> {
+            ServerTransferSession session = SESSIONS.get(player.getUUID());
+            if (session == null || !session.ack(message.index())) {
+                return;
             }
-        } catch (Exception e) {
-            abort(player, session, e);
-        }
+            try {
+                pump(session);
+                if (session.ended() && session.outstanding() == 0) {
+                    finish(player, session);
+                }
+            } catch (Exception e) {
+                abort(player, session, e);
+            }
+        });
     }
 
     private static void finish(ServerPlayer player, ServerTransferSession session) {
@@ -236,26 +241,30 @@ public final class ChunkPorterChannel {
 
     private static void handleHeader(TransferHeaderMessage message,
                                      Supplier<NetworkEvent.Context> context) {
-        context.get().setPacketHandled(true);
-        ClientTransferReceiver.get().onHeader(message.frame());
+        NetworkEvent.Context ctx = context.get();
+        ctx.setPacketHandled(true);
+        ctx.enqueueWork(() -> ClientTransferReceiver.get().onHeader(message.frame()));
     }
 
     private static void handleData(TransferDataMessage message,
                                    Supplier<NetworkEvent.Context> context) {
-        context.get().setPacketHandled(true);
-        ClientTransferReceiver.get().onData(message.frame());
+        NetworkEvent.Context ctx = context.get();
+        ctx.setPacketHandled(true);
+        ctx.enqueueWork(() -> ClientTransferReceiver.get().onData(message.frame()));
     }
 
     private static void handleEnd(TransferEndMessage message,
                                   Supplier<NetworkEvent.Context> context) {
-        context.get().setPacketHandled(true);
-        ClientTransferReceiver.get().onEnd(message.frame());
+        NetworkEvent.Context ctx = context.get();
+        ctx.setPacketHandled(true);
+        ctx.enqueueWork(() -> ClientTransferReceiver.get().onEnd(message.frame()));
     }
 
     private static void handleAbort(TransferAbortMessage message,
                                     Supplier<NetworkEvent.Context> context) {
-        context.get().setPacketHandled(true);
-        ClientTransferReceiver.get().onAbort(message.reason());
+        NetworkEvent.Context ctx = context.get();
+        ctx.setPacketHandled(true);
+        ctx.enqueueWork(() -> ClientTransferReceiver.get().onAbort(message.reason()));
     }
 
     // ------------------------------------------------------------ lifecycle

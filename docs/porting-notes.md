@@ -202,3 +202,95 @@ loader glue only and imports no Forge class. The Forge module remains untouched.
   `protected`. The Fabric `ClientEntitySnapshotter` reproduces the same rule via
   `EntityType#canSerialize()` + `BuiltInRegistries.ENTITY_TYPE.getKey(...)`
   instead of widening vanilla (no extra accessor mixin).
+
+## 7. 1.18.2 target (`forge-1.18.2`, `fabric-1.18.2`, T22)
+
+Both 1.18.2 modules are thin mirrors of the 1.20.1 glue, built with JDK 17:
+`forge-1.18.2` uses ForgeGradle 6.0.54 + Forge 40.3.11 (official 1.18.2
+mappings), `fabric-1.18.2` uses Loom 1.5.8 + Fabric Loader 0.16.14 + Fabric API
+0.77.0+1.18.2. The 1.18+ chunk payload format and `core` are unchanged; the
+canonical window stays the overworld `minSectionY = -4`, 24 sections.
+
+### 7.1 Mixin hooks: SRG names identical, one packet absent
+
+`javap -p -s` on `forge-1.18.2-40.3.11-srg.jar` confirmed every hooked member
+keeps the same SRG name as 1.20.1:
+
+| Hook | 1.18.2 SRG |
+|---|---|
+| `handleLevelChunkWithLight` | `m_183388_` |
+| `handleChunkBlocksUpdate` | `m_5771_` |
+| `handleBlockUpdate` | `m_6773_` |
+| `handleBlockEntityData` | `m_7545_` |
+| `handleForgetLevelChunk` | `m_5729_` |
+| `handleOpenScreen` | `m_5980_` |
+| `handleContainerContent` | `m_6837_` |
+| `handleContainerSetSlot` | `m_5735_` |
+| `handleContainerClose` | `m_7776_` |
+| `ClientboundLevelChunkPacketData.buffer` | `f_195648_` |
+| `CompoundContainer.container1/2` | `f_18910_` / `f_18911_` |
+
+**`ClientboundChunksBiomesPacket` / `handleChunksBiomes` does not exist in
+1.18.2** (introduced in 1.19). The biome-update hook was removed from both
+`ChunkPacketCaptureMixin`s, `CaptureManager.onChunkBiomes` and
+`forge-1.18.2/mixin-mappings.tsrg`; biomes arrive inside the chunk column
+payload in 1.18.2 and are covered by the baseline + `RegistrySnapshot`.
+
+### 7.2 API drift fixed in the 1.18.2 glue
+
+- **Registries**: `BuiltInRegistries.*` / `Registries.*` (1.19.2+) -> 1.18.2
+  `Registry.BLOCK`, `Registry.BLOCK_ENTITY_TYPE`, `Registry.ENTITY_TYPE`,
+  `Registry.BIOME_REGISTRY`, `Registry.DIMENSION_REGISTRY`,
+  `Registry.LEVEL_STEM_REGISTRY`, `Registry.DIMENSION_TYPE_REGISTRY`,
+  `Registry.STRUCTURE_SET_REGISTRY`.
+- **Text components**: `Component.translatable(...)` / `Component.literal(...)`
+  (1.19+) -> `new TranslatableComponent(...)` / `new TextComponent(...)`.
+  `TranslatableContents` -> `TranslatableComponent#getKey()`.
+- **Forge events**: `ClientPlayerNetworkEvent.LoggingIn/LoggingOut` ->
+  `LoggedInEvent/LoggedOutEvent`; `ScreenEvent.Init.Post` ->
+  `ScreenEvent.InitScreenEvent.Post`; `PlayerInteractEvent#getLevel()` ->
+  `getWorld()`.
+- **Forge networking**: `SimpleChannel.MessageBuilder#consumerMainThread` does
+  not exist in 1.18.2; messages register `.consumer(...)` and each handler calls
+  `context.get().enqueueWork(...)` + `setPacketHandled(true)`.
+- **Commands**: `CommandSourceStack#sendSuccess(Supplier<Component>, boolean)` ->
+  `sendSuccess(Component, boolean)`; `getPlayer()` ->
+  `getEntity() instanceof ServerPlayer`; client-side server-command forwarding
+  uses `LocalPlayer#chat("/" + command)` because
+  `ClientPacketListener#sendCommand` does not exist yet (1.18.2's
+  `ServerboundChatPacket` starting with `/` is dispatched as a command).
+- **Widgets**: `Button.builder(...).bounds(...).build()` ->
+  `new Button(x, y, w, h, Component, OnPress)`;
+  `AbstractWidget#getX()/getY()` -> public fields `x`/`y`
+  (`getWidth()/getHeight()` exist).
+- **Client world opening**: `Minecraft#createWorldOpenFlows().loadLevel(...)`
+  (1.19+) -> `Minecraft#loadLevel(String)`; `ConnectScreen#startConnecting`
+  takes 4 args (no trailing flag).
+- **World creation (1.18.2 chain)**: `WorldLoader`, `WorldOptions`,
+  `WorldDimensions`, `WorldDataConfiguration`, `WorldPresets` and
+  `FlatLevelGeneratorPresets` do not exist in 1.18.2. `WorldCreator` now builds
+  `WorldGenSettings` from `RegistryAccess.BUILTIN.get()` (normal:
+  `WorldPreset.NORMAL.create(...)`; flat/void: `FlatLevelGeneratorSettings` +
+  `new FlatLevelSource(structureSets, settings)` +
+  `WorldGenSettings.withOverworld`), loads a stem with
+  `Minecraft#makeWorldStem(packRepository, false, settings::getDataPackConfig,
+  supplier)` (the supplier round-trips the settings through
+  `WorldGenSettings.CODEC` into data-pack registries, as vanilla does), and
+  after the region writer runs calls `LevelStorageAccess#saveDataTag` + closes
+  the stem/access + `Minecraft#loadLevel(levelId)`.
+- **Chunk storage**: `ChunkNbtComposer.DATA_VERSION` is 1.18.2's **2975**
+  (1.20.1 wrote 3465); `WorldStem#registries()` ->
+  `WorldStem#registryAccess()`; `LevelStem#type()` -> `typeHolder()`.
+- **Fabric 1.18.2**: Fabric API 0.77.0 ships only the v1 client command API
+  (`net.fabricmc.fabric.api.client.command.v1.ClientCommandManager.DISPATCHER`,
+  no `ClientCommandRegistrationCallback` / v2 package):
+  `ClientCommandHandler` registers directly on the v1 dispatcher from the
+  client entrypoint. `ClientPlayConnectionEvents`, `UseBlockCallback` and
+  `ClientPlayNetworking` keep their 1.20.1 shapes.
+
+### 7.3 Verification status
+
+Build/test evidence for T22 lives in `qa/T22/`. Live in-game regression of the
+1.18.2 clients/servers (harness verdict) is deferred to the T37/T17 harness on
+this machine (the MCP launcher cannot run 1.18.2 in the T22 session); see
+`qa/T22/DEFERRED-STATUS.md`.

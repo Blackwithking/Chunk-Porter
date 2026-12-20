@@ -34,7 +34,6 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
 import net.minecraft.core.Registry;
 import net.minecraft.core.RegistryAccess;
-import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.level.ChunkPos;
@@ -128,13 +127,13 @@ public final class RegionWriterImpl implements RegionWriter {
         }
 
         ResourceKey<Level> dimension = dimensionKey(header.dim());
-        RegistryAccess registries = world.stem().registries().compositeAccess();
+        RegistryAccess registries = world.stem().registryAccess();
         LevelStorageSource.LevelStorageAccess access = world.access();
         Path dimensionDir = access.getDimensionPath(dimension);
 
         validateSectionWindow(container, registries, dimension);
         Set<String> biomes = knownBiomes != null
-                ? knownBiomes : registryBiomeNames(registries.registryOrThrow(Registries.BIOME));
+                ? knownBiomes : registryBiomeNames(registries.registryOrThrow(Registry.BIOME_REGISTRY));
         validateBiomes(container, biomes);
 
         int[] shift = shiftChunks(container, world.centerX(), world.centerZ(), toOrigin);
@@ -554,7 +553,7 @@ public final class RegionWriterImpl implements RegionWriter {
             throw new IllegalArgumentException("invalid dimension id in the .cport: '"
                     + dimensionId + "'");
         }
-        return ResourceKey.create(Registries.DIMENSION, location);
+        return ResourceKey.create(Registry.DIMENSION_REGISTRY, location);
     }
 
     private static Set<String> registryBiomeNames(Registry<Biome> registry) {
@@ -570,14 +569,14 @@ public final class RegionWriterImpl implements RegionWriter {
      */
     private static void validateSectionWindow(CportContainer container, RegistryAccess registries,
                                               ResourceKey<Level> dimension) {
-        Optional<Holder.Reference<LevelStem>> stem = registries
-                .registryOrThrow(Registries.LEVEL_STEM)
-                .getHolder(ResourceKey.create(Registries.LEVEL_STEM, dimension.location()));
+        Optional<Holder<LevelStem>> stem = registries
+                .registryOrThrow(Registry.LEVEL_STEM_REGISTRY)
+                .getHolder(ResourceKey.create(Registry.LEVEL_STEM_REGISTRY, dimension.location()));
         if (stem.isEmpty()) {
             throw new IllegalArgumentException("the target world has no dimension '"
                     + dimension.location() + "'");
         }
-        DimensionType type = stem.get().value().type().value();
+        DimensionType type = stem.get().value().typeHolder().value();
         int minSectionY = type.minY() / 16;
         int sectionCount = type.height() / 16;
         for (ChunkEntry entry : container.chunks()) {

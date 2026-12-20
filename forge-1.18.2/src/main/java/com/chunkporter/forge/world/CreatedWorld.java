@@ -1,6 +1,7 @@
 package com.chunkporter.forge.world;
 
 import com.chunkporter.core.world.SourceMark;
+import java.io.IOException;
 import java.nio.file.Path;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.WorldStem;
@@ -131,9 +132,26 @@ public final class CreatedWorld {
         return loaded;
     }
 
-    /** Marks the world as handed to {@code doWorldLoad}; disables cleanup. */
+    /** Marks the world as handed to vanilla's loader; disables cleanup. */
     void markLoaded() {
         this.loaded = true;
+    }
+
+    /**
+     * Writes {@code level.dat} (including any spawn the writer set), then closes
+     * the unloaded stem and storage access so {@code Minecraft#loadLevel} can
+     * reopen the save under a fresh session lock.
+     */
+    void saveAndCloseUnloaded() throws IOException {
+        if (loaded) {
+            return;
+        }
+        access.saveDataTag(stem.registryAccess(), stem.worldData());
+        try {
+            stem.close();
+        } finally {
+            access.close();
+        }
     }
 
     /**

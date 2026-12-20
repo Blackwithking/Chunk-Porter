@@ -20,12 +20,12 @@ public final class ClientCaptureEvents {
     }
 
     @SubscribeEvent
-    public static void onPlayerLoggingIn(ClientPlayerNetworkEvent.LoggingIn event) {
+    public static void onPlayerLoggingIn(ClientPlayerNetworkEvent.LoggedInEvent event) {
         CaptureManager.get().startSession();
     }
 
     @SubscribeEvent
-    public static void onPlayerLoggingOut(ClientPlayerNetworkEvent.LoggingOut event) {
+    public static void onPlayerLoggingOut(ClientPlayerNetworkEvent.LoggedOutEvent event) {
         CaptureManager.get().endSession();
     }
 }

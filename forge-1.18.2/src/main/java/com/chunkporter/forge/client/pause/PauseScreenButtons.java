@@ -20,7 +20,7 @@ import net.minecraft.client.gui.screens.TitleScreen;
 import net.minecraft.client.gui.screens.multiplayer.JoinMultiplayerScreen;
 import net.minecraft.client.server.IntegratedServer;
 import net.minecraft.network.chat.Component;
-import net.minecraft.network.chat.contents.TranslatableContents;
+import net.minecraft.network.chat.TranslatableComponent;
 import net.minecraft.world.level.storage.LevelResource;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.client.event.ScreenEvent;
@@ -45,7 +45,7 @@ import org.slf4j.Logger;
  * {@code onPress}). {@link PauseButtonPlan} performs the split and is unit-tested
  * for odd widths.</p>
  *
- * <p><b>Widget API.</b> Forge's {@link ScreenEvent.Init.Post} exposes
+ * <p><b>Widget API.</b> Forge's {@link ScreenEvent.InitScreenEvent.Post} exposes
  * {@code getListenersList()}, {@code addListener(...)} and
  * {@code removeListener(...)}. Those two consumers are wired by Forge to the
  * screen's own {@code addRenderableWidget}/{@code removeWidget} bookkeeping, so
@@ -80,7 +80,7 @@ public final class PauseScreenButtons {
     }
 
     @SubscribeEvent
-    public static void onScreenInit(ScreenEvent.Init.Post event) {
+    public static void onScreenInit(ScreenEvent.InitScreenEvent.Post event) {
         if (!(event.getScreen() instanceof PauseScreen)) {
             return;
         }
@@ -104,22 +104,20 @@ public final class PauseScreenButtons {
         }
 
         PauseButtonPlan plan = PauseButtonPlan.split(
-                vanilla.getX(), vanilla.getY(), vanilla.getWidth(), vanilla.getHeight());
+                vanilla.x, vanilla.y, vanilla.getWidth(), vanilla.getHeight());
         final String importedLevelId = importedLevelId(minecraft);
         final ReturnTarget resolved = target.get();
 
-        Button saveAndQuit = Button.builder(vanilla.getMessage(), button -> vanilla.onPress())
-                .bounds(plan.right().x(), plan.right().y(),
-                        plan.right().width(), plan.right().height())
-                .build();
+        Button saveAndQuit = new Button(plan.right().x(), plan.right().y(),
+                plan.right().width(), plan.right().height(),
+                vanilla.getMessage(), button -> vanilla.onPress());
         saveAndQuit.active = vanilla.active;
         saveAndQuit.visible = vanilla.visible;
 
-        Button returnSource = Button.builder(Component.translatable(RETURN_KEY),
-                        button -> ReturnToSource.start(minecraft, resolved, importedLevelId))
-                .bounds(plan.left().x(), plan.left().y(),
-                        plan.left().width(), plan.left().height())
-                .build();
+        Button returnSource = new Button(plan.left().x(), plan.left().y(),
+                plan.left().width(), plan.left().height(),
+                new TranslatableComponent(RETURN_KEY),
+                button -> ReturnToSource.start(minecraft, resolved, importedLevelId));
 
         event.removeListener(vanilla);
         event.addListener(saveAndQuit);
@@ -183,8 +181,8 @@ public final class PauseScreenButtons {
     }
 
     private static boolean hasKey(Component message, String key) {
-        if (message.getContents() instanceof TranslatableContents) {
-            return key.equals(((TranslatableContents) message.getContents()).getKey());
+        if (message instanceof TranslatableComponent) {
+            return key.equals(((TranslatableComponent) message).getKey());
         }
         return false;
     }
@@ -244,7 +242,7 @@ public final class PauseScreenButtons {
             LOGGER.warn("Chunk Porter: return to '{}' failed ({}), reopening the imported world '{}'",
                     sourceName, reason, importedLevelId);
             ReturnToSource.failAndReopen(minecraft, importedLevelId,
-                    Component.translatable("gui.chunkporter.return_failed", sourceName));
+                    new TranslatableComponent("gui.chunkporter.return_failed", sourceName));
         }
     }
 }

@@ -14,7 +14,7 @@ import com.chunkporter.core.nbt.NbtString;
 import com.chunkporter.core.nbt.NbtWriter;
 import net.minecraft.core.BlockPos;
 import net.minecraft.resources.ResourceLocation;
-import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.core.Registry;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.NbtIo;
 import net.minecraft.world.level.block.entity.BlockEntityType;
@@ -86,7 +86,7 @@ public final class McNbt {
             compound.put("z", new NbtInt(pos.getZ()));
         }
         if (!compound.contains("id") && type != null) {
-            ResourceLocation key = BuiltInRegistries.BLOCK_ENTITY_TYPE.getKey(type);
+            ResourceLocation key = Registry.BLOCK_ENTITY_TYPE.getKey(type);
             if (key != null) {
                 compound.put("id", new NbtString(key.toString()));
             }

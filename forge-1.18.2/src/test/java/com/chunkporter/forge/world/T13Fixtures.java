@@ -165,7 +165,7 @@ final class T13Fixtures {
 
     private static CportHeader header(int centerX, int centerZ, int radius)
             throws CportFormatException {
-        return CportHeader.radius("1.20.1", "forge-47.3.0",
+        return CportHeader.radius("1.18.2", "forge-40.3.11",
                 ModFingerprint.of(List.of("chunkporter@1.0.0-alpha.1")),
                 DIMENSION, centerX, centerZ, radius, CportHeader.COORD_MODE_ORIGINAL);
     }
@@ -212,7 +212,7 @@ final class T13Fixtures {
         data.put("Entities", new NbtList());
         data.put("Heightmaps", new NbtCompound());
         data.put("Status", new NbtString("minecraft:full"));
-        data.put("DataVersion", new NbtInt(3465));
+        data.put("DataVersion", new NbtInt(ChunkNbtComposer.DATA_VERSION));
         return data;
     }
 

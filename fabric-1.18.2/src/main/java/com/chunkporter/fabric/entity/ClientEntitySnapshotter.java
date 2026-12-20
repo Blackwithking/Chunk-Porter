@@ -13,7 +13,7 @@ import com.chunkporter.core.geometry.RangeSpec;
 import com.chunkporter.core.nbt.NbtCompound;
 import com.mojang.logging.LogUtils;
 import net.minecraft.client.multiplayer.ClientLevel;
-import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.core.Registry;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.ListTag;
 import net.minecraft.resources.ResourceLocation;
@@ -284,7 +284,7 @@ public final class ClientEntitySnapshotter {
         if (!type.canSerialize()) {
             return null;
         }
-        ResourceLocation key = BuiltInRegistries.ENTITY_TYPE.getKey(type);
+        ResourceLocation key = Registry.ENTITY_TYPE.getKey(type);
         return key == null ? null : key.toString();
     }
 

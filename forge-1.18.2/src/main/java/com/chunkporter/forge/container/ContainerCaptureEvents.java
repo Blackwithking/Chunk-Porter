@@ -25,19 +25,19 @@ public final class ContainerCaptureEvents {
     /** Fires on both logical sides; only the client one can see menu packets. */
     @SubscribeEvent
     public static void onRightClickBlock(PlayerInteractEvent.RightClickBlock event) {
-        if (!event.getLevel().isClientSide()) {
+        if (!event.getWorld().isClientSide()) {
             return;
         }
-        ContainerCaptureManager.get().onRightClickBlock(event.getLevel(), event.getPos());
+        ContainerCaptureManager.get().onRightClickBlock(event.getWorld(), event.getPos());
     }
 
     @SubscribeEvent
-    public static void onPlayerLoggingIn(ClientPlayerNetworkEvent.LoggingIn event) {
+    public static void onPlayerLoggingIn(ClientPlayerNetworkEvent.LoggedInEvent event) {
         ContainerCaptureManager.get().startSession();
     }
 
     @SubscribeEvent
-    public static void onPlayerLoggingOut(ClientPlayerNetworkEvent.LoggingOut event) {
+    public static void onPlayerLoggingOut(ClientPlayerNetworkEvent.LoggedOutEvent event) {
         ContainerCaptureManager.get().endSession();
     }
 }

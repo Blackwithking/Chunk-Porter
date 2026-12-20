@@ -109,7 +109,10 @@ class RegionWriterIntegrationTest {
         List<String> diffs = new ArrayList<String>();
         String where = "chunk " + chunkX + "," + chunkZ + ": ";
 
-        assertField(diffs, where, "DataVersion", canonical.get("DataVersion"), actual.get("DataVersion"));
+        // The writer stamps the target (1.18.2) data version; a real cached
+        // recording may carry the 1.20.1 version it was captured with.
+        assertField(diffs, where, "DataVersion",
+                new NbtInt(ChunkNbtComposer.DATA_VERSION), actual.get("DataVersion"));
         assertField(diffs, where, "Status", canonical.get("Status"), actual.get("Status"));
         assertField(diffs, where, "Heightmaps", canonical.get("Heightmaps"), actual.get("Heightmaps"));
         assertField(diffs, where, "block_entities", canonical.getList("block_entities"),
@@ -191,7 +194,7 @@ class RegionWriterIntegrationTest {
         assertNull(chunk.get("Entities"), "chunk NBT must not carry entities in 1.17+");
 
         NbtCompound entityChunk = readChunk(entitiesDir, 0, 0);
-        assertEquals(3465, intOf(entityChunk, "DataVersion"));
+        assertEquals(2975, intOf(entityChunk, "DataVersion"));
         assertArrayEquals(new int[] {0, 0},
                 ((NbtIntArray) entityChunk.get("Position")).value());
         NbtList entities = entityChunk.getList("Entities");

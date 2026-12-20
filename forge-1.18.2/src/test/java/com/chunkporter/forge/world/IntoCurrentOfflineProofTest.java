@@ -225,7 +225,7 @@ class IntoCurrentOfflineProofTest {
 
     /** Three-section canonical chunks; {@code withContent} adds a chest and a zombie. */
     private static CportContainer build(int[][] positions, boolean withContent) throws Exception {
-        CportHeader header = CportHeader.radius("1.20.1", "forge-47.3.0",
+        CportHeader header = CportHeader.radius("1.18.2", "forge-40.3.11",
                 ModFingerprint.of(List.of("chunkporter@1.0.0-alpha.1")),
                 T13Fixtures.DIMENSION, 0, 0, 1, CportHeader.COORD_MODE_ORIGINAL);
         CportContainer container = new CportContainer(header);

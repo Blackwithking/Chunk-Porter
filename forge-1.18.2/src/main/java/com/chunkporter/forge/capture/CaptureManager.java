@@ -21,11 +21,11 @@ import com.chunkporter.core.capture.ChunkBaseline;
 import com.chunkporter.core.capture.ChunkDelta;
 import com.chunkporter.core.capture.DeltaKind;
 import com.chunkporter.core.capture.RegistrySnapshot;
-import com.chunkporter.core.nbt.NbtByteArray;
 import com.chunkporter.core.nbt.NbtCompound;
 import com.chunkporter.core.nbt.NbtInt;
 import com.chunkporter.core.nbt.NbtList;
 import com.chunkporter.core.nbt.NbtString;
+import com.chunkporter.forge.config.ClientConfig;
 import com.chunkporter.forge.mixin.LevelChunkPacketDataAccessor;
 import com.mojang.logging.LogUtils;
 import net.minecraft.client.Minecraft;
@@ -35,18 +35,14 @@ import net.minecraft.client.multiplayer.ServerData;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Registry;
 import net.minecraft.core.RegistryAccess;
-import net.minecraft.core.registries.BuiltInRegistries;
-import net.minecraft.core.registries.Registries;
 import net.minecraft.network.Connection;
 import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket;
 import net.minecraft.network.protocol.game.ClientboundBlockUpdatePacket;
-import net.minecraft.network.protocol.game.ClientboundChunksBiomesPacket;
 import net.minecraft.network.protocol.game.ClientboundForgetLevelChunkPacket;
 import net.minecraft.network.protocol.game.ClientboundLevelChunkPacketData;
 import net.minecraft.network.protocol.game.ClientboundLevelChunkWithLightPacket;
 import net.minecraft.network.protocol.game.ClientboundSectionBlocksUpdatePacket;
 import net.minecraft.resources.ResourceLocation;
-import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
@@ -286,7 +282,7 @@ public final class CaptureManager {
                 }
                 BlockPos pos = packet.getPos();
                 BlockEntityType<?> type = packet.getType();
-                ResourceLocation key = type == null ? null : BuiltInRegistries.BLOCK_ENTITY_TYPE.getKey(type);
+                ResourceLocation key = type == null ? null : Registry.BLOCK_ENTITY_TYPE.getKey(type);
                 NbtCompound payload = new NbtCompound();
                 payload.put("X", new NbtInt(pos.getX()));
                 payload.put("Y", new NbtInt(pos.getY()));
@@ -295,32 +291,6 @@ public final class CaptureManager {
                 payload.put("Data", McNbt.convert(packet.getTag()));
                 target.onDelta(source, pos.getX() >> 4, pos.getZ() >> 4,
                         new ChunkDelta(sequence.incrementAndGet(), DeltaKind.BLOCK_ENTITY_DATA, payload));
-            }
-        });
-    }
-
-    public void onChunkBiomes(final ClientPacketListener listener, final ClientboundChunksBiomesPacket packet) {
-        guard("handleChunksBiomes", new Runnable() {
-            @Override
-            public void run() {
-                ClientLevel level = Minecraft.getInstance().level;
-                if (level == null) {
-                    return;
-                }
-                CaptureSource source = source(level, listener);
-                CaptureSink target = sink();
-                if (source == null || target == null) {
-                    return;
-                }
-                for (ClientboundChunksBiomesPacket.ChunkBiomeData data : packet.chunkBiomeData()) {
-                    ChunkPos pos = data.pos();
-                    NbtCompound payload = new NbtCompound();
-                    payload.put("X", new NbtInt(pos.x));
-                    payload.put("Z", new NbtInt(pos.z));
-                    payload.put("RawBiomes", new NbtByteArray(data.buffer()));
-                    target.onDelta(source, pos.x, pos.z,
-                            new ChunkDelta(sequence.incrementAndGet(), DeltaKind.CHUNK_BIOMES, payload));
-                }
             }
         });
     }
@@ -462,7 +432,8 @@ public final class CaptureManager {
                             "chunkporter/debug").toPath();
                     sink = new DebugDumpSink(root);
                 } else {
-                    sink = new DiskCaptureRepository(cacheRoot(), CACHE_LISTENER);
+                    sink = new DiskCaptureRepository(cacheRoot(), CACHE_LISTENER,
+                            ClientConfig.lowDiskThresholdMiB() * 1024L * 1024L);
                 }
             }
             return sink;
@@ -470,22 +441,27 @@ public final class CaptureManager {
     }
 
     /**
-     * The persistent cache root. Defaults to {@code <gameDir>/chunkporter/cache};
-     * {@code -Dchunkporter.cache.dir=<path>} overrides it so a test instance (or a
-     * user) can relocate the cache without waiting for the TOML config (T19).
-     * Relative overrides resolve against the game directory, never the JVM's
-     * working directory.
+     * The persistent cache root. {@code -Dchunkporter.cache.dir=<path>} overrides
+     * everything (tests and advanced users); otherwise the
+     * {@code cacheDirectory} key of {@code chunkporter-client.toml} is used.
+     * Relative values (the default {@code chunkporter/cache} and relative overrides
+     * alike) resolve against the game directory, never the JVM's working directory.
      */
     private static Path cacheRoot() {
-        String configured = System.getProperty(CACHE_DIR_PROPERTY);
-        if (configured != null && !configured.trim().isEmpty()) {
-            java.io.File path = new java.io.File(configured.trim());
+        String override = System.getProperty(CACHE_DIR_PROPERTY);
+        if (override != null && !override.trim().isEmpty()) {
+            java.io.File path = new java.io.File(override.trim());
             if (!path.isAbsolute()) {
-                path = new java.io.File(Minecraft.getInstance().gameDirectory, configured.trim());
+                path = new java.io.File(Minecraft.getInstance().gameDirectory, override.trim());
             }
             return path.toPath();
         }
-        return new java.io.File(Minecraft.getInstance().gameDirectory, "chunkporter/cache").toPath();
+        String configured = ClientConfig.cacheDirectory();
+        java.io.File path = new java.io.File(configured);
+        if (!path.isAbsolute()) {
+            path = new java.io.File(Minecraft.getInstance().gameDirectory, configured);
+        }
+        return path.toPath();
     }
 
     /**
@@ -552,7 +528,7 @@ public final class CaptureManager {
     }
 
     private static RegistrySnapshot buildSnapshot(RegistryAccess access) {
-        Registry<Biome> biomes = access.registryOrThrow(Registries.BIOME);
+        Registry<Biome> biomes = access.registryOrThrow(Registry.BIOME_REGISTRY);
         Map<Integer, String> biomeIds = new HashMap<Integer, String>();
         int maxBiomeId = -1;
         for (Biome biome : biomes) {
@@ -581,7 +557,7 @@ public final class CaptureManager {
                 blockNames[id] = UNMAPPED_BLOCK_STATE;
                 continue;
             }
-            blockNames[id] = BuiltInRegistries.BLOCK.getKey(state.getBlock()).toString();
+            blockNames[id] = Registry.BLOCK.getKey(state.getBlock()).toString();
             Collection<Map.Entry<Property<?>, Comparable<?>>> values = state.getValues().entrySet();
             if (!values.isEmpty()) {
                 NbtCompound properties = new NbtCompound();

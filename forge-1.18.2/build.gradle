@@ -9,7 +9,7 @@ base {
     archivesName = mod_id
 }
 
-// Mojang ships Java 17 to end users in 1.18+, so the Forge module targets Java 17.
+// Minecraft 1.18.2 ships Java 17 bytecode, so the Forge module targets Java 17.
 java.toolchain.languageVersion = JavaLanguageVersion.of(17)
 
 println "Java: ${System.getProperty 'java.version'}, JVM: ${System.getProperty 'java.vm.version'} (${System.getProperty 'java.vendor'}), Arch: ${System.getProperty 'os.arch'}"
@@ -49,8 +49,8 @@ repositories {
 }
 
 dependencies {
-    // Specify the version of Minecraft + Forge to use.
-    minecraft "net.minecraftforge:forge:1.18.2-40.2.21"
+    // 1.18.2 Forge band (40.3.x).
+    minecraft "net.minecraftforge:forge:1.18.2-40.3.11"
 
     // Platform-independent core logic.
     implementation project(':core')
@@ -69,10 +69,11 @@ dependencies {
 
 test {
     useJUnitPlatform()
-    // Tests publish their evidence reports into the workspace QA directory.
-    systemProperty 'chunkporter.qaDir', rootProject.file('qa/T13').absolutePath
-    // T14's into-current backup/rollback proof keeps its own evidence directory.
-    systemProperty 'chunkporter.t14QaDir', rootProject.file('qa/T14').absolutePath
+    // 1.18.2 runs keep their evidence under qa/T22 so they never overwrite
+    // the 1.20.1 modules' T13/T14/T19 evidence files.
+    systemProperty 'chunkporter.qaDir', rootProject.file('qa/T22/t13').absolutePath
+    systemProperty 'chunkporter.t14QaDir', rootProject.file('qa/T22/t14').absolutePath
+    systemProperty 'chunkporter.t19QaDir', rootProject.file('qa/T22/t19').absolutePath
     testLogging {
         events 'passed', 'failed', 'skipped'
         showStandardStreams = true
@@ -95,11 +96,14 @@ sourceSets {
 // A missing property will result in an error. Properties are expanded using
 // ${} Groovy notation.
 tasks.named('processResources', ProcessResources).configure {
+    // The bilingual mod description carries CJK text; expansion must not fall
+    // back to the platform charset or every non-ASCII character becomes '?'.
+    filteringCharset = 'UTF-8'
     // The refmap in build/mixin only exists after the annotation processor ran.
     dependsOn tasks.named('compileJava')
     var replaceProperties = [
             minecraft_version: '1.18.2', minecraft_version_range: '[1.18.2,1.19)',
-            forge_version: '40.2.21', forge_version_range: '[40,)',
+            forge_version: '40.3.11', forge_version_range: '[40,)',
             loader_version_range: '[40,)',
             mod_id: mod_id, mod_name: mod_name, mod_license: mod_license, mod_version: mod_version,
             mod_authors: mod_authors, mod_description: mod_description,

@@ -7,6 +7,8 @@ import com.chunkporter.core.cache.CacheInfo;
 import com.chunkporter.core.command.CommandLine;
 import com.chunkporter.forge.capture.CaptureManager;
 import com.mojang.logging.LogUtils;
+import net.minecraft.network.chat.Component;
+import net.minecraft.network.chat.TranslatableComponent;
 import org.slf4j.Logger;
 
 /**
@@ -41,29 +43,26 @@ final class CacheExecutor implements SubcommandExecutor {
     private void info() {
         CacheInfo info = CaptureManager.get().cacheInfo();
         if (info == null) {
-            feedback("[Chunk Porter] cache is disabled (debug capture mode is on:"
-                    + " -Dchunkporter.capture.debug=true)");
+            feedback("commands.chunkporter.cache.disabled");
             return;
         }
         if (info.bucketCount() == 0) {
-            feedback("[Chunk Porter] cache is empty");
+            feedback("commands.chunkporter.cache.empty");
             return;
         }
-        feedback("[Chunk Porter] cache: " + info.bucketCount() + " bucket"
-                + (info.bucketCount() == 1 ? "" : "s") + ", " + info.entryCount()
-                + " chunk" + (info.entryCount() == 1 ? "" : "s") + ", "
-                + humanBytes(info.totalBytes()));
+        feedback("commands.chunkporter.cache.info",
+                info.bucketCount(), info.entryCount(), humanBytes(info.totalBytes()));
         List<CacheInfo.BucketSummary> buckets = info.buckets();
         int shown = 0;
         for (CacheInfo.BucketSummary bucket : buckets) {
             if (shown == MAX_BUCKET_LINES) {
-                feedback("[Chunk Porter]   ... and " + (buckets.size() - shown) + " more buckets");
+                feedback("commands.chunkporter.cache.more_buckets",
+                        buckets.size() - shown);
                 break;
             }
-            feedback("[Chunk Porter]   " + bucket.sourceId() + " / " + bucket.dimensionId()
-                    + " - " + bucket.entryCount() + " chunk"
-                    + (bucket.entryCount() == 1 ? "" : "s") + ", "
-                    + humanBytes(bucket.bytes()));
+            feedback("commands.chunkporter.cache.bucket",
+                    bucket.sourceId(), bucket.dimensionId(),
+                    bucket.entryCount(), humanBytes(bucket.bytes()));
             shown++;
         }
     }
@@ -71,25 +70,22 @@ final class CacheExecutor implements SubcommandExecutor {
     private void clear() {
         CacheInfo before = CaptureManager.get().cacheInfo();
         if (before == null) {
-            feedback("[Chunk Porter] cache is disabled (debug capture mode is on:"
-                    + " -Dchunkporter.capture.debug=true)");
+            feedback("commands.chunkporter.cache.disabled");
             return;
         }
         CaptureManager.get().clearCache();
-        feedback("[Chunk Porter] cache cleared (was: " + before.bucketCount() + " bucket"
-                + (before.bucketCount() == 1 ? "" : "s") + ", " + before.entryCount()
-                + " chunk" + (before.entryCount() == 1 ? "" : "s") + ", "
-                + humanBytes(before.totalBytes()) + ")");
+        feedback("commands.chunkporter.cache.cleared",
+                before.bucketCount(), before.entryCount(), humanBytes(before.totalBytes()));
     }
 
     private void usage() {
-        feedback("[Chunk Porter] usage: /chunkporter cache info | /chunkporter cache clear");
+        feedback("commands.chunkporter.cache.usage");
     }
 
     /** One chat line, echoed to the log so the command leaves evidence there too. */
-    private void feedback(String line) {
-        ChatFeedback.line(line);
-        LOGGER.info(line);
+    private void feedback(String key, Object... args) {
+        ChatFeedback.line(key, args);
+        LOGGER.info(new TranslatableComponent(key, args).getString());
     }
 
     private static String humanBytes(long bytes) {

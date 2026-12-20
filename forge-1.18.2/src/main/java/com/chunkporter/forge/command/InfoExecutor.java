@@ -17,6 +17,8 @@ import com.chunkporter.core.cport.CportSummary;
 import com.chunkporter.core.cport.ModFingerprint;
 import com.mojang.logging.LogUtils;
 import net.minecraft.client.Minecraft;
+import net.minecraft.network.chat.Component;
+import net.minecraft.network.chat.TranslatableComponent;
 import net.minecraftforge.fml.ModList;
 import net.minecraftforge.forgespi.language.IModInfo;
 import org.slf4j.Logger;
@@ -49,13 +51,11 @@ final class InfoExecutor implements SubcommandExecutor {
     public void execute(CommandLine command) {
         List<String> args = command.args();
         if (args.isEmpty()) {
-            feedback("[Chunk Porter] info needs a .cport file:"
-                    + " /chunkporter info <file>");
+            feedback("commands.chunkporter.info.need_file");
             return;
         }
         if (args.size() > 1) {
-            feedback("[Chunk Porter] info takes exactly one .cport file, got "
-                    + args.size() + " arguments.");
+            feedback("commands.chunkporter.info.one_file", args.size());
             return;
         }
 
@@ -65,11 +65,11 @@ final class InfoExecutor implements SubcommandExecutor {
             file = resolveFile(minecraft, args.get(0));
         } catch (IllegalArgumentException e) {
             // InvalidPathException is an IllegalArgumentException too.
-            feedback("[Chunk Porter] " + e.getMessage());
+            feedback("commands.chunkporter.info.invalid_file", e.getMessage());
             return;
         }
         if (!Files.isRegularFile(file)) {
-            feedback("[Chunk Porter] .cport file not found: " + file);
+            feedback("commands.chunkporter.info.file_not_found", file);
             return;
         }
 
@@ -77,17 +77,17 @@ final class InfoExecutor implements SubcommandExecutor {
         try {
             container = CportReader.read(file);
         } catch (CportFormatException e) {
-            feedback("[Chunk Porter] not a valid .cport file: " + file + " - " + e.getMessage());
+            feedback("commands.chunkporter.info.not_valid", file, e.getMessage());
             return;
         } catch (IOException e) {
-            feedback("[Chunk Porter] could not read " + file + ": " + e.getMessage());
+            feedback("commands.chunkporter.info.read_failed", file, e.getMessage());
             return;
         }
 
         CportHeader header = container.header();
-        feedback("[Chunk Porter] info " + file);
+        feedback("commands.chunkporter.info.header", file);
         for (CportSummary.Line line : CportSummary.lines(header, container.chunkCount())) {
-            feedback("[Chunk Porter]   " + line.label() + ": " + line.value());
+            feedback("commands.chunkporter.info.field", line.label(), line.value());
         }
         reportFingerprint(header.modFingerprint());
     }
@@ -106,15 +106,12 @@ final class InfoExecutor implements SubcommandExecutor {
 
         switch (CportSummary.fingerprintVerdict(fileFingerprint, current)) {
             case MISMATCH:
-                warning("[Chunk Porter] warning: mod fingerprint differs - file "
-                        + CportSummary.shortFingerprint(fileFingerprint)
-                        + ", this instance " + CportSummary.shortFingerprint(current)
-                        + "; the import may miss mods (unknown registry entries are"
-                        + " reported when importing).");
+                warning("commands.chunkporter.info.fingerprint_mismatch",
+                        CportSummary.shortFingerprint(fileFingerprint),
+                        CportSummary.shortFingerprint(current));
                 break;
             case UNKNOWN:
-                feedback("[Chunk Porter] note: this instance's mod fingerprint is"
-                        + " unavailable, so the fingerprint check was skipped.");
+                feedback("commands.chunkporter.info.fingerprint_skipped");
                 break;
             default:
                 break;
@@ -155,14 +152,14 @@ final class InfoExecutor implements SubcommandExecutor {
     }
 
     /** One chat line, echoed to the log so the command leaves evidence there too. */
-    private static void feedback(String line) {
-        ChatFeedback.line(line);
-        LOGGER.info(line);
+    private static void feedback(String key, Object... args) {
+        ChatFeedback.line(key, args);
+        LOGGER.info(new TranslatableComponent(key, args).getString());
     }
 
     /** One yellow chat line, echoed to the log at warn level. */
-    private static void warning(String line) {
-        ChatFeedback.warning(line);
-        LOGGER.warn(line);
+    private static void warning(String key, Object... args) {
+        ChatFeedback.warning(key, args);
+        LOGGER.warn(new TranslatableComponent(key, args).getString());
     }
 }

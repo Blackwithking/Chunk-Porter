@@ -9,7 +9,7 @@ base {
     archivesName = mod_id
 }
 
-// Minecraft 1.20.1 ships Java 17 bytecode; the Fabric target matches the Forge
+// Minecraft 1.18.2 ships Java 17 bytecode; the Fabric target matches the Forge
 // module's language level so both loaders run the same core bytecode.
 java.toolchain.languageVersion = JavaLanguageVersion.of(17)
 
@@ -52,6 +52,8 @@ loom {
 // Expand the same mod properties the Forge module expands, so both loaders
 // describe the artifact identically.
 tasks.named('processResources', ProcessResources).configure {
+    // Same reason as the Forge module: the bilingual description carries CJK.
+    filteringCharset = 'UTF-8'
     var replaceProperties = [
             mod_id         : mod_id,
             mod_name       : mod_name,
