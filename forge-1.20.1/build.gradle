@@ -73,6 +73,8 @@ test {
     systemProperty 'chunkporter.qaDir', rootProject.file('qa/T13').absolutePath
     // T14's into-current backup/rollback proof keeps its own evidence directory.
     systemProperty 'chunkporter.t14QaDir', rootProject.file('qa/T14').absolutePath
+    // T19 writes its lang-parity and invalid-config evidence here.
+    systemProperty 'chunkporter.t19QaDir', rootProject.file('qa/T19').absolutePath
     testLogging {
         events 'passed', 'failed', 'skipped'
         showStandardStreams = true
@@ -95,6 +97,9 @@ sourceSets {
 // A missing property will result in an error. Properties are expanded using
 // ${} Groovy notation.
 tasks.named('processResources', ProcessResources).configure {
+    // The bilingual mod description carries CJK text; expansion must not fall
+    // back to the platform charset or every non-ASCII character becomes '?'.
+    filteringCharset = 'UTF-8'
     // The refmap in build/mixin only exists after the annotation processor ran.
     dependsOn tasks.named('compileJava')
     var replaceProperties = [

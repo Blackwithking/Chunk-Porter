@@ -32,8 +32,9 @@ import com.chunkporter.core.nbt.NbtReader;
  * compression vanilla Minecraft writes for chunk payloads. Oversized chunks stored
  * externally (the payload byte has the {@code 0x80} flag and the real data lives in
  * {@code c.<x>.<z>.mcc}) are followed transparently. A chunk that is absent (zero
- * location word) returns {@code null}; structural corruption — a truncated
- * header/payload or an unknown compression id — surfaces as
+ * location word, an absent region file or a 0-byte file as freshly created by a
+ * new world's entities folder) returns {@code null}; structural corruption — a
+ * truncated header/payload or an unknown compression id — surfaces as
  * {@link CportFormatException} rather than a partial compound.</p>
  */
 public final class AnvilRegionReader implements Closeable {
@@ -67,7 +68,7 @@ public final class AnvilRegionReader implements Closeable {
      * Reads the chunk compound stored at ({@code chunkX}, {@code chunkZ}).
      *
      * @return the root compound, or {@code null} when the region file or the chunk
-     *         slot does not exist
+     *         slot does not exist (a 0-byte region file counts as absent)
      * @throws IOException on filesystem failures
      * @throws CportFormatException on a corrupt/truncated/unsupported region payload
      */
@@ -88,6 +89,13 @@ public final class AnvilRegionReader implements Closeable {
 
         int localIndex = (chunkX & 31) + (chunkZ & 31) * 32;
         long fileLength = raf.length();
+        if (fileLength == 0) {
+            // A brand-new world creates the region file lazily and Minecraft itself
+            // may leave an empty file behind (EntityStorage flushes an 8 KiB header
+            // before the first chunk is stored). An empty file holds no chunks, so
+            // it is not corruption - every slot is simply absent.
+            return null;
+        }
         if (fileLength < HEADER_BYTES) {
             throw new CportFormatException("region file " + file.getFileName()
                     + " is truncated: " + fileLength + " byte(s), expected at least " + HEADER_BYTES);

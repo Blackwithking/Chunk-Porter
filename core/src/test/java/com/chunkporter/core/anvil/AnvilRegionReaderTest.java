@@ -87,6 +87,39 @@ class AnvilRegionReaderTest {
     }
 
     @Test
+    void zeroByteRegionFileIsTreatedAsEmpty(@TempDir Path dir) throws Exception {
+        // A fresh server world's entities folder: the file exists but holds no
+        // bytes until the first entity is written.
+        Path file = dir.resolve("r.0.0.mca");
+        Files.createDirectories(dir);
+        Files.createFile(file);
+        assertEquals(0L, Files.size(file));
+
+        try (AnvilRegionReader reader = new AnvilRegionReader(dir)) {
+            assertNull(reader.readChunk(0, 0), "0-byte entities region file");
+            assertNull(reader.readChunk(31, 31), "any slot of the empty file");
+        }
+    }
+
+    @Test
+    void bogusSectorOffsetIsRejected(@TempDir Path dir) throws Exception {
+        Path file = dir.resolve("r.0.0.mca");
+        try (RandomAccessFile raf = new RandomAccessFile(file.toFile(), "rw")) {
+            raf.setLength(8192);
+            raf.seek(0);
+            // chunk 0,0 claims sector 4000, which lies beyond the file's 2 header sectors
+            raf.writeInt((4000 << 8) | 1);
+        }
+
+        try (AnvilRegionReader reader = new AnvilRegionReader(dir)) {
+            CportFormatException failure = assertThrows(CportFormatException.class,
+                    () -> reader.readChunk(0, 0));
+            assertTrue(failure.getMessage().contains("points outside the file"),
+                    failure.getMessage());
+        }
+    }
+
+    @Test
     void followsOversizedChunkStoredInExternalMcc(@TempDir Path dir) throws Exception {
         NbtCompound root = entityChunk("minecraft:ghast");
         // The in-region stub carries only the compression byte with the 0x80 flag.

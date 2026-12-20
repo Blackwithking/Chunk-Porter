@@ -1,0 +1,27 @@
+modLoader="javafml"
+loaderVersion="[47,)"
+license="MIT"
+[[mods]]
+modId="chunkporterqa"
+version="1.0.0-qa"
+displayName="Chunk Porter QA Harness"
+authors="Future Gadgets Team"
+description='''Test-only automation harness for Chunk Porter. Never shipped; inert unless a -Dchunkporter.qa.* script property is set.'''
+[[dependencies.chunkporterqa]]
+    modId="forge"
+    mandatory=true
+    versionRange="[47,)"
+    ordering="NONE"
+    side="BOTH"
+[[dependencies.chunkporterqa]]
+    modId="minecraft"
+    mandatory=true
+    versionRange="[1.20.1,1.21)"
+    ordering="NONE"
+    side="BOTH"
+[[dependencies.chunkporterqa]]
+    modId="chunkporter"
+    mandatory=false
+    versionRange="[1.0.0-alpha.1,)"
+    ordering="AFTER"
+    side="BOTH"

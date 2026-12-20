@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.chunkporter.core.export.ExportPlannerTest" tests="20" skipped="0" failures="0" errors="0" timestamp="2026-12-19T15:34:16" hostname="SINE" time="0.013">
+  <properties/>
+  <testcase name="resultIsAnImmutableSnapshot()" classname="com.chunkporter.core.export.ExportPlannerTest" time="0.0"/>
+  <testcase name="rectHeaderWritesChunkCoordinates()" classname="com.chunkporter.core.export.ExportPlannerTest" time="0.003"/>
+  <testcase name="overworldUsesThe384BlockWindow()" classname="com.chunkporter.core.export.ExportPlannerTest" time="0.001"/>
+  <testcase name="windowsSafeSegmentReplacesIllegalAndControlCharacters()" classname="com.chunkporter.core.export.ExportPlannerTest" time="0.0"/>
+  <testcase name="historicalWhenAnyExportedChunkIsNotLive()" classname="com.chunkporter.core.export.ExportPlannerTest" time="0.0"/>
+  <testcase name="netherEndAndModdedUseThe256BlockWindow()" classname="com.chunkporter.core.export.ExportPlannerTest" time="0.0"/>
+  <testcase name="missingChunksAreRangeMinusAvailableInRangeOrder()" classname="com.chunkporter.core.export.ExportPlannerTest" time="0.0"/>
+  <testcase name="notHistoricalWhenEveryExportedChunkIsLive()" classname="com.chunkporter.core.export.ExportPlannerTest" time="0.0"/>
+  <testcase name="defaultFileNameEncodesDimensionAndTimestamp()" classname="com.chunkporter.core.export.ExportPlannerTest" time="0.001"/>
+  <testcase name="emptyModListFingerprintIsTheKnownSha256OfTheEmptyString()" classname="com.chunkporter.core.export.ExportPlannerTest" time="0.0"/>
+  <testcase name="radiusHeaderAssemblesSourceAndCoordinates()" classname="com.chunkporter.core.export.ExportPlannerTest" time="0.0"/>
+  <testcase name="overrideKeepsOrAddsTheCportSuffix()" classname="com.chunkporter.core.export.ExportPlannerTest" time="0.0"/>
+  <testcase name="overrideIsSanitizedToASafeSegment()" classname="com.chunkporter.core.export.ExportPlannerTest" time="0.0"/>
+  <testcase name="resultRejectsNegativeCounts()" classname="com.chunkporter.core.export.ExportPlannerTest" time="0.0"/>
+  <testcase name="chunksFollowRangeEnumerationOrder()" classname="com.chunkporter.core.export.ExportPlannerTest" time="0.001"/>
+  <testcase name="modFingerprintIsOrderIndependent()" classname="com.chunkporter.core.export.ExportPlannerTest" time="0.001"/>
+  <testcase name="nullOverrideFallsBackToDefaultName()" classname="com.chunkporter.core.export.ExportPlannerTest" time="0.0"/>
+  <testcase name="resultWithoutFileIsNotWritten()" classname="com.chunkporter.core.export.ExportPlannerTest" time="0.0"/>
+  <testcase name="rectChunksComeFromBlockCorners()" classname="com.chunkporter.core.export.ExportPlannerTest" time="0.0"/>
+  <testcase name="missingChunksEmptyWhenEverythingAvailable()" classname="com.chunkporter.core.export.ExportPlannerTest" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

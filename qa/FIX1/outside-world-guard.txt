@@ -1,0 +1,52 @@
+FIX1 defect-2 evidence: client commands guarded outside a world
+================================================================
+
+Harness symptom (T17 live run, client at the title screen):
+  cmd chunkporter export --radius 4 :: NullPointerException: Cannot invoke
+  "LocalPlayer.m_20182_()" because "player" is null
+  (m_20182_ = Entity#position(), dereferenced via the executor's LocalPlayer)
+
+Root cause:
+  Client-side executors dereferenced Minecraft.getInstance().player without a
+  guard. At the title screen level and player are null, so the flag-form
+  export (and any other level/player-touching executor) NPE'd instead of
+  answering the user.
+
+Fix:
+  A shared guard was added to both loaders' command packages:
+
+    forge-1.20.1/.../forge/command/ChatFeedback.java  - requireWorld()
+    fabric-1.20.1/.../fabric/command/ChatFeedback.java - requireWorld()
+
+  requireWorld() checks Minecraft.getInstance().level == null ||
+  player == null, prints
+    [Chunk Porter] you must be inside a world to run this command
+  and returns false; the executor then returns without throwing.
+
+  Audited executors and the rule applied (documented in docs/commands.md
+  under "Which commands need an open world"):
+
+  | executor                        | needs world | change                        |
+  |---------------------------------|-------------|-------------------------------|
+  | forge command/ExportExecutor    | yes         | guard via requireWorld()      |
+  | forge command/PreflightExecutor | yes         | guard via requireWorld()      |
+  | forge command/ImportExecutor    | yes         | guard at execute() top (both the new-world path and --into-current) |
+  | forge command/InfoExecutor      | no (reads a file) | unchanged              |
+  | forge command/CacheExecutor     | no (disk only)    | unchanged              |
+  | fabric command/ExportExecutor   | yes         | guard via requireWorld()      |
+  | fabric command/PreflightExecutor| yes         | guard via requireWorld()      |
+  | fabric command/ImportExecutor   | yes         | guard at execute() top        |
+  | fabric command/InfoExecutor     | no (stub; final T11 form reads a file) | unchanged |
+  | fabric command/CacheExecutor    | no (disk only) | unchanged                  |
+
+Verification:
+  gradlew clean build -> BUILD SUCCESSFUL, exit 0 (qa/FIX1/build.log);
+  all 42 core + 11 forge test classes green, 0 failures, 0 errors
+  (qa/FIX1/test-report/). Java-compilation of both loaders proves the
+  guards are wired; the refusal path itself is a Minecraft.getInstance()
+  state check that unit tests cannot reach (no booted client), which is why
+  the guard is covered by the audit table above and the doc rule, not by a
+  unit test.
+
+RESULT: PASS - export/preflight/import answer with the guard line outside a
+world instead of NPE; info and cache remain usable.

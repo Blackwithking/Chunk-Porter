@@ -1,0 +1,26 @@
+# T17 entities (topic: entities) - client script for forge-qa-harness.
+#
+# Prerequisite: the QA server baseline is up (named armour stand, named pig,
+# item frame on the planks at 6,-60,5) and the QA player is opped.
+#
+# The export log does not name entities; the entity evidence (ids, names,
+# positions) is printed offline with tools/cport-summary. This script proves
+# the capture itself: the export succeeds while the mobs are loaded and tracked.
+#
+# Artifacts: qa/T17/entities/ (client-summary.txt, qa-entities.cport,
+# screenshots, cport-summary.txt).
+connect localhost 25565
+wait-world 2400
+wait 200
+send gamerule doMobSpawning false
+send tp @s 8.5 -63 6.5 180 0
+wait 100
+
+log entities: export radius 4 while the named mobs are in range
+cmd chunkporter export --radius 4 --name qa-entities.cport
+assert-file chunkporter/exports/qa-entities.cport 400
+wait 20
+screenshot t17-entities-source
+
+finish
+stop
