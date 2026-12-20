@@ -1,0 +1,44 @@
+# T25: Forge 1.21.1-52.1.20 naming evidence (javap on real jars)
+
+## Production runtime uses OFFICIAL Mojang names (Forge 1.20.6+ change)
+
+forge-1.21.1-52.1.20-universal.jar (the jar the installer puts in the production
+version.json library list):
+  net/minecraftforge/network/SimpleChannel.class
+    invokevirtual  net/minecraft/network/FriendlyByteBuf.isReadable:()Z
+    invokevirtual  net/minecraft/network/FriendlyByteBuf.readVarInt:()I
+
+forge-1.21.1-52.1.20-universal-srg.jar (ForgeGradle userdev intermediate only):
+  net/minecraftforge/network/SimpleChannel.class
+    invokevirtual  net/minecraft/network/FriendlyByteBuf.isReadable:()Z
+    invokevirtual  net/minecraft/network/FriendlyByteBuf.m_130242_:()I
+    invokevirtual  net/minecraft/network/FriendlyByteBuf.m_130130_:(I)Lnet/minecraft/network/FriendlyByteBuf;
+
+ForgeGradle 6.0.54 for 1.21.1 creates no `reobfJar` task
+(`:forge-1.21.1:jar` with `finalizedBy 'reobfJar'` fails with
+"Task with path 'reobfJar' not found in project ':forge-1.21.1'"), matching
+`reobf = false` for Forge 1.20.6+ in the wild (e.g. ArmoryAPI 1.21.1 build.gradle)
+and Forge's "Official Mojang Mappings in Production" (introduced in 1.20.6).
+
+Consequence: forge-1.21.1 mixins target official member names directly, need no
+refmap and no mixin-mappings.tsrg (same shape as neoforge-1.21.1), and the Mixin
+annotation processor is not used (it would require a searge mapping).
+
+## The SRG names observed in forge-1.21.1-52.1.20-injected.jar are dev-only
+
+javap -p on forge-1.21.1-52.1.20-injected.jar (FG's pre-official-mapping
+intermediate, NOT shipped to production):
+  ClientPacketListener#m_5771_  (handleChunkBlocksUpdate)
+  ClientPacketListener#m_183388_ (handleLevelChunkWithLight)
+  ClientPacketListener#m_274374_ (handleChunksBiomes)
+  ClientPacketListener#m_5729_  (handleForgetLevelChunk)
+  ClientPacketListener#m_6773_  (handleBlockUpdate)
+  ClientPacketListener#m_5980_  (handleOpenScreen)
+  ClientPacketListener#m_5735_  (handleContainerSetSlot)
+  ClientPacketListener#m_6837_  (handleContainerSetContentPacket)
+  ClientPacketListener#m_7545_  (handleBlockEntityData)
+  ClientPacketListener#m_7776_  (handleContainerClose)
+  ClientPacketListener#m_292715_ (handleChunkBatchStart)
+  ClientPacketListener#m_293721_ (handleChunkBatchFinished)
+  CompoundContainer#f_18910_, #f_18911_
+  ClientboundLevelChunkPacketData#f_195648_

@@ -306,3 +306,73 @@ payload 只做搬运。
   批量区块记录全流程、NeoForge payload 流式传输、容器捕获、暂停菜单双按钮、
   世界创建/导入。详细清单见 `qa/T24/DEFERRED-STATUS.md`。
 - **未在 T24 范围**：1.21.1 Forge / Fabric（T25）；1.20.2~1.20.6（T39）。
+
+## 11. T25 补充：1.21.1 Forge 与 Fabric 适配（实现中核实）
+
+本节记录 T25 在移植 `forge-1.21.1/` 与 `fabric-1.21.1/` 时发现、并经真实 jar 核实的
+遗漏点。核实命令与输出见 `qa/T25/forge-javap.txt`、`qa/T25/build.log`；修订摘要见
+`qa/T25/notes-amend.txt`。
+
+### 11.1 Forge 1.21.1（52.1.20）与 NeoForge 21.1.192 的差异
+
+| 主题 | NeoForge 21.1.192（T24） | Forge 1.21.1-52.1.20（T25 核实） | 证据 |
+|---|---|---|---|
+| 构建插件 | ModDevGradle 2.0.99 | ForgeGradle **6.0.54**（项目既有版本）可用；1.21.1 官方 MDK 用 FG7，但 FG6 对 1.21.1 的 `official` mappings 正常（1.21.1 无 `reobfJar`，也不需要重混淆）。Gradle 8.14.3 / JDK 17 启动 / Java 21 toolchain（daemon JVM 发现见 11.3） | `forge-1.21.1/build.gradle`、`qa/T25/build.log` |
+| 运行时成员名 | 官方名，无需 refmap | **同样是官方名，无需 reobf/refmap**（Forge 1.20.6 起生产运行时改用官方映射）。证据：生产分发的 `forge-1.21.1-52.1.20-universal.jar` 里 `SimpleChannel` 调用 `FriendlyByteBuf.readVarInt()`/`isReadable()`；只有 FG userdev 中间产物 `universal-srg.jar` / `-injected.jar` 是 SRG 名（`m_130242_` 等），不随生产分发。FG 6.0.54 对 1.21.1 不创建 `reobfJar` 任务（配置 `finalizedBy 'reobfJar'` 报 `Task with path 'reobfJar' not found`） | `qa/T25/forge-javap.txt`、`qa/T25/build.log` |
+| Mixin | `neoforge.mods.toml` 的 `[[mixins]]`，无 refmap | `META-INF/mods.toml` + manifest `MixinConfigs: chunkporter.mixins.json`；运行时是官方名，因此 mixin 直接写官方成员名、**不需要 refmap / `mixin-mappings.tsrg`**，也不使用 Mixin AP（与 `neoforge-1.21.1` 相同） | `forge-1.21.1/build.gradle`、`chunkporter.mixins.json` |
+| 1.21.1 批量包 hook | 官方名 | `handleChunkBatchStart` / `handleChunkBatchFinished` 直接以官方名注入（FG 中间 jar 里的 `m_292715_` / `m_293721_` 仅 dev 管线使用，T25 已核实生产运行时不需要） | `qa/T25/forge-javap.txt` |
+| 模组元数据 | `neoforge.mods.toml`，`type="required"`，依赖 `neoforge` `[21.1,22)` | `mods.toml`，依赖 `mandatory=true`，`modId="forge"`，`versionRange="[52,)"`；1.21.1 MDK 的 `loaderVersion` 用 `[0,)` | 1.21.1 MDK `mods.toml`、`forge-1.21.1/src/main/resources/META-INF/mods.toml` |
+| 入口/配置 | `@Mod` 注入 `IEventBus, ModContainer`；`ModConfigSpec` | `@Mod` 构造器注入 `FMLJavaModLoadingContext`；`context.registerConfig(ModConfig.Type.CLIENT/SERVER, ForgeConfigSpec)`（`net.minecraftforge.common.ForgeConfigSpec`，builder API 与 `ModConfigSpec` 相同） | `ChunkPorter.java`、`javafml.jar` javap |
+| 事件总线 | `net.neoforged.bus.api.SubscribeEvent`；`@EventBusSubscriber`；`Bus.GAME/MOD` | `net.minecraftforge.eventbus.api.SubscribeEvent`；`@Mod.EventBusSubscriber`；Bus 枚举只有 `FORGE`/`MOD`（没有 `GAME`） | `javafml.jar` javap |
+| Tick 事件 | `ClientTickEvent.Post`、`ServerTickEvent.Post` | `net.minecraftforge.event.TickEvent.ClientTickEvent.Post`；服务端用 `TickEvent.ServerTickEvent` + `event.phase == TickEvent.Phase.END` | Forge 1.21.1 `sources.jar` |
+| 客户端命令 | `RegisterClientCommandsEvent#getDispatcher()` | 同名同包 `net.minecraftforge.client.event.RegisterClientCommandsEvent#getDispatcher()`（另有 `getBuildContext()`） | Forge 1.21.1 `sources.jar` |
+| 网络（T16） | `RegisterPayloadHandlersEvent` + `PayloadRegistrar` + `CustomPacketPayload`/`StreamCodec`；`PacketDistributor.sendToPlayer/sendToServer` | 无 `PayloadRegistrar`。用 `ChannelBuilder.named(...).networkProtocolVersion(1).acceptedVersions(Channel.VersionTest.exact(1)).optional().simpleChannel()` 构建 `SimpleChannel`；消息为普通类（`encode/decode(FriendlyByteBuf)`）；`messageBuilder(Class, id, NetworkDirection.PLAY_TO_CLIENT/PLAY_TO_SERVER).encoder(...).decoder(...).consumerMainThread((msg, ctx) -> ...).add()`，处理函数参数为 `net.minecraftforge.event.network.CustomPayloadEvent.Context`（`setPacketHandled(true)`、`getSender()`）；发送 `CHANNEL.send(msg, PacketDistributor.PLAYER.with(player))`，客户端上行 `PacketDistributor.SERVER.noArg()`；通道存在性用 `CHANNEL.isRemotePresent(player.connection.getConnection())`（1.21.1 的 `connection` 字段是 protected，`getConnection()` 是 public）。`.optional()` 让无通道的客户端/服务端仍可互连，导出前由 `isRemotePresent` 决定是否流式发送 | Forge 1.21.1 `sources.jar`（ChannelBuilder/SimpleChannel/PacketDistributor/CustomPayloadEvent）、mapped jar javap |
+| 模组信息/版本 | `ModList.get().getMods()`、`IModInfo#getVersion()` 返回 `ArtifactVersion`、`NeoForgeVersion` | `ModList` 在 `net.minecraftforge.fml.ModList`；`IModInfo` 在 `net.minecraftforge.forgespi.language`，`getVersion()` 同样返回 `ArtifactVersion`；`ForgeVersion` 在 `net.minecraftforge.versions.forge.ForgeVersion`（`getVersion()`） | `forgespi-7.1.5.jar`、`javafml.jar` javap |
+
+补充：`new ResourceLocation(ns, path)` 在 1.21.1 已变为 private，需用
+`ResourceLocation.fromNamespaceAndPath(ns, path)`；`player.connection.connection`
+（1.20.1 写法）在 1.21.1 需改为 `player.connection.getConnection()`。
+
+Forge 1.21.1 的 5 个模块测试类（配置策略、语言键一致、离线导入/回滚、真实
+`RegionFile(RegionStorageInfo, ...)`）从 NeoForge 1.21.1 原样移植（包名
+`com.chunkporter.forge`），证据目录改为 `qa/T25/forge-tests/`，不覆盖 T13/T14/T19/T24
+的既有证据。
+
+### 11.2 Fabric 1.21.1
+
+- 工具链：Loom **1.10.5**（全项目四个 Fabric 模块统一，避免同一 Gradle 构建中混用 Loom 1.5.8 与 1.10.5 时 `remapJar` 的 `LoomGradleExtensionImpl_Decorated cannot be cast to LoomGradleExtension` 类加载冲突；1.5.8 也无法读取由 Loom 1.6.11 构建的 Fabric API 1.21.1，而 1.6.11/1.7.4 与 Gradle 8.14.3 的 Problems API 不兼容）、Fabric Loader 0.16.14、
+  Fabric API **0.116.19+1.21.1**、Java 21 toolchain；`fabric.mod.json` 改为
+  `minecraft ~1.21.1` / `java >=21` / `fabricloader >=0.16.0`；`chunkporter.mixins.json`
+  的 `compatibilityLevel` 为 `JAVA_21`。
+- 源码从 `fabric-1.20.1/` 移植，并按 T24 的 1.21.1 漂移点适配：
+  `Minecraft.doWorldLoad(access, packs, stem, true)`（去掉 levelId 首参）、
+  `clearClientLevel(new GenericMessageScreen(...))` / `clearClientLevel(null)`、
+  `SavedData.save/load(CompoundTag, HolderLookup.Provider)` +
+  `SavedData.Factory<SourceMarkData>(..., DataFixTypes.LEVEL)`、
+  `ItemStack.save(level.registryAccess())`、`ClientboundForgetLevelChunkPacket#pos()`；
+  capture/container/entity 共享类与 `neoforge-1.21.1` 对齐（含客户端线程保护、
+  1.21.1 批量包 `handleChunkBatchStart`/`handleChunkBatchFinished` 记录，由
+  `ClientTickEvents.END_CLIENT_TICK` 驱动 `CaptureManager#onClientTick`）。
+- `Entity#getEncodeId()` 在 Fabric 的 official mappings 下仍为 protected，保留
+  1.20.1 通过 `BuiltInRegistries.ENTITY_TYPE` 查表的 `encodeId` 实现。
+- Fabric API 0.116.x 的 `ClientCommandRegistrationCallback` 仍为两参回调
+  `(dispatcher, registryAccess)`，但第二参在 1.21.1 的类型已是 `CommandBuildContext`
+  （lambda 写法无需改动）；`ClientCommandManager.literal/argument` 不变。
+- 网络：1.20.1 的旧 `ClientPlayNetworking.registerGlobalReceiver(ResourceLocation, ...)`
+  在 1.21.1 已移除；Fabric 侧 T16 仍是 stub，不定义 payload，只保留通道 id。
+- 范围：`fabric-1.20.1` 尚未实现的部分（export/info/preflight 的 stub、
+  `NoopRegionWriter`、无暂停菜单/服务端导出）在 `fabric-1.21.1` 保持同等范围，
+  不在 T25 扩大。
+
+### 11.3 构建 JVM（Gradle daemon）说明
+
+- Loom 1.10.5 的 `MinecraftProvider` 对 Minecraft 1.21.1 硬性要求 Gradle 进程本身运行在
+  Java 21（`JavaVersion.current()` 检查，不能靠 Java toolchain 绕过）；而 Gradle wrapper
+  仍可用 JDK 17 启动。T25 在 `gradle/gradle-daemon-jvm.properties` 写入
+  `toolchainVersion=21`，由 Gradle 8.14.3 的 daemon JVM 发现机制自动选用已安装的
+  JDK 21：`JAVA_HOME=jdk-17 ./gradlew.bat ...` 下实测 daemon 为 `Java: 21.0.3`，
+  `:core:test`、`:forge-1.21.1:build`、`:fabric-1.21.1:build` 均通过
+  （`qa/T25/build.log`）。
+- T25 同时把 `fabric-1.18.2/1.19.2/1.20.1` 的 Loom 从 1.5.8 升到 1.10.5：否则同一
+  Gradle 构建中 1.21.1 的 Loom 1.10.5 与旧模块的 1.5.8 会在 `remapJar` 阶段发生
+  类加载冲突（`LoomGradleExtensionImpl_Decorated cannot be cast to LoomGradleExtension`）。
