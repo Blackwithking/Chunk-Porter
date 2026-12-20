@@ -1,0 +1,313 @@
+=== 26.3 client jar identity ===
+-rw-r--r-- 1 18508 197609 41483720 Dec 20 17:23 C:/Users/18508/.gradle/caches/neoformruntime/artifacts/minecraft_26.3_client.jar
+e877b6a07acd633fb3bb475002175cec036e7b87 *C:/Users/18508/.gradle/caches/neoformruntime/artifacts/minecraft_26.3_client.jar
+
+=== version.json (from official client jar) ===
+{
+    "id": "26.3",
+    "name": "26.3",
+    "world_version": 5023,
+    "series_id": "main",
+    "protocol_version": 777,
+    "pack_version": {
+        "resource_major": 97,
+        "resource_minor": 1,
+        "data_major": 121,
+        "data_minor": 0
+    },
+    "build_time": "2026-09-15T11:20:48+00:00",
+    "java_component": "java-runtime-epsilon",
+    "java_version": 25,
+    "stable": true,
+    "use_editor": false
+}
+=== javap: StateHolder codec (palette field names) ===
+         1: ldc           #208                // String id
+        43: ldc           #241                // String properties
+
+=== javap: BlockState CODEC fields ===
+  public static final com.mojang.serialization.Codec<net.minecraft.world.level.block.state.BlockState> FULL_CODEC;
+  private static final com.mojang.serialization.Codec<com.mojang.datafixers.util.Either<net.minecraft.world.level.block.Block, net.minecraft.world.level.block.state.BlockState>> CONSTANT_OR_DISPATCH_CODEC;
+  public static final com.mojang.serialization.Codec<net.minecraft.world.level.block.state.BlockState> CODEC;
+
+=== javap: SerializableChunkData public API ===
+public final class net.minecraft.world.level.chunk.storage.SerializableChunkData extends java.lang.Record {
+  public net.minecraft.world.level.chunk.storage.SerializableChunkData(net.minecraft.world.level.chunk.PalettedContainerFactory, net.minecraft.world.level.ChunkPos, int, long, long, net.minecraft.world.level.chunk.status.ChunkStatus, net.minecraft.world.level.levelgen.blending.BlendingData$Packed, net.minecraft.world.level.levelgen.BelowZeroRetrogen, net.minecraft.world.level.chunk.UpgradeData, java.util.Map<net.minecraft.world.level.levelgen.Heightmap$Types, long[]>, net.minecraft.world.level.chunk.ChunkAccess$PackedTicks, it.unimi.dsi.fastutil.shorts.ShortList[], boolean, java.util.List<net.minecraft.world.level.chunk.storage.SerializableChunkData$SectionData>, java.util.List<net.minecraft.nbt.CompoundTag>, java.util.List<net.minecraft.nbt.CompoundTag>, net.minecraft.nbt.CompoundTag);
+  public static net.minecraft.world.level.chunk.storage.SerializableChunkData parse(net.minecraft.world.level.LevelHeightAccessor, net.minecraft.world.level.chunk.PalettedContainerFactory, net.minecraft.nbt.CompoundTag);
+  public net.minecraft.world.level.chunk.ProtoChunk read(net.minecraft.server.level.ServerLevel, net.minecraft.world.entity.ai.village.poi.PoiManager, net.minecraft.world.level.chunk.storage.RegionStorageInfo, net.minecraft.world.level.ChunkPos);
+  public static net.minecraft.world.level.chunk.storage.SerializableChunkData copyOf(net.minecraft.server.level.ServerLevel, net.minecraft.world.level.chunk.ChunkAccess);
+  public net.minecraft.nbt.CompoundTag write();
+  public static net.minecraft.world.level.chunk.status.ChunkStatus getChunkStatusFromTag(net.minecraft.nbt.CompoundTag);
+  public final boolean equals(java.lang.Object);
+  public net.minecraft.world.level.chunk.PalettedContainerFactory containerFactory();
+  public net.minecraft.world.level.ChunkPos chunkPos();
+  public net.minecraft.world.level.chunk.status.ChunkStatus chunkStatus();
+  public net.minecraft.world.level.levelgen.blending.BlendingData$Packed blendingData();
+  public net.minecraft.world.level.levelgen.BelowZeroRetrogen belowZeroRetrogen();
+  public net.minecraft.world.level.chunk.UpgradeData upgradeData();
+  public net.minecraft.world.level.chunk.ChunkAccess$PackedTicks packedTicks();
+  public boolean lightCorrect();
+  public java.util.List<net.minecraft.world.level.chunk.storage.SerializableChunkData$SectionData> sectionData();
+  public java.util.List<net.minecraft.nbt.CompoundTag> entities();
+  public java.util.List<net.minecraft.nbt.CompoundTag> blockEntities();
+  public net.minecraft.nbt.CompoundTag structureData();
+
+=== jar: ChunkSerializer absent, SerializableChunkData present ===
+    47635  1980-02-01 00:00   net/minecraft/world/level/chunk/storage/SerializableChunkData.class
+
+=== javap: chunk packet record accessors ===
+Compiled from "ClientboundLevelChunkWithLightPacket.java"
+public final class net.minecraft.network.protocol.game.ClientboundLevelChunkWithLightPacket extends java.lang.Record implements net.minecraft.network.protocol.Packet<net.minecraft.network.protocol.game.ClientGamePacketListener> {
+  private final int x;
+  private final int z;
+  private final net.minecraft.network.protocol.game.ClientboundLevelChunkPacketData chunkData;
+  private final net.minecraft.network.protocol.game.ClientboundLightUpdatePacketData lightData;
+  public static final net.minecraft.network.codec.StreamCodec<net.minecraft.network.RegistryFriendlyByteBuf, net.minecraft.network.protocol.game.ClientboundLevelChunkWithLightPacket> STREAM_CODEC;
+  public net.minecraft.network.protocol.game.ClientboundLevelChunkWithLightPacket(net.minecraft.world.level.chunk.LevelChunk, net.minecraft.world.level.lighting.LevelLightEngine, java.util.BitSet, java.util.BitSet);
+  public net.minecraft.network.protocol.game.ClientboundLevelChunkWithLightPacket(int, int, net.minecraft.network.protocol.game.ClientboundLevelChunkPacketData, net.minecraft.network.protocol.game.ClientboundLightUpdatePacketData);
+  public net.minecraft.network.protocol.PacketType<net.minecraft.network.protocol.game.ClientboundLevelChunkWithLightPacket> type();
+  public void handle(net.minecraft.network.protocol.game.ClientGamePacketListener);
+  public final java.lang.String toString();
+  public final int hashCode();
+  public final boolean equals(java.lang.Object);
+  public int x();
+  public int z();
+  public net.minecraft.network.protocol.game.ClientboundLevelChunkPacketData chunkData();
+  public net.minecraft.network.protocol.game.ClientboundLightUpdatePacketData lightData();
+  public void handle(net.minecraft.network.PacketListener);
+  static {};
+}
+
+=== javap: ClientboundLevelChunkPacketData heightmaps/block entity API ===
+  private static final net.minecraft.network.codec.StreamCodec<io.netty.buffer.ByteBuf, java.util.Map<net.minecraft.world.level.levelgen.Heightmap$Types, long[]>> HEIGHTMAPS_STREAM_CODEC;
+  public static final net.minecraft.network.codec.StreamCodec<net.minecraft.network.RegistryFriendlyByteBuf, net.minecraft.network.protocol.game.ClientboundLevelChunkPacketData> STREAM_CODEC;
+  private final java.util.Map<net.minecraft.world.level.levelgen.Heightmap$Types, long[]> heightmaps;
+  private final byte[] buffer;
+  private io.netty.buffer.ByteBuf getWriteBuffer();
+  public void forEachBlockEntityTag(int, int, net.minecraft.network.protocol.game.ClientboundLevelChunkPacketData$BlockEntityTagOutput);
+  public java.util.Map<net.minecraft.world.level.levelgen.Heightmap$Types, long[]> getHeightmaps();
+
+=== source: 26.3 PalettedContainer wire (fixed-size long array, no length prefix) ===
+158:    public void read(FriendlyByteBuf buffer) {
+159-        this.acquire();
+160-
+161-        try {
+162-            int newBits = buffer.readByte();
+163-            PalettedContainer.Data<T> newData = this.createOrReuseData(this.data, newBits);
+164-            newData.palette.read(buffer, this.strategy.globalMap());
+347:        public void write(FriendlyByteBuf buffer, IdMap<T> globalMap) {
+348-            buffer.writeByte(this.storage.getBits());
+349-            this.palette.write(buffer, globalMap);
+350-            buffer.writeFixedSizeLongArray(this.storage.getRaw());
+351-        }
+352-
+282:    public static long[] readFixedSizeLongArray(ByteBuf input, long[] output) {
+283-        for (int i = 0; i < output.length; i++) {
+284-            output[i] = input.readLong();
+285-        }
+286-
+287-        return output;
+288-    }
+289-
+290-    public BlockPos readBlockPos() {
+
+=== source: 26.3 StateHolder codec keys (id/properties) ===
+19:    public static final String PROPERTIES_TAG = "properties";
+20-    protected final O owner;
+21-    private final Property<?>[] propertyKeys;
+22-    private final Comparable<?>[] propertyValues;
+23-    private S[][] neighbors;
+24-
+25-    protected StateHolder(O owner, Property<?>[] propertyKeys, Comparable<?>[] propertyValues) {
+26-        assert propertyKeys.length == propertyValues.length;
+27-        this.owner = owner;
+28-        this.propertyKeys = propertyKeys;
+29-        this.propertyValues = propertyValues;
+151:        return ownerCodec.dispatch(
+152-            "id",
+153-            s -> s.owner,
+154-            o -> {
+155-                StateDefinition<O, S> definition = stateDefinition.apply((O)o);
+156-                S defaultValue = defaultState.apply((O)o);
+157-                return definition.isSingletonState()
+
+=== source: 26.3 BlockState.CODEC (either block name or {id,properties}) ===
+
+import net.neoforged.neoforge.common.extensions.IBlockStateExtension;
+
+public class BlockState extends BlockBehaviour.BlockStateBase implements IBlockStateExtension {
+    public static final Codec<BlockState> FULL_CODEC = codec(BuiltInRegistries.BLOCK.byNameCodec(), Block::defaultBlockState, Block::getStateDefinition)
+        .stable();
+    private static final Codec<Either<Block, BlockState>> CONSTANT_OR_DISPATCH_CODEC = Codec.either(BuiltInRegistries.BLOCK.byNameCodec(), FULL_CODEC);
+    public static final Codec<BlockState> CODEC = CONSTANT_OR_DISPATCH_CODEC.xmap(
+        either -> either.map(Block::defaultBlockState, f -> (BlockState)f),
+        state -> state == state.getBlock().defaultBlockState() ? Either.left(state.getBlock()) : Either.right(state)
+    );
+
+=== source: 26.3 SerializableChunkData top-level keys ===
+449:        CompoundTag tag = NbtUtils.addCurrentDataVersion(new CompoundTag());
+455:        tag.putString("Status", BuiltInRegistries.CHUNK_STATUS.getKey(this.chunkStatus).toString());
+470:                sectionTag.store("block_states", blockStatesCodec, chunkSection.getStates());
+471:                sectionTag.store("biomes", biomeCodec, chunkSection.getBiomes());
+
+=== source: 26.3 DimensionType.getStorageFolder (dimensions/<ns>/<path>) ===
+115:    public static Path getStorageFolder(ResourceKey<Level> name, Path baseFolder) {
+116-        return name.identifier().resolveAgainst(baseFolder.resolve("dimensions"));
+117-    }
+118-
+119-    public IntProvider monsterSpawnLightTest() {
+120-        return this.monsterSettings.monsterSpawnLightTest();
+121-    }
+122-
+123-    public int monsterSpawnBlockLightLimit() {
+
+=== source: 26.3 RegionFileVersion ids/default ===
+26:    public static final RegionFileVersion VERSION_GZIP = register(
+27:        new RegionFileVersion(1, null, in -> new FastBufferedInputStream(new GZIPInputStream(in)), out -> new BufferedOutputStream(new GZIPOutputStream(out)))
+29:    public static final RegionFileVersion VERSION_DEFLATE = register(
+30:        new RegionFileVersion(
+34:    public static final RegionFileVersion VERSION_NONE = register(new RegionFileVersion(3, "none", FastBufferedInputStream::new, BufferedOutputStream::new));
+35:    public static final RegionFileVersion VERSION_LZ4 = register(
+36:        new RegionFileVersion(
+40:    public static final RegionFileVersion VERSION_CUSTOM = register(new RegionFileVersion(127, null, in -> {
+45:    public static final RegionFileVersion DEFAULT = VERSION_DEFLATE;
+64:    private static RegionFileVersion register(RegionFileVersion version) {
+
+=== source: 26.3 SavedDataStorage API ===
+65:    private Path getDataFile(Identifier id) {
+74:    public <T extends SavedData> T computeIfAbsent(SavedDataType<T> type) {
+86:    public <T extends SavedData> @Nullable T get(SavedDataType<T> type) {
+98:            Path file = this.getDataFile(type.id());
+115:    public <T extends SavedData> void set(SavedDataType<T> type, T data) {
+169:    public CompletableFuture<?> scheduleSave() {
+231:        Path path = this.getDataFile(type.id());
+241:    public void saveAndJoin() {
+
+=== source: 26.3 SavedDataType (NeoForge-patched level-aware factories) ===
+package net.minecraft.world.level.saveddata;
+
+import com.mojang.serialization.Codec;
+import java.util.function.Supplier;
+import net.minecraft.resources.Identifier;
+import net.minecraft.util.datafix.DataFixTypes;
+
+// Neo: make the data fix type nullable as mods can't provide one and reintroduce support for level-dependent codec and constructor
+public record SavedDataType<T extends SavedData>(Identifier id, Factory<T> factory, Factory<Codec<T>> codecFactory, @org.jspecify.annotations.Nullable DataFixTypes dataFixType) {
+    public SavedDataType(Identifier id, Supplier<T> constructor, Codec<T> codec, @org.jspecify.annotations.Nullable DataFixTypes dataFixType) {
+        this(id, ignored -> constructor.get(), _ -> codec, dataFixType);
+    }
+
+    public SavedDataType(Identifier id, Supplier<T> constructor, Codec<T> codec) {
+        this(id, ignored -> constructor.get(), _ -> codec, null);
+    }
+
+    public SavedDataType(Identifier id, Factory<T> constructor, Factory<Codec<T>> codec) {
+        this(id, constructor, codec, null);
+    }
+
+    // Patched in as replacement for the synthetic record component getter
+    /// @deprecated Neo: Use [#factory()] instead
+    @Deprecated
+    public Supplier<T> constructor() {
+        return () -> this.factory.create(null);
+    }
+
+    // Patched in as replacement for the synthetic record component getter
+    /// @deprecated Neo: Use [#codecFactory()] instead
+    @Deprecated
+    public Codec<T> codec() {
+        return this.codecFactory.create(null);
+    }
+
+    @Override
+    public boolean equals(Object obj) {
+        return obj instanceof SavedDataType<?> type && this.id.equals(type.id);
+    }
+
+
+=== source: 26.3 world creation (WorldOpenFlows.createFreshLevel) ===
+    public void createFreshLevel(
+        String levelId,
+        LevelSettings levelSettings,
+        WorldOptions options,
+        Function<HolderLookup.Provider, WorldDimensions> dimensionsProvider,
+        Screen parentScreen
+    ) {
+        this.minecraft.setScreenAndShow(new GenericMessageScreen(Component.translatable("selectWorld.data_read")));
+        LevelStorageSource.LevelStorageAccess levelSourceAccess = this.createWorldAccess(levelId);
+        if (levelSourceAccess != null) {
+            PackRepository packRepository = ServerPacksSource.createPackRepository(levelSourceAccess);
+            WorldDataConfiguration dataConfiguration = levelSettings.dataConfiguration();
+
+            try {
+                WorldLoader.PackConfig packConfig = new WorldLoader.PackConfig(packRepository, dataConfiguration, false, false);
+                WorldStem worldStem = this.loadWorldDataBlocking(
+                    packConfig,
+                    context -> {
+                        WorldDimensions dimensions = dimensionsProvider.apply(context.datapackWorldRegistries());
+                        WorldDimensions.Complete completeDimensions = dimensions.bake(context.datapackDimensions().lookupOrThrow(Registries.LEVEL_STEM));
+                        return new WorldLoader.DataLoadOutput<>(
+                            new LevelDataAndDimensions.WorldDataAndGenSettings(
+                                new PrimaryLevelData(levelSettings, completeDimensions.specialWorldProperty(), completeDimensions.lifecycle()),
+                                new WorldGenSettings(options, dimensions)
+                            ),
+                            completeDimensions.dimensionsRegistryAccess()
+                        );
+                    },
+                    WorldStem::new
+                );
+                this.minecraft.doWorldLoad(levelSourceAccess, packRepository, worldStem, Optional.empty(), true);
+            } catch (Exception e) {
+                LOGGER.warn("Failed to load datapacks, can't proceed with server load", e);
+                levelSourceAccess.safeClose();
+                this.minecraft.gui.setScreen(parentScreen);
+            }
+        }
+    }
+
+    private LevelStorageSource.@Nullable LevelStorageAccess createWorldAccess(String levelId) {
+        try {
+
+=== source: 26.3 ClientPacketListener.sendCommand still dispatches NeoForge client commands ===
+2701:    public void sendCommand(String command) {
+2702-        // Neo: Dispatch client commands for chat inputs.
+2703-        if (net.neoforged.neoforge.client.ClientCommandHandler.runCommand(command)) {
+2704-            return;
+2705-        }
+2706-        SignableCommand<ClientSuggestionProvider> signableCommand = SignableCommand.of(this.commands.parse(command, this.suggestionsProvider));
+2707-        if (signableCommand.arguments().isEmpty()) {
+
+=== javap: NeoForge 26.3 payload + client command + permission APIs ===
+  public <T extends net.minecraft.network.protocol.common.custom.CustomPacketPayload> net.neoforged.neoforge.network.registration.PayloadRegistrar playToClient(net.minecraft.network.protocol.common.custom.CustomPacketPayload$Type<T>, net.minecraft.network.codec.StreamCodec<? super net.minecraft.network.RegistryFriendlyByteBuf, T>, net.neoforged.neoforge.network.handling.IPayloadHandler<T>);
+  public <T extends net.minecraft.network.protocol.common.custom.CustomPacketPayload> net.neoforged.neoforge.network.registration.PayloadRegistrar playToClient(net.minecraft.network.protocol.common.custom.CustomPacketPayload$Type<T>, net.minecraft.network.codec.StreamCodec<? super net.minecraft.network.RegistryFriendlyByteBuf, T>);
+  public <T extends net.minecraft.network.protocol.common.custom.CustomPacketPayload> net.neoforged.neoforge.network.registration.PayloadRegistrar playToServer(net.minecraft.network.protocol.common.custom.CustomPacketPayload$Type<T>, net.minecraft.network.codec.StreamCodec<? super net.minecraft.network.RegistryFriendlyByteBuf, T>, net.neoforged.neoforge.network.handling.IPayloadHandler<T>);
+  public net.neoforged.neoforge.network.registration.PayloadRegistrar executesOn(net.neoforged.neoforge.network.registration.HandlerThread);
+Compiled from "ClientPacketDistributor.java"
+public final class net.neoforged.neoforge.client.network.ClientPacketDistributor {
+  private net.neoforged.neoforge.client.network.ClientPacketDistributor();
+  public static void sendToServer(net.minecraft.network.protocol.common.custom.CustomPacketPayload, net.minecraft.network.protocol.common.custom.CustomPacketPayload...);
+}
+Compiled from "RegisterClientCommandsEvent.java"
+public class net.neoforged.neoforge.client.event.RegisterClientCommandsEvent extends net.neoforged.bus.api.Event {
+  private final com.mojang.brigadier.CommandDispatcher<net.minecraft.commands.CommandSourceStack> dispatcher;
+  private final net.minecraft.commands.CommandBuildContext context;
+  public net.neoforged.neoforge.client.event.RegisterClientCommandsEvent(com.mojang.brigadier.CommandDispatcher<net.minecraft.commands.CommandSourceStack>, net.minecraft.commands.CommandBuildContext);
+  public com.mojang.brigadier.CommandDispatcher<net.minecraft.commands.CommandSourceStack> getDispatcher();
+  public net.minecraft.commands.CommandBuildContext getBuildContext();
+}
+
+=== javap: FML 12 EventBusSubscriber / ModConfig.Type ===
+Compiled from "EventBusSubscriber.java"
+public interface net.neoforged.fml.common.EventBusSubscriber extends java.lang.annotation.Annotation {
+  public abstract net.neoforged.api.distmarker.Dist[] value();
+  public abstract java.lang.String modid();
+}
+  public static final net.neoforged.fml.config.ModConfig$Type LOCAL;
+  public static final net.neoforged.fml.config.ModConfig$Type CLIENT;
+  public static final net.neoforged.fml.config.ModConfig$Type SYNCED;
+  public static final net.neoforged.fml.config.ModConfig$Type STARTUP;
+
+=== javap: sponge-mixin 0.17.5 CompatibilityLevel JAVA_25 ===
+  public static final org.spongepowered.asm.mixin.MixinEnvironment$CompatibilityLevel JAVA_23;
+  public static final org.spongepowered.asm.mixin.MixinEnvironment$CompatibilityLevel JAVA_24;
+  public static final org.spongepowered.asm.mixin.MixinEnvironment$CompatibilityLevel JAVA_25;

@@ -36,6 +36,13 @@ public final class ChunkSectionCodec {
      */
     public static List<ChunkSectionCodec> readAll(byte[] rawSectionBytes, int sectionCount)
             throws CportFormatException {
+        return readAll(rawSectionBytes, sectionCount, PalettedContainerCodec.DataArrayFormat.VARINT_LENGTH);
+    }
+
+    /** Reads the sections using the given paletted-container wire format. */
+    public static List<ChunkSectionCodec> readAll(byte[] rawSectionBytes, int sectionCount,
+                                                  PalettedContainerCodec.DataArrayFormat format)
+            throws CportFormatException {
         if (rawSectionBytes == null) {
             throw new IllegalArgumentException("rawSectionBytes must not be null");
         }
@@ -50,8 +57,8 @@ public final class ChunkSectionCodec {
                 throw new CportFormatException("section " + i + ": non-empty block count "
                         + blockCount + " exceeds 4096");
             }
-            PalettedContainerCodec blocks = PalettedContainerCodec.readBlocks(reader);
-            PalettedContainerCodec biomes = PalettedContainerCodec.readBiomes(reader);
+            PalettedContainerCodec blocks = PalettedContainerCodec.readBlocks(reader, format);
+            PalettedContainerCodec biomes = PalettedContainerCodec.readBiomes(reader, format);
             sections.add(new ChunkSectionCodec(blockCount, blocks, biomes));
         }
         if (reader.remaining() > 0 && !reader.remainingBytesAreZero()) {

@@ -1,0 +1,33 @@
+pluginManagement {
+    def chinaMirrors = providers.gradleProperty('chinaMirrors').getOrElse('true').toBoolean()
+    repositories {
+        if (chinaMirrors) {
+            maven {
+                name = 'Tencent'
+                url = 'https://mirrors.cloud.tencent.com/nexus/repository/maven-public/'
+            }
+            maven {
+                name = 'Aliyun'
+                url = 'https://maven.aliyun.com/repository/public/'
+            }
+            maven {
+                name = 'StellarDriftInternal'
+                url = 'https://repo.stellardrift.ca/maven/internal/'
+            }
+        }
+        gradlePluginPortal()
+        mavenCentral()
+        maven {
+            name = 'MinecraftForge'
+            url = 'https://maven.minecraftforge.net/'
+        }
+    }
+}
+
+rootProject.name = 'chunk-porter-26.3'
+
+// Reuse the Minecraft-free core sources. The 26.x band runs its own Gradle 9.2.1
+// wrapper (ModDevGradle 2.0.150 / Java 25) and therefore cannot live inside the
+// root Gradle 8.14.3 build that still drives ForgeGradle 6.
+include 'core'
+project(':core').projectDir = file('../core')

@@ -1,0 +1,47 @@
+To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/9.2.1/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
+Daemon will be stopped at the end of the build 
+> Task :createMinecraftArtifacts
+> Task :createMinecraftArtifacts FAILED
+
+FAILURE: Build failed with an exception.
+
+* What went wrong:
+Execution failed for task ':createMinecraftArtifacts'.
+> Error while evaluating property 'artifactManifestEntries' of task ':createMinecraftArtifacts'.
+   > Could not resolve all artifacts for configuration ':neoFormRuntimeDependenciesNeoForgeClasses'.
+      > Could not download neoforge-26.3.0.119-userdev.jar (net.neoforged:neoforge:26.3.0.119)
+         > Could not get resource 'https://bmclapi2.bangbang93.com/maven/net/neoforged/neoforge/26.3.0.119/neoforge-26.3.0.119-userdev.jar'.
+            > Could not GET 'https://chinanet.mirrors.ustc.edu.cn/bmclapi/net/neoforged/neoforge/26.3.0.119/neoforge-26.3.0.119-userdev.jar'.
+               > Connect to chinanet.mirrors.ustc.edu.cn:443 [chinanet.mirrors.ustc.edu.cn/202.141.160.110] failed: Connection refused: getsockopt
+      > Could not find neoform-26.3-1.zip (net.neoforged:neoform:26.3-1).
+        Searched in the following locations:
+            https://repo.stellardrift.ca/maven/internal/net/neoforged/neoform/26.3-1/neoform-26.3-1.zip
+      > Could not download installertools-4.0.17-fatjar.jar (net.neoforged.installertools:installertools:4.0.17)
+         > Could not get resource 'https://bmclapi2.bangbang93.com/maven/net/neoforged/installertools/installertools/4.0.17/installertools-4.0.17-fatjar.jar'.
+            > Could not GET 'https://chinanet.mirrors.ustc.edu.cn/bmclapi/net/neoforged/installertools/installertools/4.0.17/installertools-4.0.17-fatjar.jar'.
+               > Connect to chinanet.mirrors.ustc.edu.cn:443 [chinanet.mirrors.ustc.edu.cn/202.141.160.110] failed: Connection refused: getsockopt
+      > Could not download vineflower-1.12.0.jar (org.vineflower:vineflower:1.12.0)
+         > Could not get resource 'https://bmclapi2.bangbang93.com/maven/org/vineflower/vineflower/1.12.0/vineflower-1.12.0.jar'.
+            > Could not GET 'https://chinanet.mirrors.ustc.edu.cn/bmclapi/org/vineflower/vineflower/1.12.0/vineflower-1.12.0.jar'.
+               > Connect to chinanet.mirrors.ustc.edu.cn:443 [chinanet.mirrors.ustc.edu.cn/202.141.160.110] failed: Connection refused: getsockopt
+      > Could not download AutoRenamingTool-2.0.16.jar (net.neoforged:AutoRenamingTool:2.0.16)
+         > Could not get resource 'https://bmclapi2.bangbang93.com/maven/net/neoforged/AutoRenamingTool/2.0.16/AutoRenamingTool-2.0.16.jar'.
+            > Could not GET 'https://chinanet.mirrors.ustc.edu.cn/bmclapi/net/neoforged/AutoRenamingTool/2.0.16/AutoRenamingTool-2.0.16.jar'.
+               > Connect to chinanet.mirrors.ustc.edu.cn:443 [chinanet.mirrors.ustc.edu.cn/202.141.160.110] failed: Connection refused: getsockopt
+      > Could not download binarypatcher-4.0.17.jar (net.neoforged.installertools:binarypatcher:4.0.17)
+         > Could not get resource 'https://bmclapi2.bangbang93.com/maven/net/neoforged/installertools/binarypatcher/4.0.17/binarypatcher-4.0.17.jar'.
+            > Could not GET 'https://chinanet.mirrors.ustc.edu.cn/bmclapi/net/neoforged/installertools/binarypatcher/4.0.17/binarypatcher-4.0.17.jar'.
+               > Connect to chinanet.mirrors.ustc.edu.cn:443 [chinanet.mirrors.ustc.edu.cn/202.141.160.110] failed: Connection refused: getsockopt
+      > Could not download cli-utils-4.0.17.jar (net.neoforged.installertools:cli-utils:4.0.17)
+         > Could not get resource 'https://bmclapi2.bangbang93.com/maven/net/neoforged/installertools/cli-utils/4.0.17/cli-utils-4.0.17.jar'.
+            > Could not GET 'https://chinanet.mirrors.ustc.edu.cn/bmclapi/net/neoforged/installertools/cli-utils/4.0.17/cli-utils-4.0.17.jar'.
+               > Connect to chinanet.mirrors.ustc.edu.cn:443 [chinanet.mirrors.ustc.edu.cn/202.141.160.110] failed: Connection refused: getsockopt
+
+* Try:
+> Run with --stacktrace option to get the stack trace.
+> Run with --info or --debug option to get more log output.
+> Run with --scan to generate a Build Scan (powered by Develocity).
+> Get more help at https://help.gradle.org.
+
+BUILD FAILED in 1m 22s
+1 actionable task: 1 executed

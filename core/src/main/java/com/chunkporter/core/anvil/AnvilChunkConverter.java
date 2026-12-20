@@ -131,12 +131,92 @@ public final class AnvilChunkConverter {
                 if (BLOCK_LIGHT.equals(entry.getKey()) || SKY_LIGHT.equals(entry.getKey())) {
                     continue;
                 }
+                if ("block_states".equals(entry.getKey()) && entry.getValue() instanceof NbtCompound) {
+                    cleaned.put(entry.getKey(),
+                            canonicalBlockStates((NbtCompound) entry.getValue(), i));
+                    continue;
+                }
                 cleaned.put(entry.getKey(), entry.getValue());
             }
             validateSection(i, cleaned);
             sections.add(cleaned);
         }
         return sections;
+    }
+
+    /**
+     * Normalizes a block-state container's palette to the canonical
+     * {@code {Name, Properties}} form.
+     *
+     * <p>1.18..1.21.x disk chunks always use compound entries with {@code Name} and
+     * optional {@code Properties}. 26.3 serializes {@code BlockState.CODEC} instead:
+     * a default state may be a bare string and a state with properties is a
+     * compound {@code {id: "ns:block", properties: {...}}}. The packed {@code data}
+     * array and any other fields pass through unchanged.</p>
+     */
+    private static NbtCompound canonicalBlockStates(NbtCompound blockStates, int sectionIndex)
+            throws CportFormatException {
+        NbtList palette = blockStates.getList("palette");
+        if (palette == null) {
+            throw new CportFormatException("sections[" + sectionIndex
+                    + "] block_states.palette must be a list");
+        }
+        NbtList normalized = new NbtList();
+        for (int i = 0; i < palette.size(); i++) {
+            NbtTag entry = palette.get(i);
+            String name = null;
+            NbtTag properties = null;
+            if (entry instanceof NbtCompound) {
+                NbtCompound compound = (NbtCompound) entry;
+                name = compound.getString("Name");
+                if (name != null && !name.isEmpty()) {
+                    // Already canonical (1.18..1.21.x): keep the entry object untouched.
+                    normalized.add(entry);
+                    continue;
+                }
+                if (compound.entries().size() == 1 && compound.get("") instanceof NbtString) {
+                    // 26.3 ListTag encodes a heterogeneous palette (strings + compounds)
+                    // as a compound-typed list with non-compound values wrapped as
+                    // {"": value} (ListTag#wrapIfNeeded / #tryUnwrap).
+                    name = ((NbtString) compound.get("")).value();
+                } else {
+                    name = compound.getString("id");
+                    properties = compound.getCompound("properties");
+                    if (properties == null) {
+                        properties = compound.getCompound("Properties");
+                    }
+                }
+            } else if (entry instanceof NbtString) {
+                name = ((NbtString) entry).value();
+            } else {
+                throw new CportFormatException("sections[" + sectionIndex
+                        + "].block_states.palette[" + i + "] must be a string or compound");
+            }
+            if (name == null || name.isEmpty()) {
+                throw new CportFormatException("sections[" + sectionIndex
+                        + "].block_states.palette[" + i
+                        + "] must carry a non-empty 'Name' (or 26.x 'id')");
+            }
+            NbtCompound canonical = new NbtCompound();
+            canonical.put("Name", new NbtString(name));
+            if (properties != null) {
+                NbtCompound copy = new NbtCompound();
+                for (Map.Entry<String, NbtTag> property : ((NbtCompound) properties).entries()) {
+                    copy.put(property.getKey(), property.getValue());
+                }
+                canonical.put("Properties", copy);
+            }
+            normalized.add(canonical);
+        }
+        NbtCompound out = new NbtCompound();
+        for (Map.Entry<String, NbtTag> entry : blockStates.entries()) {
+            if ("palette".equals(entry.getKey())) {
+                continue;
+            }
+            out.put(entry.getKey(), entry.getValue());
+        }
+        out.put("palette", normalized);
+        return out;
     }
 
     private static void validateSection(int index, NbtCompound section) throws CportFormatException {

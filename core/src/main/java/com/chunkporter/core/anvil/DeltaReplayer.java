@@ -33,11 +33,20 @@ public final class DeltaReplayer {
     private final List<ChunkSectionCodec> sections;
     private final List<NbtCompound> blockEntities;
     private final RegistrySnapshot snapshot;
+    private final PalettedContainerCodec.DataArrayFormat sectionFormat;
     private long lastSequence = Long.MIN_VALUE;
 
     public DeltaReplayer(int chunkX, int chunkZ, int minSectionY, int sectionCount,
                          List<ChunkSectionCodec> sections, List<NbtCompound> blockEntities,
                          RegistrySnapshot snapshot) {
+        this(chunkX, chunkZ, minSectionY, sectionCount, sections, blockEntities, snapshot,
+                PalettedContainerCodec.DataArrayFormat.VARINT_LENGTH);
+    }
+
+    public DeltaReplayer(int chunkX, int chunkZ, int minSectionY, int sectionCount,
+                         List<ChunkSectionCodec> sections, List<NbtCompound> blockEntities,
+                         RegistrySnapshot snapshot,
+                         PalettedContainerCodec.DataArrayFormat sectionFormat) {
         if (sections == null || blockEntities == null || snapshot == null) {
             throw new IllegalArgumentException("sections, blockEntities and snapshot are required");
         }
@@ -48,6 +57,8 @@ public final class DeltaReplayer {
         this.sections = sections;
         this.blockEntities = blockEntities;
         this.snapshot = snapshot;
+        this.sectionFormat = sectionFormat == null
+                ? PalettedContainerCodec.DataArrayFormat.VARINT_LENGTH : sectionFormat;
     }
 
     /** Applies every delta in list order, requiring strictly increasing sequences. */
@@ -177,7 +188,7 @@ public final class DeltaReplayer {
         WireReader reader = new WireReader(raw);
         List<PalettedContainerCodec> replacements = new ArrayList<PalettedContainerCodec>(sectionCount);
         for (int i = 0; i < sectionCount; i++) {
-            replacements.add(PalettedContainerCodec.readBiomes(reader));
+            replacements.add(PalettedContainerCodec.readBiomes(reader, sectionFormat));
         }
         if (reader.remaining() > 0) {
             throw new CportFormatException("chunk_biomes payload has " + reader.remaining()
