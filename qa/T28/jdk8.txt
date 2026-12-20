@@ -1,0 +1,63 @@
+# T28 prerequisite — a full JDK 8 (Eclipse Temurin 1.8.0_514-b01)
+
+This machine shipped only a **JRE 8** (`C:\Program Files\Java\jre1.8.0_421`), which has
+no `javac`; the 1.14–1.17 build chains (T29 1.14.4 onward) need a real JDK 8. T28
+installed one and used it to compile and run the fixture tooling against `core`
+(which ships Java 8 bytecode, `options.release = 8`).
+
+## Archive (kept out of the commit)
+
+- file: `qa/T28/jdk8-download.zip` (106,534,452 bytes) — untracked, disposable after extraction
+- sha256: `c26f8d03fdebd096851fd1affedf1bffea065073931caa898ea4af64d06e8a47`
+- download:
+  `https://github.com/adoptium/temurin8-binaries/releases/download/jdk8u514-b01/OpenJDK8U-jdk_x64_windows_hotspot_8u514b01.zip`
+- verified against the Adoptium API
+  (`https://api.adoptium.net/v3/assets/version/8.0.514+1?architecture=x64&image_type=jdk&os=windows&vendor=eclipse`):
+  the published `package.checksum` is exactly `c26f8d03…` and `package.size` is
+  106,534,452 bytes — so the archive is the official Eclipse Temurin release.
+
+## Extracted JDK
+
+- path: `.toolchain-t28/jdk8u514-b01/` (untracked toolchain, not committed)
+- `release` file:
+  `FULL_VERSION="1.8.0_514-b01"`, `IMPLEMENTOR="Eclipse Adoptium"`,
+  `BUILD_SOURCE_REPO="https://github.com/adoptium/temurin-build.git"`,
+  `JVM_VARIANT="Hotspot"`, `OS_ARCH="amd64"`, `IMAGE_TYPE="JDK"`.
+
+## Probes
+
+```
+$ .toolchain-t28/jdk8u514-b01/bin/java.exe -version
+openjdk version "1.8.0_514"
+OpenJDK Runtime Environment (Temurin)(build 1.8.0_514-b01)
+OpenJDK 64-Bit Server VM (Temurin)(build 25.514-b01, mixed mode)
+
+$ .toolchain-t28/jdk8u514-b01/bin/javac.exe -version
+javac 1.8.0_514
+```
+
+`javac.exe` and `lib/tools.jar` are both present, so this is a complete JDK, not a JRE.
+
+## Java 8 runtime check of `core`
+
+`core` is compiled with `--release 8`. The T28 fixture/evidence tool
+(`qa/T28/LegacyFixtureTool.java`) was compiled **and run** with this JDK 8 against
+`core/build/classes/java/main`, and it exercised the full legacy → canonical
+conversion (fixtures generated, boundaries and round-trips checked). That proves the
+`core` bytecode loads and runs on Java 8 — the prerequisite the plan moved forward
+from T29 to here.
+
+```
+$ .toolchain-t28/jdk8u514-b01/bin/javac.exe -encoding UTF-8 \
+      -cp core/build/classes/java/main -d qa/T28/tool-classes8 qa/T28/LegacyFixtureTool.java
+$ .toolchain-t28/jdk8u514-b01/bin/java.exe \
+      -cp "core/build/classes/java/main;qa/T28/tool-classes8" LegacyFixtureTool generate \
+      core/src/test/resources/golden
+generated ...\core\src\test\resources\golden
+```
+
+## Status
+
+**Complete.** A full JDK 8 (Temurin 1.8.0_514-b01) is installed and verified; T29/T33/
+T35 can reuse `.toolchain-t28/jdk8u514-b01/` (recorded so they don't repeat the
+install). Nothing is deferred here.

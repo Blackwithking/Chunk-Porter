@@ -1,0 +1,7 @@
+# T28 round-trip 1.14.4
+runtime=JDK 8
+DataVersion=1976
+straddlingPacking=true
+biomesInput=256
+sections=16 blockLong[1]=256 blockLong[3]=586
+PASS legacy 1.14.4

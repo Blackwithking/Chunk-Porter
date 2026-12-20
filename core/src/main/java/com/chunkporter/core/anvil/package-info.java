@@ -18,7 +18,10 @@
  *   <li>{@link com.chunkporter.core.anvil.ChunkCanonicalizer} — resolves ids through
  *       the {@code RegistrySnapshot} and emits canonical NBT,</li>
  *   <li>{@link com.chunkporter.core.anvil.CanonicalChunkParser} — the public
- *       {@code toCanonical(CapturedChunk)} entry point.</li>
+ *       {@code toCanonical(CapturedChunk)} entry point,</li>
+ *   <li>{@link com.chunkporter.core.anvil.LegacySectionCodec} — the 1.14–1.17 Anvil
+ *       section adapter ({@code Level}/{@code Sections} → canonical), including the
+ *       era-specific block-state packing and biome layouts.</li>
  * </ul>
  *
  * <p>See {@code docs/anvil-parsing.md} for the wire layout, the section-height rule,

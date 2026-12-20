@@ -1,0 +1,24 @@
+# T28 direct-palette / bit-width boundary evidence
+palette=1 version=1976 bits=4 sourceLongs=256 canonicalLongs=0 (data omitted) unpackOK=PASS
+palette=1 version=2730 bits=4 sourceLongs=256 canonicalLongs=0 (data omitted) unpackOK=PASS
+palette=2 version=1976 bits=4 sourceLongs=256 canonicalLongs=256 unpackOK=PASS
+palette=2 version=2730 bits=4 sourceLongs=256 canonicalLongs=256 unpackOK=PASS
+palette=3 version=1976 bits=4 sourceLongs=256 canonicalLongs=256 unpackOK=PASS
+palette=3 version=2730 bits=4 sourceLongs=256 canonicalLongs=256 unpackOK=PASS
+palette=4 version=1976 bits=4 sourceLongs=256 canonicalLongs=256 unpackOK=PASS
+palette=4 version=2730 bits=4 sourceLongs=256 canonicalLongs=256 unpackOK=PASS
+palette=16 version=1976 bits=4 sourceLongs=256 canonicalLongs=256 unpackOK=PASS
+palette=16 version=2730 bits=4 sourceLongs=256 canonicalLongs=256 unpackOK=PASS
+palette=17 version=1976 bits=5 sourceLongs=320 canonicalLongs=342 unpackOK=PASS
+palette=17 version=2730 bits=5 sourceLongs=342 canonicalLongs=342 unpackOK=PASS
+palette=256 version=1976 bits=8 sourceLongs=512 canonicalLongs=512 unpackOK=PASS
+palette=256 version=2730 bits=8 sourceLongs=512 canonicalLongs=512 unpackOK=PASS
+palette=257 version=1976 bits=9 sourceLongs=576 canonicalLongs=586 unpackOK=PASS
+palette=257 version=2730 bits=9 sourceLongs=586 canonicalLongs=586 unpackOK=PASS
+palette=300 version=1976 bits=9 sourceLongs=576 canonicalLongs=586 unpackOK=PASS
+palette=300 version=2730 bits=9 sourceLongs=586 canonicalLongs=586 unpackOK=PASS
+palette=4096 version=1976 bits=12 sourceLongs=768 canonicalLongs=820 unpackOK=PASS
+palette=4096 version=2730 bits=12 sourceLongs=820 canonicalLongs=820 unpackOK=PASS
+out-of-range index -> Level.Sections[0].BlockStates: palette index 17 at cell 0 is out of range for a palette of 17
+wrong long length -> Level.Sections[0].BlockStates: long array length 341, expected 342 for 5 bits per entry over 4096 cells
+PASS direct-palette boundary
