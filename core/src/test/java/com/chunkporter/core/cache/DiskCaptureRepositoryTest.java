@@ -52,9 +52,10 @@ class DiskCaptureRepositoryTest {
 
         Path file = dir.resolve(CacheBucket.of(HOST).encodedName()).resolve("3_-7.nbt.gz");
         assertTrue(Files.isRegularFile(file), "entry must live at <encoded bucket>/<x>_<z>.nbt.gz");
-        assertEquals(3L, repo.writes());
+        assertEquals(1L, repo.writes(), "a baseline is written immediately; deltas are coalesced");
 
         CapturedChunk loaded = repo.load(HOST, 3, -7);
+        assertEquals(2L, repo.writes(), "load flushes the pending deltas in one rewrite");
         assertNotNull(loaded);
         assertEquals(3, loaded.baseline().x());
         assertEquals(-7, loaded.baseline().z());
@@ -338,6 +339,31 @@ class DiskCaptureRepositoryTest {
 
         assertNull(repo.load(HOST, 3, -7));
         assertFalse(listener.corruptEntries.isEmpty(), "a missing shared snapshot is a corrupt entry");
+        repo.close();
+    }
+
+    @Test
+    void burstOfDeltasIsCoalescedIntoOneRewrite() throws Exception {
+        DiskCaptureRepository repo = new DiskCaptureRepository(dir);
+        repo.onBaseline(HOST, CacheTestFixtures.baseline(0, 0, 1L));
+        for (int i = 0; i < 50; i++) {
+            repo.onDelta(HOST, 0, 0, CacheTestFixtures.delta(100L + i));
+        }
+        assertEquals(1L, repo.writes(), "deltas must not rewrite the chunk document per event");
+        repo.flush();
+        assertEquals(2L, repo.writes(), "the whole burst becomes one rewrite");
+        assertEquals(50, repo.load(HOST, 0, 0).deltaCount());
+        repo.close();
+    }
+
+    @Test
+    void unloadFlushesPendingDeltasBeforeDroppingTheLiveEntry() throws Exception {
+        DiskCaptureRepository repo = new DiskCaptureRepository(dir);
+        repo.onBaseline(HOST, CacheTestFixtures.baseline(0, 0, 1L));
+        repo.onDelta(HOST, 0, 0, CacheTestFixtures.delta(7L));
+        repo.onChunkUnloaded(HOST, 0, 0);
+        assertEquals(2L, repo.writes());
+        assertEquals(1, repo.load(HOST, 0, 0).deltaCount());
         repo.close();
     }
 

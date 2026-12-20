@@ -16,6 +16,9 @@ import java.util.Map;
 import java.util.Objects;
 import java.util.Set;
 import java.util.concurrent.ConcurrentHashMap;
+import java.util.concurrent.Executors;
+import java.util.concurrent.ScheduledExecutorService;
+import java.util.concurrent.TimeUnit;
 import java.util.concurrent.atomic.AtomicLong;
 import java.util.stream.Collectors;
 import java.util.stream.Stream;
@@ -34,12 +37,13 @@ import com.chunkporter.core.cport.CportFormatException;
  * {@code <root>/_snapshots/<hash>.nbt.gz}, plus {@code manifest.json}.
  *
  * <p>Write path: the live chunk is kept in memory (so a delta is a cheap append, not
- * a disk read) and the whole document is rewritten per event — small file, temp +
- * atomic move. A new baseline for a chunk replaces the in-memory entry, so the
- * rewrite drops the old delta log automatically ({@link CapturedChunk} semantics).
- * {@code onChunkUnloaded} keeps the file (the cache persists) and only drops the
- * in-memory entry; a delta without a live baseline is ignored, exactly like the
- * in-memory store.</p>
+ * a disk read). A baseline is written immediately; deltas mark the chunk dirty and a
+ * background flusher coalesces each burst of updates into one rewrite (temp + atomic
+ * move) at most every {@link #FLUSH_INTERVAL_MILLIS}. A new baseline for a chunk
+ * replaces the in-memory entry, so the rewrite drops the old delta log automatically
+ * ({@link CapturedChunk} semantics). {@code onChunkUnloaded} keeps the file (the
+ * cache persists), flushes pending deltas first and only drops the in-memory entry;
+ * a delta without a live baseline is ignored, exactly like the in-memory store.</p>
  *
  * <p>Survivability rules, all funnelled into {@link CacheRepositoryListener} and never
  * thrown: an unwritable root degrades the repository to in-memory-only; a corrupt
@@ -51,6 +55,9 @@ public final class DiskCaptureRepository implements CaptureSink, Closeable {
 
     /** Below this much usable space at the root the low-disk listener fires (1 GiB). */
     public static final long LOW_DISK_THRESHOLD_BYTES = 1024L * 1024L * 1024L;
+
+    /** How often the background flusher writes chunks with pending deltas. */
+    public static final long FLUSH_INTERVAL_MILLIS = 250L;
 
     private static final String ENTRY_SUFFIX = ".nbt.gz";
     private static final String TEMP_SUFFIX = ".tmp";
@@ -72,6 +79,16 @@ public final class DiskCaptureRepository implements CaptureSink, Closeable {
     /** Parsed shared registry snapshots by hash, so a cold load parses each one once. */
     private final ConcurrentHashMap<String, RegistrySnapshot> parsedSnapshots =
             new ConcurrentHashMap<String, RegistrySnapshot>();
+
+    /** Live chunks with deltas not yet written to disk. */
+    private final Set<LiveKey> dirtyKeys = ConcurrentHashMap.newKeySet();
+
+    private final ScheduledExecutorService flusher = Executors.newSingleThreadScheduledExecutor(
+            runnable -> {
+                Thread thread = new Thread(runnable, "chunkporter-cache-flush");
+                thread.setDaemon(true);
+                return thread;
+            });
 
     private final Object writeLock = new Object();
     private final Set<String> reportedWriteFailures = ConcurrentHashMap.newKeySet();
@@ -121,6 +138,8 @@ public final class DiskCaptureRepository implements CaptureSink, Closeable {
                 notify(CacheNotifications.manifestUnreadable(e.toString()));
             }
         }
+        flusher.scheduleWithFixedDelay(this::flushQuietly, FLUSH_INTERVAL_MILLIS,
+                FLUSH_INTERVAL_MILLIS, TimeUnit.MILLISECONDS);
     }
 
     // ------------------------------------------------------------- CaptureSink
@@ -132,8 +151,9 @@ public final class DiskCaptureRepository implements CaptureSink, Closeable {
         }
         // A new CapturedChunk has an empty delta log, so the rewrite of the chunk
         // document overwrites the old file and clears its deltas in one step.
-        liveChunks.put(new LiveKey(source, baseline.x(), baseline.z()),
-                new CapturedChunk(baseline));
+        LiveKey key = new LiveKey(source, baseline.x(), baseline.z());
+        liveChunks.put(key, new CapturedChunk(baseline));
+        dirtyKeys.remove(key);
         touchLastCapture(source);
         persist(source, baseline.x(), baseline.z());
     }
@@ -157,13 +177,46 @@ public final class DiskCaptureRepository implements CaptureSink, Closeable {
             return;
         }
         touchLastCapture(source);
-        persist(source, x, z);
+        dirtyKeys.add(new LiveKey(source, x, z));
     }
 
     @Override
     public void onChunkUnloaded(CaptureSource source, int x, int z) {
-        // The cache file stays: persistence is the point. Only the live entry goes.
-        liveChunks.remove(new LiveKey(source, x, z));
+        // The cache file stays: persistence is the point. Pending deltas are written
+        // first; only the live entry goes.
+        LiveKey key = new LiveKey(source, x, z);
+        if (dirtyKeys.remove(key)) {
+            persist(source, x, z);
+        }
+        liveChunks.remove(key);
+    }
+
+    /**
+     * Writes every live chunk that has pending deltas to disk immediately. Called by
+     * the background flusher every {@link #FLUSH_INTERVAL_MILLIS}, and before reads,
+     * info and close.
+     */
+    public void flush() {
+        if (closed) {
+            return;
+        }
+        if (degraded) {
+            dirtyKeys.clear();
+            return;
+        }
+        for (LiveKey key : new ArrayList<LiveKey>(dirtyKeys)) {
+            if (dirtyKeys.remove(key)) {
+                persist(key.source, key.x, key.z);
+            }
+        }
+    }
+
+    private void flushQuietly() {
+        try {
+            flush();
+        } catch (RuntimeException e) {
+            // persist reports its own failures; a flusher tick must never die.
+        }
     }
 
     // -------------------------------------------------------------------- API
@@ -173,6 +226,7 @@ public final class DiskCaptureRepository implements CaptureSink, Closeable {
         if (degraded) {
             return null;
         }
+        flush();
         Path file = entryFile(source, x, z);
         if (!Files.isRegularFile(file)) {
             return null;
@@ -187,12 +241,16 @@ public final class DiskCaptureRepository implements CaptureSink, Closeable {
 
     /** Point-in-time summary for {@code /chunkporter cache info}. */
     public CacheInfo info() {
+        if (!degraded) {
+            flush();
+        }
         return degraded ? infoFromMemory() : infoFromDisk();
     }
 
     /** Deletes every bucket directory and the manifest; {@link #info()} reports zero. */
     public void clear() {
         liveChunks.clear();
+        dirtyKeys.clear();
         lastCaptureMillis.clear();
         reportedWriteFailures.clear();
         if (degraded) {
@@ -233,7 +291,9 @@ public final class DiskCaptureRepository implements CaptureSink, Closeable {
         if (closed) {
             return;
         }
+        flush();
         closed = true;
+        flusher.shutdownNow();
         synchronized (writeLock) {
             if (!degraded) {
                 try {
@@ -243,6 +303,7 @@ public final class DiskCaptureRepository implements CaptureSink, Closeable {
                 }
             }
             liveChunks.clear();
+            dirtyKeys.clear();
             lastCaptureMillis.clear();
         }
     }

@@ -50,7 +50,13 @@ still accept an embedded `Snapshot` compound in the baseline (older entries / sm
 standalone documents). Writes are atomic: temp file + move; the snapshot file is
 created only when missing and a new full chunk packet for the same column
 overwrites the entry and clears its delta log. A chunk being unloaded keeps the
-file (persistence is the point) and only drops the in-memory working copy.
+file (persistence is the point), flushes pending deltas first and only drops the
+in-memory working copy. Deltas are **coalesced**: a baseline is written
+immediately, while block/block-entity updates only mark the chunk dirty and a
+background flusher rewrites each dirty chunk at most every 250 ms (also flushed
+before reads, `cache info` and shutdown). Without that, a chunk with frequent block
+updates rewrote a document that grows with its delta log on every single packet -
+an O(n^2) stall on the client thread.
 
 Why the snapshot is shared: a heavily modded pack can register well over a million
 block-state ids (a 367-mod pack produced **1,493,973** states, i.e. a ~194 MB NBT
