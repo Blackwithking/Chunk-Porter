@@ -1,0 +1,58 @@
+WARNING: A restricted method in java.lang.System has been called
+WARNING: java.lang.System::load has been called by net.rubygrapefruit.platform.internal.NativeLibraryLoader in an unnamed module (file:/C:/Users/18508/.gradle/wrapper/dists/gradle-9.8.0-bin/bkdd5hwc5oz7i154n8clhoww3/gradle-9.8.0/lib/native-platform-0.22-milestone-29.jar)
+WARNING: Use --enable-native-access=ALL-UNNAMED to avoid a warning for callers in this module
+WARNING: Restricted methods will be blocked in a future release unless native access is enabled
+
+To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/9.8.0/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
+Daemon will be stopped at the end of the build 
+
+> Configure project :
+Fabric Loom: 1.19.7
+Java: 25.0.5.1, JVM: 25.0.5.1+2-LTS (Eclipse Adoptium), Arch: amd64
+
+> Task :clean
+> Task :core:clean
+> Task :core:compileJava
+> Task :compileJava
+> Task :processResources
+> Task :classes
+> Task :processIncludeJars
+> Task :core:processResources NO-SOURCE
+> Task :core:classes
+> Task :jar
+> Task :compileTestJava
+> Task :assemble
+> Task :processTestResources NO-SOURCE
+> Task :testClasses
+> Task :core:jar
+
+> Task :test
+
+ImportConfigTest > voidGeneratorIsAccepted() PASSED
+
+ImportConfigTest > defaultGeneratorIsFlat() PASSED
+
+ImportConfigTest > parseReturnsNullForUnknown() PASSED
+
+ImportConfigTest > unknownConfiguredValueFallsBackToFlat() PASSED
+
+FabricModuleMetadataTest > minecraftAndJavaDependenciesTrack263() PASSED
+
+FabricModuleMetadataTest > entrypointClassesExist() PASSED
+
+FabricModuleMetadataTest > mixinClassesExist() PASSED
+
+> Task :validateAccessWidener NO-SOURCE
+> Task :check
+> Task :build
+> Task :core:assemble
+> Task :core:compileTestJava
+> Task :core:processTestResources
+> Task :core:testClasses
+> Task :core:test
+> Task :core:check
+> Task :core:build
+
+BUILD SUCCESSFUL in 28s
+13 actionable tasks: 13 executed
+Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.8.0/userguide/configuration_cache_enabling.html

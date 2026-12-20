@@ -1,0 +1,132 @@
+plugins {
+    // From Minecraft 26.1 the game is unobfuscated: use the non-remapping Loom
+    // plugin id (fabricmc.net 26.1 announcement). 1.19.7 is the latest 1.19-line
+    // version on maven.fabricmc.net, paired with Gradle 9.8.0 per the 26.x era notes.
+    id 'net.fabricmc.fabric-loom' version '1.19.7'
+}
+
+// Keep `--configure-on-demand` usable: this module reads :core's source set
+// output in its jar task.
+evaluationDependsOn(':core')
+
+// T27: Chunk Porter for Minecraft 26.3 (Fabric). Thin loader glue only; all
+// logic lives in the shared core module, exactly like the other Fabric targets.
+//
+// Version constants are declared locally instead of reading another module's
+// gradle.properties.
+
+def mc_version_263 = '26.3'
+def fabric_loader_version_263 = '0.20.1'
+def fabric_api_version_263 = '0.170.0+26.3'
+
+version = mod_version
+group = mod_group_id
+
+base {
+    archivesName = mod_id
+}
+
+// Minecraft 26.x ships and requires Java 25; the shared core still compiles to
+// Java 8 bytecode.
+java.toolchain.languageVersion = JavaLanguageVersion.of(25)
+
+println "Java: ${System.getProperty 'java.version'}, JVM: ${System.getProperty 'java.vm.version'} (${System.getProperty 'java.vendor'}), Arch: ${System.getProperty 'os.arch'}"
+
+// ../core/build.gradle declares no repositories by itself; the root build supplies
+// them. Supply the same set here so :core (and its tests) resolve standalone.
+def chinaMirrors = providers.gradleProperty('chinaMirrors').getOrElse('true').toBoolean()
+allprojects {
+    repositories {
+        if (chinaMirrors) {
+            maven {
+                name = 'Tencent'
+                url = 'https://mirrors.cloud.tencent.com/nexus/repository/maven-public/'
+            }
+            maven {
+                name = 'Aliyun'
+                url = 'https://maven.aliyun.com/repository/public/'
+            }
+        }
+        mavenCentral()
+    }
+}
+
+repositories {
+    maven {
+        name = 'Fabric'
+        url = 'https://maven.fabricmc.net/'
+    }
+    if (providers.gradleProperty('chinaMirrors').getOrElse('true').toBoolean()) {
+        maven {
+            name = 'Tencent'
+            url = 'https://mirrors.cloud.tencent.com/nexus/repository/maven-public/'
+        }
+        maven {
+            name = 'Aliyun'
+            url = 'https://maven.aliyun.com/repository/public/'
+        }
+        maven {
+            name = 'MinecraftLibraries'
+            url = 'https://libraries.minecraft.net/'
+        }
+    }
+    mavenCentral()
+}
+
+dependencies {
+    minecraft "com.mojang:minecraft:${mc_version_263}"
+    // 26.x ships an unobfuscated game jar: no mappings, no remapping.
+    // The new non-remap Loom uses the standard configurations (no modImplementation).
+    implementation "net.fabricmc:fabric-loader:${fabric_loader_version_263}"
+    implementation "net.fabricmc.fabric-api:fabric-api:${fabric_api_version_263}"
+
+    implementation project(':core')
+
+    testImplementation platform('org.junit:junit-bom:5.10.2')
+    testImplementation 'org.junit.jupiter:junit-jupiter'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+}
+
+loom {
+    runs {
+        client {
+            client()
+        }
+    }
+}
+
+tasks.named('processResources', ProcessResources).configure {
+    filteringCharset = 'UTF-8'
+    var replaceProperties = [
+            mod_id         : mod_id,
+            mod_name       : mod_name,
+            mod_license    : mod_license,
+            mod_version    : mod_version,
+            mod_authors    : mod_authors,
+            mod_description: mod_description,
+    ]
+    inputs.properties replaceProperties
+
+    filesMatching(['fabric.mod.json']) {
+        expand replaceProperties
+    }
+}
+
+tasks.named('jar', Jar).configure {
+    from(project(':core').sourceSets.main.output)
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+}
+
+test {
+    useJUnitPlatform()
+    systemProperty 'chunkporter.qaDir', rootProject.file('qa/T27/fabric-tests/t13').absolutePath
+    systemProperty 'chunkporter.t14QaDir', rootProject.file('qa/T27/fabric-tests/t14').absolutePath
+    systemProperty 'chunkporter.t19QaDir', rootProject.file('qa/T27/fabric-tests/t19').absolutePath
+    testLogging {
+        events 'passed', 'failed', 'skipped'
+        showStandardStreams = true
+    }
+}

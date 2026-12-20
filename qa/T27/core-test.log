@@ -1,0 +1,57 @@
+To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/8.14.3/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
+Daemon JVM discovery is an incubating feature.
+Daemon will be stopped at the end of the build 
+
+> Configure project :fabric-1.18.2
+Fabric Loom: 1.10.5
+:remapping 47 mods from modImplementation (java-api)
+:remapping sources
+
+> Configure project :fabric-1.19.2
+Fabric Loom: 1.10.5
+:remapping 43 mods from modImplementation (java-api)
+:remapping sources
+
+> Configure project :fabric-1.20.1
+Fabric Loom: 1.10.5
+:remapping 55 mods from modImplementation (java-api)
+:remapping sources
+
+> Configure project :fabric-1.21.1
+Fabric Loom: 1.10.5
+:remapping 51 mods from modImplementation (java-api)
+
+duplicate input class net/fabricmc/fabric/mixin/tag/package-info, from C:\Users\18508\.gradle\caches\modules-2\files-2.1\net.fabricmc.fabric-api\fabric-convention-tags-v2\2.12.0+c3656daa19\164fe01e6867332061725744e5ff97637e376252\fabric-convention-tags-v2-2.12.0+c3656daa19.jar and C:\Users\18508\.gradle\caches\modules-2\files-2.1\net.fabricmc.fabric-api\fabric-tag-api-v1\1.3.1+1eb36c0719\1bf87cb97360251988e24a68907157a5c5f6636e\fabric-tag-api-v1-1.3.1+1eb36c0719.jar
+
+> Configure project :fabric-1.21.1
+:remapping sources
+
+> Configure project :forge-1.18.2
+Java: 21.0.3, JVM: 21.0.3+7-LTS-152 (Oracle Corporation), Arch: amd64
+Neither the 'eclipse' nor the 'idea' plugins were found, but IDE resource copy has been enabled.
+
+> Configure project :forge-1.19.2
+Java: 21.0.3, JVM: 21.0.3+7-LTS-152 (Oracle Corporation), Arch: amd64
+Neither the 'eclipse' nor the 'idea' plugins were found, but IDE resource copy has been enabled.
+
+> Configure project :forge-1.20.1
+Java: 21.0.3, JVM: 21.0.3+7-LTS-152 (Oracle Corporation), Arch: amd64
+Neither the 'eclipse' nor the 'idea' plugins were found, but IDE resource copy has been enabled.
+
+> Configure project :forge-1.21.1
+Java: 21.0.3, JVM: 21.0.3+7-LTS-152 (Oracle Corporation), Arch: amd64
+Neither the 'eclipse' nor the 'idea' plugins were found, but IDE resource copy has been enabled.
+
+> Configure project :neoforge-1.21.1
+Java: 21.0.3, JVM: 21.0.3+7-LTS-152 (Oracle Corporation), Arch: amd64
+
+> Task :core:compileJava
+> Task :core:processResources NO-SOURCE
+> Task :core:classes
+> Task :core:compileTestJava
+> Task :core:processTestResources
+> Task :core:testClasses
+> Task :core:test
+
+BUILD SUCCESSFUL in 2m 38s
+4 actionable tasks: 4 executed

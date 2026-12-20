@@ -401,7 +401,7 @@ core package `com.chunkporter.core.legacyid` (`LegacyNumericCodec`,
 `LegacyItemCodec`); the era specifics are documented in `docs/era-1.12.md`.
 T34 owns the capture/import glue on top.
 
-### 10. Standalone build isolation (T35 reuses this scheme)
+### 10.1 Standalone build isolation (T35 reuses this scheme)
 
 ForgeGradle 2.3 needs **Gradle 4.9 + JDK 8** and cannot join the Gradle 8
 multi-project in `settings.gradle`, so the target lives in a self-contained
@@ -443,7 +443,7 @@ Key properties of the scheme:
 - FG 2.3-SNAPSHOT resolves from `maven.minecraftforge.net` (2.3.4-gfc67182,
   verified in `qa/T33/build-1122.log`); no fork or local patch was needed.
 
-### 10. Registry glue and hook contract
+### 10.2 Registry glue and hook contract
 
 - `RegistrySnapshotAdapter` expands every `IBlockState` of every registered
   `Block` (`BlockStateContainer#getValidStates()` × `Block#getMetaFromState`)
@@ -460,7 +460,7 @@ Key properties of the scheme:
   `SPacketUpdateTileEntity`. This is the T34 deliverable; the seam is documented
   here so the re-derivation is mechanical.
 
-### 10. Verification status
+### 10.3 Verification status
 
 - `:core:test` (JDK 17, `--release 8` bytecode) covers the conversion engine:
   10 tests in `LegacyNumericCodecTest` incl. the golden binary round trip.
@@ -470,3 +470,30 @@ Key properties of the scheme:
   `build-core-test.log`, `build-1122.log` (standalone FG 2.3 build), and
   `DEFERRED-STATUS.md` for the live-game regression.
 
+
+## 11. 26.x targets (`forge-26.3`, `fabric-26.3`, `neoforge-26.3`, T26/T27)
+
+The 26.x band keeps its own era document, `docs/era-26x.md`, which is the source of
+truth for the 26.3 Minecraft-layer drift (identifier rename, record ChunkPos, the
+`{id, properties}` palette, fixed-size section wire, SavedData migration, the GUI
+record refactor) and now also for the loader-layer facts. Summary of what is
+loader-specific in 26.3:
+
+- **Vanilla/26.3 core**: game jar fully deobfuscated, no mappings/refmap anywhere;
+  `SavedDataType` is a 4-arg record (Fabric/Forge pass `null` for the DataFixTypes
+  slot; only NeoForge patches a 3-arg overload).
+- **Forge 26.3 (ForgeGradle 7 + Gradle 9.7.1)**: `SubscribeEvent` moved to
+  `net.minecraftforge.eventbus.api.listener`; events are records with a static
+  `EventBus BUS`; `TickEvent.ServerTickEvent.Post` replaces phase checks;
+  `ModList.get()` removed. Forge keeps `ModConfig.Type.SERVER` and the
+  `@EventBusSubscriber(bus=...)` attribute (unlike NeoForge's FML 12). Build needs
+  a JDK 8 reachable through the `JAVA_HOME_8_X64` env var because FG7's mcmaven
+  pipeline re-patches the game jar.
+- **Fabric 26.3 (Loom 1.19.7 non-remap plugin `net.fabricmc.fabric-loom` +
+  Gradle 9.8.0)**: plain `implementation` instead of `modImplementation`, no
+  mappings lines; Fabric API renamed the client command facade to
+  `ClientCommands`; loader 0.20.1.
+- Plain-JVM tests on FG7 need `SharedConstants.tryDetectVersion()` +
+  `Bootstrap.bootStrap()` (see `forge-26.3`'s `MinecraftBootstrapListener`).
+- Build/test evidence: `qa/T27/matrix.txt`; live-game regression deferred in
+  `qa/T27/DEFERRED-STATUS.md`.
