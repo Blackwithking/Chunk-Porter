@@ -1,8 +1,10 @@
-﻿package com.chunkporter.fabric.world;
+package com.chunkporter.fabric.world;
 
 import com.chunkporter.core.world.SourceMark;
 import com.chunkporter.core.world.WorldNaming;
+import com.mojang.datafixers.util.Pair;
 import com.mojang.logging.LogUtils;
+import com.mojang.serialization.Lifecycle;
 import java.io.IOException;
 import java.nio.file.DirectoryStream;
 import java.nio.file.Files;
@@ -16,28 +18,42 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.commands.Commands;
 import net.minecraft.core.Registry;
 import net.minecraft.core.RegistryAccess;
+import net.minecraft.data.BuiltinRegistries;
 import net.minecraft.server.WorldLoader;
 import net.minecraft.server.WorldStem;
+import net.minecraft.server.packs.PackType;
+import net.minecraft.server.packs.repository.FolderRepositorySource;
 import net.minecraft.server.packs.repository.PackRepository;
+import net.minecraft.server.packs.repository.PackSource;
 import net.minecraft.server.packs.repository.ServerPacksSource;
+import net.minecraft.util.RandomSource;
 import net.minecraft.world.Difficulty;
+import net.minecraft.world.level.DataPackConfig;
 import net.minecraft.world.level.GameRules;
 import net.minecraft.world.level.GameType;
 import net.minecraft.world.level.LevelSettings;
-import net.minecraft.world.level.WorldDataConfiguration;
 import net.minecraft.world.level.levelgen.FlatLevelSource;
-import net.minecraft.world.level.levelgen.WorldDimensions;
-import net.minecraft.world.level.levelgen.WorldOptions;
+import net.minecraft.world.level.levelgen.WorldGenSettings;
 import net.minecraft.world.level.levelgen.flat.FlatLevelGeneratorPresets;
 import net.minecraft.world.level.levelgen.flat.FlatLevelGeneratorSettings;
 import net.minecraft.world.level.levelgen.presets.WorldPreset;
 import net.minecraft.world.level.levelgen.presets.WorldPresets;
+import net.minecraft.world.level.storage.LevelResource;
 import net.minecraft.world.level.storage.LevelStorageSource;
 import net.minecraft.world.level.storage.PrimaryLevelData;
+import net.minecraft.world.level.storage.WorldData;
 import org.slf4j.Logger;
 
 /**
- * Programmatic world creation for {@code /chunkporter import} (T12).
+ * Programmatic world creation for {@code /chunkporter import} (T12/T23).
+ *
+ * <p>1.19.2 flow: the 1.20.1 {@code WorldOptions} / {@code WorldDimensions} /
+ * {@code WorldDataConfiguration} / {@code WorldLoader.DataLoadContext} API does
+ * not exist yet. World generation settings come from
+ * {@code BuiltinRegistries.ACCESS} and {@code WorldPreset#createWorldGenSettings};
+ * the world stem is loaded through {@code WorldStem.load} with a
+ * {@code Pair<WorldData, RegistryAccess.Frozen>} supplier, exactly like the
+ * vanilla {@code WorldOpenFlows#createFreshLevel} path.</p>
  *
  * <p>Four phases, all on the client thread:</p>
  *
@@ -102,29 +118,23 @@ public final class WorldCreator {
         LevelStorageSource.LevelStorageAccess access = null;
         WorldStem stem = null;
         try {
-            access = levelSource.validateAndCreateAccess(levelId);
-            PackRepository packs = ServerPacksSource.createPackRepository(access);
-            WorldDataConfiguration dataConfig = WorldDataConfiguration.DEFAULT;
+            access = levelSource.createAccess(levelId);
+            PackRepository packs = createPackRepository(access);
+            DataPackConfig dataConfig = DataPackConfig.DEFAULT;
             WorldLoader.PackConfig packConfig =
-                    new WorldLoader.PackConfig(packs, dataConfig, false, false);
+                    new WorldLoader.PackConfig(packs, dataConfig, false);
             WorldLoader.InitConfig initConfig = new WorldLoader.InitConfig(
                     packConfig, Commands.CommandSelection.INTEGRATED, 2);
 
-            WorldOptions options = WorldOptions.defaultWithRandomSeed();
             LevelSettings settings = new LevelSettings(levelId, GameType.CREATIVE, false,
                     Difficulty.NORMAL, true, new GameRules(), dataConfig);
-
-            WorldLoader.WorldDataSupplier<PrimaryLevelData> supplier = context -> {
-                WorldDimensions dimensions = dimensionsFor(context, generator);
-                WorldDimensions.Complete complete = dimensions.bake(
-                        context.datapackDimensions().registryOrThrow(Registry.LEVEL_STEM_REGISTRY));
-                return new WorldLoader.DataLoadOutput<PrimaryLevelData>(
-                        new PrimaryLevelData(settings, options,
-                                complete.specialWorldProperty(), complete.lifecycle()),
-                        complete.dimensionsRegistryAccess());
-            };
-            CompletableFuture<WorldStem> future = WorldLoader.load(initConfig, supplier,
-                    WorldStem::new, Util.backgroundExecutor(), minecraft);
+            RegistryAccess registryAccess = BuiltinRegistries.ACCESS;
+            WorldGenSettings worldGenSettings = worldGenSettingsFor(registryAccess, generator);
+            WorldLoader.WorldDataSupplier<WorldData> supplier = (resourceManager, packDataConfig) ->
+                    Pair.of(new PrimaryLevelData(settings, worldGenSettings, Lifecycle.stable()),
+                            registryAccess.freeze());
+            CompletableFuture<WorldStem> future = WorldStem.load(initConfig, supplier,
+                    Util.backgroundExecutor(), minecraft);
             minecraft.managedBlock(future::isDone);
             stem = future.get();
 
@@ -159,7 +169,7 @@ public final class WorldCreator {
      */
     public void loadWorld(CreatedWorld world, Runnable beforePlayerJoin) {
         minecraft.doWorldLoad(world.levelId(), world.access(), world.packs(),
-                world.stem(), true);
+                world.stem());
         world.markLoaded();
         if (!SourceMarkStore.persist(minecraft, world.sourceMark())) {
             LOGGER.warn("Chunk Porter: world '{}' loaded but the source mark was not stored",
@@ -219,31 +229,47 @@ public final class WorldCreator {
     }
 
     /**
-     * Builds the world dimensions for the configured generator from the datapack
-     * registries. {@code minecraft:flat} and {@code minecraft:the_void} are
+     * 1.19.2 vanilla pack repository: the vanilla data packs plus the world's
+     * {@code datapacks/} folder ({@code LevelStorageAccess} has no
+     * {@code ServerPacksSource#createPackRepository} helper yet).
+     */
+    private static PackRepository createPackRepository(LevelStorageSource.LevelStorageAccess access) {
+        return new PackRepository(PackType.SERVER_DATA,
+                new ServerPacksSource(),
+                new FolderRepositorySource(
+                        access.getLevelPath(LevelResource.DATAPACK_DIR).toFile(),
+                        PackSource.WORLD));
+    }
+
+    /**
+     * Builds the world generation settings for the configured generator.
+     * {@code minecraft:flat} and {@code minecraft:the_void} are
      * {@code FlatLevelSource}s; {@code minecraft:normal} keeps vanilla noise
      * terrain.
      */
-    private static WorldDimensions dimensionsFor(WorldLoader.DataLoadContext context,
-                                                 WorldGenerator generator) {
-        RegistryAccess.Frozen worldgen = context.datapackWorldgen();
-        Registry<WorldPreset> presets = worldgen.registryOrThrow(Registries.WORLD_PRESET);
+    private static WorldGenSettings worldGenSettingsFor(RegistryAccess registryAccess,
+                                                         WorldGenerator generator) {
+        Registry<WorldPreset> presets = registryAccess.registryOrThrow(Registry.WORLD_PRESET_REGISTRY);
+        long seed = RandomSource.create().nextLong();
         switch (generator) {
             case NORMAL:
                 return presets.getHolderOrThrow(WorldPresets.NORMAL).value()
-                        .createWorldDimensions();
+                        .createWorldGenSettings(seed, true, false);
             case THE_VOID: {
-                WorldDimensions base = presets.getHolderOrThrow(WorldPresets.FLAT).value()
-                        .createWorldDimensions();
-                FlatLevelGeneratorSettings voidSettings = worldgen
-                        .registryOrThrow(Registries.FLAT_LEVEL_GENERATOR_PRESET)
+                WorldGenSettings base = presets.getHolderOrThrow(WorldPresets.FLAT).value()
+                        .createWorldGenSettings(seed, true, false);
+                FlatLevelGeneratorSettings voidSettings = registryAccess
+                        .registryOrThrow(Registry.FLAT_LEVEL_GENERATOR_PRESET_REGISTRY)
                         .getHolderOrThrow(FlatLevelGeneratorPresets.THE_VOID).value().settings();
-                return base.replaceOverworldGenerator(worldgen, new FlatLevelSource(voidSettings));
+                return WorldGenSettings.replaceOverworldGenerator(registryAccess, base,
+                        new FlatLevelSource(
+                                registryAccess.registryOrThrow(Registry.STRUCTURE_SET_REGISTRY),
+                                voidSettings));
             }
             case FLAT:
             default:
                 return presets.getHolderOrThrow(WorldPresets.FLAT).value()
-                        .createWorldDimensions();
+                        .createWorldGenSettings(seed, true, false);
         }
     }
 }

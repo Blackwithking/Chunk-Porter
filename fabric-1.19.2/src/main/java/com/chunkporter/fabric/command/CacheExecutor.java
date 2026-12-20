@@ -1,4 +1,4 @@
-﻿package com.chunkporter.fabric.command;
+package com.chunkporter.fabric.command;
 
 import java.util.List;
 import java.util.Locale;

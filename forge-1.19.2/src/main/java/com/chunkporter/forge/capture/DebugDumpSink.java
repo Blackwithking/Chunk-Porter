@@ -1,4 +1,4 @@
-﻿package com.chunkporter.forge.capture;
+package com.chunkporter.forge.capture;
 
 import java.io.IOException;
 import java.io.OutputStream;

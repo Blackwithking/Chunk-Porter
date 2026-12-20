@@ -1,4 +1,4 @@
-﻿package com.chunkporter.fabric.entity;
+package com.chunkporter.fabric.entity;
 
 import com.chunkporter.core.nbt.NbtByte;
 import com.chunkporter.core.nbt.NbtByteArray;

@@ -1,4 +1,4 @@
-﻿package com.chunkporter.fabric.command;
+package com.chunkporter.fabric.command;
 
 import com.chunkporter.core.command.CommandLine;
 

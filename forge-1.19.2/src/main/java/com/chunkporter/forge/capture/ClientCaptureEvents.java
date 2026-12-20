@@ -1,4 +1,4 @@
-﻿package com.chunkporter.forge.capture;
+package com.chunkporter.forge.capture;
 
 import com.chunkporter.forge.ChunkPorter;
 import net.minecraftforge.api.distmarker.Dist;

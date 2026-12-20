@@ -1,4 +1,4 @@
-﻿package com.chunkporter.forge.world;
+package com.chunkporter.forge.world;
 
 /**
  * Phase 3 seam: writes the imported chunks into the created save before the

@@ -1,4 +1,4 @@
-﻿package com.chunkporter.forge.world;
+package com.chunkporter.forge.world;
 
 import com.chunkporter.core.cport.ChunkEntry;
 import com.chunkporter.core.cport.CportContainer;
@@ -127,7 +127,7 @@ public final class RegionWriterImpl implements RegionWriter {
         }
 
         ResourceKey<Level> dimension = dimensionKey(header.dim());
-        RegistryAccess registries = world.stem().registries().compositeAccess();
+        RegistryAccess registries = world.stem().registryAccess();
         LevelStorageSource.LevelStorageAccess access = world.access();
         Path dimensionDir = access.getDimensionPath(dimension);
 
@@ -569,14 +569,14 @@ public final class RegionWriterImpl implements RegionWriter {
      */
     private static void validateSectionWindow(CportContainer container, RegistryAccess registries,
                                               ResourceKey<Level> dimension) {
-        Optional<Holder.Reference<LevelStem>> stem = registries
+        Optional<Holder<LevelStem>> stem = registries
                 .registryOrThrow(Registry.LEVEL_STEM_REGISTRY)
                 .getHolder(ResourceKey.create(Registry.LEVEL_STEM_REGISTRY, dimension.location()));
         if (stem.isEmpty()) {
             throw new IllegalArgumentException("the target world has no dimension '"
                     + dimension.location() + "'");
         }
-        DimensionType type = stem.get().value().type().value();
+        DimensionType type = stem.get().value().typeHolder().value();
         int minSectionY = type.minY() / 16;
         int sectionCount = type.height() / 16;
         for (ChunkEntry entry : container.chunks()) {

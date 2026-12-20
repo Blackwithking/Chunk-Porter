@@ -1,4 +1,4 @@
-﻿package com.chunkporter.forge.network;
+package com.chunkporter.forge.network;
 
 import com.chunkporter.core.transfer.TransferException;
 import com.chunkporter.core.transfer.TransferFrame;

@@ -1,4 +1,4 @@
-﻿package com.chunkporter.forge.world;
+package com.chunkporter.forge.world;
 
 import com.chunkporter.core.world.SourceMark;
 import com.chunkporter.forge.capture.McNbt;

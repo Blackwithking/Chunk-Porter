@@ -1,4 +1,4 @@
-﻿package com.chunkporter.forge.server;
+package com.chunkporter.forge.server;
 
 import java.io.IOException;
 import java.nio.file.Path;
@@ -148,7 +148,7 @@ public final class ServerExportCommand {
                     + result.entityCount() + (result.entityCount() == 1 ? " entity" : " entities")
                     + " from " + dimension + " to " + result.file().toAbsolutePath()
                     + " (" + result.elapsedMillis() + " ms)";
-            source.sendSuccess(() -> Component.literal(message), false);
+            source.sendSuccess(Component.literal(message), false);
             LOGGER.info(message);
             // The file also streams back to the requesting player (T16). A console
             // export has no player; a modless client is skipped inside the channel.

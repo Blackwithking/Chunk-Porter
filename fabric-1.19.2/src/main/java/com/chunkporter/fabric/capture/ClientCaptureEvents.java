@@ -1,4 +1,4 @@
-﻿package com.chunkporter.fabric.capture;
+package com.chunkporter.fabric.capture;
 
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayConnectionEvents;
 

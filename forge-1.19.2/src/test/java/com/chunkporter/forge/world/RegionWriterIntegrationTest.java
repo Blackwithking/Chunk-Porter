@@ -1,4 +1,4 @@
-﻿package com.chunkporter.forge.world;
+package com.chunkporter.forge.world;
 
 import static org.junit.jupiter.api.Assertions.assertArrayEquals;
 import static org.junit.jupiter.api.Assertions.assertEquals;

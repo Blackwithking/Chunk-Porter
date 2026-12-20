@@ -1,4 +1,4 @@
-﻿package com.chunkporter.fabric.config;
+package com.chunkporter.fabric.config;
 
 import com.chunkporter.fabric.world.WorldGenerator;
 import com.mojang.logging.LogUtils;

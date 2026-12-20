@@ -1,4 +1,4 @@
-﻿package com.chunkporter.forge.command;
+package com.chunkporter.forge.command;
 
 import java.util.List;
 import java.util.Locale;

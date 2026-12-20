@@ -1,4 +1,4 @@
-﻿package com.chunkporter.forge;
+package com.chunkporter.forge;
 
 import com.chunkporter.forge.config.ImportConfig;
 import com.chunkporter.forge.config.ServerExportConfig;

@@ -1,4 +1,4 @@
-﻿package com.chunkporter.forge.world;
+package com.chunkporter.forge.world;
 
 import com.chunkporter.core.anvil.CanonicalChunkParser;
 import com.chunkporter.core.cache.CacheBucket;

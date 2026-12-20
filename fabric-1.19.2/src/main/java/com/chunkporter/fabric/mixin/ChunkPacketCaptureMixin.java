@@ -1,4 +1,4 @@
-﻿package com.chunkporter.fabric.mixin;
+package com.chunkporter.fabric.mixin;
 
 import com.chunkporter.fabric.capture.CaptureManager;
 import net.minecraft.client.multiplayer.ClientPacketListener;

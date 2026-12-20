@@ -1,4 +1,4 @@
-﻿package com.chunkporter.forge.container;
+package com.chunkporter.forge.container;
 
 import java.net.InetSocketAddress;
 import java.net.SocketAddress;

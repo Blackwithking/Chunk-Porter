@@ -1,4 +1,4 @@
-﻿package com.chunkporter.fabric.container;
+package com.chunkporter.fabric.container;
 
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayConnectionEvents;
 import net.fabricmc.fabric.api.event.player.UseBlockCallback;

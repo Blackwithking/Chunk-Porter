@@ -1,4 +1,4 @@
-﻿package com.chunkporter.forge.network;
+package com.chunkporter.forge.network;
 
 import java.io.IOException;
 import java.io.RandomAccessFile;

@@ -1,4 +1,4 @@
-﻿package com.chunkporter.fabric.world;
+package com.chunkporter.fabric.world;
 
 /**
  * Phase 3 seam: writes the imported chunks into the created save before the

@@ -1,4 +1,4 @@
-﻿package com.chunkporter.forge.client.pause;
+package com.chunkporter.forge.client.pause;
 
 import com.chunkporter.core.world.PauseButtonPlan;
 import com.chunkporter.core.world.ReturnTarget;
@@ -104,22 +104,19 @@ public final class PauseScreenButtons {
         }
 
         PauseButtonPlan plan = PauseButtonPlan.split(
-                vanilla.getX(), vanilla.getY(), vanilla.getWidth(), vanilla.getHeight());
+                vanilla.x, vanilla.y, vanilla.getWidth(), vanilla.getHeight());
         final String importedLevelId = importedLevelId(minecraft);
         final ReturnTarget resolved = target.get();
 
-        Button saveAndQuit = Button.builder(vanilla.getMessage(), button -> vanilla.onPress())
-                .bounds(plan.right().x(), plan.right().y(),
-                        plan.right().width(), plan.right().height())
-                .build();
+        Button saveAndQuit = new Button(plan.right().x(), plan.right().y(),
+                plan.right().width(), plan.right().height(), vanilla.getMessage(),
+                button -> vanilla.onPress());
         saveAndQuit.active = vanilla.active;
         saveAndQuit.visible = vanilla.visible;
 
-        Button returnSource = Button.builder(Component.translatable(RETURN_KEY),
-                        button -> ReturnToSource.start(minecraft, resolved, importedLevelId))
-                .bounds(plan.left().x(), plan.left().y(),
-                        plan.left().width(), plan.left().height())
-                .build();
+        Button returnSource = new Button(plan.left().x(), plan.left().y(),
+                plan.left().width(), plan.left().height(), Component.translatable(RETURN_KEY),
+                button -> ReturnToSource.start(minecraft, resolved, importedLevelId));
 
         event.removeListener(vanilla);
         event.addListener(saveAndQuit);

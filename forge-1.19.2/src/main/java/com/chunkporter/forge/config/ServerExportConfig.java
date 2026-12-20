@@ -1,4 +1,4 @@
-﻿package com.chunkporter.forge.config;
+package com.chunkporter.forge.config;
 
 import com.chunkporter.core.geometry.ExportCap;
 import com.chunkporter.core.geometry.RangeSpec;

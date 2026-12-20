@@ -1,4 +1,4 @@
-﻿package com.chunkporter.forge.mixin;
+package com.chunkporter.forge.mixin;
 
 import com.chunkporter.forge.capture.CaptureManager;
 import net.minecraft.client.multiplayer.ClientPacketListener;

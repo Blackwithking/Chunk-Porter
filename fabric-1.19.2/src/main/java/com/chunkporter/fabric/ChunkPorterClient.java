@@ -1,4 +1,4 @@
-﻿package com.chunkporter.fabric;
+package com.chunkporter.fabric;
 
 import com.chunkporter.fabric.capture.ClientCaptureEvents;
 import com.chunkporter.fabric.command.ClientCommandHandler;

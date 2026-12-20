@@ -1,4 +1,4 @@
-﻿package com.chunkporter.fabric.net;
+package com.chunkporter.fabric.net;
 
 import net.fabricmc.api.EnvType;
 import net.fabricmc.api.Environment;

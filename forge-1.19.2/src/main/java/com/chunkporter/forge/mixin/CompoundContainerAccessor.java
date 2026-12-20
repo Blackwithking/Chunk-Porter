@@ -1,4 +1,4 @@
-﻿package com.chunkporter.forge.mixin;
+package com.chunkporter.forge.mixin;
 
 import net.minecraft.world.CompoundContainer;
 import net.minecraft.world.Container;

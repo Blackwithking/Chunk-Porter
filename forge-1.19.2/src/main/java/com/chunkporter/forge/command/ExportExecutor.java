@@ -1,6 +1,7 @@
-﻿package com.chunkporter.forge.command;
+package com.chunkporter.forge.command;
 
 import java.io.IOException;
+import java.time.Instant;
 import java.util.List;
 import java.util.Locale;
 
@@ -17,6 +18,8 @@ import com.chunkporter.forge.export.ExportPipeline;
 import com.mojang.logging.LogUtils;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.player.LocalPlayer;
+import net.minecraft.commands.arguments.ArgumentSignatures;
+import net.minecraft.network.protocol.game.ServerboundChatCommandPacket;
 import org.slf4j.Logger;
 
 /**
@@ -47,7 +50,9 @@ final class ExportExecutor implements SubcommandExecutor {
                     feedback("[Chunk Porter] join a world before requesting a server export.");
                     return;
                 }
-                player.connection.sendCommand(serverCommand);
+                player.connection.send(new ServerboundChatCommandPacket(serverCommand,
+                        Instant.now(), 0L, ArgumentSignatures.EMPTY, false,
+                        player.connection.generateMessageAcknowledgements()));
                 return;
             }
             usage("export takes no positional arguments.");

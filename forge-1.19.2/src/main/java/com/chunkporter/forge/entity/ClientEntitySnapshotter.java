@@ -1,4 +1,4 @@
-﻿package com.chunkporter.forge.entity;
+package com.chunkporter.forge.entity;
 
 import java.util.ArrayList;
 import java.util.Collections;

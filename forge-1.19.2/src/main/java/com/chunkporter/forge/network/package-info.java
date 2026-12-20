@@ -1,4 +1,4 @@
-﻿/**
+/**
  * Forge 1.19.2 networking for the server-to-client {@code .cport} transfer
  * (T16). The protocol itself lives in {@code com.chunkporter.core.transfer};
  * this package only carries encoded frames over a {@code SimpleChannel},

@@ -1,4 +1,4 @@
-﻿package com.chunkporter.fabric.world;
+package com.chunkporter.fabric.world;
 
 import java.util.Locale;
 

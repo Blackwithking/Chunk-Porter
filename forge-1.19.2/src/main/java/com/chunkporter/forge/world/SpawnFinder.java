@@ -1,4 +1,4 @@
-﻿package com.chunkporter.forge.world;
+package com.chunkporter.forge.world;
 
 import com.chunkporter.core.nbt.NbtByte;
 import com.chunkporter.core.nbt.NbtCompound;

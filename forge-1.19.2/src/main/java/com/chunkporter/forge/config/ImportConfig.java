@@ -1,4 +1,4 @@
-﻿package com.chunkporter.forge.config;
+package com.chunkporter.forge.config;
 
 import com.chunkporter.forge.world.WorldGenerator;
 import java.util.function.Predicate;

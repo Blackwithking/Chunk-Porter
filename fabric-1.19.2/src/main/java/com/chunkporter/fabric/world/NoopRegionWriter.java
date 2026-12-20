@@ -1,4 +1,4 @@
-﻿package com.chunkporter.fabric.world;
+package com.chunkporter.fabric.world;
 
 import com.mojang.logging.LogUtils;
 import org.slf4j.Logger;

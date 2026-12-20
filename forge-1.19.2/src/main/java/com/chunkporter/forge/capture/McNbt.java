@@ -1,4 +1,4 @@
-﻿package com.chunkporter.forge.capture;
+package com.chunkporter.forge.capture;
 
 import java.io.ByteArrayInputStream;
 import java.io.ByteArrayOutputStream;

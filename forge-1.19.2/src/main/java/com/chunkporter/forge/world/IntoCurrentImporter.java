@@ -1,4 +1,4 @@
-﻿package com.chunkporter.forge.world;
+package com.chunkporter.forge.world;
 
 import com.chunkporter.core.cport.ChunkEntry;
 import com.chunkporter.core.cport.CportContainer;

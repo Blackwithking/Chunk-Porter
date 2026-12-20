@@ -1,4 +1,4 @@
-﻿package com.chunkporter.forge.mixin;
+package com.chunkporter.forge.mixin;
 
 import net.minecraft.network.protocol.game.ClientboundLevelChunkPacketData;
 import org.spongepowered.asm.mixin.Mixin;

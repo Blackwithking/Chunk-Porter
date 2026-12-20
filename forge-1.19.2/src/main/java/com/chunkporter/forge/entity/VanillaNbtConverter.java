@@ -1,4 +1,4 @@
-﻿package com.chunkporter.forge.entity;
+package com.chunkporter.forge.entity;
 
 import com.chunkporter.core.nbt.NbtByte;
 import com.chunkporter.core.nbt.NbtByteArray;

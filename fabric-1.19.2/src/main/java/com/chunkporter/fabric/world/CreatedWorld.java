@@ -1,4 +1,4 @@
-﻿package com.chunkporter.fabric.world;
+package com.chunkporter.fabric.world;
 
 import com.chunkporter.core.world.SourceMark;
 import java.nio.file.Path;

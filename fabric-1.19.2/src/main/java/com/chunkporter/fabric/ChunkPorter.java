@@ -1,4 +1,4 @@
-﻿package com.chunkporter.fabric;
+package com.chunkporter.fabric;
 
 import com.chunkporter.fabric.config.ImportConfig;
 import com.mojang.logging.LogUtils;

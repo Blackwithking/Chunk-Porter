@@ -1,4 +1,4 @@
-﻿package com.chunkporter.fabric.capture;
+package com.chunkporter.fabric.capture;
 
 import java.io.IOException;
 import java.io.OutputStream;

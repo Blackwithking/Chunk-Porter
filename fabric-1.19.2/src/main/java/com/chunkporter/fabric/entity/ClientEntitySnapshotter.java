@@ -1,4 +1,4 @@
-﻿package com.chunkporter.fabric.entity;
+package com.chunkporter.fabric.entity;
 
 import java.util.ArrayList;
 import java.util.Collections;

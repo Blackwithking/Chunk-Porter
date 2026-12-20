@@ -1,4 +1,4 @@
-﻿package com.chunkporter.fabric.mixin;
+package com.chunkporter.fabric.mixin;
 
 import net.minecraft.world.CompoundContainer;
 import net.minecraft.world.Container;

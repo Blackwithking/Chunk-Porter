@@ -1,4 +1,4 @@
-﻿package com.chunkporter.forge.client.pause;
+package com.chunkporter.forge.client.pause;
 
 import com.chunkporter.core.world.ReturnTarget;
 import com.chunkporter.forge.world.SourceSession;
@@ -117,7 +117,7 @@ public final class ReturnToSource {
         // not) before the next tick, and the watcher must see the outcome.
         PauseScreenButtons.watchConnection(importedLevelId, target.name());
         ServerData serverData = new ServerData(target.name(), address, false);
-        ConnectScreen.startConnecting(new TitleScreen(), minecraft, parsed, serverData, false);
+        ConnectScreen.startConnecting(new TitleScreen(), minecraft, parsed, serverData);
     }
 
     private static void openSave(Minecraft minecraft, String saveName, String importedLevelId) {

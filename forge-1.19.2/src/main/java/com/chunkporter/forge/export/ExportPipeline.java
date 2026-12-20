@@ -1,4 +1,4 @@
-﻿package com.chunkporter.forge.export;
+package com.chunkporter.forge.export;
 
 import java.io.IOException;
 import java.nio.file.Files;

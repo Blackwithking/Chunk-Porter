@@ -1,4 +1,4 @@
-﻿package com.chunkporter.forge.server;
+package com.chunkporter.forge.server;
 
 import java.io.IOException;
 import java.nio.file.Path;
