@@ -109,7 +109,9 @@ class RegionWriterIntegrationTest {
         List<String> diffs = new ArrayList<String>();
         String where = "chunk " + chunkX + "," + chunkZ + ": ";
 
-        assertField(diffs, where, "DataVersion", canonical.get("DataVersion"), actual.get("DataVersion"));
+        // The writer stamps the target version onto every chunk, so a canonical chunk captured on a
+        // newer Minecraft (real recording cache) legitimately differs from it here.
+        assertField(diffs, where, "DataVersion", new NbtInt(ChunkNbtComposer.DATA_VERSION), actual.get("DataVersion"));
         assertField(diffs, where, "Status", canonical.get("Status"), actual.get("Status"));
         assertField(diffs, where, "Heightmaps", canonical.get("Heightmaps"), actual.get("Heightmaps"));
         assertField(diffs, where, "block_entities", canonical.getList("block_entities"),

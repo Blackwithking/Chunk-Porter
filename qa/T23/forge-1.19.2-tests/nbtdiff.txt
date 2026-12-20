@@ -1,9 +1,9 @@
 Chunk Porter T13 offline round trip
-source: synthetic canonical chunks (no recording cache on this machine)
-interchange file: F:\vibecode事情\MC模组\Chunk Porter-wt\t23\qa\T23\forge-1.19.2-tests\import-sample.cport (587 bytes)
+source: real recording cache (C:\Users\18508\.minecraft\chunkporter\cache)
+interchange file: F:\vibecode事情\MC模组\Chunk Porter\qa\T23\forge-1.19.2-tests\import-sample.cport (1074 bytes)
 
-chunk (0,0): 24 sections, 0 block entities, Compound(0 entries) -> OK
-chunk (1,0): 24 sections, 0 block entities, Compound(0 entries) -> OK
-chunk (0,1): 24 sections, 0 block entities, Compound(0 entries) -> OK
+chunk (0,0): 24 sections, 5 block entities, Compound(2 entries) -> OK
+chunk (1,0): 24 sections, 1 block entities, Compound(2 entries) -> OK
+chunk (0,1): 24 sections, 0 block entities, Compound(2 entries) -> OK
 
 RESULT: PASS - 0 differences
