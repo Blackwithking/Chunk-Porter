@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.chunkporter.core.transfer.PartFileLifecycleTest" tests="9" skipped="0" failures="0" errors="0" timestamp="2026-12-19T15:34:16" hostname="SINE" time="0.038">
+  <properties/>
+  <testcase name="commitReplacesAnExistingFileAndRemovesThePart(Path)" classname="com.chunkporter.core.transfer.PartFileLifecycleTest" time="0.006"/>
+  <testcase name="unsafeNamesAreRejectedByTheLifecycleToo(Path)" classname="com.chunkporter.core.transfer.PartFileLifecycleTest" time="0.003"/>
+  <testcase name="verifiedTransferCommitsToTheExportsDirectory(Path)" classname="com.chunkporter.core.transfer.PartFileLifecycleTest" time="0.008"/>
+  <testcase name="partFilesLiveInTheTmpDirectoryWithATransferId(Path)" classname="com.chunkporter.core.transfer.PartFileLifecycleTest" time="0.001"/>
+  <testcase name="cleanupOnAMissingDirectoryIsANoOp(Path)" classname="com.chunkporter.core.transfer.PartFileLifecycleTest" time="0.001"/>
+  <testcase name="cleanupRejectsANegativeThreshold(Path)" classname="com.chunkporter.core.transfer.PartFileLifecycleTest" time="0.002"/>
+  <testcase name="commitCreatesTheExportsDirectory(Path)" classname="com.chunkporter.core.transfer.PartFileLifecycleTest" time="0.005"/>
+  <testcase name="cleanupWithZeroThresholdRemovesEveryPartFile(Path)" classname="com.chunkporter.core.transfer.PartFileLifecycleTest" time="0.003"/>
+  <testcase name="staleCleanupDeletesOnlyOldPartFiles(Path)" classname="com.chunkporter.core.transfer.PartFileLifecycleTest" time="0.006"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

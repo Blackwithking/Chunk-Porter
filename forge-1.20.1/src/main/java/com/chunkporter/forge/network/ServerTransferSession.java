@@ -13,17 +13,18 @@ import net.minecraft.server.level.ServerPlayer;
 /**
  * One outbound file transfer to one player: the immutable header/end frames,
  * the read offset of the next data frame and the ack bookkeeping of the
- * eight-frame window.
+ * streaming window ({@code chunkporter-server.toml}, default 8 frames).
  *
- * <p>All methods run on the server thread. The file is read on demand (32 KiB
- * per data frame) instead of being buffered, so a 100 MB export costs a window
- * of 8 * 32 KiB in memory.</p>
+ * <p>All methods run on the server thread. The file is read on demand
+ * ({@code frameSizeKiB} bytes per data frame, default 32 KiB) instead of being
+ * buffered, so a 100 MB export costs a window of 8 * 32 KiB in memory.</p>
  */
 final class ServerTransferSession implements AutoCloseable {
 
     private final ServerPlayer player;
     private final String fileName;
     private final long byteSize;
+    private final int frameBytes;
     private final String sha256Hex;
     private final int totalFrames;
     private final TransferFrame headerFrame;
@@ -35,15 +36,21 @@ final class ServerTransferSession implements AutoCloseable {
     private boolean endSent;
     private long lastActivityMillis = System.currentTimeMillis();
 
-    ServerTransferSession(ServerPlayer player, Path file) throws IOException, TransferException {
+    ServerTransferSession(ServerPlayer player, Path file, int frameBytes)
+            throws IOException, TransferException {
+        if (frameBytes < 1 || frameBytes > TransferFrame.MAX_DATA_BYTES) {
+            throw new IOException("frame size must be 1.." + TransferFrame.MAX_DATA_BYTES
+                    + " bytes, found " + frameBytes);
+        }
         this.player = player;
         this.fileName = file.getFileName().toString();
         this.byteSize = Files.size(file);
-        long frameCount = byteSize / TransferFrame.MAX_DATA_BYTES
-                + (byteSize % TransferFrame.MAX_DATA_BYTES == 0 ? 0L : 1L);
+        this.frameBytes = frameBytes;
+        long frameCount = byteSize / frameBytes
+                + (byteSize % frameBytes == 0 ? 0L : 1L);
         if (frameCount > Integer.MAX_VALUE) {
-            throw new IOException("file is too large to stream in 32 KiB frames: " + byteSize
-                    + " bytes");
+            throw new IOException("file is too large to stream in " + frameBytes
+                    + "-byte frames: " + byteSize + " bytes");
         }
         this.totalFrames = (int) frameCount;
         this.sha256Hex = TransferHash.hex(file);
@@ -95,8 +102,8 @@ final class ServerTransferSession implements AutoCloseable {
 
     /** Reads and returns the next data frame; does not advance the index. */
     TransferFrame nextDataFrame() throws IOException, TransferException {
-        long offset = (long) nextIndex * TransferFrame.MAX_DATA_BYTES;
-        int length = (int) Math.min(TransferFrame.MAX_DATA_BYTES, byteSize - offset);
+        long offset = (long) nextIndex * frameBytes;
+        int length = (int) Math.min(frameBytes, byteSize - offset);
         byte[] payload = new byte[length];
         input.seek(offset);
         input.readFully(payload);

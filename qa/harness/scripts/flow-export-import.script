@@ -1,0 +1,52 @@
+# T17 full flow (topic: flow-export-import) - client script for forge-qa-harness.
+#
+# Server start is external: the MCP launcher starts the 1.20.1 dedicated server
+# (flat void world, baseline stone layer at y=-64) with the documented baseline
+# content:
+#   chests at 9,-64,9 (opened by this script) and 11,-64,9 (left closed),
+#   closed chests at 1,-60,0 and 3,-60,3 (upper platform),
+#   planks at 6,-60,5 with an item frame, named armour stand, named pig.
+# The QA player must be opped once on that server (gamerule/tp need op level 2).
+#
+# Artifacts (copied out after the run): qa/T17/flow-export-import/
+#   client-summary.txt, qa-flow.cport, qa-flow-target.cport, screenshots,
+#   nbtdiff.txt (tools/nbtdiff on the two .cport files).
+connect localhost 25565
+wait-world 2400
+wait 200
+log setup: anchor next to the baseline chest at 9,-64,9
+send gamerule doMobSpawning false
+send gamerule doDaylightCycle false
+send tp @s 9.5 -63 10.5 180 0
+wait 20
+
+log container: open the baseline chest so its Items are captured client-side
+use 9 -64 9
+wait 30
+cmd chunkporter cache info
+wait 10
+screenshot t17-flow-chest-open
+wait 20
+
+log export: radius 4 around the player chunk (0,0)
+cmd chunkporter export --radius 4 --name qa-flow.cport
+assert-file chunkporter/exports/qa-flow.cport 400
+wait 20
+screenshot t17-flow-source-export
+
+log import: the new-world import leaves the server session by itself
+cmd chunkporter import qa-flow.cport --name qa-t17-flow
+wait-singleplayer 2400
+wait 400
+
+log target: reopen the imported chest so the re-export carries the same Items
+send tp @s 9.5 -63 10.5 180 0
+wait 20
+use 9 -64 9
+wait 30
+cmd chunkporter export --radius 4 --name qa-flow-target.cport
+assert-file chunkporter/exports/qa-flow-target.cport 400
+wait 20
+screenshot t17-flow-imported-world
+
+stop

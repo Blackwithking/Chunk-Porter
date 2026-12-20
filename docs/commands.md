@@ -33,6 +33,22 @@ T9 delivers the framework itself: parsing, validation, usage errors and
 routing. Each subcommand currently answers with an honest
 "not available yet" line naming the todo that implements it.
 
+## Which commands need an open world
+
+`export`, `preflight` and `import` work with the world you are standing in, so
+they must be run inside a loaded world. Run from the title screen (or while a
+world is still loading) they answer with
+
+```
+[Chunk Porter] you must be inside a world to run this command
+```
+
+and change nothing. `--into-current` additionally refuses when the open world
+is hosted on a server, because it rewrites a local save.
+
+`info` only reads a `.cport` file and `cache info` / `cache clear` only touch
+the recording cache on disk, so both stay usable outside a world.
+
 ### `export`
 
 ```

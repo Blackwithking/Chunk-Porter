@@ -1,0 +1,96 @@
+2026-12-16 19:00:09,094 main WARN Advanced terminal features are not available in this environment
+[19:00:09] [main/INFO] [cp.mo.mo.Launcher/MODLAUNCHER]: ModLauncher running: args [--launchTarget, forgeserver, --fml.forgeVersion, 47.4.28, --fml.mcVersion, 1.20.1, --fml.forgeGroup, net.minecraftforge, --fml.mcpVersion, 20230612.114412, nogui]
+[19:00:09] [main/INFO] [cp.mo.mo.Launcher/MODLAUNCHER]: ModLauncher 10.0.9+10.0.9+main.dcd20f30 starting: java version 17.0.7 by Oracle Corporation; OS Windows 11 arch amd64 version 10.0
+[19:00:09] [main/WARN] [ne.mi.fm.lo.FMLConfig/CORE]: Configuration file C:\Users\18508\AppData\Roaming\.minecraft\mcp_launcher\server\1.20.1-forge-47.4.28-vanilla\config\fml.toml is not correct. Correcting
+[19:00:09] [main/INFO] [ne.mi.fm.lo.FMLConfig/CORE]: Incorrect key [earlyWindowSkipGLVersions] was corrected from null to []
+[19:00:09] [main/INFO] [ne.mi.fm.lo.FMLConfig/CORE]: Incorrect key [earlyWindowLogHelpMessage] was corrected from null to true
+[19:00:09] [main/INFO] [ne.mi.fm.lo.FMLConfig/CORE]: Incorrect key [earlyWindowSquir] was corrected from null to false
+[19:00:09] [main/INFO] [ne.mi.fm.lo.FMLConfig/CORE]: Incorrect key [earlyWindowShowCPU] was corrected from null to false
+[19:00:09] [main/INFO] [ne.mi.fm.lo.ImmediateWindowHandler/]: ImmediateWindowProvider not loading because launch target is forgeserver
+[19:00:09] [main/INFO] [mixin/]: SpongePowered MIXIN Subsystem Version=0.8.5 Source=union:/C:/Users/18508/AppData/Roaming/.minecraft/mcp_launcher/server/1.20.1-forge-47.4.28-vanilla/libraries/org/spongepowered/mixin/0.8.5/mixin-0.8.5.jar%2365!/ Service=ModLauncher Env=SERVER
+[19:00:09] [main/WARN] [ne.mi.fm.lo.mo.ModFileParser/LOADING]: Mod file C:\Users\18508\AppData\Roaming\.minecraft\mcp_launcher\server\1.20.1-forge-47.4.28-vanilla\libraries\net\minecraftforge\fmlcore\1.20.1-47.4.28\fmlcore-1.20.1-47.4.28.jar is missing mods.toml file
+[19:00:09] [main/WARN] [ne.mi.fm.lo.mo.ModFileParser/LOADING]: Mod file C:\Users\18508\AppData\Roaming\.minecraft\mcp_launcher\server\1.20.1-forge-47.4.28-vanilla\libraries\net\minecraftforge\javafmllanguage\1.20.1-47.4.28\javafmllanguage-1.20.1-47.4.28.jar is missing mods.toml file
+[19:00:09] [main/WARN] [ne.mi.fm.lo.mo.ModFileParser/LOADING]: Mod file C:\Users\18508\AppData\Roaming\.minecraft\mcp_launcher\server\1.20.1-forge-47.4.28-vanilla\libraries\net\minecraftforge\lowcodelanguage\1.20.1-47.4.28\lowcodelanguage-1.20.1-47.4.28.jar is missing mods.toml file
+[19:00:09] [main/WARN] [ne.mi.fm.lo.mo.ModFileParser/LOADING]: Mod file C:\Users\18508\AppData\Roaming\.minecraft\mcp_launcher\server\1.20.1-forge-47.4.28-vanilla\libraries\net\minecraftforge\mclanguage\1.20.1-47.4.28\mclanguage-1.20.1-47.4.28.jar is missing mods.toml file
+[19:00:09] [main/INFO] [ne.mi.fm.lo.mo.JarInJarDependencyLocator/]: No dependencies to load found. Skipping!
+[19:00:10] [main/INFO] [mixin/]: Compatibility level set to JAVA_17
+[19:00:10] [main/INFO] [cp.mo.mo.LaunchServiceHandler/MODLAUNCHER]: Launching target 'forgeserver' with arguments [nogui]
+[19:00:14] [modloading-worker-0/INFO] [co.ch.qa.QaHarness/]: [chunkporterqa] dedicated-server harness armed
+[19:00:14] [modloading-worker-0/INFO] [ne.mi.co.ForgeMod/FORGEMOD]: Forge mod loading, version 47.4.28, for MC 1.20.1 with MCP 20230612.114412
+[19:00:14] [modloading-worker-0/INFO] [ne.mi.co.MinecraftForge/FORGE]: MinecraftForge v47.4.28 Initialized
+[19:00:14] [modloading-worker-0/INFO] [co.ch.fo.ChunkPorter/]: Chunk Porter (Forge 1.20.1) loaded
+[19:00:14] [Forge Version Check/INFO] [ne.mi.fm.VersionChecker/]: [forge] Starting version check at https://files.minecraftforge.net/net/minecraftforge/forge/promotions_slim.json
+[19:00:14] [main/INFO] [mojang/YggdrasilAuthenticationService]: Environment: authHost='https://authserver.mojang.com', accountsHost='https://api.mojang.com', sessionHost='https://sessionserver.mojang.com', servicesHost='https://api.minecraftservices.com', name='PROD'
+[19:00:14] [main/WARN] [minecraft/VanillaPackResourcesBuilder]: Assets URL 'union:/C:/Users/18508/AppData/Roaming/.minecraft/mcp_launcher/server/1.20.1-forge-47.4.28-vanilla/libraries/net/minecraft/server/1.20.1-20230612.114412/server-1.20.1-20230612.114412-srg.jar%23105!/assets/.mcassetsroot' uses unexpected schema
+[19:00:14] [main/WARN] [minecraft/VanillaPackResourcesBuilder]: Assets URL 'union:/C:/Users/18508/AppData/Roaming/.minecraft/mcp_launcher/server/1.20.1-forge-47.4.28-vanilla/libraries/net/minecraft/server/1.20.1-20230612.114412/server-1.20.1-20230612.114412-srg.jar%23105!/data/.mcassetsroot' uses unexpected schema
+[19:00:15] [main/ERROR] [minecraft/DedicatedServerProperties]: No key layers in MapLike[{}]
+[19:00:15] [main/INFO] [minecraft/RecipeManager]: Loaded 7 recipes
+[19:00:15] [main/INFO] [minecraft/AdvancementList]: Loaded 1271 advancements
+[19:00:16] [Server thread/INFO] [minecraft/DedicatedServer]: Starting minecraft server version 1.20.1
+[19:00:16] [Server thread/INFO] [minecraft/DedicatedServer]: Loading properties
+[19:00:16] [Server thread/INFO] [minecraft/DedicatedServer]: Default game type: CREATIVE
+[19:00:16] [Server thread/INFO] [minecraft/MinecraftServer]: Generating keypair
+[19:00:16] [Server thread/INFO] [minecraft/DedicatedServer]: Starting Minecraft server on 0.0.0.0:25565
+[19:00:16] [Server thread/INFO] [minecraft/ServerConnectionListener]: Using default channel type
+[19:00:16] [Server thread/WARN] [minecraft/DedicatedServer]: **** SERVER IS RUNNING IN OFFLINE/INSECURE MODE!
+[19:00:16] [Server thread/WARN] [minecraft/DedicatedServer]: The server will make no attempt to authenticate usernames. Beware.
+[19:00:16] [Server thread/WARN] [minecraft/DedicatedServer]: While this makes the game possible to play without internet access, it also opens up the ability for hackers to connect with any username they choose.
+[19:00:16] [Server thread/WARN] [minecraft/DedicatedServer]: To change this, set "online-mode" to "true" in the server.properties file.
+[19:00:16] [Server thread/WARN] [ne.mi.co.ForgeConfigSpec/CORE]: Configuration file .\qa-t17\serverconfig\chunkporter-server.toml is not correct. Correcting
+[19:00:16] [Server thread/WARN] [ne.mi.co.ForgeConfigSpec/CORE]: Incorrect key maxExportChunks was corrected from null to its default, 4096. 
+[19:00:16] [Server thread/WARN] [ne.mi.co.ForgeConfigSpec/CORE]: Configuration file .\qa-t17\serverconfig\forge-server.toml is not correct. Correcting
+[19:00:16] [Server thread/WARN] [ne.mi.co.ForgeConfigSpec/CORE]: Incorrect key server was corrected from null to its default, SimpleCommentedConfig:{}. 
+[19:00:16] [Server thread/WARN] [ne.mi.co.ForgeConfigSpec/CORE]: Incorrect key server.removeErroringBlockEntities was corrected from null to its default, false. 
+[19:00:16] [Server thread/WARN] [ne.mi.co.ForgeConfigSpec/CORE]: Incorrect key server.removeErroringEntities was corrected from null to its default, false. 
+[19:00:16] [Server thread/WARN] [ne.mi.co.ForgeConfigSpec/CORE]: Incorrect key server.fullBoundingBoxLadders was corrected from null to its default, false. 
+[19:00:16] [Server thread/WARN] [ne.mi.co.ForgeConfigSpec/CORE]: Incorrect key server.zombieBaseSummonChance was corrected from null to its default, 0.1. 
+[19:00:16] [Server thread/WARN] [ne.mi.co.ForgeConfigSpec/CORE]: Incorrect key server.zombieBabyChance was corrected from null to its default, 0.05. 
+[19:00:16] [Server thread/WARN] [ne.mi.co.ForgeConfigSpec/CORE]: Incorrect key server.permissionHandler was corrected from null to its default, forge:default_handler. 
+[19:00:16] [Server thread/WARN] [ne.mi.co.ForgeConfigSpec/CORE]: Incorrect key server.advertiseDedicatedServerToLan was corrected from null to its default, true. 
+[19:00:16] [Server thread/WARN] [ne.mi.co.ForgeConfigSpec/CORE]: Incorrect key server.useItemWithDurationZero was corrected from null to its default, false. 
+[19:00:16] [Server thread/INFO] [minecraft/DedicatedServer]: Preparing level "qa-t17"
+[19:00:16] [Server thread/INFO] [minecraft/MinecraftServer]: Preparing start region for dimension minecraft:overworld
+[19:00:17] [Worker-Main-9/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[19:00:17] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 7%
+[19:00:17] [Worker-Main-8/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 94%
+[19:00:17] [Server thread/INFO] [minecraft/LoggerChunkProgressListener]: Time elapsed: 1024 ms
+[19:00:17] [Server thread/INFO] [minecraft/DedicatedServer]: Done (1.442s)! For help, type "help"
+[19:00:17] [Server thread/INFO] [ne.mi.se.pe.PermissionAPI/]: Successfully initialized permission handler forge:default_handler
+[19:00:17] [Server thread/INFO] [co.ch.qa.ServerRunner/]: [chunkporterqa] server script C:/Users/18508/AppData/Local/Temp/opencode/t17/server-script.txt loaded (12 steps)
+[19:00:22] [Server thread/INFO] [co.ch.qa.ServerRunner/]: [chunkporterqa] INFO L3 wait 40 :: waiting 40 tick(s)
+[19:00:24] [Server thread/INFO] [co.ch.qa.ServerRunner/]: [chunkporterqa] INFO L4 log T15: OP4 console export of rect 0 0 3 3 (16 chunks) :: T15: OP4 console export of rect 0 0 3 3 (16 chunks)
+[19:00:24] [Server thread/ERROR] [co.ch.fo.se.ServerExportCommand/]: Chunk Porter: export of rect 0,0 to 3,3 failed
+com.chunkporter.core.cport.CportFormatException: region file r.0.0.mca is truncated: 0 byte(s), expected at least 8192
+	at com.chunkporter.core.anvil.AnvilRegionReader.readChunk(AnvilRegionReader.java:92) ~[chunkporter-1.0.0-alpha.1.jar%23102!/:1.0.0-alpha.1] {re:classloading}
+	at com.chunkporter.forge.server.ServerExporter.readRegionEntities(ServerExporter.java:174) ~[chunkporter-1.0.0-alpha.1.jar%23102!/:1.0.0-alpha.1] {re:classloading}
+	at com.chunkporter.forge.server.ServerExporter.export(ServerExporter.java:145) ~[chunkporter-1.0.0-alpha.1.jar%23102!/:1.0.0-alpha.1] {re:classloading}
+	at com.chunkporter.forge.server.ServerExportCommand.run(ServerExportCommand.java:144) ~[chunkporter-1.0.0-alpha.1.jar%23102!/:1.0.0-alpha.1] {re:classloading}
+	at com.chunkporter.forge.server.ServerExportCommand.exportRect(ServerExportCommand.java:130) ~[chunkporter-1.0.0-alpha.1.jar%23102!/:1.0.0-alpha.1] {re:classloading}
+	at com.mojang.brigadier.CommandDispatcher.execute(CommandDispatcher.java:264) ~[brigadier-1.1.8.jar%2376!/:?] {}
+	at net.minecraft.commands.Commands.m_242674_(Commands.java:257) ~[server-1.20.1-20230612.114412-srg.jar%23105!/:?] {re:classloading}
+	at net.minecraft.commands.Commands.m_230957_(Commands.java:237) ~[server-1.20.1-20230612.114412-srg.jar%23105!/:?] {re:classloading}
+	at com.chunkporter.qa.ServerRunner.execute(ServerRunner.java:162) ~[chunkporterqa-1.0.0-qa.jar%23103!/:1.0.0-qa] {re:classloading}
+	at com.chunkporter.qa.ServerRunner.run(ServerRunner.java:109) ~[chunkporterqa-1.0.0-qa.jar%23103!/:1.0.0-qa] {re:classloading}
+	at com.chunkporter.qa.ServerRunner.onServerTick(ServerRunner.java:81) ~[chunkporterqa-1.0.0-qa.jar%23103!/:1.0.0-qa] {re:classloading}
+	at com.chunkporter.qa.__ServerRunner_onServerTick_ServerTickEvent.invoke(.dynamic) ~[chunkporterqa-1.0.0-qa.jar%23103!/:1.0.0-qa] {re:classloading,pl:eventbus:B}
+	at net.minecraftforge.eventbus.ASMEventHandler.invoke(ASMEventHandler.java:55) ~[eventbus-6.2.33.jar%2352!/:?] {}
+	at net.minecraftforge.eventbus.EventBus.post(EventBus.java:312) ~[eventbus-6.2.33.jar%2352!/:?] {}
+	at net.minecraftforge.eventbus.EventBus.post(EventBus.java:298) ~[eventbus-6.2.33.jar%2352!/:?] {}
+	at net.minecraftforge.event.ForgeEventFactory.onPostServerTick(ForgeEventFactory.java:975) ~[forge-1.20.1-47.4.28-universal.jar%23110!/:?] {re:classloading}
+	at net.minecraft.server.MinecraftServer.m_5705_(MinecraftServer.java:835) ~[server-1.20.1-20230612.114412-srg.jar%23105!/:?] {re:classloading,pl:accesstransformer:B}
+	at net.minecraft.server.MinecraftServer.m_130011_(MinecraftServer.java:661) ~[server-1.20.1-20230612.114412-srg.jar%23105!/:?] {re:classloading,pl:accesstransformer:B}
+	at net.minecraft.server.MinecraftServer.m_206580_(MinecraftServer.java:251) ~[server-1.20.1-20230612.114412-srg.jar%23105!/:?] {re:classloading,pl:accesstransformer:B}
+	at java.lang.Thread.run(Thread.java:833) ~[?:?] {}
+[19:00:24] [Server thread/INFO] [minecraft/MinecraftServer]: Chunk Porter: export of rect 0,0 to 3,3 failed: region file r.0.0.mca is truncated: 0 byte(s), expected at least 8192
+[19:00:24] [Server thread/INFO] [co.ch.qa.ServerRunner/]: [chunkporterqa] FAIL L5 run-up chunkporter export rect 0 0 3 3 :: expected result > 0, got 0
+[19:00:24] [Server thread/INFO] [co.ch.qa.ServerRunner/]: [chunkporterqa] INFO L6 wait 20 :: waiting 20 tick(s)
+[19:00:25] [Forge Version Check/INFO] [ne.mi.fm.VersionChecker/]: [forge] Found status: UP_TO_DATE Current: 47.4.28 Target: null
+[19:00:25] [Server thread/INFO] [co.ch.qa.ServerRunner/]: [chunkporterqa] INFO L7 log T15: permission-0 source must be denied :: T15: permission-0 source must be denied
+[19:00:25] [Server thread/INFO] [co.ch.qa.ServerRunner/]: [chunkporterqa] PASS L8 run-low chunkporter export rect 0 0 1 1 :: non-OP source was denied (result=0)
+[19:00:25] [Server thread/INFO] [co.ch.qa.ServerRunner/]: [chunkporterqa] INFO L9 wait 20 :: waiting 20 tick(s)
+[19:00:26] [Server thread/INFO] [co.ch.qa.ServerRunner/]: [chunkporterqa] INFO L10 log T15: 101x101 chunk rect exceeds the default 4096 cap and must be refused :: T15: 101x101 chunk rect exceeds the default 4096 cap and must be refused
+[19:00:26] [Server thread/INFO] [minecraft/MinecraftServer]: Chunk Porter: export of rect 0,0 to 100,100 covers 10201 chunks, over the current limit of 4096 chunks (config key 'maxExportChunks' in chunkporter-server.toml)
+[19:00:26] [Server thread/INFO] [co.ch.qa.ServerRunner/]: [chunkporterqa] PASS L11 run-down chunkporter export rect 0 0 100 100 :: result=0 as expected
+[19:00:26] [Server thread/INFO] [co.ch.qa.ServerRunner/]: [chunkporterqa] INFO L12 wait 20 :: waiting 20 tick(s)
+[19:00:27] [Server thread/INFO] [co.ch.qa.ServerRunner/]: [chunkporterqa] INFO L13 log server export checks done :: server export checks done
+[19:00:27] [Server thread/INFO] [co.ch.qa.ServerRunner/]: [chunkporterqa] harness finished: passed=2 failed=1 info=8

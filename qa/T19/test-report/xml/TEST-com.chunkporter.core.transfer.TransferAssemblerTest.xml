@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.chunkporter.core.transfer.TransferAssemblerTest" tests="12" skipped="0" failures="0" errors="0" timestamp="2026-12-19T15:34:16" hostname="SINE" time="0.041">
+  <properties/>
+  <testcase name="endHashEchoThatDiffersFromTheHeaderIsRejected(Path)" classname="com.chunkporter.core.transfer.TransferAssemblerTest" time="0.003"/>
+  <testcase name="truncatedStreamNeverCompletes(Path)" classname="com.chunkporter.core.transfer.TransferAssemblerTest" time="0.003"/>
+  <testcase name="dataBeforeHeaderAndDuplicateHeaderAreRejected(Path)" classname="com.chunkporter.core.transfer.TransferAssemblerTest" time="0.003"/>
+  <testcase name="duplicateFrameIsRejected(Path)" classname="com.chunkporter.core.transfer.TransferAssemblerTest" time="0.003"/>
+  <testcase name="abortDeletesThePartFile(Path)" classname="com.chunkporter.core.transfer.TransferAssemblerTest" time="0.003"/>
+  <testcase name="payloadBeyondTheAnnouncedSizeIsRejected(Path)" classname="com.chunkporter.core.transfer.TransferAssemblerTest" time="0.004"/>
+  <testcase name="hashMismatchOnTheAssembledFileIsRejected(Path)" classname="com.chunkporter.core.transfer.TransferAssemblerTest" time="0.003"/>
+  <testcase name="closeWithoutAbortKeepsThePartFileForCleanup(Path)" classname="com.chunkporter.core.transfer.TransferAssemblerTest" time="0.003"/>
+  <testcase name="assemblyWritesTheAnnouncedFileAndVerifiesItsHash(Path)" classname="com.chunkporter.core.transfer.TransferAssemblerTest" time="0.004"/>
+  <testcase name="extraDataFrameIsRejected(Path)" classname="com.chunkporter.core.transfer.TransferAssemblerTest" time="0.003"/>
+  <testcase name="endFrameWithAShortCountIsRejected(Path)" classname="com.chunkporter.core.transfer.TransferAssemblerTest" time="0.004"/>
+  <testcase name="outOfOrderFrameIsRejected(Path)" classname="com.chunkporter.core.transfer.TransferAssemblerTest" time="0.003"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>
