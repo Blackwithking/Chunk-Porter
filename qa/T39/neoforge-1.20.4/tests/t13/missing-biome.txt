@@ -1,0 +1,7 @@
+Chunk Porter T13 missing-biome failure path
+missing biome: minecraft:desert
+exception: com.chunkporter.neoforge.world.RegionWriterImpl$MissingBiomesException
+message: the target registry is missing 1 biome(s): minecraft:desert
+region dir exists: false
+entities dir exists: false
+RESULT: PASS - explicit error, no partial world written

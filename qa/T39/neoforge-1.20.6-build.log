@@ -1,0 +1,172 @@
+To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/8.14.3/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
+Daemon will be stopped at the end of the build 
+
+> Configure project :fabric-1.18.2
+Fabric Loom: 1.5.8
+
+> Configure project :fabric-1.19.2
+Fabric Loom: 1.5.8
+
+> Configure project :fabric-1.20.1
+Fabric Loom: 1.5.8
+
+> Configure project :fabric-1.20.2
+Fabric Loom: 1.10.5
+
+> Configure project :fabric-1.20.4
+Fabric Loom: 1.10.5
+
+> Configure project :forge-1.18.2
+Java: 17.0.7, JVM: 17.0.7+8-LTS-224 (Oracle Corporation), Arch: amd64
+Neither the 'eclipse' nor the 'idea' plugins were found, but IDE resource copy has been enabled.
+
+> Configure project :forge-1.19.2
+Java: 17.0.7, JVM: 17.0.7+8-LTS-224 (Oracle Corporation), Arch: amd64
+Neither the 'eclipse' nor the 'idea' plugins were found, but IDE resource copy has been enabled.
+
+> Configure project :forge-1.20.1
+Java: 17.0.7, JVM: 17.0.7+8-LTS-224 (Oracle Corporation), Arch: amd64
+Neither the 'eclipse' nor the 'idea' plugins were found, but IDE resource copy has been enabled.
+
+> Configure project :forge-1.20.2
+Java: 17.0.7, JVM: 17.0.7+8-LTS-224 (Oracle Corporation), Arch: amd64
+Neither the 'eclipse' nor the 'idea' plugins were found, but IDE resource copy has been enabled.
+
+> Configure project :forge-1.20.4
+Java: 17.0.7, JVM: 17.0.7+8-LTS-224 (Oracle Corporation), Arch: amd64
+Neither the 'eclipse' nor the 'idea' plugins were found, but IDE resource copy has been enabled.
+
+> Configure project :forge-1.20.6
+Java: 17.0.7, JVM: 17.0.7+8-LTS-224 (Oracle Corporation), Arch: amd64
+Neither the 'eclipse' nor the 'idea' plugins were found, but IDE resource copy has been enabled.
+
+> Configure project :neoforge-1.20.2
+Java: 17.0.7, JVM: 17.0.7+8-LTS-224 (Oracle Corporation), Arch: amd64
+
+> Configure project :neoforge-1.20.4
+Java: 17.0.7, JVM: 17.0.7+8-LTS-224 (Oracle Corporation), Arch: amd64
+
+> Configure project :neoforge-1.20.6
+Java: 17.0.7, JVM: 17.0.7+8-LTS-224 (Oracle Corporation), Arch: amd64
+
+> Configure project :neoforge-1.21.1
+Java: 17.0.7, JVM: 17.0.7+8-LTS-224 (Oracle Corporation), Arch: amd64
+
+> Task :core:compileJava UP-TO-DATE
+> Task :core:processResources NO-SOURCE
+> Task :core:classes UP-TO-DATE
+> Task :neoforge-1.20.6:createMinecraftArtifacts UP-TO-DATE
+> Task :neoforge-1.20.6:compileJava UP-TO-DATE
+> Task :neoforge-1.20.6:processResources UP-TO-DATE
+> Task :neoforge-1.20.6:classes UP-TO-DATE
+> Task :neoforge-1.20.6:jarJar NO-SOURCE
+> Task :neoforge-1.20.6:jar
+> Task :neoforge-1.20.6:assemble
+> Task :core:jar UP-TO-DATE
+> Task :neoforge-1.20.6:compileTestJava UP-TO-DATE
+> Task :neoforge-1.20.6:downloadAssets UP-TO-DATE
+> Task :neoforge-1.20.6:writeNeoForgeTestClasspath UP-TO-DATE
+> Task :neoforge-1.20.6:prepareNeoForgeTestFiles UP-TO-DATE
+> Task :neoforge-1.20.6:processTestResources NO-SOURCE
+> Task :neoforge-1.20.6:testClasses UP-TO-DATE
+
+> Task :neoforge-1.20.6:test
+
+Gradle Test Executor 1 STANDARD_ERROR
+    ********************************************************************************
+    Starting in unit testing mode. Misconfiguration may mask bugs that would occur in normal operation.
+    ********************************************************************************
+
+Gradle Test Executor 1 STANDARD_OUT
+    WARN StatusConsoleListener Advanced terminal features are not available in this environment
+    [23:44:16] [Test worker/INFO] [cp.mo.mo.Launcher/MODLAUNCHER]: ModLauncher running: args [--launchTarget, forgejunituserdev, --version, 20.6.139, --assetIndex, 16, --assetsDir, C:\Users\18508\.gradle\caches\neoformruntime\assets, --gameDir, ., --fml.neoForgeVersion, 20.6.139, --fml.fmlVersion, 3.0.45, --fml.mcVersion, 1.20.6, --fml.neoFormVersion, 20240627.102356]
+    [23:44:16] [Test worker/INFO] [cp.mo.mo.Launcher/MODLAUNCHER]: JVM identified as Oracle Corporation Java HotSpot(TM) 64-Bit Server VM 21.0.3+7-LTS-152
+    [23:44:16] [Test worker/INFO] [cp.mo.mo.Launcher/MODLAUNCHER]: ModLauncher 11.0.2+main.4612c65f starting: java version 21.0.3 by Oracle Corporation; OS Windows 11 arch amd64 version 10.0
+    [23:44:16] [Test worker/INFO] [ne.ne.fm.lo.ImmediateWindowHandler/]: ImmediateWindowProvider not loading because launch target is forgejunituserdev
+    [23:44:16] [Test worker/INFO] [mixin/]: SpongePowered MIXIN Subsystem Version=0.8.5 Source=union:/C:/Users/18508/.gradle/caches/modules-2/files-2.1/net.fabricmc/sponge-mixin/0.13.4+mixin.0.8.5/8adf0cff1795a169141b9e16ad7b9f6e2527a990/sponge-mixin-0.13.4+mixin.0.8.5.jar%23110!/ Service=ModLauncher Env=SERVER
+    [23:44:16] [Test worker/INFO] [ne.ne.fm.lo.mo.lo.JarInJarDependencyLocator/]: Found 1 dependencies adding them to mods collection
+    [23:44:17] [Test worker/INFO] [ne.ne.fm.lo.FMLServiceProvider/CORE]: Loading coremod script-engine for [neoforge]
+    [23:44:18] [Test worker/INFO] [mixin/]: Compatibility level set to JAVA_21
+    [23:44:18] [Test worker/INFO] [cp.mo.mo.LaunchServiceHandler/MODLAUNCHER]: Launching target 'forgejunituserdev' with arguments [--version, 20.6.139, --gameDir, ., --assetsDir, C:\Users\18508\.gradle\caches\neoformruntime\assets, --assetIndex, 16]
+    [23:44:23] [modloading-worker-0/INFO] [ne.ne.ne.co.NeoForgeMod/NEOFORGE-MOD]: NeoForge mod loading, version 20.6.139, for MC 1.20.6
+    [23:44:23] [modloading-worker-0/INFO] [co.ch.ne.ChunkPorter/]: Chunk Porter (NeoForge 1.21.1) loaded
+
+ConfigValidationTest > unknownGeneratorFallsBackToFlatWithWarning() PASSED
+
+ConfigValidationTest > zeroFrameSizeFallsBackToDefaultWithWarning() PASSED
+
+ConfigValidationTest > nullCacheDirectoryFallsBackToDefaultWithWarning() PASSED
+
+ConfigValidationTest > legalWindowPassesThrough() PASSED
+
+ConfigValidationTest > missingFrameSizeFallsBackToDefaultWithWarning() PASSED
+
+ConfigValidationTest > blankGeneratorFallsBackToFlatWithWarning() PASSED
+
+ConfigValidationTest > legalFrameSizesPassThroughUnchanged() PASSED
+
+ConfigValidationTest > everyLegalGeneratorPassesThroughUnchanged() PASSED
+
+ConfigValidationTest > blankCacheDirectoryFallsBackToDefaultWithWarning() PASSED
+
+ConfigValidationTest > validCacheDirectoryPassesThroughTrimmed() PASSED
+
+ConfigValidationTest > missingThresholdFallsBackToOneGibWithWarning() PASSED
+
+ConfigValidationTest > negativeThresholdFallsBackToOneGibWithWarning() PASSED
+
+ConfigValidationTest > invalidValuesAreSummarizedIntoTheQaReport() PASSED
+
+ConfigValidationTest > zeroWindowFallsBackToEightWithWarning() PASSED
+
+ConfigValidationTest > oversizedWindowFallsBackToEightWithWarning() PASSED
+
+ConfigValidationTest > oversizedFrameIsClampedToTheWireCeilingWithWarning() PASSED
+
+ConfigValidationTest > thresholdEdgeValuesPassThrough() PASSED
+
+LangParityTest > zhTranslationsArePresentForTheGuiKeys() PASSED
+
+LangParityTest > bothFilesCarryTheIdenticalKeySet() STANDARD_OUT
+    [lang-parity] T19 lang parity report
+    [lang-parity] en_us.json keys: 84
+    [lang-parity] zh_cn.json keys: 84
+    [lang-parity] missing in zh_cn: (none)
+    [lang-parity] missing in en_us: (none)
+    [lang-parity] verdict: PARITY OK (84 identical keys, placeholders match)
+
+LangParityTest > bothFilesCarryTheIdenticalKeySet() PASSED
+
+IntoCurrentOfflineProofTest > aFailingBackupAbortsBeforeAnyRegionFileIsTouched() PASSED
+
+IntoCurrentOfflineProofTest > atPlacesTheImportedRangeMinCornerAtTheBlockPosition() PASSED
+
+IntoCurrentOfflineProofTest > backupThenRewriteThenRollbackRestoresTheSaveByteForByte() PASSED
+
+RegionWriterIntegrationTest > offlineRoundTripMatchesCanonical() PASSED
+
+RegionWriterIntegrationTest > toOriginTranslatesChunksBlockEntitiesEntitiesAndTicks() PASSED
+
+RegionWriterIntegrationTest > entitiesGoToTheEntitiesRegionAndNotIntoTheChunk() PASSED
+
+RegionWriterIntegrationTest > entityMergeKeepsExistingAndSkipsDuplicateUuids() PASSED
+
+RegionWriterIntegrationTest > missingBiomeFailsWithNamesAndWritesNothing() PASSED
+
+RegionWriterIntegrationTest > atFlagMovesTheRangeCentreToTheGivenColumn() PASSED
+
+RegionWriterIntegrationTest > spawnSitsOnTopOfTheHighestBlockAboveTheRangeCentre() PASSED
+
+> Task :neoforge-1.20.6:check
+> Task :neoforge-1.20.6:build
+
+[Incubating] Problems report is available at: file:///F:/vibecode%E4%BA%8B%E6%83%85/MC%E6%A8%A1%E7%BB%84/Chunk%20Porter-wt/t39/build/reports/problems/problems-report.html
+
+Deprecated Gradle features were used in this build, making it incompatible with Gradle 9.0.
+
+You can use '--warning-mode all' to show the individual deprecation warnings and determine if they come from your own scripts or plugins.
+
+For more on this, please refer to https://docs.gradle.org/8.14.3/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
+
+BUILD SUCCESSFUL in 41s
+11 actionable tasks: 2 executed, 9 up-to-date

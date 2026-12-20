@@ -1,0 +1,16 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "com.chunkporter.neoforge.mixin",
+  "compatibilityLevel": "JAVA_17",
+  "mixins": [],
+  "client": [
+    "ChunkPacketCaptureMixin",
+    "ContainerCaptureMixin",
+    "CompoundContainerAccessor",
+    "LevelChunkPacketDataAccessor"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

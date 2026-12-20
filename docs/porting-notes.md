@@ -376,3 +376,19 @@ Build/test evidence for T22 lives in `qa/T22/`. Live in-game regression of the
 this machine (the MCP launcher cannot run 1.18.2 in the T22 session); see
 `qa/T22/DEFERRED-STATUS.md`.
 
+## 9. T39：1.20.2–1.20.6 批量区块记录
+
+- 本带不是 `ClientboundChunksPacket` 聚合包，而是 `ClientboundChunkBatchStartPacket` +
+  逐块 `ClientboundLevelChunkWithLightPacket` + `ClientboundChunkBatchFinishedPacket`。
+  原有 6 个区块 hook 外新增 `handleChunkBatchStart` / `handleChunkBatchFinished`；
+  每个整块仍立即提交 baseline，批量核算复用 core `ChunkBatchTracker`，不能等 finish。
+- Forge 1.20.2–1.20.6 的旧 `NetworkRegistry.newSimpleChannel`/`NetworkEvent` 已被移除，
+  改用 `ChannelBuilder.named(...).networkProtocolVersion(1).simpleChannel()` +
+  `CustomPayloadEvent.Context` + `CHANNEL.send(msg, PacketTarget)`；1.20.6 必须 Java 21。
+- NeoForge 20.4 是 FML 2.x 的 payload 1.0（`RegisterPayloadHandlerEvent` +
+  `CustomPacketPayload.write/id` + `FriendlyByteBuf.Reader`），20.6 才是与 1.21.1
+  接近的 `RegisterPayloadHandlersEvent` + `StreamCodec`；loader 主版本分别为
+  1/2/3，不能照抄 1.21.1 的 `[4,)`。NeoForge 1.20.2 组合因可达镜像缺 module
+  元数据暂缓（见 `qa/T39/DEFERRED-STATUS.md`）。
+- 详细版本、API 与逐目标证据索引见 `docs/era-1.20.2-1.20.6.md` 和 `qa/T39/`。
+
