@@ -1,0 +1,462 @@
+﻿To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/8.4/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
+Daemon will be stopped at the end of the build 
+
+> Configure project :fabric-1.19.2
+Fabric Loom: 1.5.8
+:remapping 43 mods from modImplementation (java-api)
+
+> Configure project :fabric-1.20.1
+Fabric Loom: 1.5.8
+:remapping 55 mods from modImplementation (java-api)
+
+> Configure project :forge-1.19.2
+Java: 17.0.7, JVM: 17.0.7+8-LTS-224 (Oracle Corporation), Arch: amd64
+Neither the 'eclipse' nor the 'idea' plugins were found, but IDE resource copy has been enabled.
+
+> Configure project :forge-1.20.1
+Java: 17.0.7, JVM: 17.0.7+8-LTS-224 (Oracle Corporation), Arch: amd64
+Neither the 'eclipse' nor the 'idea' plugins were found, but IDE resource copy has been enabled.
+
+> Task :core:compileJava
+> Task :forge-1.19.2:compileJava
+.\gradlew.bat : [23:16:19] [main/INFO]: Writing debug log file accesstransform.log
+所在位置 行:1 字符: 106
++ ... $env:Path"; .\gradlew.bat --no-daemon --console=plain :forge-1.19.2:c ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: ([23:16:19] [mai...sstransform.log:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+[23:16:19] [main/INFO]: Access Transformer processor running version 8.2.14
+[23:16:19] [main/INFO]: Command line arguments [--inJar, C:\Users\18508\.gradle\caches\forge_gradle\minecraft_user_repo
+\net\minecraftforge\forge\1.19.2-43.5.0\forge-1.19.2-43.5.0-injected.jar, --outJar, C:\Users\18508\.gradle\caches\forge
+_gradle\minecraft_user_repo\net\minecraftforge\forge\1.19.2-43.5.0_mapped_official_1.19.2\forge-1.19.2-43.5.0_mapped_of
+ficial_1.19.2.jar, --logFile, accesstransform.log, --atFile, F:\vibecode事情\MC模组\Chunk Porter-wt\t23\forge-1.19.2\build\
+_atJar_4\parent_at.cfg]
+[23:16:19] [main/INFO]: Reading from C:\Users\18508\.gradle\caches\forge_gradle\minecraft_user_repo\net\minecraftforge\
+forge\1.19.2-43.5.0\forge-1.19.2-43.5.0-injected.jar
+[23:16:19] [main/INFO]: Writing to C:\Users\18508\.gradle\caches\forge_gradle\minecraft_user_repo\net\minecraftforge\fo
+rge\1.19.2-43.5.0_mapped_official_1.19.2\forge-1.19.2-43.5.0_mapped_official_1.19.2.jar
+[23:16:19] [main/INFO]: Transformer file F:\vibecode事情\MC模组\Chunk Porter-wt\t23\forge-1.19.2\build\_atJar_4\parent_at.c
+fg
+[23:16:19] [main/WARN]: Found existing output jar C:\Users\18508\.gradle\caches\forge_gradle\minecraft_user_repo\net\mi
+necraftforge\forge\1.19.2-43.5.0_mapped_official_1.19.2\forge-1.19.2-43.5.0_mapped_official_1.19.2.jar, overwriting
+[23:16:22] [main/INFO]: JAR transformation complete C:\Users\18508\.gradle\caches\forge_gradle\minecraft_user_repo\net\
+minecraftforge\forge\1.19.2-43.5.0_mapped_official_1.19.2\forge-1.19.2-43.5.0_mapped_official_1.19.2.jar
+Creating SRG -> MCP TSRG
+F:\vibecode事情\MC模组\Chunk Porter-wt\t23\forge-1.19.2\src\main\java\com\chunkporter\forge\capture\CaptureManager.java:1: 
+错误: 非法字符: '\ufeff'
+?package com.chunkporter.forge.capture;
+^
+F:\vibecode事情\MC模组\Chunk Porter-wt\t23\forge-1.19.2\src\main\java\com\chunkporter\forge\capture\CaptureManager.java:1: 
+错误: 需要 class、interface、enum 或 record
+?package com.chunkporter.forge.capture;
+         ^
+F:\vibecode事情\MC模组\Chunk Porter-wt\t23\forge-1.19.2\src\main\java\com\chunkporter\forge\capture\ClientCaptureEvents.jav
+a:1: 错误: 非法字符: '\ufeff'
+?package com.chunkporter.forge.capture;
+^
+F:\vibecode事情\MC模组\Chunk Porter-wt\t23\forge-1.19.2\src\main\java\com\chunkporter\forge\capture\ClientCaptureEvents.jav
+a:1: 错误: 需要 class、interface、enum 或 record
+?package com.chunkporter.forge.capture;
+         ^
+F:\vibecode事情\MC模组\Chunk Porter-wt\t23\forge-1.19.2\src\main\java\com\chunkporter\forge\capture\DebugDumpSink.java:1: 错
+误: 非法字符: '\ufeff'
+?package com.chunkporter.forge.capture;
+^
+F:\vibecode事情\MC模组\Chunk Porter-wt\t23\forge-1.19.2\src\main\java\com\chunkporter\forge\capture\DebugDumpSink.java:1: 错
+误: 需要 class、interface、enum 或 record
+?package com.chunkporter.forge.capture;
+         ^
+F:\vibecode事情\MC模组\Chunk Porter-wt\t23\forge-1.19.2\src\main\java\com\chunkporter\forge\capture\McNbt.java:1: 错误: 非法字符:
+ '\ufeff'
+?package com.chunkporter.forge.capture;
+^
+F:\vibecode事情\MC模组\Chunk Porter-wt\t23\forge-1.19.2\src\main\java\com\chunkporter\forge\capture\McNbt.java:1: 错误: 需要 cl
+ass、interface、enum 或 record
+?package com.chunkporter.forge.capture;
+         ^
+F:\vibecode事情\MC模组\Chunk Porter-wt\t23\forge-1.19.2\src\main\java\com\chunkporter\forge\ChunkPorter.java:1: 错误: 非法字符: '
+\ufeff'
+?package com.chunkporter.forge;
+^
+F:\vibecode事情\MC模组\Chunk Porter-wt\t23\forge-1.19.2\src\main\java\com\chunkporter\forge\ChunkPorter.java:1: 错误: 需要 clas
+s、interface、enum 或 record
+?package com.chunkporter.forge;
+         ^
+F:\vibecode事情\MC模组\Chunk Porter-wt\t23\forge-1.19.2\src\main\java\com\chunkporter\forge\client\pause\PauseScreenButtons
+.java:1: 错误: 非法字符: '\ufeff'
+?package com.chunkporter.forge.client.pause;
+^
+F:\vibecode事情\MC模组\Chunk Porter-wt\t23\forge-1.19.2\src\main\java\com\chunkporter\forge\client\pause\PauseScreenButtons
+.java:1: 错误: 需要 class、interface、enum 或 record
+?package com.chunkporter.forge.client.pause;
+         ^
+F:\vibecode事情\MC模组\Chunk Porter-wt\t23\forge-1.19.2\src\main\java\com\chunkporter\forge\client\pause\ReturnToSource.jav
+a:1: 错误: 非法字符: '\ufeff'
+?package com.chunkporter.forge.client.pause;
+^
+F:\vibecode事情\MC模组\Chunk Porter-wt\t23\forge-1.19.2\src\main\java\com\chunkporter\forge\client\pause\ReturnToSource.jav
+a:1: 错误: 需要 class、interface、enum 或 record
+?package com.chunkporter.forge.client.pause;
+         ^
+F:\vibecode事情\MC模组\Chunk Porter-wt\t23\forge-1.19.2\src\main\java\com\chunkporter\forge\command\CacheExecutor.java:1: 错
+误: 非法字符: '\ufeff'
+?package com.chunkporter.forge.command;
+^
+F:\vibecode事情\MC模组\Chunk Porter-wt\t23\forge-1.19.2\src\main\java\com\chunkporter\forge\command\CacheExecutor.java:1: 错
+误: 需要 class、interface、enum 或 record
+?package com.chunkporter.forge.command;
+         ^
+F:\vibecode事情\MC模组\Chunk Porter-wt\t23\forge-1.19.2\src\main\java\com\chunkporter\forge\command\ChatFeedback.java:1: 错误
+: 非法字符: '\ufeff'
+?package com.chunkporter.forge.command;
+^
+F:\vibecode事情\MC模组\Chunk Porter-wt\t23\forge-1.19.2\src\main\java\com\chunkporter\forge\command\ChatFeedback.java:1: 错误
+: 需要 class、interface、enum 或 record
+?package com.chunkporter.forge.command;
+         ^
+F:\vibecode事情\MC模组\Chunk Porter-wt\t23\forge-1.19.2\src\main\java\com\chunkporter\forge\command\ClientCommandHandler.ja
+va:1: 错误: 非法字符: '\ufeff'
+?package com.chunkporter.forge.command;
+^
+F:\vibecode事情\MC模组\Chunk Porter-wt\t23\forge-1.19.2\src\main\java\com\chunkporter\forge\command\ClientCommandHandler.ja
+va:1: 错误: 需要 class、interface、enum 或 record
+?package com.chunkporter.forge.command;
+         ^
+F:\vibecode事情\MC模组\Chunk Porter-wt\t23\forge-1.19.2\src\main\java\com\chunkporter\forge\command\ExportExecutor.java:1: 
+错误: 非法字符: '\ufeff'
+?package com.chunkporter.forge.command;
+^
+F:\vibecode事情\MC模组\Chunk Porter-wt\t23\forge-1.19.2\src\main\java\com\chunkporter\forge\command\ExportExecutor.java:1: 
+错误: 需要 class、interface、enum 或 record
+?package com.chunkporter.forge.command;
+         ^
+F:\vibecode事情\MC模组\Chunk Porter-wt\t23\forge-1.19.2\src\main\java\com\chunkporter\forge\command\ImportExecutor.java:1: 
+错误: 非法字符: '\ufeff'
+?package com.chunkporter.forge.command;
+^
+F:\vibecode事情\MC模组\Chunk Porter-wt\t23\forge-1.19.2\src\main\java\com\chunkporter\forge\command\ImportExecutor.java:1: 
+错误: 需要 class、interface、enum 或 record
+?package com.chunkporter.forge.command;
+         ^
+F:\vibecode事情\MC模组\Chunk Porter-wt\t23\forge-1.19.2\src\main\java\com\chunkporter\forge\command\InfoExecutor.java:1: 错误
+: 非法字符: '\ufeff'
+?package com.chunkporter.forge.command;
+^
+F:\vibecode事情\MC模组\Chunk Porter-wt\t23\forge-1.19.2\src\main\java\com\chunkporter\forge\command\InfoExecutor.java:1: 错误
+: 需要 class、interface、enum 或 record
+?package com.chunkporter.forge.command;
+         ^
+F:\vibecode事情\MC模组\Chunk Porter-wt\t23\forge-1.19.2\src\main\java\com\chunkporter\forge\command\PreflightExecutor.java:
+1: 错误: 非法字符: '\ufeff'
+?package com.chunkporter.forge.command;
+^
+F:\vibecode事情\MC模组\Chunk Porter-wt\t23\forge-1.19.2\src\main\java\com\chunkporter\forge\command\PreflightExecutor.java:
+1: 错误: 需要 class、interface、enum 或 record
+?package com.chunkporter.forge.command;
+         ^
+F:\vibecode事情\MC模组\Chunk Porter-wt\t23\forge-1.19.2\src\main\java\com\chunkporter\forge\command\SubcommandExecutor.java
+:1: 错误: 非法字符: '\ufeff'
+?package com.chunkporter.forge.command;
+^
+F:\vibecode事情\MC模组\Chunk Porter-wt\t23\forge-1.19.2\src\main\java\com\chunkporter\forge\command\SubcommandExecutor.java
+:1: 错误: 需要 class、interface、enum 或 record
+?package com.chunkporter.forge.command;
+         ^
+F:\vibecode事情\MC模组\Chunk Porter-wt\t23\forge-1.19.2\src\main\java\com\chunkporter\forge\config\ImportConfig.java:1: 错误:
+ 非法字符: '\ufeff'
+?package com.chunkporter.forge.config;
+^
+F:\vibecode事情\MC模组\Chunk Porter-wt\t23\forge-1.19.2\src\main\java\com\chunkporter\forge\config\ImportConfig.java:1: 错误:
+ 需要 class、interface、enum 或 record
+?package com.chunkporter.forge.config;
+         ^
+F:\vibecode事情\MC模组\Chunk Porter-wt\t23\forge-1.19.2\src\main\java\com\chunkporter\forge\config\ServerExportConfig.java:
+1: 错误: 非法字符: '\ufeff'
+?package com.chunkporter.forge.config;
+^
+F:\vibecode事情\MC模组\Chunk Porter-wt\t23\forge-1.19.2\src\main\java\com\chunkporter\forge\config\ServerExportConfig.java:
+1: 错误: 需要 class、interface、enum 或 record
+?package com.chunkporter.forge.config;
+         ^
+F:\vibecode事情\MC模组\Chunk Porter-wt\t23\forge-1.19.2\src\main\java\com\chunkporter\forge\container\ContainerCaptureEvent
+s.java:1: 错误: 非法字符: '\ufeff'
+?package com.chunkporter.forge.container;
+^
+F:\vibecode事情\MC模组\Chunk Porter-wt\t23\forge-1.19.2\src\main\java\com\chunkporter\forge\container\ContainerCaptureEvent
+s.java:1: 错误: 需要 class、interface、enum 或 record
+?package com.chunkporter.forge.container;
+         ^
+F:\vibecode事情\MC模组\Chunk Porter-wt\t23\forge-1.19.2\src\main\java\com\chunkporter\forge\container\ContainerCaptureManag
+er.java:1: 错误: 非法字符: '\ufeff'
+?package com.chunkporter.forge.container;
+^
+F:\vibecode事情\MC模组\Chunk Porter-wt\t23\forge-1.19.2\src\main\java\com\chunkporter\forge\container\ContainerCaptureManag
+er.java:1: 错误: 需要 class、interface、enum 或 record
+?package com.chunkporter.forge.container;
+         ^
+F:\vibecode事情\MC模组\Chunk Porter-wt\t23\forge-1.19.2\src\main\java\com\chunkporter\forge\entity\ClientEntitySnapshotter.
+java:1: 错误: 非法字符: '\ufeff'
+?package com.chunkporter.forge.entity;
+^
+F:\vibecode事情\MC模组\Chunk Porter-wt\t23\forge-1.19.2\src\main\java\com\chunkporter\forge\entity\ClientEntitySnapshotter.
+java:1: 错误: 需要 class、interface、enum 或 record
+?package com.chunkporter.forge.entity;
+         ^
+F:\vibecode事情\MC模组\Chunk Porter-wt\t23\forge-1.19.2\src\main\java\com\chunkporter\forge\entity\VanillaNbtConverter.java
+:1: 错误: 非法字符: '\ufeff'
+?package com.chunkporter.forge.entity;
+^
+F:\vibecode事情\MC模组\Chunk Porter-wt\t23\forge-1.19.2\src\main\java\com\chunkporter\forge\entity\VanillaNbtConverter.java
+:1: 错误: 需要 class、interface、enum 或 record
+?package com.chunkporter.forge.entity;
+         ^
+F:\vibecode事情\MC模组\Chunk Porter-wt\t23\forge-1.19.2\src\main\java\com\chunkporter\forge\export\ExportPipeline.java:1: 错
+误: 非法字符: '\ufeff'
+?package com.chunkporter.forge.export;
+^
+F:\vibecode事情\MC模组\Chunk Porter-wt\t23\forge-1.19.2\src\main\java\com\chunkporter\forge\export\ExportPipeline.java:1: 错
+误: 需要 class、interface、enum 或 record
+?package com.chunkporter.forge.export;
+         ^
+F:\vibecode事情\MC模组\Chunk Porter-wt\t23\forge-1.19.2\src\main\java\com\chunkporter\forge\mixin\ChunkPacketCaptureMixin.j
+ava:1: 错误: 非法字符: '\ufeff'
+?package com.chunkporter.forge.mixin;
+^
+F:\vibecode事情\MC模组\Chunk Porter-wt\t23\forge-1.19.2\src\main\java\com\chunkporter\forge\mixin\ChunkPacketCaptureMixin.j
+ava:1: 错误: 需要 class、interface、enum 或 record
+?package com.chunkporter.forge.mixin;
+         ^
+F:\vibecode事情\MC模组\Chunk Porter-wt\t23\forge-1.19.2\src\main\java\com\chunkporter\forge\mixin\CompoundContainerAccessor
+.java:1: 错误: 非法字符: '\ufeff'
+?package com.chunkporter.forge.mixin;
+^
+F:\vibecode事情\MC模组\Chunk Porter-wt\t23\forge-1.19.2\src\main\java\com\chunkporter\forge\mixin\CompoundContainerAccessor
+.java:1: 错误: 需要 class、interface、enum 或 record
+?package com.chunkporter.forge.mixin;
+         ^
+F:\vibecode事情\MC模组\Chunk Porter-wt\t23\forge-1.19.2\src\main\java\com\chunkporter\forge\mixin\ContainerCaptureMixin.jav
+a:1: 错误: 非法字符: '\ufeff'
+?package com.chunkporter.forge.mixin;
+^
+F:\vibecode事情\MC模组\Chunk Porter-wt\t23\forge-1.19.2\src\main\java\com\chunkporter\forge\mixin\ContainerCaptureMixin.jav
+a:1: 错误: 需要 class、interface、enum 或 record
+?package com.chunkporter.forge.mixin;
+         ^
+F:\vibecode事情\MC模组\Chunk Porter-wt\t23\forge-1.19.2\src\main\java\com\chunkporter\forge\mixin\LevelChunkPacketDataAcces
+sor.java:1: 错误: 非法字符: '\ufeff'
+?package com.chunkporter.forge.mixin;
+^
+F:\vibecode事情\MC模组\Chunk Porter-wt\t23\forge-1.19.2\src\main\java\com\chunkporter\forge\mixin\LevelChunkPacketDataAcces
+sor.java:1: 错误: 需要 class、interface、enum 或 record
+?package com.chunkporter.forge.mixin;
+         ^
+F:\vibecode事情\MC模组\Chunk Porter-wt\t23\forge-1.19.2\src\main\java\com\chunkporter\forge\network\ChunkPorterChannel.java
+:1: 错误: 非法字符: '\ufeff'
+?package com.chunkporter.forge.network;
+^
+F:\vibecode事情\MC模组\Chunk Porter-wt\t23\forge-1.19.2\src\main\java\com\chunkporter\forge\network\ChunkPorterChannel.java
+:1: 错误: 需要 class、interface、enum 或 record
+?package com.chunkporter.forge.network;
+         ^
+F:\vibecode事情\MC模组\Chunk Porter-wt\t23\forge-1.19.2\src\main\java\com\chunkporter\forge\network\ClientTransferCleanup.j
+ava:1: 错误: 非法字符: '\ufeff'
+?package com.chunkporter.forge.network;
+^
+F:\vibecode事情\MC模组\Chunk Porter-wt\t23\forge-1.19.2\src\main\java\com\chunkporter\forge\network\ClientTransferCleanup.j
+ava:1: 错误: 需要 class、interface、enum 或 record
+?package com.chunkporter.forge.network;
+         ^
+F:\vibecode事情\MC模组\Chunk Porter-wt\t23\forge-1.19.2\src\main\java\com\chunkporter\forge\network\ClientTransferReceiver.
+java:1: 错误: 非法字符: '\ufeff'
+?package com.chunkporter.forge.network;
+^
+F:\vibecode事情\MC模组\Chunk Porter-wt\t23\forge-1.19.2\src\main\java\com\chunkporter\forge\network\ClientTransferReceiver.
+java:1: 错误: 需要 class、interface、enum 或 record
+?package com.chunkporter.forge.network;
+         ^
+F:\vibecode事情\MC模组\Chunk Porter-wt\t23\forge-1.19.2\src\main\java\com\chunkporter\forge\network\FrameMessages.java:1: 错
+误: 非法字符: '\ufeff'
+?package com.chunkporter.forge.network;
+^
+F:\vibecode事情\MC模组\Chunk Porter-wt\t23\forge-1.19.2\src\main\java\com\chunkporter\forge\network\FrameMessages.java:1: 错
+误: 需要 class、interface、enum 或 record
+?package com.chunkporter.forge.network;
+         ^
+F:\vibecode事情\MC模组\Chunk Porter-wt\t23\forge-1.19.2\src\main\java\com\chunkporter\forge\network\package-info.java:1: 错误
+: 非法字符: '\ufeff'
+?/**
+^
+F:\vibecode事情\MC模组\Chunk Porter-wt\t23\forge-1.19.2\src\main\java\com\chunkporter\forge\network\package-info.java:8: 错误
+: 需要 class、interface、enum 或 record
+package com.chunkporter.forge.network;
+        ^
+F:\vibecode事情\MC模组\Chunk Porter-wt\t23\forge-1.19.2\src\main\java\com\chunkporter\forge\network\ServerTransferSession.j
+ava:1: 错误: 非法字符: '\ufeff'
+?package com.chunkporter.forge.network;
+^
+F:\vibecode事情\MC模组\Chunk Porter-wt\t23\forge-1.19.2\src\main\java\com\chunkporter\forge\network\ServerTransferSession.j
+ava:1: 错误: 需要 class、interface、enum 或 record
+?package com.chunkporter.forge.network;
+         ^
+F:\vibecode事情\MC模组\Chunk Porter-wt\t23\forge-1.19.2\src\main\java\com\chunkporter\forge\network\TransferAbortMessage.ja
+va:1: 错误: 非法字符: '\ufeff'
+?package com.chunkporter.forge.network;
+^
+F:\vibecode事情\MC模组\Chunk Porter-wt\t23\forge-1.19.2\src\main\java\com\chunkporter\forge\network\TransferAbortMessage.ja
+va:1: 错误: 需要 class、interface、enum 或 record
+?package com.chunkporter.forge.network;
+         ^
+F:\vibecode事情\MC模组\Chunk Porter-wt\t23\forge-1.19.2\src\main\java\com\chunkporter\forge\network\TransferAckMessage.java
+:1: 错误: 非法字符: '\ufeff'
+?package com.chunkporter.forge.network;
+^
+F:\vibecode事情\MC模组\Chunk Porter-wt\t23\forge-1.19.2\src\main\java\com\chunkporter\forge\network\TransferAckMessage.java
+:1: 错误: 需要 class、interface、enum 或 record
+?package com.chunkporter.forge.network;
+         ^
+F:\vibecode事情\MC模组\Chunk Porter-wt\t23\forge-1.19.2\src\main\java\com\chunkporter\forge\network\TransferDataMessage.jav
+a:1: 错误: 非法字符: '\ufeff'
+?package com.chunkporter.forge.network;
+^
+F:\vibecode事情\MC模组\Chunk Porter-wt\t23\forge-1.19.2\src\main\java\com\chunkporter\forge\network\TransferDataMessage.jav
+a:1: 错误: 需要 class、interface、enum 或 record
+?package com.chunkporter.forge.network;
+         ^
+F:\vibecode事情\MC模组\Chunk Porter-wt\t23\forge-1.19.2\src\main\java\com\chunkporter\forge\network\TransferEndMessage.java
+:1: 错误: 非法字符: '\ufeff'
+?package com.chunkporter.forge.network;
+^
+F:\vibecode事情\MC模组\Chunk Porter-wt\t23\forge-1.19.2\src\main\java\com\chunkporter\forge\network\TransferEndMessage.java
+:1: 错误: 需要 class、interface、enum 或 record
+
+> Task :forge-1.19.2:compileJava FAILED
+?package com.chunkporter.forge.network;
+         ^
+F:\vibecode事情\MC模组\Chunk Porter-wt\t23\forge-1.19.2\src\main\java\com\chunkporter\forge\network\TransferHeaderMessage.j
+ava:1: 错误: 非法字符: '\ufeff'
+?package com.chunkporter.forge.network;
+^
+F:\vibecode事情\MC模组\Chunk Porter-wt\t23\forge-1.19.2\src\main\java\com\chunkporter\forge\network\TransferHeaderMessage.j
+ava:1: 错误: 需要 class、interface、enum 或 record
+?package com.chunkporter.forge.network;
+         ^
+F:\vibecode事情\MC模组\Chunk Porter-wt\t23\forge-1.19.2\src\main\java\com\chunkporter\forge\server\ServerExportCommand.java
+:1: 错误: 非法字符: '\ufeff'
+?package com.chunkporter.forge.server;
+^
+F:\vibecode事情\MC模组\Chunk Porter-wt\t23\forge-1.19.2\src\main\java\com\chunkporter\forge\server\ServerExportCommand.java
+:1: 错误: 需要 class、interface、enum 或 record
+?package com.chunkporter.forge.server;
+         ^
+F:\vibecode事情\MC模组\Chunk Porter-wt\t23\forge-1.19.2\src\main\java\com\chunkporter\forge\server\ServerExporter.java:1: 错
+误: 非法字符: '\ufeff'
+?package com.chunkporter.forge.server;
+^
+F:\vibecode事情\MC模组\Chunk Porter-wt\t23\forge-1.19.2\src\main\java\com\chunkporter\forge\server\ServerExporter.java:1: 错
+误: 需要 class、interface、enum 或 record
+?package com.chunkporter.forge.server;
+         ^
+F:\vibecode事情\MC模组\Chunk Porter-wt\t23\forge-1.19.2\src\main\java\com\chunkporter\forge\world\ChunkNbtComposer.java:1: 
+错误: 非法字符: '\ufeff'
+?package com.chunkporter.forge.world;
+^
+F:\vibecode事情\MC模组\Chunk Porter-wt\t23\forge-1.19.2\src\main\java\com\chunkporter\forge\world\ChunkNbtComposer.java:1: 
+错误: 需要 class、interface、enum 或 record
+?package com.chunkporter.forge.world;
+         ^
+F:\vibecode事情\MC模组\Chunk Porter-wt\t23\forge-1.19.2\src\main\java\com\chunkporter\forge\world\CreatedWorld.java:1: 错误: 
+非法字符: '\ufeff'
+?package com.chunkporter.forge.world;
+^
+F:\vibecode事情\MC模组\Chunk Porter-wt\t23\forge-1.19.2\src\main\java\com\chunkporter\forge\world\CreatedWorld.java:1: 错误: 
+需要 class、interface、enum 或 record
+?package com.chunkporter.forge.world;
+         ^
+F:\vibecode事情\MC模组\Chunk Porter-wt\t23\forge-1.19.2\src\main\java\com\chunkporter\forge\world\IntoCurrentImporter.java:
+1: 错误: 非法字符: '\ufeff'
+?package com.chunkporter.forge.world;
+^
+F:\vibecode事情\MC模组\Chunk Porter-wt\t23\forge-1.19.2\src\main\java\com\chunkporter\forge\world\IntoCurrentImporter.java:
+1: 错误: 需要 class、interface、enum 或 record
+?package com.chunkporter.forge.world;
+         ^
+F:\vibecode事情\MC模组\Chunk Porter-wt\t23\forge-1.19.2\src\main\java\com\chunkporter\forge\world\NoopRegionWriter.java:1: 
+错误: 非法字符: '\ufeff'
+?package com.chunkporter.forge.world;
+^
+F:\vibecode事情\MC模组\Chunk Porter-wt\t23\forge-1.19.2\src\main\java\com\chunkporter\forge\world\NoopRegionWriter.java:1: 
+错误: 需要 class、interface、enum 或 record
+?package com.chunkporter.forge.world;
+         ^
+F:\vibecode事情\MC模组\Chunk Porter-wt\t23\forge-1.19.2\src\main\java\com\chunkporter\forge\world\RegionWriter.java:1: 错误: 
+非法字符: '\ufeff'
+?package com.chunkporter.forge.world;
+^
+F:\vibecode事情\MC模组\Chunk Porter-wt\t23\forge-1.19.2\src\main\java\com\chunkporter\forge\world\RegionWriter.java:1: 错误: 
+需要 class、interface、enum 或 record
+?package com.chunkporter.forge.world;
+         ^
+F:\vibecode事情\MC模组\Chunk Porter-wt\t23\forge-1.19.2\src\main\java\com\chunkporter\forge\world\RegionWriterImpl.java:1: 
+错误: 非法字符: '\ufeff'
+?package com.chunkporter.forge.world;
+^
+F:\vibecode事情\MC模组\Chunk Porter-wt\t23\forge-1.19.2\src\main\java\com\chunkporter\forge\world\RegionWriterImpl.java:1: 
+错误: 需要 class、interface、enum 或 record
+?package com.chunkporter.forge.world;
+         ^
+F:\vibecode事情\MC模组\Chunk Porter-wt\t23\forge-1.19.2\src\main\java\com\chunkporter\forge\world\RelightWaiter.java:1: 错误:
+ 非法字符: '\ufeff'
+?package com.chunkporter.forge.world;
+^
+F:\vibecode事情\MC模组\Chunk Porter-wt\t23\forge-1.19.2\src\main\java\com\chunkporter\forge\world\RelightWaiter.java:1: 错误:
+ 需要 class、interface、enum 或 record
+?package com.chunkporter.forge.world;
+         ^
+F:\vibecode事情\MC模组\Chunk Porter-wt\t23\forge-1.19.2\src\main\java\com\chunkporter\forge\world\SourceMarkData.java:1: 错误
+: 非法字符: '\ufeff'
+?package com.chunkporter.forge.world;
+^
+F:\vibecode事情\MC模组\Chunk Porter-wt\t23\forge-1.19.2\src\main\java\com\chunkporter\forge\world\SourceMarkData.java:1: 错误
+: 需要 class、interface、enum 或 record
+?package com.chunkporter.forge.world;
+         ^
+F:\vibecode事情\MC模组\Chunk Porter-wt\t23\forge-1.19.2\src\main\java\com\chunkporter\forge\world\SourceMarkStore.java:1: 错
+误: 非法字符: '\ufeff'
+?package com.chunkporter.forge.world;
+^
+F:\vibecode事情\MC模组\Chunk Porter-wt\t23\forge-1.19.2\src\main\java\com\chunkporter\forge\world\SourceMarkStore.java:1: 错
+误: 需要 class、interface、enum 或 record
+?package com.chunkporter.forge.world;
+         ^
+F:\vibecode事情\MC模组\Chunk Porter-wt\t23\forge-1.19.2\src\main\java\com\chunkporter\forge\world\SourceSession.java:1: 错误:
+ 非法字符: '\ufeff'
+?package com.chunkporter.forge.world;
+^
+F:\vibecode事情\MC模组\Chunk Porter-wt\t23\forge-1.19.2\src\main\java\com\chunkporter\forge\world\SourceSession.java:1: 错误:
+ 需要 class、interface、enum 或 record
+?package com.chunkporter.forge.world;
+         ^
+F:\vibecode事情\MC模组\Chunk Porter-wt\t23\forge-1.19.2\src\main\java\com\chunkporter\forge\world\SpawnFinder.java:1: 错误: 非
+法字符: '\ufeff'
+?package com.chunkporter.forge.world;
+^
+F:\vibecode事情\MC模组\Chunk Porter-wt\t23\forge-1.19.2\src\main\java\com\chunkporter\forge\world\SpawnFinder.java:1: 错误: 需
+要 class、interface、enum 或 record
+?package com.chunkporter.forge.world;
+         ^
+100 个错误
+仅显示前 100 个错误（共 104 个）；若要查看更多错误，请使用 -Xmaxerrs
+
+FAILURE: Build failed with an exception.
+
+* What went wrong:
+Execution failed for task ':forge-1.19.2:compileJava'.
+> Compilation failed; see the compiler error output for details.
+
+* Try:
+> Run with --info option to get more log output.
+> Run with --scan to get full insights.
+
+BUILD FAILED in 3m 35s
+2 actionable tasks: 2 executed

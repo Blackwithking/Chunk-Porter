@@ -1,0 +1,9 @@
+{
+  "gui.chunkporter.title": "Chunk Porter",
+  "gui.chunkporter.return_to_source": "返回服务器或存档",
+  "gui.chunkporter.return_unavailable": "无法返回 %1$s：%2$s",
+  "gui.chunkporter.return_missing_save": "源存档已不存在",
+  "gui.chunkporter.return_bad_address": "源服务器地址无效",
+  "gui.chunkporter.return_busy": "导入的世界仍在关闭中，请重试。",
+  "gui.chunkporter.return_failed": "返回 %s 失败，正在重新打开导入的世界"
+}
