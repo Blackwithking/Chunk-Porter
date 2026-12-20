@@ -1,0 +1,171 @@
+plugins {
+    id 'net.minecraftforge.gradle' version '6.0.54'
+}
+
+// T23: Chunk Porter for Minecraft 1.19.2 (Forge 43.x). Thin loader glue only;
+// all logic lives in the shared `core` module, exactly like forge-1.20.1.
+//
+// Version constants are declared locally (mc_*_1192) instead of reading the root
+// gradle.properties, which still describes the 1.20.1 targets and must stay
+// untouched. Toolchain note: the official 1.19.2 MDK shipped ForgeGradle 5.x with
+// Gradle 7.5.1, but this multi-project build shares one Gradle 8.4 wrapper with
+// the FG6 1.20.1 module and Loom 1.5.8 fabric module; ForgeGradle 6.0.54 runs
+// 1.19.2 fine on Gradle 8.4 (verified by building).
+
+def mc_version_1192 = '1.19.2'
+def mc_range_1192 = '[1.19.2,1.20)'
+def forge_version_1192 = '43.5.0'
+def forge_range_1192 = '[43,)'
+def loader_range_1192 = '[43,)'
+def mapping_channel_1192 = 'official'
+def mapping_version_1192 = '1.19.2'
+
+version = mod_version
+group = mod_group_id
+
+base {
+    archivesName = mod_id
+}
+
+// Minecraft 1.19.2 ships Java 17 to end users (same as 1.20.1), so the Forge
+// module targets Java 17.
+java.toolchain.languageVersion = JavaLanguageVersion.of(17)
+
+println "Java: ${System.getProperty 'java.version'}, JVM: ${System.getProperty 'java.vm.version'} (${System.getProperty 'java.vendor'}), Arch: ${System.getProperty 'os.arch'}"
+
+minecraft {
+    // Official field/method names from Mojang mapping files, resolved for 1.19.2.
+    // You must be aware of the Mojang license when using the 'official' mappings.
+    // See https://github.com/MinecraftForge/MCPConfig/blob/master/Mojang.md
+    mappings channel: mapping_channel_1192, version: mapping_version_1192
+
+    // Required for IDE run configurations to pick up processed resources.
+    copyIdeResources = true
+
+    runs {
+        client {
+            workingDirectory project.file('run')
+
+            property 'forge.logging.console.level', 'debug'
+
+            mods {
+                "${mod_id}" {
+                    source sourceSets.main
+                }
+            }
+        }
+    }
+}
+
+repositories {
+    // The Mixin annotation processor is published by Sponge and is not mirrored
+    // by Maven Central. Forge already ships the Mixin runtime, so nothing is
+    // bundled into the mod jar; only the compile-time processor is fetched.
+    maven {
+        name = 'SpongePowered'
+        url = 'https://repo.spongepowered.org/repository/maven-public/'
+    }
+}
+
+dependencies {
+    // Specify the version of Minecraft + Forge to use.
+    minecraft "net.minecraftforge:forge:${mc_version_1192}-${forge_version_1192}"
+
+    // Platform-independent core logic.
+    implementation project(':core')
+
+    // Compile-time validation of the mixin injectors/accessors (targets, handlers).
+    // Mixin itself is supplied by Forge at runtime, so it is not a runtime dependency.
+    annotationProcessor 'org.spongepowered:mixin:0.8.5:processor'
+
+    // Same offline proof tests as the 1.20.1 module: the import engine is verified
+    // against real Minecraft classes (RegionFile) plus the pure-Java core codec,
+    // with no game bootstrap. Evidence goes to qa/T23 (NOT qa/T13) so the 1.20.1
+    // evidence stays untouched.
+    testImplementation platform('org.junit:junit-bom:5.10.2')
+    testImplementation 'org.junit.jupiter:junit-jupiter'
+}
+
+test {
+    useJUnitPlatform()
+    systemProperty 'chunkporter.qaDir', rootProject.file('qa/T23/forge-1.19.2-tests').absolutePath
+    systemProperty 'chunkporter.t14QaDir', rootProject.file('qa/T23/forge-1.19.2-tests').absolutePath
+    testLogging {
+        events 'passed', 'failed', 'skipped'
+        showStandardStreams = true
+    }
+}
+
+// The Mixin annotation processor writes chunkporter.refmap.json into build/mixin
+// (see the compileJava options below). Treating that directory as a resource root
+// puts the generated refmap both into the jar and onto the dev runtime classpath,
+// so the annotations plus mixin-mappings.tsrg remain the single source of truth.
+sourceSets {
+    main {
+        resources {
+            srcDir(layout.buildDirectory.dir('mixin'))
+        }
+    }
+}
+
+// Expand all declared replace properties in the resource targets.
+// A missing property will result in an error. Properties are expanded using
+// ${} Groovy notation.
+tasks.named('processResources', ProcessResources).configure {
+    // The refmap in build/mixin only exists after the annotation processor ran.
+    dependsOn tasks.named('compileJava')
+    var replaceProperties = [
+            minecraft_version: mc_version_1192, minecraft_version_range: mc_range_1192,
+            forge_version: forge_version_1192, forge_version_range: forge_range_1192,
+            loader_version_range: loader_range_1192,
+            mod_id: mod_id, mod_name: mod_name, mod_license: mod_license, mod_version: mod_version,
+            mod_authors: mod_authors, mod_description: mod_description,
+    ]
+    inputs.properties replaceProperties
+
+    filesMatching(['META-INF/mods.toml', 'pack.mcmeta']) {
+        expand replaceProperties + [project: project]
+    }
+}
+
+tasks.named('jar', Jar).configure {
+    // The core module is plain Java with no Minecraft dependency, so its compiled
+    // classes ship inside the mod jar and the mod stays a single drop-in artifact.
+    // (Forge has no classpath entry for a sibling Gradle project at runtime.)
+    from(project(':core').sourceSets.main.output)
+
+    manifest {
+        attributes([
+                'Specification-Title'     : mod_id,
+                'Specification-Vendor'    : mod_authors,
+                'Specification-Version'   : '1', // We are version 1 of ourselves
+                'Implementation-Title'    : project.name,
+                'Implementation-Version'  : project.jar.archiveVersion,
+                'Implementation-Vendor'   : mod_authors,
+                'Implementation-Timestamp': new Date().format("yyyy-MM-dd'T'HH:mm:ssZ"),
+                // Forge discovers client mixin configs through this manifest attribute.
+                'MixinConfigs'            : 'chunkporter.mixins.json'
+        ])
+    }
+
+    // This is the preferred method to reobfuscate your jar file
+    finalizedBy 'reobfJar'
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8' // Use the UTF-8 charset for Java compilation
+
+    // Feed the Mixin annotation processor the official -> SRG mapping of every
+    // member the mixins hook, so it can validate the @Inject/@Accessor targets at
+    // compile time and generate chunkporter.refmap.json for the jar. The generated
+    // refmap is the only refmap the jar carries (see the resources srcDir above); no
+    // generated file is checked in.
+    if (name == 'compileJava') {
+        options.compilerArgs += [
+                '-AmappingTypes=tsrg',
+                "-AreobfTsrgFile=${project.file('mixin-mappings.tsrg').absolutePath}",
+                '-AdefaultObfuscationEnv=searge',
+                "-AoutRefMapFile=${layout.buildDirectory.file('mixin/chunkporter.refmap.json').get().asFile.absolutePath}"
+        ]
+    }
+}

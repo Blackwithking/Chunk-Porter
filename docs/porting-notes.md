@@ -202,3 +202,84 @@ loader glue only and imports no Forge class. The Forge module remains untouched.
   `protected`. The Fabric `ClientEntitySnapshotter` reproduces the same rule via
   `EntityType#canSerialize()` + `BuiltInRegistries.ENTITY_TYPE.getKey(...)`
   instead of widening vanilla (no extra accessor mixin).
+
+
+## 7. Minecraft 1.19.2 targets (`forge-1.19.2`, `fabric-1.19.2`)
+
+T23 adds the 1.19.2 band: Forge 43.5.0 (ForgeGradle 6.0.54, official 1.19.2 mappings,
+SRG production runtime) and Fabric Loom 1.5.8 + Fabric API 0.77.0+1.19.2. Both modules
+reuse `core` unchanged (canonical 1.18+ format, DataVersion 3120); all drift is loader
+glue and the 1.19.2 vanilla API. Every name below was verified with `javap` against
+`forge-1.19.2-43.5.0_mapped_official_1.19.2.jar`, `forge-1.19.2-43.5.0-srg.jar` and the
+Loom named 1.19.2 jar.
+
+### 7.1 Hook contract
+
+The five chunk hooks and four container hooks keep the same official names and
+descriptors as 1.20.1, and the 1.19.2 SRG ids match too (`m_183388_`, `m_5771_`,
+`m_6773_`, `m_7545_`, `m_5729_`, `m_5980_`, `m_6837_`, `m_5735_`, `m_7776_`,
+`f_195648_`, `f_18910_`, `f_18911_`). One hook is absent: 1.19.2 has no
+`ClientboundChunksBiomesPacket` and no `ClientPacketListener#handleChunksBiomes`
+(that pair arrived after 1.19.2; biomes still ride inside the chunk section palettes of
+`ClientboundLevelChunkWithLightPacket`). `forge-1.19.2/mixin-mappings.tsrg` therefore
+has no biome line, and the generated refmap covers the five chunk hooks + container hooks
+only. Fabric Loom generates the intermediary refmap the same way as 1.20.1.
+
+### 7.2 Registry and world-creation drift
+
+- `net.minecraft.core.registries` (`BuiltInRegistries`, `Registries`) does **not**
+  exist in 1.19.2. Use `net.minecraft.core.Registry` constants
+  (`Registry.BLOCK_REGISTRY`, `Registry.BIOME_REGISTRY`, `Registry.LEVEL_STEM_REGISTRY`,
+  `Registry.WORLD_PRESET_REGISTRY`, `Registry.FLAT_LEVEL_GENERATOR_PRESET_REGISTRY`,
+  `Registry.STRUCTURE_SET_REGISTRY`) and `net.minecraft.data.BuiltinRegistries`
+  (`BuiltinRegistries.BLOCK`, `BuiltinRegistries.ACCESS`).
+- `WorldOptions`, `WorldDimensions`, `WorldDataConfiguration`,
+  `WorldLoader.DataLoadContext` and `WorldLoader.DataOutput` do not exist in 1.19.2.
+  `WorldCreator` follows vanilla `WorldOpenFlows#createFreshLevel`:
+  `BuiltinRegistries.ACCESS` + `WorldPreset#createWorldGenSettings(seed, true, false)`
+  (and `FlatLevelSource(Registry<StructureSet>, FlatLevelGeneratorSettings)` for
+  `THE_VOID`), `DataPackConfig.DEFAULT`, `PrimaryLevelData(LevelSettings, WorldGenSettings,
+  Lifecycle)`, then `WorldStem.load(InitConfig, WorldDataSupplier<WorldData>, Executor,
+  Executor)` returning `Pair<WorldData, RegistryAccess.Frozen>`. Also:
+  `LevelStorageSource.createAccess` (no `validateAndCreateAccess`), no
+  `ServerPacksSource.createPackRepository` (build `PackRepository(PackType.SERVER_DATA,
+  new ServerPacksSource(), new FolderRepositorySource(datapackDir, PackSource.WORLD))`),
+  and `Minecraft.doWorldLoad` takes four args (no trailing boolean).
+- `WorldStem.registryAccess()` replaces `stem().registries().compositeAccess()`;
+  `Registry#getHolder` returns `Optional<Holder<T>>` (not `Holder.Reference`);
+  `LevelStem#typeHolder()` replaces `type()`.
+
+### 7.3 Command tree and network drift
+
+- `CommandSourceStack#sendSuccess` takes `(Component, boolean)` in 1.19.2; the
+  `Supplier<Component>` overload from 1.20.1 does not compile here.
+- `ClientPacketListener#sendCommand(String)` does not exist in 1.19.2. Vanilla
+  `LocalPlayer` builds a signed `ServerboundChatCommandPacket(String, Instant, long,
+  ArgumentSignatures, boolean, LastSeenMessages.Update)` and routes through Forge's
+  `ClientCommandHandler#runCommand` first. `ExportExecutor` sends the packet directly
+  with `ArgumentSignatures.EMPTY` and `connection.generateMessageAcknowledgements()` so
+  the server export request is not intercepted by the client dispatcher.
+- On Forge 1.19.2 the chat screen splits input before any event: slash commands reach
+  `ClientPacketListener#sendCommand` and never post `ClientChatEvent`. Client commands
+  are registered through `RegisterClientCommandsEvent`; a matching
+  `ClientCommandHandler#runCommand` returns `true` and the line never reaches the server.
+
+### 7.4 GUI, persistence and chunk-format drift
+
+- 1.19.2 `AbstractWidget` exposes public `x`/`y` fields and `getWidth()`/`getHeight()`
+  (no `getX()`/`getY()`); `Button.builder(...)` does not exist (use
+  `new Button(x, y, w, h, Component, Button.OnPress)`); `ConnectScreen.startConnecting`
+  takes four args.
+- 1.19.2 `level.dat` has no `ForgeData` compound (it is dropped by the first vanilla
+  save), so the return mark is stored as `SavedData` via `DimensionDataStorage`
+  (`<save>/data/chunkporter_source.dat`).
+- Chunks use DataVersion 3120, biomes in section palettes, and entities in the separate
+  `entities/` region (position stored as an IntArray in this version).
+
+### 7.5 Evidence
+
+`qa/T23/build.log` (clean build + tests), `qa/T23/porting-notes-diff.txt` (verified
+drift list + genuinely captured compile-error record),
+`qa/T23/compile-error-1.19.2-drift.txt` (raw capture), and
+`qa/T23/DEFERRED-STATUS.md` (live in-game regression deferred to the harness on a
+machine that can launch 1.19.2).

@@ -1,0 +1,9 @@
+{
+  "gui.chunkporter.title": "Chunk Porter",
+  "gui.chunkporter.return_to_source": "Return to Server or World",
+  "gui.chunkporter.return_unavailable": "Cannot return to %1$s: %2$s",
+  "gui.chunkporter.return_missing_save": "the source world no longer exists",
+  "gui.chunkporter.return_bad_address": "the source server address is invalid",
+  "gui.chunkporter.return_busy": "The imported world is still shutting down; try again.",
+  "gui.chunkporter.return_failed": "Return to %s failed, reopening the imported world"
+}
