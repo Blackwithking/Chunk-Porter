@@ -1,0 +1,8 @@
+T33 missing-id contract (unknown numeric ids must produce an explicit error 
+listing every missing id and never a corrupt/partial chunk).
+
+[export] source registry missing modded state ids 307/271:
+source registry is missing mapped states for: Level.Sections[1] cell 100: registry has no entry for block id 307 data 0; Level.Sections[1] cell 101: registry has no entry for block id 307 data 3; Level.Sections[1] cell 102: registry has no entry for block id 271 data 1; Level.Sections[1] cell 103: registry has no entry for block id 271 data 2
+
+[import] target registry missing canonical state 'mymod:storage_drawer':
+target registry is missing mapped blocks/items: sections[1] palette[1]: target registry has no id for 'mymod:storage_drawer'

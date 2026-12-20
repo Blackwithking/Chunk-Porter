@@ -188,6 +188,26 @@ public final class PalettedContainerCodec {
         return (entryCount + perLong - 1) / perLong;
     }
 
+    /**
+     * Unpacks a canonical (non-straddling) packed index array. Validates the array
+     * length against the implied long count; every index stays inside one long per
+     * the canonical packing rule.
+     */
+    public static int[] unpack(long[] data, int bits, int entryCount, String what)
+            throws CportFormatException {
+        if (bits < 1 || bits > 32) {
+            throw new CportFormatException(what + ": bits per entry " + bits + " is out of range");
+        }
+        int perLong = 64 / bits;
+        int expected = (entryCount + perLong - 1) / perLong;
+        if (data.length != expected) {
+            throw new CportFormatException(what + ": data array length " + data.length
+                    + " does not match " + bits + " bits per entry over " + entryCount
+                    + " cells (expected " + expected + ")");
+        }
+        return unpack(data, bits, entryCount, null, what);
+    }
+
     private static PalettedContainerCodec fromDirect(int entryCount, int minBits,
                                                      int maxIndirectBits, int maxCanonicalBits,
                                                      int maxPaletteEntries, int bits,

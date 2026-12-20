@@ -1,0 +1,80 @@
+// Chunk Porter — legacy 1.12.2 standalone build (T33)
+//
+// This is a DELIBERATELY ISOLATED Gradle build. ForgeGradle 2.3 requires an old
+// Gradle (4.x) + JDK 8 and is incompatible with the modern Gradle 8 multi-project
+// at the repository root, so it cannot be added to settings.gradle there. Instead
+// this directory carries its own Gradle wrapper (Gradle 4.9) and its own build
+// script; the produced artifact is copied into the main repository's releases/
+// directory (see docs/porting-notes.md §"1.12.2 standalone build").
+//
+// Build (from this directory, JDK 8 required):
+//   set JAVA_HOME=F:\vibecode事情\MC模组\Chunk Porter-wt\t28\.toolchain-t28\jdk8u514-b01
+//   gradlew.bat setupCIWorkspace build releaseJar
+//
+// The only dependency on the main repo is the pre-built `core` jar, which is pure
+// Java 8 bytecode and is injected as a file dependency.
+
+buildscript {
+    repositories {
+        maven { url = 'https://maven.minecraftforge.net' }
+        maven { url = 'https://repo.spongepowered.org/maven' }
+        mavenCentral()
+    }
+    dependencies {
+        classpath 'net.minecraftforge.gradle:ForgeGradle:2.3-SNAPSHOT'
+    }
+}
+apply plugin: 'net.minecraftforge.gradle.forge'
+
+version = '1.0.0-alpha.1'
+group = 'com.chunkporter'
+archivesBaseName = 'chunkporter-1.12.2-forge'
+
+sourceCompatibility = targetCompatibility = '1.8'
+compileJava {
+    sourceCompatibility = targetCompatibility = '1.8'
+    options.encoding = 'UTF-8'
+}
+
+// Resolve the core jar from the main repo's build output. Run `gradlew :core:jar`
+// in the repository root (JDK 17 fine — output is Java 8 bytecode) before this build.
+def coreJar = file('../core/build/libs/core-1.0.0+1.20.1-forge.jar')
+if (!coreJar.exists()) {
+    def candidates = fileTree(dir: '../core/build/libs', include: 'core-*.jar').files
+    if (candidates) coreJar = candidates.first()
+}
+dependencies {
+    compile files(coreJar)
+}
+
+minecraft {
+    version = '1.12.2-14.23.5.2847'
+    runDir = 'run'
+    mappings = 'stable_39'
+    makeObfSourceJar = false
+}
+
+processResources {
+    inputs.property 'version', project.version
+    inputs.property 'mcversion', project.minecraft.version
+    from(sourceSets.main.resources.srcDirs) {
+        include 'mcmod.info'
+        expand 'version': project.version, 'mcversion': project.minecraft.version
+    }
+    from(sourceSets.main.resources.srcDirs) {
+        exclude 'mcmod.info'
+    }
+}
+
+// Bundle the core classes into the mod jar (Forge has no runtime classpath entry
+// for the sibling build's output — same rule as the main repo's Forge modules).
+jar {
+    from zipTree(coreJar)
+}
+
+// Copy the finished artifact into the main repository's releases directory.
+task releaseJar(type: Copy, dependsOn: build) {
+    from jar
+    into '../releases/'
+    rename { 'chunkporter-1.12.2-forge-' + version + '.jar' }
+}

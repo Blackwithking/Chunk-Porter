@@ -25,3 +25,10 @@ dist/
 # Agent / index artifacts
 .codegraph/
 .omo/
+
+# Standalone legacy build artifacts
+qa/T33/tool-classes8/
+releases/
+legacy-1.12.2/.gradle/
+legacy-1.12.2/build/
+legacy-1.12.2/run/
