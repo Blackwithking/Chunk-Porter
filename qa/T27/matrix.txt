@@ -1,0 +1,82 @@
+T27 — 26.x remaining loader targets: build/test matrix (2026-12-20, worktree t27)
+
+Toolchain (verified this session):
+- JDK 25: Temurin 25.0.5.1+2 at C:/Tools/jdk25/jdk-25.0.5.1+2 (from qa/T26/jdk25.txt)
+- JDK 8:  Temurin 8u514-b01 at C:/Tools/jdk8/jdk8u514-b01
+  (Adoptium 8.5.14b01 zip via TUNA mirror mirrors.tuna.tsinghua.edu.cn because
+  github.com is unreachable; sha256 c26f8d03fdebd096851fd1affedf1bffea065073931caa898ea4af64d06e8a47,
+  equals api.foojay.io disco id 5034a9a9af1a6eec938222885dd04130 checksum in
+  ~/.gradle/caches/minecraftforge/forgegradle/mavenizer/caches/OpenJDK8U-...zip.json)
+- Fabric loader 0.20.1, Fabric API 0.170.0+26.3, Loom 1.19.7 (maven.fabricmc.net),
+  Gradle 9.8.0 (Tencent mirror)
+- Forge 26.3-66.1.13 (26.3 recommended, promotions_slim.json), ForgeGradle 7.0.42
+  (plugin id net.minecraftforge.gradle [7.0.17,8), resolved from the Gradle plugin
+  portal; ForgeGradle 7 is NOT published as net.minecraftforge.gradle:ForgeGradle,
+  its real coordinates are net.minecraftforge:forgegradle), Gradle 9.7.1
+  (Tencent mirror; the official 26.3 MDK ships the same combination)
+
+Environment variables required per build (both modules):
+  JAVA_HOME=C:\Tools\jdk25\jdk-25.0.5.1+2
+  JAVA_HOME_8_X64=C:\Tools\jdk8\jdk8u514-b01   (forge only: ForgeGradle 7's mcmaven
+  patch pipeline locates a JDK 8 through the JAVA_HOME_8_X64 env var; -D/-P
+  org.gradle.java.installations.paths does NOT reach the mavenizer subprocess)
+
+Matrix:
+| target      | build (clean build, JDK 25) | module tests | verdict |
+|-------------|-----------------------------|--------------|---------|
+| fabric-26.3 | BUILD SUCCESSFUL            | 7 tests PASSED (ImportConfigTest, FabricModuleMetadataTest) + :core:test | PASS (build/test gate) |
+| forge-26.3  | BUILD SUCCESSFUL            | 29 tests PASSED (ConfigValidationTest, LangParityTest, IntoCurrentOfflineProofTest, RegionWriterIntegrationTest) + :core:test | PASS (build/test gate) |
+
+Commands (run inside each standalone module directory; both reuse ../core):
+  fabric-26.3> gradlew.bat --no-daemon --console=plain clean build
+  forge-26.3 > gradlew.bat --no-daemon --console=plain clean build
+  root       > gradlew.bat --no-daemon --console=plain :core:test      (JDK 17, fast gate)
+
+Evidence in qa/T27/:
+- fabric-build-final.log  — fabric-26.3 `clean build` full log (exit 0, 7 PASSED / 0 FAILED)
+- forge-build-final.log   — forge-26.3  `clean build` full log (exit 0, 29 PASSED / 0 FAILED)
+- fabric-build.log / fabric-test.log / forge-build.log / forge-deps.log / core-test.log —
+  intermediate logs, incl. the toolchain bring-up trail
+- verdict-fabric-26.3-PASS / verdict-forge-26.3-PASS — build/test gate verdicts
+- DEFERRED-STATUS.md — everything that needs a live 26.3 game run
+
+Build-chain findings (new, backed by logs in this directory):
+1. Loom: Minecraft 26.x has no mappings; the old `fabric-loom` plugin fails with
+   "Configuration 'mappings' has no dependencies". Fabric's 26.1 announcement
+   (fabricmc.net/2026/03/14/261.html) introduces the non-remapping plugin id
+   `net.fabricmc.fabric-loom`; use it with plain `implementation` instead of
+   `modImplementation` (no remapJar, `jar` publishes directly).
+2. Fabric API 26.3 renamed the client command facade `ClientCommandManager` ->
+   `ClientCommands` (package net.fabricmc.fabric.api.client.command.v2, verified by
+   javap against fabric-command-api-v2-3.1.6 nested in fabric-api-0.170.0+26.3.jar);
+   ClientCommandRegistrationCallback, ClientTickEvents, ClientPlayConnectionEvents,
+   UseBlockCallback are unchanged.
+3. Vanilla 26.3 SavedDataType is a strict 4-arg record
+   (Identifier, Supplier, Codec, @Nullable DataFixTypes): Fabric/Forge pass null
+   for DataFixTypes; only NeoForge patches in a 3-arg overload.
+4. ForgeGradle 7 rebuilds Forge from the mcp_config pipeline (mcmaven 0.5.21):
+   downloads 26.3 client+server, merges, patches with a JDK 8, decompiles with
+   Vineflower 1.12.0 and re-applies forge patches. A corrupted library jar in
+   ~/.gradle/caches/minecraftforge/forgegradle/mavenizer/caches/maven breaks the
+   decompiler's type inference and then forge's patches reject (observed: fastutil,
+   `Long2ObjectLinkedOpenHashMap` diamond lost); delete the bad jar and re-run.
+5. Forge 26.3 API facts (javap against the mavenizer-built
+   forge-26.3-66.1.13.jar, the universal jar and fmlcore/javafmllanguage 26.3-66.1.13):
+   - eventbus 7.0.6: SubscribeEvent moved to net.minecraftforge.eventbus.api.listener;
+     events are records implementing RecordEvent with a static EventBus BUS.
+   - TickEvent.ServerTickEvent is an abstract parent; subscribe to
+     TickEvent.ServerTickEvent.Post (equals the old END phase).
+   - ModList.get() removed: use ModList.getMods().
+   - FML 12-equivalent: @Mod(FMLJavaModLoadingContext) constructor injection,
+     context.registerConfig(...) unchanged; ModConfig.Type still has SERVER
+     (Forge keeps it, unlike NeoForge's LOCAL replacement);
+     @EventBusSubscriber still has the bus attribute (FORGE/MOD/BOTH).
+   - ChunkPos is a record (x()/z(), pack()).
+   - Minecraft-layer drift identical to neoforge-26.3 (era-26x.md sections 4/5/6/9).
+6. Plain-JVM tests under FG7 need the vanilla bootstrap themselves: a JUnit
+   LauncherSessionListener (META-INF/services) calling
+   SharedConstants.tryDetectVersion() + Bootstrap.bootStrap() replicates what
+   ModDevGradle's unitTest harness does for NeoForge. See
+   forge-26.3/src/test/java/com/chunkporter/forge/world/MinecraftBootstrapListener.java.
+
+Live-game regression: DEFERRED — see DEFERRED-STATUS.md (no MCP launcher in this session).

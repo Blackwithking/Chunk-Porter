@@ -30,7 +30,7 @@
     67.0.x / 68.0.x，无 recommended。
   - Fabric：`meta.fabricmc.net/v2/versions/loader` 顶部为 **0.20.1 stable**；
     Fabric API 在 26.3 有 `0.169.4+26.3`、`0.170.0+26.3`；Loom 插件 1.19 线最新
-    1.19.7（`maven.fabricmc.net`）。Fabric/Forge 26.3 尚未在本任务实现（T27）。
+    1.19.7（`maven.fabricmc.net`）。Fabric/Forge 26.3 已在 T27 实现（见 §11）。
 - 已落盘证据（`qa/T26/`）：
   - `jdk25.txt` —— JDK 25 下载 URL、SHA-256、安装路径与 `java/javac` 验证输出。
   - `build.log` —— `neoforge-26.3` 最终构建（含测试）完整日志。
@@ -341,9 +341,9 @@
   组件物品 NBT）、客户端命令、`/chunkporter import` 新世界创建（26.1 dimensions
   布局 + relight）、`--into-current`、暂停菜单双按钮与返回、服务端 `/chunkporter export`
   及 LZ4 region 读取、mixin 真实注入。
-- **T27 待办**：Forge 26.3（66.1.x，ForgeGradle 7 + Gradle 9.7.1）、Fabric 26.3
-  （Loader 0.20.1、Loom 1.19 + Gradle 9.8.0、无 mappings 行）；26.4 磁盘 biome 粒度
-  （附录 A.8 未核实项）与 26.4 铺开判定。
+- **T27 待办（已完成，见 §11 与 `qa/T27/`）**：Forge 26.3（66.1.x，ForgeGradle 7 +
+  Gradle 9.7.1）、Fabric 26.3（Loader 0.20.1、Loom 1.19 + Gradle 9.8.0、无 mappings 行）
+  均已构建+单测通过；26.4 磁盘 biome 粒度与起服回归仍延迟。
 
 ## 附录：对附录 A 的核实/修正与未核实清单
 
@@ -367,12 +367,72 @@
   5. 26.3 `ChunkPos` 变为 record、`ResourceLocation` 改名 `Identifier`、
      `SavedData` 迁移到 `SavedDataType`/`SavedDataStorage`、FML 12 `ModConfig.Type`
      取消 `SERVER`、`@EventBusSubscriber` 取消 `bus` 属性（附录 A 未覆盖，均由
-     26.3 源码/javap 核实并已适配）。
+     26.3 源码/javap 核实并已适配）。**仅限 NeoForge**：Forge 26.3 仍保留
+     `ModConfig.Type.SERVER` 和 `@EventBusSubscriber(bus=...)`（见 §11）。
   6. Forge 26.3 recommended 在 2026-12-20 已是 **66.1.13**（附录 A 写 66.1.9→66.1.12）；
      Fabric API 26.3 已有 `0.169.4+26.3`、`0.170.0+26.3`。
-- 仍未核实（不属于 T26 首目标，留给 T27/T38）：26.4 磁盘 biome 粒度（64→4096，
+- 仍未核实（不属于 T26/T27 目标，留给 T38）：26.4 磁盘 biome 粒度（64→4096，
   线上 protocol 778 已确认但磁盘侧存在信源冲突）；26.3 "new chunk storage format"
   除本文字段级核实外的完整规范（如其它 26.3 工具链特有字段）；26.x 世界高度是否
   有维度级变更（T26 仅验证 overworld 24 sections / minY -4 的默认窗口逻辑未变）；
   26.4.1 正式日期；Parchment 26.x 构建；26.x →client payload 1 MiB 上限的实测；
-  26.3 Forge/Fabric/Loom 实际构建与起服（T27）。
+  26.3 Forge/Fabric 实际起服回归（构建已由 T27 完成，见 §11；起服延迟见
+  `qa/T27/DEFERRED-STATUS.md`）。
+
+## 11. T27：Forge 26.3 与 Fabric 26.3 构建与胶水（2026-12-20，`qa/T27/`）
+
+### 11.1 构建链
+
+| 项 | Forge 26.3 | Fabric 26.3 |
+|---|---|---|
+| 模块 | `forge-26.3/`（独立 Gradle 9.7.1 构建，复用 `../core`） | `fabric-26.3/`（独立 Gradle 9.8.0 构建，复用 `../core`） |
+| 插件 | `net.minecraftforge.gradle` 版本 `[7.0.17,8)`（官方 26.3 MDK 写法；**FG7 真实工件是 `net.minecraftforge:forgegradle`**，老坐标 `net.minecraftforge.gradle:ForgeGradle` 只到 6.0.54） | **`net.fabricmc.fabric-loom` 1.19.7**（26.1 起的非重映射插件 id，旧 `fabric-loom` 无 mappings 报 `Configuration 'mappings' has no dependencies`） |
+| 目标 | Forge **26.3-66.1.13**（recommended） | fabric-loader **0.20.1** + Fabric API **0.170.0+26.3** |
+| 依赖 DSL | `minecraft.dependency('net.minecraftforge:forge:26.3-66.1.13')` + `minecraft.mavenizer(it)`/`fg.forgeMaven`/`fg.minecraftLibsMaven`（MDK 模式） | 26.x 无映射、不重映射：普通 `implementation` 代替 `modImplementation`；`jar` 直接发布（无 remapJar） |
+| Java | 25；另需 **JDK 8**（env `JAVA_HOME_8_X64`）供 mcmaven 打补丁 | 25 |
+
+- **ForgeGradle 7 的 mcmaven 流水线**（0.5.21）：拉 26.3 client/server → merge →
+  JDK 8 打 access 补丁 → Vineflower 1.12.0 反编译 → 应用 forge patches → 重编译。
+  缓存在 `~/.gradle/caches/minecraftforge/forgegradle/mavenizer/`。**坑**：缓存里
+  任一库 jar 损坏（本机 fastutil 8.5.18 下载中断）会静默降低反编译类型推断，
+  forge patch 对 `Long2ObjectLinkedOpenHashMap` 等产生 reject；删掉坏 jar 重跑即可。
+- **Plain-JVM 测试需要手动引导原版注册表**：FG7 没有 MDG `unitTest` 那样的 FML
+  测试挂具。forge-26.3 用 JUnit `LauncherSessionListener`（META-INF/services）调用
+  `SharedConstants.tryDetectVersion()` + `Bootstrap.bootStrap()`（缺前者报
+  "version not set"，缺后者报 "Not bootstrapped"）。
+- Gradle 9 无自动 JUnit Platform launcher（同 T26 结论），两个模块都显式加
+  `testRuntimeOnly 'org.junit.platform:junit-platform-launcher'`。
+
+### 11.2 加载器层 API 漂移（javap 核实，forge-26.3/universal/fmlcore/javafmllanguage 26.3-66.1.13）
+
+- **eventbus 7.0.6**：`@SubscribeEvent` 移到 `net.minecraftforge.eventbus.api.listener`；
+  事件类变为 record（实现 `RecordEvent`）+ 静态 `EventBus BUS`；老
+  `net.minecraftforge.eventbus.api.SubscribeEvent` 不存在。
+- `TickEvent.ServerTickEvent` 变为抽象父类，订阅 `ServerTickEvent.Post`（等于旧
+  END phase）；`ModList.get()` 删除，改 `ModList.getMods()`。
+- **FML 12 等价层保留 Forge 专属形态**：`@Mod` 构造器仍注入
+  `FMLJavaModLoadingContext`（`context.registerConfig(...)`、`context.getModBusGroup()`
+  返回 `BusGroup`）；`ModConfig.Type` 仍有 `SERVER`（Forge 未改 `LOCAL`）；
+  `@EventBusSubscriber` 仍有 `bus` 属性（`FORGE/MOD/BOTH`）。即 NeoForge 26.3 的
+  §7 差异（LOCAL 取代 SERVER、取消 bus 属性）**不适用于 Forge 26.3**。
+- 网络层不变：`ChannelBuilder`/`SimpleChannel`/`CustomPayloadEvent`/`PacketDistributor`
+  与 1.21.1 同形（javap universal jar 核实）。
+- **Fabric API 26.3**：客户端命令门面 `ClientCommandManager` →
+  `ClientCommands`（包不变，`literal/argument` 同名）；`ClientCommandRegistrationCallback`、
+  `ClientTickEvents`、`ClientPlayConnectionEvents`、`UseBlockCallback` 未变
+  （javap fabric-api-0.170.0+26.3 内嵌模块 jar）。
+- **原版 `SavedDataType` 是 4 参 record** `(Identifier, Supplier, Codec,
+  @Nullable DataFixTypes)`：Fabric/Forge 传 `null`；仅 NeoForge 补了 3 参重载
+  （§4.5 的 NeoForge 写法不可照搬）。
+- Minecraft 层漂移与 neoforge-26.3 完全一致（§4/§5/§6/§9），两个模块的胶水即
+  forge-1.21.1/fabric-1.21.1 套用这些漂移。
+
+### 11.3 T27 落地状态
+
+- 已实现并编译+单测通过（JDK 25）：`forge-26.3`（29 tests）、`fabric-26.3`
+  （7 tests；fabric 模块保持 fabric-1.21.1 的胶水范围：客户端录制/命令/导入，
+  NoopRegionWriter，无服务端导出/传输通道/暂停按钮——与 fabric-1.20.1/fabric-1.21.1
+  一致）；`:core:test` JDK 17 绿。证据 `qa/T27/`（matrix.txt、最终 clean build 日志、
+  verdict、DEFERRED-STATUS.md）。
+- 延迟：两个目标的所有需要真实游戏运行的回归（mixin 注入、录制、导出、导入、
+  传输通道等），见 `qa/T27/DEFERRED-STATUS.md`。

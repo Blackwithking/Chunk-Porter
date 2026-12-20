@@ -1,0 +1,30 @@
+pluginManagement {
+    def chinaMirrors = providers.gradleProperty('chinaMirrors').getOrElse('true').toBoolean()
+    repositories {
+        if (chinaMirrors) {
+            maven {
+                name = 'Tencent'
+                url = 'https://mirrors.cloud.tencent.com/nexus/repository/maven-public/'
+            }
+            maven {
+                name = 'Aliyun'
+                url = 'https://maven.aliyun.com/repository/public/'
+            }
+        }
+        // Fabric Loom and Fabric API are published on the Fabric Maven.
+        maven {
+            name = 'Fabric'
+            url = 'https://maven.fabricmc.net/'
+        }
+        gradlePluginPortal()
+        mavenCentral()
+    }
+}
+
+rootProject.name = 'chunk-porter-26.3-fabric'
+
+// Reuse the Minecraft-free core sources, like the neoforge-26.3 standalone build.
+// The 26.x band runs its own Gradle 9.8.0 wrapper (Loom 1.19.7 / Java 25) and
+// therefore cannot live inside the root Gradle 8.14.3 build.
+include 'core'
+project(':core').projectDir = file('../core')

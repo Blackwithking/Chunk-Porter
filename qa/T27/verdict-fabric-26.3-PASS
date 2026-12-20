@@ -1,0 +1,7 @@
+T27 build gate: PASS
+
+- fabric-26.3: clean build exit 0 on JDK 25 (Gradle 9.8.0 + Loom 1.19.7),
+  7 module tests PASSED, :core:test PASSED. Log: qa/T27/fabric-build-final.log.
+- forge-26.3: clean build exit 0 on JDK 25 (Gradle 9.7.1 + ForgeGradle 7.0.42 +
+  Forge 26.3-66.1.13), 29 module tests PASSED, :core:test PASSED.
+  Log: qa/T27/forge-build-final.log.
