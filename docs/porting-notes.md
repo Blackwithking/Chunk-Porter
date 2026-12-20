@@ -376,3 +376,81 @@ Build/test evidence for T22 lives in `qa/T22/`. Live in-game regression of the
 this machine (the MCP launcher cannot run 1.18.2 in the T22 session); see
 `qa/T22/DEFERRED-STATUS.md`.
 
+## 9. 1.12.2 target (`legacy-1.12.2`, T33) — the numeric-id era
+
+1.12.2 is the first pre-flattening target: blocks are numeric ids
+(`Blocks`/`Data`/`Add` nibble arrays), items are `id + Damage + tag`, and the
+chunk layout is the old `Level` NBT. The conversion engine lives in the pure-Java
+core package `com.chunkporter.core.legacyid` (`LegacyNumericCodec`,
+`LegacyItemCodec`); the era specifics are documented in `docs/era-1.12.md`.
+T34 owns the capture/import glue on top.
+
+### 9.1 Standalone build isolation (T35 reuses this scheme)
+
+ForgeGradle 2.3 needs **Gradle 4.9 + JDK 8** and cannot join the Gradle 8
+multi-project in `settings.gradle`, so the target lives in a self-contained
+Gradle build directory:
+
+```
+legacy-1.12.2/
+  build.gradle            # ForgeGradle 2.3-SNAPSHOT, Forge 1.12.2-14.23.5.2847, MCP stable_39
+  settings.gradle         # rootProject.name = 'chunkporter-legacy-1.12.2'  (NOT included by the main repo)
+  gradle/wrapper/gradle-wrapper.properties  # Gradle 4.9 (Tencent mirror URL — services.gradle.org
+                                            # is TLS-intercepted on this network; JDK 8 rejects the cert)
+  src/main/java/...       # loader glue (RegistrySnapshotAdapter, ChunkPorterMod)
+  src/main/resources/mcmod.info
+```
+
+Key properties of the scheme:
+
+- The main repo's `settings.gradle` does **not** include `legacy-1.12.2`; a
+  root `gradlew build` never touches it and the JDK 17 toolchain never sees
+  ForgeGradle 2.3.
+- Builds run with the T28 JDK 8 toolchain
+  (`t28/.toolchain-t28/jdk8u514-b01`):
+  `cd legacy-1.12.2 && set JAVA_HOME=<jdk8> && gradlew.bat setupCIWorkspace build releaseJar`.
+- `legacy-1.12.2/gradle.properties` raises the heap to `-Xmx4G`: FG 2.3's
+  `genSrgs` OOMs with the default heap. A failed first setup also poisons the FG
+  cache (every later run marks `genSrgs`/`deobfMcMCP` SKIPPED and `compileJava`
+  then fails with missing `cpw.mods.fml` classes) — recover with
+  `gradlew cleanCache setupCIWorkspace build`
+  (forge/forgegradle#202; recorded from this build, see
+  `qa/T33/build-1122.log`).
+- The only coupling to the main repo is the pre-built `core` jar as a file
+  dependency: run `gradlew :core:jar` at the repo root first; `core` is Java 8
+  bytecode (`--release 8`) so the JDK 8 build consumes it directly. The jar task
+  bundles core classes like the Forge/Fabric modules do.
+- The `releaseJar` task copies the built mod jar to the main repo's
+  `releases/chunkporter-1.12.2-forge-<version>.jar` (the releases directory is
+  the interchange point between the standalone builds and the main repo; it is
+  gitignored).
+- FG 2.3-SNAPSHOT resolves from `maven.minecraftforge.net` (2.3.4-gfc67182,
+  verified in `qa/T33/build-1122.log`); no fork or local patch was needed.
+
+### 9.2 Registry glue and hook contract
+
+- `RegistrySnapshotAdapter` expands every `IBlockState` of every registered
+  `Block` (`BlockStateContainer#getValidStates()` × `Block#getMetaFromState`)
+  into the export-side `StateResolver` table and builds the inverse
+  (`StateEncoder`) for the import side; items and biomes go through the same
+  live-registries pattern (`ForgeRegistries` / `Item.REGISTRY` /
+  `Block.REGISTRY`). Missing entries surface as the core codec's batched
+  missing-ids error — the adapter itself never guesses.
+- **Chunk baseline hook for T34**: `net.minecraft.network.play.server.SPacketChunkData`
+  (fields `chunkX`, `chunkZ`, `includeExtract`-era layout: `chunks` byte[] with
+  expanded size array). 1.12.2 Forge has **no Mixin support and no chunk packet
+  events** — capture must go through a coremod/ASM transformer (or a Sponge Mixin
+  bootstrapped by a dummy coremod `ITweaker`). Tile entities ride separately via
+  `SPacketUpdateTileEntity`. This is the T34 deliverable; the seam is documented
+  here so the re-derivation is mechanical.
+
+### 9.3 Verification status
+
+- `:core:test` (JDK 17, `--release 8` bytecode) covers the conversion engine:
+  10 tests in `LegacyNumericCodecTest` incl. the golden binary round trip.
+- `qa/T33/` carries the evidence: `roundtrip-PASS`, `missing-id.txt` (both
+  produced by `qa/T33/LegacyFixtureTool12.java` **compiled and executed under
+  the JDK 8 toolchain** — proving the core bytecode runs on Java 8),
+  `build-core-test.log`, `build-1122.log` (standalone FG 2.3 build), and
+  `DEFERRED-STATUS.md` for the live-game regression.
+

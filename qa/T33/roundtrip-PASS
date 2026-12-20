@@ -1,0 +1,16 @@
+Level.xPos: OK
+Level.zPos: OK
+Level.InhabitedTime: OK
+Level.TerrainPopulated: OK
+Level.HasStructures: OK
+Level.Heightmaps: OK
+Level.Biomes: OK
+Level.TileEntities: OK
+Level.Entities: OK
+Level.LastUpdate: OK
+sections kept: 2 -> 2
+section Y=0: Blocks OK, Data OK, Add OK
+section Y=1: Blocks OK, Data OK, Add OK
+chest items (numeric id + Damage + tag reversible): OK
+sample restored item: id=278 Damage=156 Count=1
+ROUNDTRIP-PASS (1.12.2 -> canonical -> 1.12.2 semantic lossless)
