@@ -1,0 +1,28 @@
+To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/8.4/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
+Daemon will be stopped at the end of the build 
+
+> Configure project :fabric-1.20.1
+Fabric Loom: 1.5.8
+
+> Configure project :forge-1.20.1
+Java: 17.0.7, JVM: 17.0.7+8-LTS-224 (Oracle Corporation), Arch: amd64
+Neither the 'eclipse' nor the 'idea' plugins were found, but IDE resource copy has been enabled.
+
+FAILURE: Build failed with an exception.
+
+* Where:
+Build file 'F:\vibecode事情\MC模组\Chunk Porter-wt\t24\neoforge-1.21.1\build.gradle' line: 4
+
+* What went wrong:
+An exception occurred applying plugin request [id: 'net.neoforged.moddev', version: '2.0.99']
+> Failed to apply plugin 'net.neoforged.moddev'.
+   > To use the NeoForge plugin, please use at least Gradle 8.8. You are currently using Gradle 8.4.
+
+* Try:
+> Run with --stacktrace option to get the stack trace.
+> Run with --info or --debug option to get more log output.
+> Run with --scan to get full insights.
+> Get more help at https://help.gradle.org.
+
+BUILD FAILED in 47s
+EXIT=1

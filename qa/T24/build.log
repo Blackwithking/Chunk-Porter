@@ -1,0 +1,358 @@
+To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/8.14.3/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
+Daemon will be stopped at the end of the build 
+
+> Configure project :fabric-1.20.1
+Fabric Loom: 1.5.8
+
+> Configure project :forge-1.20.1
+Java: 17.0.7, JVM: 17.0.7+8-LTS-224 (Oracle Corporation), Arch: amd64
+Neither the 'eclipse' nor the 'idea' plugins were found, but IDE resource copy has been enabled.
+
+> Configure project :neoforge-1.21.1
+Java: 17.0.7, JVM: 17.0.7+8-LTS-224 (Oracle Corporation), Arch: amd64
+
+> Task :core:clean
+> Task :fabric-1.20.1:clean
+> Task :forge-1.20.1:clean
+> Task :forge-qa-harness:clean
+> Task :neoforge-1.21.1:clean
+> Task :tools:clean
+> Task :core:compileJava
+> Task :core:processResources NO-SOURCE
+> Task :core:classes
+> Task :core:jar
+> Task :core:assemble
+> Task :core:compileTestJava
+> Task :core:processTestResources
+> Task :core:testClasses
+> Task :core:test
+> Task :core:check
+> Task :core:build
+> Task :fabric-1.20.1:compileJava
+> Task :fabric-1.20.1:processResources
+> Task :fabric-1.20.1:classes
+> Task :fabric-1.20.1:jar
+> Task :fabric-1.20.1:compileTestJava NO-SOURCE
+> Task :fabric-1.20.1:processTestResources NO-SOURCE
+> Task :fabric-1.20.1:testClasses UP-TO-DATE
+> Task :fabric-1.20.1:test NO-SOURCE
+> Task :fabric-1.20.1:validateAccessWidener NO-SOURCE
+> Task :fabric-1.20.1:check UP-TO-DATE
+
+> Task :forge-1.20.1:compileJava
+×¢: SpongePowered MIXIN Annotation Processor Version=0.8.5
+×¢: Supported obfuscation types: ObfuscationServiceMCP supports [notch] ObfuscationServiceFG3 supports [searge]
+×¢: Loading searge mappings from F:\vibecodeÊÂÇé\MCÄ£×é\Chunk Porter-wt\t24\forge-1.20.1\mixin-mappings.tsrg
+×¢: Writing refmap to F:\vibecodeÊÂÇé\MCÄ£×é\Chunk Porter-wt\t24\forge-1.20.1\build\mixin\chunkporter.refmap.json
+×¢: Writing refmap to F:\vibecodeÊÂÇé\MCÄ£×é\Chunk Porter-wt\t24\forge-1.20.1\build\mixin\chunkporter.refmap.json
+×¢: Writing refmap to F:\vibecodeÊÂÇé\MCÄ£×é\Chunk Porter-wt\t24\forge-1.20.1\build\mixin\chunkporter.refmap.json
+×¢: Writing refmap to F:\vibecodeÊÂÇé\MCÄ£×é\Chunk Porter-wt\t24\forge-1.20.1\build\mixin\chunkporter.refmap.json
+×¢: Ä³Ð©ÊäÈëÎÄ¼þÊ¹ÓÃ»ò¸²¸ÇÁËÒÑ¹ýÊ±µÄ API¡£
+×¢: ÓÐ¹ØÏêÏ¸ÐÅÏ¢, ÇëÊ¹ÓÃ -Xlint:deprecation ÖØÐÂ±àÒë¡£
+
+> Task :forge-1.20.1:processResources
+> Task :forge-1.20.1:classes
+> Task :forge-1.20.1:jar
+> Task :forge-1.20.1:downloadMcpConfig
+> Task :forge-1.20.1:extractSrg
+> Task :forge-1.20.1:createMcpToSrg
+> Task :forge-1.20.1:reobfJar
+> Task :forge-1.20.1:jarJar SKIPPED
+> Task :forge-1.20.1:reobfJarJar SKIPPED
+> Task :forge-1.20.1:assemble
+> Task :forge-1.20.1:compileTestJava
+> Task :forge-1.20.1:processTestResources NO-SOURCE
+> Task :forge-1.20.1:testClasses
+
+> Task :forge-1.20.1:test
+
+ConfigValidationTest > unknownGeneratorFallsBackToFlatWithWarning() STANDARD_OUT
+    2026-12-20 14:43:33,676 Test worker WARN Advanced terminal features are not available in this environment
+
+ConfigValidationTest > unknownGeneratorFallsBackToFlatWithWarning() PASSED
+
+ConfigValidationTest > zeroFrameSizeFallsBackToDefaultWithWarning() PASSED
+
+ConfigValidationTest > nullCacheDirectoryFallsBackToDefaultWithWarning() PASSED
+
+ConfigValidationTest > legalWindowPassesThrough() PASSED
+
+ConfigValidationTest > missingFrameSizeFallsBackToDefaultWithWarning() PASSED
+
+ConfigValidationTest > blankGeneratorFallsBackToFlatWithWarning() PASSED
+
+ConfigValidationTest > legalFrameSizesPassThroughUnchanged() PASSED
+
+ConfigValidationTest > everyLegalGeneratorPassesThroughUnchanged() PASSED
+
+ConfigValidationTest > blankCacheDirectoryFallsBackToDefaultWithWarning() PASSED
+
+ConfigValidationTest > validCacheDirectoryPassesThroughTrimmed() PASSED
+
+ConfigValidationTest > missingThresholdFallsBackToOneGibWithWarning() PASSED
+
+ConfigValidationTest > negativeThresholdFallsBackToOneGibWithWarning() PASSED
+
+ConfigValidationTest > invalidValuesAreSummarizedIntoTheQaReport() PASSED
+
+ConfigValidationTest > zeroWindowFallsBackToEightWithWarning() PASSED
+
+ConfigValidationTest > oversizedWindowFallsBackToEightWithWarning() PASSED
+
+ConfigValidationTest > oversizedFrameIsClampedToTheWireCeilingWithWarning() PASSED
+
+ConfigValidationTest > thresholdEdgeValuesPassThrough() PASSED
+
+LangParityTest > zhTranslationsArePresentForTheGuiKeys() PASSED
+
+LangParityTest > bothFilesCarryTheIdenticalKeySet() STANDARD_OUT
+    [lang-parity] T19 lang parity report
+    [lang-parity] en_us.json keys: 84
+    [lang-parity] zh_cn.json keys: 84
+    [lang-parity] missing in zh_cn: (none)
+    [lang-parity] missing in en_us: (none)
+    [lang-parity] verdict: PARITY OK (84 identical keys, placeholders match)
+
+LangParityTest > bothFilesCarryTheIdenticalKeySet() PASSED
+
+IntoCurrentOfflineProofTest > aFailingBackupAbortsBeforeAnyRegionFileIsTouched() PASSED
+
+IntoCurrentOfflineProofTest > atPlacesTheImportedRangeMinCornerAtTheBlockPosition() PASSED
+
+IntoCurrentOfflineProofTest > backupThenRewriteThenRollbackRestoresTheSaveByteForByte() PASSED
+
+RegionWriterIntegrationTest > offlineRoundTripMatchesCanonical() PASSED
+
+RegionWriterIntegrationTest > toOriginTranslatesChunksBlockEntitiesEntitiesAndTicks() PASSED
+
+RegionWriterIntegrationTest > entitiesGoToTheEntitiesRegionAndNotIntoTheChunk() PASSED
+
+RegionWriterIntegrationTest > entityMergeKeepsExistingAndSkipsDuplicateUuids() PASSED
+
+RegionWriterIntegrationTest > missingBiomeFailsWithNamesAndWritesNothing() PASSED
+
+RegionWriterIntegrationTest > atFlagMovesTheRangeCentreToTheGivenColumn() PASSED
+
+RegionWriterIntegrationTest > spawnSitsOnTopOfTheHighestBlockAboveTheRangeCentre() PASSED
+
+> Task :forge-1.20.1:check
+> Task :forge-1.20.1:build
+> Task :forge-qa-harness:compileJava
+> Task :forge-qa-harness:processResources
+> Task :forge-qa-harness:classes
+> Task :forge-qa-harness:jar
+> Task :forge-qa-harness:downloadMcpConfig
+> Task :forge-qa-harness:extractSrg
+> Task :forge-qa-harness:createMcpToSrg
+> Task :forge-qa-harness:reobfJar
+> Task :forge-qa-harness:jarJar SKIPPED
+> Task :forge-qa-harness:reobfJarJar SKIPPED
+> Task :forge-qa-harness:assemble
+> Task :forge-qa-harness:compileTestJava NO-SOURCE
+> Task :forge-qa-harness:processTestResources NO-SOURCE
+> Task :forge-qa-harness:testClasses UP-TO-DATE
+> Task :forge-qa-harness:test NO-SOURCE
+> Task :forge-qa-harness:check UP-TO-DATE
+> Task :forge-qa-harness:build
+
+> Task :neoforge-1.21.1:createMinecraftArtifacts
+Loaded 106 artifacts from F:\vibecode..\MC..\Chunk Porter-wt\t24\neoforge-1.21.1\build\tmp\createMinecraftArtifacts\nfrt_artifact_manifest.properties
+[1m*** Started working on [4mdownloadJson[0m[0m
+ [1m[92mDONE [0m Completed [4mdownloadJson[0m in 0.02s
+[1m*** Started working on [4mdownloadClientMappings[0m[0m
+[1m*** Started working on [4mdownloadServer[0m[0m
+[1m*** Started working on [4mdownloadClient[0m[0m
+[1m*** Started working on [4mlistLibraries[0m[0m
+ [1m[92mREUSE[0m Used cache of [4mlistLibraries[0m in 0.00s
+ [1m[92mDONE [0m Completed [4mdownloadClient[0m in 0.02s
+ [1m[92mDONE [0m Completed [4mdownloadClientMappings[0m in 0.03s
+ [1m[92mDONE [0m Completed [4mdownloadServer[0m in 0.03s
+[1m*** Started working on [4mmergeMappings[0m[0m
+ [1m[92mREUSE[0m Used cache of [4mmergeMappings[0m in 0.00s
+[1m*** Started working on [4mstripClient[0m[0m
+ [1m[92mREUSE[0m Used cache of [4mstripClient[0m in 0.00s
+[1m*** Started working on [4mextractServer[0m[0m
+ [1m[92mREUSE[0m Used cache of [4mextractServer[0m in 0.00s
+[1m*** Started working on [4mstripServer[0m[0m
+ [1m[92mREUSE[0m Used cache of [4mstripServer[0m in 0.00s
+[1m*** Started working on [4mmerge[0m[0m
+ [1m[92mREUSE[0m Used cache of [4mmerge[0m in 0.00s
+[1m*** Started working on [4mrename[0m[0m
+ [1m[92mREUSE[0m Used cache of [4mrename[0m in 0.00s
+[1m*** Started working on [4mdecompile[0m[0m
+ [1m[92mREUSE[0m Used cache of [4mdecompile[0m in 0.00s
+[1m*** Started working on [4minject[0m[0m
+ [1m[92mREUSE[0m Used cache of [4minject[0m in 0.00s
+[1m*** Started working on [4mpatch[0m[0m
+ [1m[92mREUSE[0m Used cache of [4mpatch[0m in 0.00s
+[1m*** Started working on [4mapplyNeoforgePatches[0m[0m
+ [1m[92mREUSE[0m Used cache of [4mapplyNeoforgePatches[0m in 0.00s
+[1m*** Started working on [4mtransformSources[0m[0m
+ [1m[92mREUSE[0m Used cache of [4mtransformSources[0m in 0.00s
+[1m*** Started working on [4mrecompile[0m[0m
+ [1m[92mREUSE[0m Used cache of [4mrecompile[0m in 0.00s
+[1m*** Started working on [4msourcesWithNeoForge[0m[0m
+ [1m[92mREUSE[0m Used cache of [4msourcesWithNeoForge[0m in 0.00s
+[1m*** Started working on [4mcompiledWithNeoForge[0m[0m
+ [1m[92mREUSE[0m Used cache of [4mcompiledWithNeoForge[0m in 0.00s
+[1m*** Started working on [4msourcesAndCompiledWithNeoForge[0m[0m
+ [1m[92mREUSE[0m Used cache of [4msourcesAndCompiledWithNeoForge[0m in 0.00s
+Total runtime: 0.99s
+
+
+> Task :neoforge-1.21.1:compileJava
+F:\vibecodeÊÂÇé\MCÄ£×é\Chunk Porter-wt\t24\neoforge-1.21.1\src\main\java\com\chunkporter\neoforge\client\pause\PauseScreenButtons.java:62: ¾¯¸æ: [removal] EventBusSubscriber ÖÐµÄ bus() ÒÑ¹ýÊ±, ÇÒ±ê¼ÇÎª´ýÉ¾³ý
+        bus = EventBusSubscriber.Bus.GAME)
+        ^
+F:\vibecodeÊÂÇé\MCÄ£×é\Chunk Porter-wt\t24\neoforge-1.21.1\src\main\java\com\chunkporter\neoforge\client\pause\PauseScreenButtons.java:62: ¾¯¸æ: [removal] EventBusSubscriber ÖÐµÄ Bus ÒÑ¹ýÊ±, ÇÒ±ê¼ÇÎª´ýÉ¾³ý
+        bus = EventBusSubscriber.Bus.GAME)
+                                ^
+F:\vibecodeÊÂÇé\MCÄ£×é\Chunk Porter-wt\t24\neoforge-1.21.1\src\main\java\com\chunkporter\neoforge\network\ClientTransferCleanup.java:25: ¾¯¸æ: [removal] EventBusSubscriber ÖÐµÄ bus() ÒÑ¹ýÊ±, ÇÒ±ê¼ÇÎª´ýÉ¾³ý
+@EventBusSubscriber(modid = ChunkPorter.MOD_ID, bus = EventBusSubscriber.Bus.MOD,
+                                                ^
+F:\vibecodeÊÂÇé\MCÄ£×é\Chunk Porter-wt\t24\neoforge-1.21.1\src\main\java\com\chunkporter\neoforge\network\ClientTransferCleanup.java:25: ¾¯¸æ: [removal] EventBusSubscriber ÖÐµÄ Bus ÒÑ¹ýÊ±, ÇÒ±ê¼ÇÎª´ýÉ¾³ý
+@EventBusSubscriber(modid = ChunkPorter.MOD_ID, bus = EventBusSubscriber.Bus.MOD,
+                                                                        ^
+4 ¸ö¾¯¸æ
+
+> Task :neoforge-1.21.1:processResources
+> Task :neoforge-1.21.1:classes
+> Task :neoforge-1.21.1:jarJar NO-SOURCE
+> Task :neoforge-1.21.1:jar
+> Task :neoforge-1.21.1:assemble
+> Task :neoforge-1.21.1:compileTestJava
+
+> Task :neoforge-1.21.1:downloadAssets
+Loaded 106 artifacts from F:\vibecode..\MC..\Chunk Porter-wt\t24\neoforge-1.21.1\build\tmp\downloadAssets\nfrt_artifact_manifest.properties
+Downloading asset index 17
+Using Minecraft asset root: C:\Users\18508\.gradle\caches\neoformruntime\assets
+  DL    https://piston-meta.mojang.com/v1/packages/948be1c6ca491d8f6e50c6102ec34eba75f13bb3/17.json
+
+> Task :neoforge-1.21.1:writeNeoForgeTestClasspath
+> Task :neoforge-1.21.1:prepareNeoForgeTestFiles
+> Task :neoforge-1.21.1:processTestResources NO-SOURCE
+> Task :neoforge-1.21.1:testClasses
+
+> Task :neoforge-1.21.1:test
+
+Gradle Test Executor 4 STANDARD_ERROR
+    ********************************************************************************
+    Starting in unit testing mode. Misconfiguration may mask bugs that would occur in normal operation.
+    ********************************************************************************
+
+Gradle Test Executor 4 STANDARD_OUT
+    WARN StatusConsoleListener Advanced terminal features are not available in this environment
+    [14:43:46] [Test worker/INFO] [cp.mo.mo.Launcher/MODLAUNCHER]: ModLauncher running: args [--launchTarget, forgejunitdev, --version, 21.1.192, --assetIndex, 17, --assetsDir, C:\Users\18508\.gradle\caches\neoformruntime\assets, --gameDir, ., --fml.fmlVersion, 4.0.41, --fml.mcVersion, 1.21.1, --fml.neoForgeVersion, 21.1.192, --fml.neoFormVersion, 20240808.144430]
+    [14:43:46] [Test worker/INFO] [cp.mo.mo.Launcher/MODLAUNCHER]: JVM identified as Oracle Corporation Java HotSpot(TM) 64-Bit Server VM 21.0.3+7-LTS-152
+    [14:43:46] [Test worker/INFO] [cp.mo.mo.Launcher/MODLAUNCHER]: ModLauncher 11.0.5+main.901c6ea8 starting: java version 21.0.3 by Oracle Corporation; OS Windows 11 arch amd64 version 10.0
+    [14:43:46] [Test worker/INFO] [ne.ne.fm.lo.ImmediateWindowHandler/]: ImmediateWindowProvider not loading because launch target is forgejunitdev
+    [14:43:46] [Test worker/INFO] [mixin/]: SpongePowered MIXIN Subsystem Version=0.8.7 Source=union:/C:/Users/18508/.gradle/caches/modules-2/files-2.1/net.fabricmc/sponge-mixin/0.15.2+mixin.0.8.7/2af2f021d8e02a0220dc27a7a72b4666d66d44ca/sponge-mixin-0.15.2+mixin.0.8.7.jar%23116!/ Service=ModLauncher Env=SERVER
+    [14:43:47] [Test worker/INFO] [ne.ne.fm.lo.mo.lo.JarInJarDependencyLocator/]: Found 2 dependencies adding them to mods collection
+    [14:43:47] [Test worker/INFO] [ne.ne.fm.lo.mo.ModDiscoverer/]: 
+         Mod List:
+    		Name Version (Mod Id)
+
+    		Chunk Porter 1.0.0-alpha.1 (chunkporter)
+    		Minecraft 1.21.1 (minecraft)
+    		NeoForge 21.1.192 (neoforge)
+    [14:43:47] [Test worker/INFO] [mixin/]: Compatibility level set to JAVA_21
+    [14:43:47] [Test worker/INFO] [cp.mo.mo.LaunchServiceHandler/MODLAUNCHER]: Launching target 'forgejunitdev' with arguments [--version, 21.1.192, --gameDir, ., --assetsDir, C:\Users\18508\.gradle\caches\neoformruntime\assets, --assetIndex, 17]
+    [14:43:48] [Test worker/INFO] [MixinExtras|Service/]: Initializing MixinExtras via com.llamalad7.mixinextras.service.MixinExtrasServiceImpl(version=0.4.1).
+    [14:43:52] [modloading-worker-0/INFO] [ne.ne.ne.co.NeoForgeMod/NEOFORGE-MOD]: NeoForge mod loading, version 21.1.192, for MC 1.21.1
+    [14:43:52] [modloading-worker-0/INFO] [co.ch.ne.ChunkPorter/]: Chunk Porter (NeoForge 1.21.1) loaded
+
+ConfigValidationTest > unknownGeneratorFallsBackToFlatWithWarning() PASSED
+
+ConfigValidationTest > zeroFrameSizeFallsBackToDefaultWithWarning() PASSED
+
+ConfigValidationTest > nullCacheDirectoryFallsBackToDefaultWithWarning() PASSED
+
+ConfigValidationTest > legalWindowPassesThrough() PASSED
+
+ConfigValidationTest > missingFrameSizeFallsBackToDefaultWithWarning() PASSED
+
+ConfigValidationTest > blankGeneratorFallsBackToFlatWithWarning() PASSED
+
+ConfigValidationTest > legalFrameSizesPassThroughUnchanged() PASSED
+
+ConfigValidationTest > everyLegalGeneratorPassesThroughUnchanged() PASSED
+
+ConfigValidationTest > blankCacheDirectoryFallsBackToDefaultWithWarning() PASSED
+
+ConfigValidationTest > validCacheDirectoryPassesThroughTrimmed() PASSED
+
+ConfigValidationTest > missingThresholdFallsBackToOneGibWithWarning() PASSED
+
+ConfigValidationTest > negativeThresholdFallsBackToOneGibWithWarning() PASSED
+
+ConfigValidationTest > invalidValuesAreSummarizedIntoTheQaReport() PASSED
+
+ConfigValidationTest > zeroWindowFallsBackToEightWithWarning() PASSED
+
+ConfigValidationTest > oversizedWindowFallsBackToEightWithWarning() PASSED
+
+ConfigValidationTest > oversizedFrameIsClampedToTheWireCeilingWithWarning() PASSED
+
+ConfigValidationTest > thresholdEdgeValuesPassThrough() PASSED
+
+LangParityTest > zhTranslationsArePresentForTheGuiKeys() PASSED
+
+LangParityTest > bothFilesCarryTheIdenticalKeySet() STANDARD_OUT
+    [lang-parity] T19 lang parity report
+    [lang-parity] en_us.json keys: 84
+    [lang-parity] zh_cn.json keys: 84
+    [lang-parity] missing in zh_cn: (none)
+    [lang-parity] missing in en_us: (none)
+    [lang-parity] verdict: PARITY OK (84 identical keys, placeholders match)
+
+LangParityTest > bothFilesCarryTheIdenticalKeySet() PASSED
+
+IntoCurrentOfflineProofTest > aFailingBackupAbortsBeforeAnyRegionFileIsTouched() PASSED
+
+IntoCurrentOfflineProofTest > atPlacesTheImportedRangeMinCornerAtTheBlockPosition() PASSED
+
+IntoCurrentOfflineProofTest > backupThenRewriteThenRollbackRestoresTheSaveByteForByte() PASSED
+
+RegionWriterIntegrationTest > offlineRoundTripMatchesCanonical() PASSED
+
+RegionWriterIntegrationTest > toOriginTranslatesChunksBlockEntitiesEntitiesAndTicks() PASSED
+
+RegionWriterIntegrationTest > entitiesGoToTheEntitiesRegionAndNotIntoTheChunk() PASSED
+
+RegionWriterIntegrationTest > entityMergeKeepsExistingAndSkipsDuplicateUuids() PASSED
+
+RegionWriterIntegrationTest > missingBiomeFailsWithNamesAndWritesNothing() PASSED
+
+RegionWriterIntegrationTest > atFlagMovesTheRangeCentreToTheGivenColumn() PASSED
+
+RegionWriterIntegrationTest > spawnSitsOnTopOfTheHighestBlockAboveTheRangeCentre() PASSED
+
+> Task :neoforge-1.21.1:check
+> Task :neoforge-1.21.1:build
+> Task :tools:compileJava
+> Task :tools:processResources NO-SOURCE
+> Task :tools:classes
+> Task :tools:jar
+> Task :tools:assemble
+> Task :tools:compileTestJava NO-SOURCE
+> Task :tools:processTestResources NO-SOURCE
+> Task :tools:testClasses UP-TO-DATE
+> Task :tools:test NO-SOURCE
+> Task :tools:check UP-TO-DATE
+> Task :tools:build
+> Task :fabric-1.20.1:remapJar
+> Task :fabric-1.20.1:remapSourcesJar SKIPPED
+> Task :fabric-1.20.1:assemble
+> Task :fabric-1.20.1:build
+
+[Incubating] Problems report is available at: file:///F:/vibecode%E4%BA%8B%E6%83%85/MC%E6%A8%A1%E7%BB%84/Chunk%20Porter-wt/t24/build/reports/problems/problems-report.html
+
+Deprecated Gradle features were used in this build, making it incompatible with Gradle 9.0.
+
+You can use '--warning-mode all' to show the individual deprecation warnings and determine if they come from your own scripts or plugins.
+
+For more on this, please refer to https://docs.gradle.org/8.14.3/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
+
+BUILD SUCCESSFUL in 1m
+42 actionable tasks: 42 executed
+EXIT=0

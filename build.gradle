@@ -27,19 +27,24 @@ allprojects {
     }
 }
 
-// ForgeGradle adds the official Forge Maven automatically. In China it is often
-// very slow, so rewrite it to BMCLAPI when chinaMirrors is enabled.
+// ForgeGradle and ModDevGradle add the official Forge/NeoForge Mavens
+// automatically. In China they are often very slow (and maven.neoforged.net is
+// unreachable here), so rewrite them when chinaMirrors is enabled:
+//  - Forge Maven and NeoForge releases -> BMCLAPI's maven mirror
+//  - NeoForge mojang-meta -> the local metadata repository under neoforge-1.21.1
+def rewriteRepository = { repo ->
+    if (repo instanceof org.gradle.api.artifacts.repositories.MavenArtifactRepository) {
+        def url = repo.url.toString()
+        if (url.contains("maven.minecraftforge.net") || url.contains("maven.neoforged.net/releases")) {
+            repo.url = uri("https://bmclapi2.bangbang93.com/maven/")
+        } else if (url.contains("maven.neoforged.net/mojang-meta")) {
+            repo.url = rootProject.uri("neoforge-1.21.1/offline-repo")
+        }
+    }
+}
 if (chinaMirrors) {
     allprojects {
-        repositories.all { repo ->
-            if (repo instanceof org.gradle.api.artifacts.repositories.MavenArtifactRepository && repo.url.toString().contains("maven.minecraftforge.net")) {
-                repo.url = uri("https://bmclapi2.bangbang93.com/maven/")
-            }
-        }
-        repositories.whenObjectAdded { repo ->
-            if (repo instanceof org.gradle.api.artifacts.repositories.MavenArtifactRepository && repo.url.toString().contains("maven.minecraftforge.net")) {
-                repo.url = uri("https://bmclapi2.bangbang93.com/maven/")
-            }
-        }
+        repositories.all { repo -> rewriteRepository(repo) }
+        repositories.whenObjectAdded { repo -> rewriteRepository(repo) }
     }
 }
