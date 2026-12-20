@@ -35,3 +35,7 @@ rootProject.name = 'chunk-porter'
 
 include 'core', 'forge-1.20.1', 'tools'
 include 'fabric-1.20.1'
+
+// 1.18.2 targets (T22): appended by the t22 worker; same include style as above.
+include 'forge-1.18.2'
+include 'fabric-1.18.2'
