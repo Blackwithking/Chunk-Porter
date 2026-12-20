@@ -1,0 +1,115 @@
+To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/8.4/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
+Daemon will be stopped at the end of the build 
+
+> Configure project :fabric-1.20.1
+Fabric Loom: 1.5.8
+
+> Configure project :forge-1.20.1
+Java: 17.0.7, JVM: 17.0.7+8-LTS-224 (Oracle Corporation), Arch: amd64
+Neither the 'eclipse' nor the 'idea' plugins were found, but IDE resource copy has been enabled.
+
+> Task :core:compileJava UP-TO-DATE
+> Task :core:processResources NO-SOURCE
+> Task :core:classes UP-TO-DATE
+> Task :core:jar
+> Task :core:compileTestJava UP-TO-DATE
+> Task :core:processTestResources UP-TO-DATE
+> Task :core:testClasses UP-TO-DATE
+> Task :core:test UP-TO-DATE
+> Task :forge-1.20.1:compileJava UP-TO-DATE
+> Task :forge-1.20.1:processResources
+> Task :forge-1.20.1:classes
+> Task :forge-1.20.1:jar
+> Task :forge-1.20.1:downloadMcpConfig
+> Task :forge-1.20.1:extractSrg UP-TO-DATE
+> Task :forge-1.20.1:createMcpToSrg UP-TO-DATE
+> Task :forge-1.20.1:reobfJar
+> Task :forge-1.20.1:jarJar SKIPPED
+> Task :forge-1.20.1:reobfJarJar SKIPPED
+> Task :forge-1.20.1:assemble
+> Task :forge-1.20.1:compileTestJava UP-TO-DATE
+> Task :forge-1.20.1:processTestResources NO-SOURCE
+> Task :forge-1.20.1:testClasses UP-TO-DATE
+
+> Task :forge-1.20.1:test
+
+ConfigValidationTest > unknownGeneratorFallsBackToFlatWithWarning() STANDARD_OUT
+    2026-12-20 14:06:46,831 Test worker WARN Advanced terminal features are not available in this environment
+
+ConfigValidationTest > unknownGeneratorFallsBackToFlatWithWarning() PASSED
+
+ConfigValidationTest > zeroFrameSizeFallsBackToDefaultWithWarning() PASSED
+
+ConfigValidationTest > nullCacheDirectoryFallsBackToDefaultWithWarning() PASSED
+
+ConfigValidationTest > legalWindowPassesThrough() PASSED
+
+ConfigValidationTest > missingFrameSizeFallsBackToDefaultWithWarning() PASSED
+
+ConfigValidationTest > blankGeneratorFallsBackToFlatWithWarning() PASSED
+
+ConfigValidationTest > legalFrameSizesPassThroughUnchanged() PASSED
+
+ConfigValidationTest > everyLegalGeneratorPassesThroughUnchanged() PASSED
+
+ConfigValidationTest > blankCacheDirectoryFallsBackToDefaultWithWarning() PASSED
+
+ConfigValidationTest > validCacheDirectoryPassesThroughTrimmed() PASSED
+
+ConfigValidationTest > missingThresholdFallsBackToOneGibWithWarning() PASSED
+
+ConfigValidationTest > negativeThresholdFallsBackToOneGibWithWarning() PASSED
+
+ConfigValidationTest > invalidValuesAreSummarizedIntoTheQaReport() PASSED
+
+ConfigValidationTest > zeroWindowFallsBackToEightWithWarning() PASSED
+
+ConfigValidationTest > oversizedWindowFallsBackToEightWithWarning() PASSED
+
+ConfigValidationTest > oversizedFrameIsClampedToTheWireCeilingWithWarning() PASSED
+
+ConfigValidationTest > thresholdEdgeValuesPassThrough() PASSED
+
+LangParityTest > zhTranslationsArePresentForTheGuiKeys() PASSED
+
+LangParityTest > bothFilesCarryTheIdenticalKeySet() STANDARD_OUT
+    [lang-parity] T19 lang parity report
+    [lang-parity] en_us.json keys: 84
+    [lang-parity] zh_cn.json keys: 84
+    [lang-parity] missing in zh_cn: (none)
+    [lang-parity] missing in en_us: (none)
+    [lang-parity] verdict: PARITY OK (84 identical keys, placeholders match)
+
+LangParityTest > bothFilesCarryTheIdenticalKeySet() PASSED
+
+IntoCurrentOfflineProofTest > aFailingBackupAbortsBeforeAnyRegionFileIsTouched() PASSED
+
+IntoCurrentOfflineProofTest > atPlacesTheImportedRangeMinCornerAtTheBlockPosition() PASSED
+
+IntoCurrentOfflineProofTest > backupThenRewriteThenRollbackRestoresTheSaveByteForByte() PASSED
+
+RegionWriterIntegrationTest > offlineRoundTripMatchesCanonical() PASSED
+
+RegionWriterIntegrationTest > toOriginTranslatesChunksBlockEntitiesEntitiesAndTicks() PASSED
+
+RegionWriterIntegrationTest > entitiesGoToTheEntitiesRegionAndNotIntoTheChunk() PASSED
+
+RegionWriterIntegrationTest > entityMergeKeepsExistingAndSkipsDuplicateUuids() PASSED
+
+RegionWriterIntegrationTest > missingBiomeFailsWithNamesAndWritesNothing() PASSED
+
+RegionWriterIntegrationTest > atFlagMovesTheRangeCentreToTheGivenColumn() PASSED
+
+RegionWriterIntegrationTest > spawnSitsOnTopOfTheHighestBlockAboveTheRangeCentre() PASSED
+
+> Task :forge-1.20.1:check
+> Task :forge-1.20.1:build
+
+Deprecated Gradle features were used in this build, making it incompatible with Gradle 9.0.
+
+You can use '--warning-mode all' to show the individual deprecation warnings and determine if they come from your own scripts or plugins.
+
+For more on this, please refer to https://docs.gradle.org/8.4/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
+
+BUILD SUCCESSFUL in 27s
+14 actionable tasks: 6 executed, 8 up-to-date
