@@ -1,0 +1,135 @@
+Chunk Porter T22 - genuine version-drift compile error capture (1.18.2)
+
+Context: the 1.20.1 glue was copied into forge-1.18.2 unchanged and compiled
+against MC 1.18.2 / Forge 40.3.11 (official mappings). The errors below are the
+real javac output of that first :forge-1.18.2:compileJava run, before the
+1.18.2 adaptations were applied. They are the version-drift evidence required
+by the T22 QA (failure) note.
+
+Command:
+  JAVA_HOME=JDK17 ./gradlew.bat --no-daemon --console=plain :forge-1.18.2:compileJava
+Exit: BUILD FAILED (25 errors, 1 warning)
+
+Representative errors (full output of that run):
+--------------------------------------------------------------------------------
+forge-1.18.2\src\main\java\com\chunkporter\forge\capture\CaptureManager.java:39: error: package net.minecraft.core.registries does not exist
+import net.minecraft.core.registries.BuiltInRegistries;
+                                    ^
+forge-1.18.2\src\main\java\com\chunkporter\forge\capture\CaptureManager.java:40: error: package net.minecraft.core.registries does not exist
+import net.minecraft.core.registries.Registries;
+                                    ^
+forge-1.18.2\src\main\java\com\chunkporter\forge\capture\CaptureManager.java:44: error: cannot find symbol
+import net.minecraft.network.protocol.game.ClientboundChunksBiomesPacket;
+                                          ^
+  symbol:   class ClientboundChunksBiomesPacket
+  location: package net.minecraft.network.protocol.game
+forge-1.18.2\src\main\java\com\chunkporter\forge\capture\CaptureManager.java:303: error: cannot find symbol
+    public void onChunkBiomes(final ClientPacketListener listener, final ClientboundChunksBiomesPacket packet) {
+                                                                         ^
+  symbol:   class ClientboundChunksBiomesPacket
+  location: class CaptureManager
+forge-1.18.2\src\main\java\com\chunkporter\forge\capture\ClientCaptureEvents.java:23: error: cannot find symbol
+    public static void onPlayerLoggingIn(ClientPlayerNetworkEvent.LoggingIn event) {
+                                                                 ^
+  symbol:   class LoggingIn
+  location: class ClientPlayerNetworkEvent
+forge-1.18.2\src\main\java\com\chunkporter\forge\capture\ClientCaptureEvents.java:28: error: cannot find symbol
+    public static void onPlayerLoggingOut(ClientPlayerNetworkEvent.LoggingOut event) {
+                                                                  ^
+  symbol:   class LoggingOut
+  location: class ClientPlayerNetworkEvent
+forge-1.18.2\src\main\java\com\chunkporter\forge\capture\McNbt.java:17: error: package net.minecraft.core.registries does not exist
+import net.minecraft.core.registries.BuiltInRegistries;
+                                    ^
+forge-1.18.2\src\main\java\com\chunkporter\forge\client\pause\PauseScreenButtons.java:23: error: package net.minecraft.network.chat.contents does not exist
+import net.minecraft.network.chat.contents.TranslatableContents;
+                                          ^
+forge-1.18.2\src\main\java\com\chunkporter\forge\client\pause\PauseScreenButtons.java:83: error: cannot find symbol
+    public static void onScreenInit(ScreenEvent.Init.Post event) {
+                                               ^
+  symbol:   class Init
+  location: class ScreenEvent
+forge-1.18.2\src\main\java\com\chunkporter\forge\container\ContainerCaptureEvents.java:35: error: cannot find symbol
+    public static void onPlayerLoggingIn(ClientPlayerNetworkEvent.LoggingIn event) {
+                                                                 ^
+  symbol:   class LoggingIn
+  location: class ClientPlayerNetworkEvent
+forge-1.18.2\src\main\java\com\chunkporter\forge\container\ContainerCaptureEvents.java:40: error: cannot find symbol
+    public static void onPlayerLoggingOut(ClientPlayerNetworkEvent.LoggingOut event) {
+                                                                  ^
+  symbol:   class LoggingOut
+  location: class ClientPlayerNetworkEvent
+forge-1.18.2\src\main\java\com\chunkporter\forge\mixin\ChunkPacketCaptureMixin.java:7: error: cannot find symbol
+import net.minecraft.network.protocol.game.ClientboundChunksBiomesPacket;
+                                          ^
+  symbol:   class ClientboundChunksBiomesPacket
+  location: package net.minecraft.network.protocol.game
+forge-1.18.2\src\main\java\com\chunkporter\forge\mixin\ChunkPacketCaptureMixin.java:58: error: cannot find symbol
+    private void chunkporter$captureChunkBiomes(ClientboundChunksBiomesPacket packet, CallbackInfo ci) {
+                                                ^
+  symbol:   class ClientboundChunksBiomesPacket
+  location: class ChunkPacketCaptureMixin
+forge-1.18.2\src\main\java\com\chunkporter\forge\world\IntoCurrentImporter.java:23: error: package net.minecraft.core.registries does not exist
+import net.minecraft.core.registries.Registries;
+                                    ^
+forge-1.18.2\src\main\java\com\chunkporter\forge\world\RegionWriterImpl.java:37: error: package net.minecraft.core.registries does not exist
+import net.minecraft.core.registries.Registries;
+                                    ^
+forge-1.18.2\src\main\java\com\chunkporter\forge\world\WorldCreator.java:19: error: package net.minecraft.core.registries does not exist
+import net.minecraft.core.registries.Registries;
+                                    ^
+forge-1.18.2\src\main\java\com\chunkporter\forge\world\WorldCreator.java:20: error: cannot find symbol
+import net.minecraft.server.WorldLoader;
+                           ^
+  symbol:   class WorldLoader
+  location: package net.minecraft.server
+forge-1.18.2\src\main\java\com\chunkporter\forge\world\WorldCreator.java:28: error: cannot find symbol
+import net.minecraft.world.level.WorldDataConfiguration;
+                                ^
+  symbol:   class WorldDataConfiguration
+  location: package net.minecraft.world.level
+forge-1.18.2\src\main\java\com\chunkporter\forge\world\WorldCreator.java:30: error: cannot find symbol
+import net.minecraft.world.level.levelgen.WorldDimensions;
+                                         ^
+  symbol:   class WorldDimensions
+  location: package net.minecraft.world.level.levelgen
+forge-1.18.2\src\main\java\com\chunkporter\forge\world\WorldCreator.java:31: error: cannot find symbol
+import net.minecraft.world.level.levelgen.WorldOptions;
+                                         ^
+  symbol:   class WorldOptions
+  location: package net.minecraft.world.level.levelgen
+forge-1.18.2\src\main\java\com\chunkporter\forge\world\WorldCreator.java:32: error: cannot find symbol
+import net.minecraft.world.level.levelgen.flat.FlatLevelGeneratorPresets;
+                                              ^
+  symbol:   class FlatLevelGeneratorPresets
+  location: package net.minecraft.world.level.levelgen.flat
+forge-1.18.2\src\main\java\com\chunkporter\forge\world\WorldCreator.java:34: error: package net.minecraft.world.level.levelgen.presets does not exist
+import net.minecraft.world.level.levelgen.presets.WorldPreset;
+                                                 ^
+forge-1.18.2\src\main\java\com\chunkporter\forge\world\WorldCreator.java:35: error: package net.minecraft.world.level.levelgen.presets does not exist
+import net.minecraft.world.level.levelgen.presets.WorldPresets;
+                                                 ^
+forge-1.18.2\src\main\java\com\chunkporter\forge\world\WorldCreator.java:228: error: package WorldLoader does not exist
+    private static WorldDimensions dimensionsFor(WorldLoader.DataLoadContext context,
+                                                            ^
+forge-1.18.2\src\main\java\com\chunkporter\forge\world\WorldCreator.java:228: error: cannot find symbol
+    private static WorldDimensions dimensionsFor(WorldLoader.DataLoadContext context,
+                   ^
+  symbol:   class WorldDimensions
+  location: class WorldCreator
+Note: Writing refmap to forge-1.18.2\build\mixin\chunkporter.refmap.json
+Note: Writing refmap to forge-1.18.2\build\mixin\chunkporter.refmap.json
+25 errors
+1 warning
+--------------------------------------------------------------------------------
+
+Drift summarised from this capture (all fixed in the 1.18.2 glue; see
+docs/porting-notes.md section 7):
+  - package net.minecraft.core.registries does not exist (BuiltInRegistries/Registries are 1.19.2+)
+  - class ClientboundChunksBiomesPacket does not exist (packet arrives in 1.19)
+  - ClientPlayerNetworkEvent.LoggingIn/LoggingOut do not exist (1.18.2: LoggedInEvent/LoggedOutEvent)
+  - ScreenEvent.Init.Post does not exist (1.18.2: ScreenEvent.InitScreenEvent.Post)
+  - package net.minecraft.network.chat.contents does not exist (1.18.2: TranslatableComponent)
+  - WorldLoader / WorldDataConfiguration / WorldDimensions / WorldOptions / WorldPresets /
+    FlatLevelGeneratorPresets do not exist (1.20.1 world-creation chain; 1.18.2 uses
+    WorldGenSettings + WorldPreset + Minecraft#makeWorldStem)

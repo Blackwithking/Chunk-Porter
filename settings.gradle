@@ -36,5 +36,11 @@ rootProject.name = 'chunk-porter'
 include 'core', 'forge-1.20.1', 'tools'
 include 'forge-qa-harness'
 include 'fabric-1.20.1'
+
 // T23: Minecraft 1.19.2 targets (Forge 43.x + Fabric), sharing the same core.
 include 'forge-1.19.2', 'fabric-1.19.2'
+
+// 1.18.2 targets (T22): appended by the t22 worker; same include style as above.
+include 'forge-1.18.2'
+include 'fabric-1.18.2'
+
