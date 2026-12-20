@@ -1,0 +1,20 @@
+﻿# net.minecraft.network.protocol.game.ClientboundSectionBlocksUpdatePacket
+# 1.21.1 official client mapping: net.minecraft.network.protocol.game.ClientboundSectionBlocksUpdatePacket -> aek
+# javap (JDK 21) of the obfuscated class aek.class in minecraft_1.21.1_client.jar (SHA1 30c73b1c5da787909b2f73340419fdf13b9def88)
+
+Compiled from "SourceFile"
+public class aek implements zg<abu> {
+  public static final yx<vw, aek> a;
+  private static final int b;
+  private final kf c;
+  private final short[] d;
+  private final dtc[] e;
+  public aek(kf, it.unimi.dsi.fastutil.shorts.ShortSet, dvj);
+  private aek(vw);
+  private void a(vw);
+  public zi<aek> a();
+  public void a(abu);
+  public void a(java.util.function.BiConsumer<jd, dtc>);
+  public void a(wf);
+  static {};
+}

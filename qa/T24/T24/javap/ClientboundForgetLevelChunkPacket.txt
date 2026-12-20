@@ -1,0 +1,20 @@
+# net.minecraft.network.protocol.game.ClientboundForgetLevelChunkPacket
+# official mapping: net.minecraft.network.protocol.game.ClientboundForgetLevelChunkPacket -> ada (1.21.1 client, SHA1 30c73b1c...)
+# extracted with javap (JDK 21) from the obfuscated class ada.class
+
+Compiled from "SourceFile"
+public final class ada extends java.lang.Record implements zg<abu> {
+  private final dcd b;
+  public static final yx<vw, ada> a;
+  private ada(vw);
+  public ada(dcd);
+  private void a(vw);
+  public zi<ada> a();
+  public void a(abu);
+  public final java.lang.String toString();
+  public final int hashCode();
+  public final boolean equals(java.lang.Object);
+  public dcd b();
+  public void a(wf);
+  static {};
+}

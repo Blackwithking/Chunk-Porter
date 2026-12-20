@@ -1,0 +1,18 @@
+# net.minecraft.network.protocol.game.ClientboundBlockUpdatePacket
+# official mapping: net.minecraft.network.protocol.game.ClientboundBlockUpdatePacket -> acd (1.21.1 client, SHA1 30c73b1c...)
+# extracted with javap (JDK 21) from the obfuscated class acd.class
+
+Compiled from "SourceFile"
+public class acd implements zg<abu> {
+  public static final yx<wk, acd> a;
+  private final jd b;
+  private final dtc c;
+  public acd(jd, dtc);
+  public acd(dcc, jd);
+  public zi<acd> a();
+  public void a(abu);
+  public dtc b();
+  public jd e();
+  public void a(wf);
+  static {};
+}

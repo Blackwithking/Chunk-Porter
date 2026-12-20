@@ -1,0 +1,20 @@
+# net.minecraft.network.protocol.game.ClientboundChunkBatchFinishedPacket
+# official mapping: net.minecraft.network.protocol.game.ClientboundChunkBatchFinishedPacket -> aci (1.21.1 client, SHA1 30c73b1c...)
+# extracted with javap (JDK 21) from the obfuscated class aci.class
+
+Compiled from "SourceFile"
+public final class aci extends java.lang.Record implements zg<abu> {
+  private final int b;
+  public static final yx<vw, aci> a;
+  private aci(vw);
+  public aci(int);
+  private void a(vw);
+  public zi<aci> a();
+  public void a(abu);
+  public final java.lang.String toString();
+  public final int hashCode();
+  public final boolean equals(java.lang.Object);
+  public int b();
+  public void a(wf);
+  static {};
+}

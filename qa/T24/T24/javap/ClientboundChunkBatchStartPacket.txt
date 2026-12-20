@@ -1,0 +1,14 @@
+# net.minecraft.network.protocol.game.ClientboundChunkBatchStartPacket
+# official mapping: net.minecraft.network.protocol.game.ClientboundChunkBatchStartPacket -> acj (1.21.1 client, SHA1 30c73b1c...)
+# extracted with javap (JDK 21) from the obfuscated class acj.class
+
+Compiled from "SourceFile"
+public class acj implements zg<abu> {
+  public static final acj a;
+  public static final yx<io.netty.buffer.ByteBuf, acj> b;
+  private acj();
+  public zi<acj> a();
+  public void a(abu);
+  public void a(wf);
+  static {};
+}
