@@ -376,3 +376,116 @@ Build/test evidence for T22 lives in `qa/T22/`. Live in-game regression of the
 this machine (the MCP launcher cannot run 1.18.2 in the T22 session); see
 `qa/T22/DEFERRED-STATUS.md`.
 
+
+
+## 9. 1.14.4 target (`forge-1.14.4`, T29)
+
+The first legacy-band target: Minecraft 1.14.4, Forge 28.2.28, and the whole mod
+(glue + bundled core) ships as Java 8 bytecode. The module compiles with the JDK 17
+toolchain under `options.release = 8`; ForgeGradle's MCP pipeline needs a real JDK 8
+for its own vanilla-source recompile step, discovered through the standard Java
+toolchain mechanism — `org.gradle.java.installations.paths` in `gradle.properties`
+points at the T28 Temurin 8u514 toolchain (path escaped with `\uXXXX` because
+`gradle.properties` is ISO-8859-1). `:forge-1.14.4:build` therefore runs the
+Mojang-official-mapping pipeline on the same Gradle 8.14.3 wrapper as every other
+band; no standalone build dir was needed.
+
+### 9.1 Mappings reality check
+
+`mappings channel 'official', version '1.14.4'` yields the 1.14.4 Mojang names,
+which are NOT the 1.17+ names: the protocol/package restructure happened inside
+Mojang's codebase at 1.17. Key renames vs the 1.18.2 glue this module was ported
+from (all verified by `javap` against `forge-1.14.4-28.2.28_mapped_official_1.14.4.jar`):
+
+| 1.18+ official | 1.14.4 official |
+|---|---|
+| `net.minecraft.network.protocol.game.Clientbound*` | `net.minecraft.network.play.server.S*Packet` |
+| `ClientPacketListener` | `net.minecraft.client.network.play.ClientPlayNetHandler` |
+| `ClientboundLevelChunkWithLightPacket` + `ClientboundLevelChunkPacketData` | one `SChunkDataPacket` (buffer via `getReadBuffer()`, heightmaps `getHeightmaps()`, block-entity tags `getBlockEntitiesTags()`) |
+| `ClientboundForgetLevelChunkPacket` | `SUnloadChunkPacket` |
+| `CompoundTag`/`ListTag`/`NbtIo` | `CompoundNBT`/`ListNBT`/`CompressedStreamTools` |
+| `Component`/`TextComponent`/`TranslatableComponent`/`ChatFormatting` | `ITextComponent`/`StringTextComponent`/`TranslationTextComponent`/`TextFormatting` |
+| `Level`/`ServerLevel`/`ClientLevel`/`LevelChunk` | `World`/`ServerWorld`/`ClientWorld`/`Chunk` |
+| `LevelStorageSource`(+`.LevelStorageAccess`) | `SaveFormat`(+`SaveHandler`) |
+| `SavedData`/`DimensionDataStorage.computeIfAbsent(fn,sup,name)` | `WorldSavedData`/`DimensionSavedDataManager.computeIfAbsent(sup,name)` |
+| `Minecraft#loadLevel`/`setScreen`/`managedBlock` | `Minecraft#selectLevel`/`setScreen`/inherited `ThreadTaskExecutor#managedBlock` |
+| `Player.containerMenu`/`menu.containerId`/`menu.slots` | same names (stable) |
+| `CompoundContainer` | `net.minecraft.inventory.DoubleSidedInventory` (`container1/2`, same SRG fields) |
+| `ForgeConfigSpec`/`SimpleChannel`/`NetworkEvent.Context#enqueueWork` | same (Forge-era classes barely moved) |
+
+Forge 1.14.4 gaps that changed behaviour, not just names:
+
+- **No `RegisterClientCommandsEvent`** (client commands arrive in Forge 1.15.2).
+  The client command layer intercepts `ClientChatEvent` instead: a
+  `/chunkporter ...` line is cancelled before the packet is built and dispatched
+  locally; everything else reaches the server untouched.
+- **No `RegisterCommandsEvent`** (1.15.2). The server command registers on the
+  Brigadier dispatcher from `FMLServerStartingEvent#getCommandDispatcher()`;
+  sources are `net.minecraft.command.CommandSource` with
+  `hasPermission(int)`/`sendSuccess(ITextComponent, boolean)`/`sendFailure(...)`.
+- **No `SimpleChannel#isRemotePresent`** (1.16.x). The transfer channel cannot
+  probe channel presence; sending to a vanilla client is a harmless unknown
+  payload drop, so the guard was replaced with a log line.
+- **No `FMLClientSetupEvent#enqueueWork`**; the part-file cleanup hops onto the
+  client thread via `event.getMinecraftSupplier().get().execute(...)`.
+- **No Mixin on the compile classpath** (1.14.4 ships Mixin 0.7.11 as a coremod
+  and the 0.7.11 line was never published to a public Maven): compileOnly
+  `org.spongepowered:mixin:0.8.5`; the 0.8.5-generated refmap carries the SRG
+  names the 0.7.11 runtime resolves.
+- **`SCloseWindowPacket` has no id getter** (private field): the container-close
+  hook reads the id off the player's currently open menu at HEAD (the close
+  always targets the open menu, and vanilla resets it after the hook returns).
+- **1.14.4 buttons are `String`-message widgets**: the pause-menu split finds the
+  vanilla save-and-quit button by comparing `Button#getMessage()` with the
+  resolved translation of `menu.returnToMenu` (locale-proof, the key has no
+  format args) and builds both halves from resolved strings.
+- **Entity positions**: `Entity` has public `x/y/z`, `xChunk/zChunk`, `removed`
+  fields and `saveWithoutId(CompoundNBT)`/`getEncodeId()` (stable names).
+
+### 9.2 World creation (no WorldStem era)
+
+1.14.4 has no `WorldStem`/`PackRepository`/`RegistryAccess`; the vanilla chain is
+`SaveFormat#getDataTagFor` -> `new WorldInfo(WorldSettings, name)` ->
+`SaveHandler#saveLevelData(WorldInfo)` -> `Minecraft#selectLevel(folder, title,
+settings)`. The import keeps the four-phase shape: phase 2 only picks a free save
+id (`SaveFormat#isNewLevelIdAcceptable`/`levelExists`), phase 3 (RegionWriterImpl)
+creates the save directory and writes region files offline, and phase 4 writes
+`level.dat` with the writer's spawn through `SaveHandler#saveLevelData` before
+calling `selectLevel`, which then loads the existing data instead of generating a
+fresh world. The spawn cannot be set through a `WorldInfo#setSpawn(pos, angle)`
+— 1.14 takes `setSpawn(BlockPos)` only. World types: no void preset in 1.14, so
+`THE_VOID` falls back to `WorldType.FLAT` (documented in `WorldGenerator`).
+
+Dimension identity is `DimensionType.getName(type)` (the only per-dimension
+ResourceLocation in 1.14); storage folders come from
+`DimensionType#getStorageFolder(File)` (`""`/`DIM-1`/`DIM1`), and the save root
+from any `ServerWorld#getLevelStorage().getFolder()` (no `getWorldPath`).
+
+### 9.3 Chunk data (1.14 target direction)
+
+- Export (server): `ChunkSerializer.write(ServerWorld, IChunk)` produces the 1.14
+  chunk root `{DataVersion=1976, Level:{...}}` with entities inside
+  `Level.Entities`; conversion to canonical runs through the core
+  `LegacySectionCodec.toCanonical` with the biome-name table built from
+  `Registry.BIOME` (registration order = the save's stored ids).
+- Import (offline writer): the inverse is `world/Legacy14Composer` — canonical
+  sections are re-packed to the 1.14 STRADDLING bit stream
+  (`bit = cell * bits`), all-air sections are written without Palette/BlockStates,
+  biomes collapse to `Level.Biomes` int[256] (middle-of-4x4 sampling, matching
+  `LegacySectionCodec.biomeSection` in the other direction), entities stay in the
+  chunk (no entities region exists in 1.14, so all entities-dir plumbing from the
+  1.18 writer is gone), `Status` is written as the vanilla 1.14 string `"full"`,
+  and lighting is stripped (`isLightOn = 0`).
+- The 1.20.1 wire-section parser (`CanonicalChunkParser`) does NOT apply: a
+  1.14.4 client's `SChunkDataPacket` carries the 1.14 buffer layout, parsed by the
+  capture layer of this target; the golden fixture
+  (`core/src/test/resources/golden/legacy-1.14.4.nbt`) pins the target shape.
+- Region files: `RegionFile(File)` single-arg ctor, no `flush()` — close() only.
+
+### 9.4 Verification status
+
+`:forge-1.14.4:build` green (29 tests, jar + reobf + refmap with all 9 SRG
+targets verified — `qa/T29/build.log`), `:core:test` green (402 tests —
+`qa/T29/core-test.log`), Java 8 load/run probe green (`qa/T29/java8.txt`).
+Live in-game regression is deferred to the T37/T17 harness (the MCP launcher
+cannot run 1.14.4 here); see `qa/T29/DEFERRED-STATUS.md`.

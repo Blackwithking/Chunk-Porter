@@ -42,6 +42,8 @@ include 'forge-1.19.2', 'fabric-1.19.2'
 // 1.18.2 targets (T22): appended by the t22 worker; same include style as above.
 include 'forge-1.18.2'
 include 'fabric-1.18.2'
+// T29: Minecraft 1.14.4 Forge target (Java 8 bytecode; first legacy-band target).
+include 'forge-1.14.4'
 include 'neoforge-1.21.1'
 include 'forge-1.21.1'
 include 'fabric-1.21.1'
