@@ -1,0 +1,21 @@
+PASS L12 connect localhost 25565 :: connecting to localhost:25565
+INFO L13 wait-world 700 :: waiting for joining a world
+PASS L13 wait-world 700 :: world joined: minecraft:overworld
+INFO L14 wait 200 :: waiting 200 tick(s)
+PASS L15 send gamerule doMobSpawning false :: server command sent: gamerule doMobSpawning false
+PASS L16 send tp @s 9.5 -63 10.5 180 0 :: server command sent: tp @s 9.5 -63 10.5 180 0
+INFO L17 wait 20 :: waiting 20 tick(s)
+INFO L19 log containers first: open the chest so the export carries Items :: containers first: open the chest so the export carries Items
+PASS L20 use 9 -64 9 :: used block at BlockPos{x=9, y=-64, z=9}
+INFO L21 wait 30 :: waiting 30 tick(s)
+PASS L22 cmd chunkporter export --radius 4 --name qa-pause.cport :: client command handled: chunkporter export --radius 4 --name qa-pause.cport
+PASS L23 assert-file chunkporter/exports/qa-pause.cport 400 :: exists: C:\Users\18508\.minecraft\chunkporter\exports\qa-pause.cport
+INFO L24 wait 20 :: waiting 20 tick(s)
+INFO L26 log pause-buttons: import creates a singleplayer world; pause it for the button check :: pause-buttons: import creates a singleplayer world; pause it for the button check
+PASS L27 cmd chunkporter import qa-pause.cport --name qa-t17-pause :: client command handled: chunkporter import qa-pause.cport --name qa-t17-pause
+INFO L28 wait-singleplayer 2400 :: waiting for the imported singleplayer world
+PASS L28 wait-singleplayer 2400 :: integrated server world loaded: minecraft:overworld
+INFO L29 wait 400 :: waiting 400 tick(s)
+PASS L30 screenshot t17-pause-imported-world :: screenshot t17-pause-imported-world.png
+SUMMARY passed=10 failed=0 info=9
+HARNESS-PASS

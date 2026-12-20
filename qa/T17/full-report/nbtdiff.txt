@@ -1,0 +1,9 @@
+nbtdiff
+  left  : F:\vibecode事情\MC模组\Chunk Porter-wt\t17\qa\T17\flow-export-import\qa-flow.cport
+  right : F:\vibecode事情\MC模组\Chunk Porter-wt\t17\qa\T17\flow-export-import\qa-flow-target.cport
+  kind  : cport vs cport
+  chunks: 81 vs 81
+  header: not compared
+DIFF chunk[-4,-4].Entities: list size 0 on left, 1 on right
+DIFF chunk[-1,-4].Entities: list size 0 on left, 2 on right
+FAIL: 2 semantic difference(s)

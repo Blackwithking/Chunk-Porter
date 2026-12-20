@@ -1,0 +1,22 @@
+PASS L11 connect localhost 25565 :: connecting to localhost:25565
+INFO L12 wait-world 2400 :: waiting for joining a world
+PASS L12 wait-world 2400 :: world joined: minecraft:overworld
+INFO L13 wait 200 :: waiting 200 tick(s)
+PASS L14 send gamerule doMobSpawning false :: server command sent: gamerule doMobSpawning false
+PASS L15 send tp @s 9.5 -63 10.5 180 0 :: server command sent: tp @s 9.5 -63 10.5 180 0
+INFO L16 wait 20 :: waiting 20 tick(s)
+INFO L18 log containers: open the chest at 9,-64,9, then export :: containers: open the chest at 9,-64,9, then export
+PASS L19 use 9 -64 9 :: used block at BlockPos{x=9, y=-64, z=9}
+INFO L20 wait 30 :: waiting 30 tick(s)
+PASS L21 cmd chunkporter cache info :: client command handled: chunkporter cache info
+INFO L22 wait 10 :: waiting 10 tick(s)
+PASS L23 screenshot t17-containers-chest-open :: screenshot t17-containers-chest-open.png
+PASS L25 cmd chunkporter export --radius 4 --name qa-containers.cport :: client command handled: chunkporter export --radius 4 --name qa-containers.cport
+PASS L26 assert-file chunkporter/exports/qa-containers.cport 400 :: exists: C:\Users\18508\.minecraft\chunkporter\exports\qa-containers.cport
+INFO L27 wait 20 :: waiting 20 tick(s)
+INFO L29 log the opened chest must be merged; the closed one at 11,-64,9 must be unsynced :: the opened chest must be merged; the closed one at 11,-64,9 must be unsynced
+PASS L30 assert-log-contains C:\Users\18508\AppData\Roaming\.minecraft\mcp_launcher\game\logs\latest.log minecraft:chest at 11, -64, 9 :: log contains 'minecraft:chest at 11, -64, 9'
+PASS L31 assert-log-absent C:\Users\18508\AppData\Roaming\.minecraft\mcp_launcher\game\logs\latest.log minecraft:chest at 9, -64, 9 :: log does not contain 'minecraft:chest at 9, -64, 9'
+PASS L32 screenshot t17-containers-export :: screenshot t17-containers-export.png
+SUMMARY passed=12 failed=0 info=8
+HARNESS-PASS

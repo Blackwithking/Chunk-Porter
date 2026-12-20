@@ -1,0 +1,63 @@
+[2012月2026 14:52:07.517] [main/INFO] [cpw.mods.modlauncher.Launcher/MODLAUNCHER]: ModLauncher running: args [--launchTarget, forgeserver, --fml.forgeVersion, 47.4.28, --fml.mcVersion, 1.20.1, --fml.forgeGroup, net.minecraftforge, --fml.mcpVersion, 20230612.114412, nogui]
+[2012月2026 14:52:07.521] [main/INFO] [cpw.mods.modlauncher.Launcher/MODLAUNCHER]: ModLauncher 10.0.9+10.0.9+main.dcd20f30 starting: java version 17.0.7 by Oracle Corporation; OS Windows 11 arch amd64 version 10.0
+[2012月2026 14:52:07.616] [main/INFO] [net.minecraftforge.fml.loading.ImmediateWindowHandler/]: ImmediateWindowProvider not loading because launch target is forgeserver
+[2012月2026 14:52:07.660] [main/INFO] [mixin/]: SpongePowered MIXIN Subsystem Version=0.8.5 Source=union:/C:/Users/18508/AppData/Roaming/.minecraft/mcp_launcher/server/1.20.1-forge-47.4.28-vanilla/libraries/org/spongepowered/mixin/0.8.5/mixin-0.8.5.jar%2365!/ Service=ModLauncher Env=SERVER
+[2012月2026 14:52:07.840] [main/WARN] [net.minecraftforge.fml.loading.moddiscovery.ModFileParser/LOADING]: Mod file C:\Users\18508\AppData\Roaming\.minecraft\mcp_launcher\server\1.20.1-forge-47.4.28-vanilla\libraries\net\minecraftforge\fmlcore\1.20.1-47.4.28\fmlcore-1.20.1-47.4.28.jar is missing mods.toml file
+[2012月2026 14:52:07.845] [main/WARN] [net.minecraftforge.fml.loading.moddiscovery.ModFileParser/LOADING]: Mod file C:\Users\18508\AppData\Roaming\.minecraft\mcp_launcher\server\1.20.1-forge-47.4.28-vanilla\libraries\net\minecraftforge\javafmllanguage\1.20.1-47.4.28\javafmllanguage-1.20.1-47.4.28.jar is missing mods.toml file
+[2012月2026 14:52:07.848] [main/WARN] [net.minecraftforge.fml.loading.moddiscovery.ModFileParser/LOADING]: Mod file C:\Users\18508\AppData\Roaming\.minecraft\mcp_launcher\server\1.20.1-forge-47.4.28-vanilla\libraries\net\minecraftforge\lowcodelanguage\1.20.1-47.4.28\lowcodelanguage-1.20.1-47.4.28.jar is missing mods.toml file
+[2012月2026 14:52:07.852] [main/WARN] [net.minecraftforge.fml.loading.moddiscovery.ModFileParser/LOADING]: Mod file C:\Users\18508\AppData\Roaming\.minecraft\mcp_launcher\server\1.20.1-forge-47.4.28-vanilla\libraries\net\minecraftforge\mclanguage\1.20.1-47.4.28\mclanguage-1.20.1-47.4.28.jar is missing mods.toml file
+[2012月2026 14:52:07.892] [main/INFO] [net.minecraftforge.fml.loading.moddiscovery.JarInJarDependencyLocator/]: No dependencies to load found. Skipping!
+[2012月2026 14:52:08.692] [main/INFO] [mixin/]: Compatibility level set to JAVA_17
+[2012月2026 14:52:08.694] [main/INFO] [cpw.mods.modlauncher.LaunchServiceHandler/MODLAUNCHER]: Launching target 'forgeserver' with arguments [nogui]
+[2012月2026 14:52:12.364] [modloading-worker-0/INFO] [com.chunkporter.qa.QaHarness/]: [chunkporterqa] dedicated-server harness armed
+[2012月2026 14:52:12.373] [modloading-worker-0/INFO] [net.minecraftforge.common.ForgeMod/FORGEMOD]: Forge mod loading, version 47.4.28, for MC 1.20.1 with MCP 20230612.114412
+[2012月2026 14:52:12.375] [modloading-worker-0/INFO] [net.minecraftforge.common.MinecraftForge/FORGE]: MinecraftForge v47.4.28 Initialized
+[2012月2026 14:52:12.377] [modloading-worker-0/INFO] [com.chunkporter.forge.ChunkPorter/]: Chunk Porter (Forge 1.20.1) loaded
+[2012月2026 14:52:12.668] [Forge Version Check/INFO] [net.minecraftforge.fml.VersionChecker/]: [forge] Starting version check at https://files.minecraftforge.net/net/minecraftforge/forge/promotions_slim.json
+[2012月2026 14:52:13.158] [main/INFO] [com.mojang.authlib.yggdrasil.YggdrasilAuthenticationService/]: Environment: authHost='https://authserver.mojang.com', accountsHost='https://api.mojang.com', sessionHost='https://sessionserver.mojang.com', servicesHost='https://api.minecraftservices.com', name='PROD'
+[2012月2026 14:52:13.578] [main/WARN] [net.minecraft.server.packs.VanillaPackResourcesBuilder/]: Assets URL 'union:/C:/Users/18508/AppData/Roaming/.minecraft/mcp_launcher/server/1.20.1-forge-47.4.28-vanilla/libraries/net/minecraft/server/1.20.1-20230612.114412/server-1.20.1-20230612.114412-srg.jar%23105!/assets/.mcassetsroot' uses unexpected schema
+[2012月2026 14:52:13.578] [main/WARN] [net.minecraft.server.packs.VanillaPackResourcesBuilder/]: Assets URL 'union:/C:/Users/18508/AppData/Roaming/.minecraft/mcp_launcher/server/1.20.1-forge-47.4.28-vanilla/libraries/net/minecraft/server/1.20.1-20230612.114412/server-1.20.1-20230612.114412-srg.jar%23105!/data/.mcassetsroot' uses unexpected schema
+[2012月2026 14:52:14.007] [Forge Version Check/INFO] [net.minecraftforge.fml.VersionChecker/]: [forge] Found status: OUTDATED Current: 47.4.28 Target: 47.4.32
+[2012月2026 14:52:14.585] [main/INFO] [net.minecraft.world.item.crafting.RecipeManager/]: Loaded 7 recipes
+[2012月2026 14:52:14.654] [main/INFO] [net.minecraft.advancements.AdvancementList/]: Loaded 1271 advancements
+[2012月2026 14:52:14.954] [Server thread/INFO] [net.minecraft.server.dedicated.DedicatedServer/]: Starting minecraft server version 1.20.1
+[2012月2026 14:52:14.955] [Server thread/INFO] [net.minecraft.server.dedicated.DedicatedServer/]: Loading properties
+[2012月2026 14:52:14.955] [Server thread/INFO] [net.minecraft.server.dedicated.DedicatedServer/]: Default game type: CREATIVE
+[2012月2026 14:52:14.955] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Generating keypair
+[2012月2026 14:52:15.001] [Server thread/INFO] [net.minecraft.server.dedicated.DedicatedServer/]: Starting Minecraft server on 0.0.0.0:25565
+[2012月2026 14:52:15.014] [Server thread/INFO] [net.minecraft.server.network.ServerConnectionListener/]: Using default channel type
+[2012月2026 14:52:15.167] [Server thread/WARN] [net.minecraft.server.dedicated.DedicatedServer/]: **** SERVER IS RUNNING IN OFFLINE/INSECURE MODE!
+[2012月2026 14:52:15.167] [Server thread/WARN] [net.minecraft.server.dedicated.DedicatedServer/]: The server will make no attempt to authenticate usernames. Beware.
+[2012月2026 14:52:15.167] [Server thread/WARN] [net.minecraft.server.dedicated.DedicatedServer/]: While this makes the game possible to play without internet access, it also opens up the ability for hackers to connect with any username they choose.
+[2012月2026 14:52:15.167] [Server thread/WARN] [net.minecraft.server.dedicated.DedicatedServer/]: To change this, set "online-mode" to "true" in the server.properties file.
+[2012月2026 14:52:15.208] [Server thread/INFO] [net.minecraft.server.dedicated.DedicatedServer/]: Preparing level "world"
+[2012月2026 14:52:15.347] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Preparing start region for dimension minecraft:overworld
+[2012月2026 14:52:16.077] [Worker-Main-3/INFO] [net.minecraft.server.level.progress.LoggerChunkProgressListener/]: Preparing spawn area: 0%
+[2012月2026 14:52:16.079] [Worker-Main-6/INFO] [net.minecraft.server.level.progress.LoggerChunkProgressListener/]: Preparing spawn area: 0%
+[2012月2026 14:52:16.348] [Worker-Main-11/INFO] [net.minecraft.server.level.progress.LoggerChunkProgressListener/]: Preparing spawn area: 17%
+[2012月2026 14:52:16.773] [Server thread/INFO] [net.minecraft.server.level.progress.LoggerChunkProgressListener/]: Time elapsed: 1426 ms
+[2012月2026 14:52:16.773] [Server thread/INFO] [net.minecraft.server.dedicated.DedicatedServer/]: Done (1.593s)! For help, type "help"
+[2012月2026 14:52:16.773] [Server thread/INFO] [net.minecraft.server.dedicated.DedicatedServer/]: Starting remote control listener
+[2012月2026 14:52:16.775] [Server thread/INFO] [net.minecraft.server.rcon.thread.GenericThread/]: Thread RCON Listener started
+[2012月2026 14:52:16.775] [Server thread/INFO] [net.minecraft.server.rcon.thread.RconThread/]: RCON running on 0.0.0.0:25575
+[2012月2026 14:52:16.788] [Server thread/INFO] [net.minecraftforge.server.permission.PermissionAPI/]: Successfully initialized permission handler forge:default_handler
+[2012月2026 14:52:16.790] [Server thread/INFO] [com.chunkporter.qa.ServerRunner/]: [chunkporterqa] server script C:\Users\18508\AppData\Roaming\.minecraft\mcp_launcher\game\qa-run\server-script.txt loaded (12 steps)
+[2012月2026 14:52:21.799] [Server thread/INFO] [com.chunkporter.qa.ServerRunner/]: [chunkporterqa] INFO L3 wait 40 :: waiting 40 tick(s)
+[2012月2026 14:52:23.843] [Server thread/INFO] [com.chunkporter.qa.ServerRunner/]: [chunkporterqa] INFO L4 log T15: OP4 console export of rect 40 40 43 43 (unloaded far chunks) :: T15: OP4 console export of rect 40 40 43 43 (unloaded far chunks)
+[2012月2026 14:52:24.112] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Chunk Porter: exported 16 chunk(s), 0 entity(ies) from minecraft:overworld to C:\Users\18508\AppData\Roaming\.minecraft\mcp_launcher\server\1.20.1-forge-47.4.28-vanilla\.\world\.\chunkporter\exports\server-minecraft_overworld-rect_40_40_43_43-1797749543850.cport (261 ms)
+[2012月2026 14:52:24.112] [Server thread/INFO] [com.chunkporter.forge.server.ServerExportCommand/]: Chunk Porter: exported 16 chunk(s), 0 entity(ies) from minecraft:overworld to C:\Users\18508\AppData\Roaming\.minecraft\mcp_launcher\server\1.20.1-forge-47.4.28-vanilla\.\world\.\chunkporter\exports\server-minecraft_overworld-rect_40_40_43_43-1797749543850.cport (261 ms)
+[2012月2026 14:52:24.112] [Server thread/INFO] [com.chunkporter.qa.ServerRunner/]: [chunkporterqa] PASS L5 run-up chunkporter export rect 40 40 43 43 :: result=16 (> 0)
+[2012月2026 14:52:24.113] [Server thread/INFO] [com.chunkporter.qa.ServerRunner/]: [chunkporterqa] INFO L6 wait 20 :: waiting 20 tick(s)
+[2012月2026 14:52:24.897] [Server thread/INFO] [com.chunkporter.qa.ServerRunner/]: [chunkporterqa] INFO L7 log T15: permission-0 source must be denied :: T15: permission-0 source must be denied
+[2012月2026 14:52:24.898] [Server thread/INFO] [com.chunkporter.qa.ServerRunner/]: [chunkporterqa] PASS L8 run-low chunkporter export rect 0 0 1 1 :: non-OP source was denied (result=0)
+[2012月2026 14:52:24.899] [Server thread/INFO] [com.chunkporter.qa.ServerRunner/]: [chunkporterqa] INFO L9 wait 20 :: waiting 20 tick(s)
+[2012月2026 14:52:25.950] [Server thread/INFO] [com.chunkporter.qa.ServerRunner/]: [chunkporterqa] INFO L10 log T15: 101x101 chunk rect exceeds the default 4096 cap and must be refused :: T15: 101x101 chunk rect exceeds the default 4096 cap and must be refused
+[2012月2026 14:52:25.950] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Chunk Porter: export of rect 0,0 to 100,100 covers 10201 chunks, over the current limit of 4096 chunks (config key 'maxExportChunks' in chunkporter-server.toml)
+[2012月2026 14:52:25.950] [Server thread/INFO] [com.chunkporter.qa.ServerRunner/]: [chunkporterqa] PASS L11 run-down chunkporter export rect 0 0 100 100 :: result=0 as expected
+[2012月2026 14:52:25.952] [Server thread/INFO] [com.chunkporter.qa.ServerRunner/]: [chunkporterqa] INFO L12 wait 20 :: waiting 20 tick(s)
+[2012月2026 14:52:26.992] [Server thread/INFO] [com.chunkporter.qa.ServerRunner/]: [chunkporterqa] INFO L13 log server export checks done :: server export checks done
+[2012月2026 14:52:26.993] [Server thread/INFO] [com.chunkporter.qa.ServerRunner/]: [chunkporterqa] harness finished: passed=3 failed=0 info=8
+[2012月2026 14:52:57.785] [Server thread/INFO] [net.minecraft.server.players.PlayerList/]: ChunkTester[/[::1]:6517] logged in with entity id 3 at (9.435263070232825, -63.0, 11.178254729394283)
+[2012月2026 14:52:57.841] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: ChunkTester joined the game
+[2012月2026 14:53:28.756] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [ChunkTester: Gamerule doMobSpawning is now set to: false]
+[2012月2026 14:53:28.763] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [ChunkTester: Teleported ChunkTester to 9.500000, -63.000000, 10.500000]

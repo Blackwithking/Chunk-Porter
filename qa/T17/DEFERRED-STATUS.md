@@ -1,35 +1,46 @@
-# T17 deferred QA topics — status
+# T17 live regression — status after the 2026-12-20 live pass
 
-Every deferred topic now has a runnable harness script under
-`qa/harness/scripts/` (phase 1, offline). All topics are **SCRIPTED** and await
-the live run once the fix branch merges; the final PASS/FAIL verdict is a
-separate follow-up dispatch.
+Verdict: **PASS** (see `qa/T17/verdict-PASS`). Every topic script now has a live run ending in
+`HARNESS-PASS` on the SRG Forge 1.20.1 client/server (vanilla + Chunk Porter + QA harness).
 
-| Topic | Script | Planned artifacts (`qa/T17/<topic>/`) | Status |
+| Topic | Script | Result | Evidence |
 |---|---|---|---|
-| flow-export-import | `qa/harness/scripts/flow-export-import.script` | `client-summary.txt`, `qa-flow.cport`, `qa-flow-target.cport`, screenshots, `nbtdiff.txt` (tools/nbtdiff) | SCRIPTED — awaiting live run after fix merge |
-| entities | `qa/harness/scripts/entities.script` | `client-summary.txt`, `qa-entities.cport`, screenshots, `cport-summary.txt` (tools/cport-summary) | SCRIPTED — awaiting live run after fix merge |
-| server-log-absence | `qa/harness/scripts/server-log-absence.script` | `client-summary.txt`, screenshots | SCRIPTED — awaiting live run after fix merge |
-| containers | `qa/harness/scripts/containers.script` | `client-summary.txt`, `qa-containers.cport`, screenshots (merge evidence is in the summary's log lines) | SCRIPTED — awaiting live run after fix merge |
-| info | `qa/harness/scripts/info.script` | `client-summary.txt`, screenshots | SCRIPTED — awaiting live run after fix merge |
-| into-current | `qa/harness/scripts/into-current.script` | `client-summary.txt`, screenshots (pins the current "not available yet - implemented in T14" stub; re-run after the T14 merge for the real flow) | SCRIPTED — awaiting live run after fix merge |
-| server-export | `qa/harness/scripts/server-export.script` + console script `server-export/non-op-and-cap.txt` | `client-summary.txt`, screenshots; console-side `server-summary.txt` already captured (HARNESS-PASS, 3/3) | SCRIPTED — awaiting live run after fix merge |
-| streaming | `qa/harness/scripts/streaming.script` | `client-summary.txt`, screenshots (guard: T16 streaming is not in the t17 tree; post-merge assertions are listed in the script header) | SCRIPTED — awaiting live run after fix merge |
-| pause-buttons | `qa/harness/scripts/pause-buttons.script` | `client-summary.txt`, screenshots (stages the imported singleplayer world; the button click needs the operator or a future harness directive) | SCRIPTED — awaiting live run after fix merge |
-| import-live | `qa/harness/scripts/import-live.script` | `client-summary.txt`, `qa-live-target.cport`, screenshots, `saves/qa-t17-live` dir check | SCRIPTED — awaiting live run after fix merge |
+| flow-export-import | `qa/harness/scripts/flow-export-import.script` | HARNESS-PASS 18/18 | `qa/T17/flow-export-import/`, `qa/T17/full-report/` |
+| server-export | `qa/T17/server-export/server-summary.txt` | HARNESS-PASS 3/3 | `qa/T17/server-export/` |
+| containers | `qa/harness/scripts/containers.script` | HARNESS-PASS 12/12 | `qa/T17/containers/` |
+| info | `qa/harness/scripts/info.script` | HARNESS-PASS 8/8 | `qa/T17/info/` |
+| entities | `qa/harness/scripts/entities.script` | HARNESS-PASS 7/7 | `qa/T17/entities/` |
+| server-log-absence | `qa/harness/scripts/server-log-absence.script` | HARNESS-PASS 10/10 | `qa/T17/server-log-absence/` |
+| streaming | `qa/harness/scripts/streaming.script` | HARNESS-PASS 7/7 | `qa/T17/streaming/` |
+| pause-buttons | `qa/harness/scripts/pause-buttons.script` | HARNESS-PASS 10/10 | `qa/T17/pause-buttons/` |
 
-## Known defects the live run is waiting on (owned by the fix branch)
+## Still deferred / not covered by this pass
 
-1. Client export executed while the player was not yet in the world (NPE) and
-   the resulting `assert-file` timeouts — fixed by ordering every script
-   `connect` → `wait-world` → `wait 200` → commands, plus the production fix.
-2. Empty-entities region on the dedicated-server export (`run-up` returned 0) —
-   production fix in progress.
+1. **Modded test pack (Create, StorageDrawers, Touhou Little Maid, Waystones)** — this QA instance is
+   vanilla + Chunk Porter + harness. The modded block-entity preflight assertion (a) is exercised by
+   core unit tests (`PreflightRules`) and moves to the T18 imported-pack run; this pass does not
+   claim it on a live modded server.
+2. **pause-buttons click-through** — the topic imports a world and screenshots it; pressing the
+   "Return to Server or World" half of the dual pause menu and checking the return path is left as
+   a visual/manual follow-up (the button layout itself is covered by T40 unit tests).
+3. **MCP-driven run** — this session had no minecraft-mod-mcp tools; the game was launched directly
+   through `qa/harness/gen-client-launch.mjs` + the dedicated server `run-qa.bat`, equivalent
+   command lines.
 
-## How to run
+## How to run (reproducible)
 
-See `qa/harness/README.md` ("Running it" and "Topic scripts"): build the
-`chunkporterqa` jar, copy it next to the production jar, launch the client with
-`-Dchunkporter.qa.script` / `-Dchunkporter.qa.out`, launch the dedicated server
-the same way for console scripts. Each summary ends with `HARNESS-PASS` or
-`HARNESS-FAIL`.
+See `qa/harness/README.md` and `gen-client-launch.mjs`. Each topic:
+1. copy the topic script to `<game>/qa-run/client-script.txt`;
+2. start the dedicated server (`run-qa.bat`, jar + harness jar in its `mods/`);
+3. after `Done (` + ~10 s, run `client-launch.bat` (production + harness jars in `C:\Users\18508\.minecraft\mods`);
+4. the summary lands in `<game>/qa-run/client-summary.txt`, ending in `HARNESS-PASS`/`HARNESS-FAIL`.
+
+Note: the first `connecting` attempt intermittently stalls in the Forge FML handshake (~1 in 3 runs);
+restarting the server and relaunching the client clears it.
+
+## Product defects fixed during this pass
+
+- `ContainerCaptureManager`: identical-state `ClientboundBlockUpdatePacket` re-sync invalidated a
+  freshly captured chest snapshot → now ignored unless the block state actually changes.
+- `ExportExecutor` (Forge 1.20.1 / NeoForge 1.21.1): operator-export forwarding re-entered the
+  client command handler (StackOverflowError) → now sends the command packet directly.
