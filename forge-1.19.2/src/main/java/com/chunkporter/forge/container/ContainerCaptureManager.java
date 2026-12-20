@@ -371,7 +371,10 @@ public final class ContainerCaptureManager {
             @Override
             public void run() {
                 BlockPos pos = packet.getPos();
-                invalidatePosition(listener, pos);
+                ClientLevel level = Minecraft.getInstance().level;
+                if (level == null || !level.getBlockState(pos).equals(packet.getBlockState())) {
+                    invalidatePosition(listener, pos);
+                }
             }
         });
     }
@@ -384,7 +387,12 @@ public final class ContainerCaptureManager {
         guard("handleChunkBlocksUpdate", new Runnable() {
             @Override
             public void run() {
-                packet.runUpdates((pos, state) -> invalidatePosition(listener, pos));
+                ClientLevel level = Minecraft.getInstance().level;
+                packet.runUpdates((pos, state) -> {
+                    if (level == null || !level.getBlockState(pos).equals(state)) {
+                        invalidatePosition(listener, pos);
+                    }
+                });
             }
         });
     }
