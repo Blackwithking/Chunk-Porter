@@ -1,0 +1,4 @@
+Chunk Porter T14 placement math
+no flag : shift 0,0 -> chunks [0,0, -1,-1]
+--at 100 -50 : shift 7,-3 -> chunks [7,-3, 6,-4] (min corner block 96,-64)
+--to-origin : shift 1,1 -> chunks [1,1, 0,0]

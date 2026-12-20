@@ -1,0 +1,34 @@
+Picked up JAVA_TOOL_OPTIONS: -Duser.language=en -Duser.country=US
+To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/8.14.3/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
+Daemon will be stopped at the end of the build 
+Configuration on demand is an incubating feature.
+
+> Configure project :fabric-1.20.2
+Fabric Loom: 1.10.5
+
+> Task :core:compileJava UP-TO-DATE
+> Task :core:processResources NO-SOURCE
+> Task :core:classes UP-TO-DATE
+
+> Task :fabric-1.20.2:compileJava
+Picked up JAVA_TOOL_OPTIONS: -Duser.language=en -Duser.country=US
+
+> Task :fabric-1.20.2:processResources
+> Task :fabric-1.20.2:classes
+> Task :fabric-1.20.2:jar
+> Task :fabric-1.20.2:compileTestJava NO-SOURCE
+> Task :fabric-1.20.2:processIncludeJars
+> Task :core:jar
+> Task :fabric-1.20.2:processTestResources NO-SOURCE
+> Task :fabric-1.20.2:testClasses UP-TO-DATE
+> Task :fabric-1.20.2:test NO-SOURCE
+> Task :fabric-1.20.2:validateAccessWidener NO-SOURCE
+> Task :fabric-1.20.2:check UP-TO-DATE
+> Task :fabric-1.20.2:remapJar
+> Task :fabric-1.20.2:remapSourcesJar SKIPPED
+> Task :fabric-1.20.2:assemble
+> Task :fabric-1.20.2:build
+
+BUILD SUCCESSFUL in 37s
+7 actionable tasks: 6 executed, 1 up-to-date
+EXIT=0

@@ -44,3 +44,14 @@ include 'forge-1.18.2'
 include 'fabric-1.18.2'
 include 'neoforge-1.21.1'
 
+// T39: Minecraft 1.20.2-1.20.6 batched-chunk protocol band.
+include 'forge-1.20.2', 'neoforge-1.20.2', 'fabric-1.20.2'
+include 'forge-1.20.4', 'neoforge-1.20.4', 'fabric-1.20.4'
+include 'forge-1.20.6', 'neoforge-1.20.6'
+// Fabric Loom 1.10.5 refuses to configure a 1.20.6 project unless Gradle itself
+// runs on Java 21. Keep the default JDK 17 root build working by including the
+// module only when the wrapper is launched with JDK 21+:
+//   JAVA_HOME=<jdk-21> ./gradlew :fabric-1.20.6:build
+if (JavaVersion.current().isCompatibleWith(JavaVersion.VERSION_21)) {
+    include 'fabric-1.20.6'
+}

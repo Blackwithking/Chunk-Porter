@@ -1,0 +1,158 @@
+Picked up JAVA_TOOL_OPTIONS: -Duser.language=en -Duser.country=US
+To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/8.14.3/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
+Daemon will be stopped at the end of the build 
+Configuration on demand is an incubating feature.
+
+> Configure project :neoforge-1.20.4
+Java: 17.0.7, JVM: 17.0.7+8-LTS-224 (Oracle Corporation), Arch: amd64
+
+> Task :core:compileJava UP-TO-DATE
+> Task :core:processResources NO-SOURCE
+> Task :core:classes UP-TO-DATE
+
+> Task :neoforge-1.20.4:createMinecraftArtifacts
+Picked up JAVA_TOOL_OPTIONS: -Duser.language=en -Duser.country=US
+Loaded 105 artifacts from F:\vibecode..\MC..\Chunk Porter-wt\t39\neoforge-1.20.4\build\tmp\createMinecraftArtifacts\nfrt_artifact_manifest.properties
+[1m*** Started working on [4mdownloadJson[0m[0m
+ [1m[92mDONE [0m Completed [4mdownloadJson[0m in 0.03s
+[1m*** Started working on [4mdownloadClientMappings[0m[0m
+[1m*** Started working on [4mdownloadClient[0m[0m
+[1m*** Started working on [4mdownloadServer[0m[0m
+[1m*** Started working on [4mlistLibraries[0m[0m
+ [1m[92mREUSE[0m Used cache of [4mlistLibraries[0m in 0.00s
+ [1m[92mDONE [0m Completed [4mdownloadServer[0m in 0.04s
+ [1m[92mDONE [0m Completed [4mdownloadClientMappings[0m in 0.04s
+ [1m[92mDONE [0m Completed [4mdownloadClient[0m in 0.04s
+[1m*** Started working on [4mmergeMappings[0m[0m
+ [1m[92mREUSE[0m Used cache of [4mmergeMappings[0m in 0.00s
+[1m*** Started working on [4mstripClient[0m[0m
+ [1m[92mREUSE[0m Used cache of [4mstripClient[0m in 0.01s
+[1m*** Started working on [4mextractServer[0m[0m
+ [1m[92mREUSE[0m Used cache of [4mextractServer[0m in 0.00s
+[1m*** Started working on [4mstripServer[0m[0m
+ [1m[92mREUSE[0m Used cache of [4mstripServer[0m in 0.00s
+[1m*** Started working on [4mmerge[0m[0m
+ [1m[92mREUSE[0m Used cache of [4mmerge[0m in 0.00s
+[1m*** Started working on [4mrename[0m[0m
+ [1m[92mREUSE[0m Used cache of [4mrename[0m in 0.00s
+[1m*** Started working on [4mdecompile[0m[0m
+ [1m[92mREUSE[0m Used cache of [4mdecompile[0m in 0.00s
+[1m*** Started working on [4minject[0m[0m
+ [1m[92mREUSE[0m Used cache of [4minject[0m in 0.00s
+[1m*** Started working on [4mpatch[0m[0m
+ [1m[92mREUSE[0m Used cache of [4mpatch[0m in 0.00s
+[1m*** Started working on [4mapplyNeoforgePatches[0m[0m
+ [1m[92mREUSE[0m Used cache of [4mapplyNeoforgePatches[0m in 0.00s
+[1m*** Started working on [4mtransformSources[0m[0m
+ [1m[92mREUSE[0m Used cache of [4mtransformSources[0m in 0.00s
+[1m*** Started working on [4mrecompile[0m[0m
+ [1m[92mREUSE[0m Used cache of [4mrecompile[0m in 0.00s
+[1m*** Started working on [4msourcesWithNeoForge[0m[0m
+ [1m[92mREUSE[0m Used cache of [4msourcesWithNeoForge[0m in 0.00s
+[1m*** Started working on [4mcompiledWithNeoForge[0m[0m
+ [1m[92mREUSE[0m Used cache of [4mcompiledWithNeoForge[0m in 0.00s
+[1m*** Started working on [4msourcesAndCompiledWithNeoForge[0m[0m
+ [1m[92mREUSE[0m Used cache of [4msourcesAndCompiledWithNeoForge[0m in 0.00s
+Total runtime: 1.44s
+
+
+> Task :neoforge-1.20.4:compileJava
+Note: F:\vibecodeÊÂÇé\MCÄ£×é\Chunk Porter-wt\t39\neoforge-1.20.4\src\main\java\com\chunkporter\neoforge\capture\CaptureManager.java uses or overrides a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.
+
+> Task :neoforge-1.20.4:processResources
+> Task :neoforge-1.20.4:classes
+> Task :neoforge-1.20.4:jarJar NO-SOURCE
+> Task :neoforge-1.20.4:jar
+> Task :neoforge-1.20.4:assemble
+> Task :core:jar UP-TO-DATE
+> Task :neoforge-1.20.4:compileTestJava
+> Task :neoforge-1.20.4:processTestResources NO-SOURCE
+> Task :neoforge-1.20.4:testClasses
+
+> Task :neoforge-1.20.4:test
+Picked up JAVA_TOOL_OPTIONS: -Duser.language=en -Duser.country=US
+
+ConfigValidationTest > unknownGeneratorFallsBackToFlatWithWarning() STANDARD_OUT
+    2026-12-20 23:12:28,409 Test worker WARN Advanced terminal features are not available in this environment
+
+ConfigValidationTest > unknownGeneratorFallsBackToFlatWithWarning() PASSED
+
+ConfigValidationTest > zeroFrameSizeFallsBackToDefaultWithWarning() PASSED
+
+ConfigValidationTest > nullCacheDirectoryFallsBackToDefaultWithWarning() PASSED
+
+ConfigValidationTest > legalWindowPassesThrough() PASSED
+
+ConfigValidationTest > missingFrameSizeFallsBackToDefaultWithWarning() PASSED
+
+ConfigValidationTest > blankGeneratorFallsBackToFlatWithWarning() PASSED
+
+ConfigValidationTest > legalFrameSizesPassThroughUnchanged() PASSED
+
+ConfigValidationTest > everyLegalGeneratorPassesThroughUnchanged() PASSED
+
+ConfigValidationTest > blankCacheDirectoryFallsBackToDefaultWithWarning() PASSED
+
+ConfigValidationTest > validCacheDirectoryPassesThroughTrimmed() PASSED
+
+ConfigValidationTest > missingThresholdFallsBackToOneGibWithWarning() PASSED
+
+ConfigValidationTest > negativeThresholdFallsBackToOneGibWithWarning() PASSED
+
+ConfigValidationTest > invalidValuesAreSummarizedIntoTheQaReport() PASSED
+
+ConfigValidationTest > zeroWindowFallsBackToEightWithWarning() PASSED
+
+ConfigValidationTest > oversizedWindowFallsBackToEightWithWarning() PASSED
+
+ConfigValidationTest > oversizedFrameIsClampedToTheWireCeilingWithWarning() PASSED
+
+ConfigValidationTest > thresholdEdgeValuesPassThrough() PASSED
+
+LangParityTest > zhTranslationsArePresentForTheGuiKeys() PASSED
+
+LangParityTest > bothFilesCarryTheIdenticalKeySet() STANDARD_OUT
+    [lang-parity] T19 lang parity report
+    [lang-parity] en_us.json keys: 84
+    [lang-parity] zh_cn.json keys: 84
+    [lang-parity] missing in zh_cn: (none)
+    [lang-parity] missing in en_us: (none)
+    [lang-parity] verdict: PARITY OK (84 identical keys, placeholders match)
+
+LangParityTest > bothFilesCarryTheIdenticalKeySet() PASSED
+
+IntoCurrentOfflineProofTest > aFailingBackupAbortsBeforeAnyRegionFileIsTouched() PASSED
+
+IntoCurrentOfflineProofTest > atPlacesTheImportedRangeMinCornerAtTheBlockPosition() PASSED
+
+IntoCurrentOfflineProofTest > backupThenRewriteThenRollbackRestoresTheSaveByteForByte() PASSED
+
+RegionWriterIntegrationTest > offlineRoundTripMatchesCanonical() PASSED
+
+RegionWriterIntegrationTest > toOriginTranslatesChunksBlockEntitiesEntitiesAndTicks() PASSED
+
+RegionWriterIntegrationTest > entitiesGoToTheEntitiesRegionAndNotIntoTheChunk() PASSED
+
+RegionWriterIntegrationTest > entityMergeKeepsExistingAndSkipsDuplicateUuids() PASSED
+
+RegionWriterIntegrationTest > missingBiomeFailsWithNamesAndWritesNothing() PASSED
+
+RegionWriterIntegrationTest > atFlagMovesTheRangeCentreToTheGivenColumn() PASSED
+
+RegionWriterIntegrationTest > spawnSitsOnTopOfTheHighestBlockAboveTheRangeCentre() PASSED
+
+> Task :neoforge-1.20.4:check
+> Task :neoforge-1.20.4:build
+
+[Incubating] Problems report is available at: file:///F:/vibecode%E4%BA%8B%E6%83%85/MC%E6%A8%A1%E7%BB%84/Chunk%20Porter-wt/t39/build/reports/problems/problems-report.html
+
+Deprecated Gradle features were used in this build, making it incompatible with Gradle 9.0.
+
+You can use '--warning-mode all' to show the individual deprecation warnings and determine if they come from your own scripts or plugins.
+
+For more on this, please refer to https://docs.gradle.org/8.14.3/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
+
+BUILD SUCCESSFUL in 23s
+8 actionable tasks: 6 executed, 2 up-to-date
+neoforge-1.20.4 EXIT=0

@@ -1,0 +1,5 @@
+Chunk Porter T13 spawn placement
+source: real recording cache
+range centre chunk: 0,0
+centre column local (8,8) highest non-air Y: -64
+spawn: 8,-63,8

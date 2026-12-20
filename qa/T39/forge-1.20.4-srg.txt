@@ -1,0 +1,22 @@
+T39 Forge mixin-mappings.tsrg SRG verification (Minecraft 1.20.4 / Forge 49.2.0)
+Source: forge_gradle/minecraft_repo/versions/1.20.4/{client_mappings.txt,mcp_mappings.tsrg}
+
+INFO class net/minecraft/client/multiplayer/ClientPacketListener obf=fnt srg=net/minecraft/src/C_3902_
+OK method net/minecraft/client/multiplayer/ClientPacketListener.handleLevelChunkWithLight(Lnet/minecraft/network/protocol/game/ClientboundLevelChunkWithLightPacket;)V official_obf=a expected=m_183388_ tsrg=m_183388_
+OK method net/minecraft/client/multiplayer/ClientPacketListener.handleChunkBlocksUpdate(Lnet/minecraft/network/protocol/game/ClientboundSectionBlocksUpdatePacket;)V official_obf=a expected=m_5771_ tsrg=m_5771_
+OK method net/minecraft/client/multiplayer/ClientPacketListener.handleBlockUpdate(Lnet/minecraft/network/protocol/game/ClientboundBlockUpdatePacket;)V official_obf=a expected=m_6773_ tsrg=m_6773_
+OK method net/minecraft/client/multiplayer/ClientPacketListener.handleBlockEntityData(Lnet/minecraft/network/protocol/game/ClientboundBlockEntityDataPacket;)V official_obf=a expected=m_7545_ tsrg=m_7545_
+OK method net/minecraft/client/multiplayer/ClientPacketListener.handleChunksBiomes(Lnet/minecraft/network/protocol/game/ClientboundChunksBiomesPacket;)V official_obf=a expected=m_274374_ tsrg=m_274374_
+OK method net/minecraft/client/multiplayer/ClientPacketListener.handleForgetLevelChunk(Lnet/minecraft/network/protocol/game/ClientboundForgetLevelChunkPacket;)V official_obf=a expected=m_5729_ tsrg=m_5729_
+OK method net/minecraft/client/multiplayer/ClientPacketListener.handleChunkBatchStart(Lnet/minecraft/network/protocol/game/ClientboundChunkBatchStartPacket;)V official_obf=a expected=m_292715_ tsrg=m_292715_
+OK method net/minecraft/client/multiplayer/ClientPacketListener.handleChunkBatchFinished(Lnet/minecraft/network/protocol/game/ClientboundChunkBatchFinishedPacket;)V official_obf=a expected=m_293721_ tsrg=m_293721_
+OK method net/minecraft/client/multiplayer/ClientPacketListener.handleOpenScreen(Lnet/minecraft/network/protocol/game/ClientboundOpenScreenPacket;)V official_obf=a expected=m_5980_ tsrg=m_5980_
+OK method net/minecraft/client/multiplayer/ClientPacketListener.handleContainerContent(Lnet/minecraft/network/protocol/game/ClientboundContainerSetContentPacket;)V official_obf=a expected=m_6837_ tsrg=m_6837_
+OK method net/minecraft/client/multiplayer/ClientPacketListener.handleContainerSetSlot(Lnet/minecraft/network/protocol/game/ClientboundContainerSetSlotPacket;)V official_obf=a expected=m_5735_ tsrg=m_5735_
+OK method net/minecraft/client/multiplayer/ClientPacketListener.handleContainerClose(Lnet/minecraft/network/protocol/game/ClientboundContainerClosePacket;)V official_obf=a expected=m_7776_ tsrg=m_7776_
+INFO class net/minecraft/network/protocol/game/ClientboundLevelChunkPacketData obf=aaj srg=net/minecraft/src/C_183117_
+OK field net/minecraft/network/protocol/game/ClientboundLevelChunkPacketData.buffer official_obf=c expected=f_195648_ tsrg=f_195648_
+INFO class net/minecraft/world/CompoundContainer obf=bjt srg=net/minecraft/src/C_463_
+OK field net/minecraft/world/CompoundContainer.container1 official_obf=c expected=f_18910_ tsrg=f_18910_
+OK field net/minecraft/world/CompoundContainer.container2 official_obf=d expected=f_18911_ tsrg=f_18911_
+RESULT ok=18 bad=0

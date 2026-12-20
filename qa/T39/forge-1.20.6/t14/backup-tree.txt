@@ -1,0 +1,22 @@
+Chunk Porter T14 backup tree (offline proof)
+world: C:\Users\18508\AppData\Local\Temp\junit4402700458662339326\world
+backup: C:\Users\18508\AppData\Local\Temp\junit4402700458662339326\world\region-backup-20261216-153000
+touched files: 3 (2 backed up, 1 created by the import)
+
+backup directory tree:
+  . (backup root)
+  manifest.txt  432 bytes
+  region/
+  region/r.-1.-1.mca  12288 bytes
+  region/r.0.0.mca  12288 bytes
+
+manifest.txt:
+  # Chunk Porter region backup - keep this directory, the import never deletes it
+  format=1
+  created=2026-12-16T15:30:00
+  dimension=minecraft:overworld
+  world=C:\Users\18508\AppData\Local\Temp\junit4402700458662339326\world
+  entries=3
+  absent entities/r.0.0.mca
+  a0ea38dc498fdd4ad87bff44f56e2e01f64d78b4901caecef242624bfd2cfae9 12288 region/r.-1.-1.mca
+  0b539c17d70e89ddec03a9bc7f4a7d9e4f747a1e6aca09735c6a2992fdadf2d9 12288 region/r.0.0.mca

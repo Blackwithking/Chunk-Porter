@@ -1,0 +1,9 @@
+Chunk Porter T14 rollback proof (offline, real RegionFile files)
+world: C:\Users\18508\AppData\Local\Temp\junit1928756075855932875\world
+backup: C:\Users\18508\AppData\Local\Temp\junit1928756075855932875\world\region-backup-20261216-153000
+restored files: 2, removed files: 1
+IDENTICAL region/r.-1.-1.mca (12288 bytes, sha256 0c6a5f66d6224ad9cf3d6c8c4800ff5407abb67e4b828b6fc047f08a939c9267)
+IDENTICAL region/r.0.0.mca (12288 bytes, sha256 3621e06b1954c297a2d0d88ffeac5135c32d08cc6cde95c7af2d64d848c7a899)
+IDENTICAL region/r.3.3.mca (12288 bytes, sha256 575ba0d334d905957c2a09bd1ba30876b10be39b7d6754538db27189363bce92)
+entity file created by the import removed again: true
+RESULT: PASS - every pre-import file is byte-for-byte identical again

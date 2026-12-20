@@ -1,0 +1,79 @@
+T39 batch-gap / incomplete-batch evidence
+==========================================
+
+Scope: Minecraft 1.20.2-1.20.6 batched chunk delivery. There is no aggregated
+"chunks" packet in this band: the wire sequence is
+
+    ClientboundChunkBatchStartPacket
+    -> N x ClientboundLevelChunkWithLightPacket
+    -> ClientboundChunkBatchFinishedPacket(batchSize)
+
+so a missing or disagreeing batch finish can never be allowed to hold back or
+delete a chunk that already arrived.
+
+1. Recording order (every loader, every target)
+   core/src/main/java/com/chunkporter/core/capture/CaptureManager side:
+   the full-chunk handler stores target.onBaseline(source, baseline) FIRST and
+   only then calls batchTracker.onChunkFrame(x, z). A batch that spans ticks or
+   never receives its finish marker therefore still has every received chunk in
+   the cache; the tracker only reports accounting gaps.
+
+2. Core state machine
+   core/src/main/java/com/chunkporter/core/capture/ChunkBatchTracker.java
+   core/src/test/java/com/chunkporter/core/capture/ChunkBatchTrackerTest.java
+
+   Command : gradlew.bat --no-daemon --console=plain :core:test
+   Report  : core/build/test-results/test/TEST-com.chunkporter.core.capture.ChunkBatchTrackerTest.xml
+   Result  : suite=ChunkBatchTrackerTest tests=8 failures=0 errors=0
+
+   Cases (all pass):
+   - announcedBatchSizeLargerThanReceivedReportsMissingFrames()
+       finish announces 5 frames but only 3 arrived -> Gap(announced=5, received=3,
+       missing=2, reason=count-mismatch); the 3 received frames remain recorded.
+   - sessionEndClosesOpenBatchAsIncomplete()
+       disconnect before any finish marker -> incompleteBatches+1, gap reported
+       with reason=session-ended-mid-batch; recorded frames kept.
+   - supersededBatchIsReportedIncomplete()
+       a new start while a batch is still open closes the old one as incomplete.
+   - finishWithoutStartReportsGap()
+       finish with no start marker -> gap (not silently accepted).
+   - batchSpanningTicksKeepsEveryFrameWithoutGap()
+       frames split across a client tick boundary are still one batch and no gap.
+   - framesWithoutBatchMarkersCountAsUnbatched()
+       pre-1.20.2 servers (no markers) count as unbatched, never as gaps.
+   - duplicateCoordinateInsideOneBatchIsCountedSeparately()
+       a repeated chunk position inside one batch is counted, not dropped.
+   - resetClearsCountersAndOpenBatch()
+       session reset clears counters and any open batch.
+
+3. Loader wiring in every delivered target
+   Each client capture mixin injects handleChunkBatchStart and
+   handleChunkBatchFinished at HEAD and forwards the packet's batchSize();
+
+     forge-1.20.2    mixin/ChunkPacketCaptureMixin.java:69,74   CaptureManager.java:175,228,370,391
+     forge-1.20.4    mixin/ChunkPacketCaptureMixin.java:69,74   CaptureManager.java:175,228,370,391
+     forge-1.20.6    mixin/ChunkPacketCaptureMixin.java:69,74   CaptureManager.java:175,228,370,391
+     fabric-1.20.2   mixin/ChunkPacketCaptureMixin.java:69,74   CaptureManager.java:174,227,369,390
+     fabric-1.20.4   mixin/ChunkPacketCaptureMixin.java:69,74   CaptureManager.java:174,227,369,390
+     fabric-1.20.6   mixin/ChunkPacketCaptureMixin.java:69,74   CaptureManager.java:174,227,369,390
+     neoforge-1.20.4 mixin/ChunkPacketCaptureMixin.java (batch hooks, no refmap needed)
+                     CaptureManager.java:175,228,370,391
+     neoforge-1.20.6 mixin/ChunkPacketCaptureMixin.java (batch hooks, no refmap needed)
+                     CaptureManager.java:175,228,370,391
+
+   Client tick boundaries annotate the tracker only:
+     forge-1.20.x    ClientCaptureEvents.onClientTick(TickEvent.ClientTickEvent, Phase.END)
+     neoforge-1.20.4 ClientCaptureEvents.onClientTick(TickEvent.ClientTickEvent, Phase.END)
+     neoforge-1.20.6 ClientCaptureEvents.onClientTick(ClientTickEvent.Post)
+     fabric-1.20.x   ClientTickEvents.END_CLIENT_TICK.register(...)
+
+   Session end calls batchTracker.onSessionEnd(), logs every new
+   "chunk batch gap: Gap(...)" warning, and logs the final accounting snapshot.
+   (CaptureManager.onChunkBatchStart / onChunkBatchFinished / onClientTick.)
+
+4. Live-harness status
+   qa/T39/DEFERRED-STATUS.md records that no MCP game launcher is available in
+   this session, so the in-game failure injection (drop a batch finish in a live
+   session and confirm the cached chunks survive) is DEFERRED, not claimed as
+   passing. The pure-Java state machine and the recording ordering above are
+   verified by the unit test run and source inspection.

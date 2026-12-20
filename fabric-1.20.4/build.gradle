@@ -1,0 +1,81 @@
+plugins {
+    id 'fabric-loom' version '1.10.5'
+}
+
+version = '1.0.0+1.20.4-fabric'
+group = mod_group_id
+
+base {
+    archivesName = mod_id
+}
+
+// Minecraft 1.20.1 ships Java 17 bytecode; the Fabric target matches the Forge
+// module's language level so both loaders run the same core bytecode.
+java.toolchain.languageVersion = JavaLanguageVersion.of(17)
+
+repositories {
+    // Loom adds the Fabric Maven itself, but declaring it keeps dependency
+    // resolution explicit (and overrides any mirror that lacks Fabric API).
+    maven {
+        name = 'Fabric'
+        url = 'https://maven.fabricmc.net/'
+    }
+}
+
+dependencies {
+    // Minecraft 1.20.1 with Mojang's official names. Loom remaps the mod to the
+    // intermediary runtime names when it builds the production jar, exactly like
+    // ForgeGradle reobfuscates to SRG.
+    minecraft 'com.mojang:minecraft:1.20.4'
+    mappings loom.officialMojangMappings()
+
+    modImplementation "net.fabricmc:fabric-loader:${fabric_loader_version}"
+    // Fabric API is the ecosystem's standard library (documented exemption):
+    // command registration, lifecycle/interaction events and the networking seam
+    // all live there. It is a required dependency in fabric.mod.json.
+    modImplementation 'net.fabricmc.fabric-api:fabric-api:0.97.3+1.20.4'
+
+    // Platform-independent core logic.
+    implementation project(':core')
+}
+
+loom {
+    // The mod is client-only (fabric.mod.json environment=client), so only a
+    // client run configuration is generated.
+    runs {
+        client {
+            client()
+        }
+    }
+}
+
+// Expand the same mod properties the Forge module expands, so both loaders
+// describe the artifact identically.
+tasks.named('processResources', ProcessResources).configure {
+    // Same reason as the Forge module: the bilingual description carries CJK.
+    filteringCharset = 'UTF-8'
+    var replaceProperties = [
+            mod_id         : mod_id,
+            mod_name       : mod_name,
+            mod_license    : mod_license,
+            mod_version    : mod_version,
+            mod_authors    : mod_authors,
+            mod_description: mod_description,
+    ]
+    inputs.properties replaceProperties
+
+    filesMatching(['fabric.mod.json']) {
+        expand replaceProperties
+    }
+}
+
+tasks.named('jar', Jar).configure {
+    // The core module is plain Java with no Minecraft dependency, so its compiled
+    // classes ship inside the mod jar and the mod stays a single drop-in artifact.
+    // Refer to core's output directories by path and depend on :core:classes
+    // explicitly: a --configure-on-demand build must not evaluate :core while
+    // this module is being configured, yet core's classes still have to be built.
+    dependsOn ':core:classes'
+    from(project(':core').file('build/classes/java/main'))
+    from(project(':core').file('build/resources/main'))
+}

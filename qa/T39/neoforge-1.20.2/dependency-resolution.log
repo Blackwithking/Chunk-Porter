@@ -1,0 +1,117 @@
+Initialized native services in: C:\Users\18508\.gradle\native
+Initialized jansi services in: C:\Users\18508\.gradle\native
+To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/8.14.3/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
+Starting process 'Gradle build daemon'. Working directory: C:\Users\18508\.gradle\daemon\8.14.3 Command: C:\Program Files\Java\jdk-17\bin\java.exe --add-opens=java.base/java.lang=ALL-UNNAMED --add-opens=java.base/java.lang.invoke=ALL-UNNAMED --add-opens=java.base/java.util=ALL-UNNAMED --add-opens=java.prefs/java.util.prefs=ALL-UNNAMED --add-exports=jdk.compiler/com.sun.tools.javac.api=ALL-UNNAMED --add-exports=jdk.compiler/com.sun.tools.javac.util=ALL-UNNAMED --add-opens=java.base/java.util=ALL-UNNAMED --add-opens=java.prefs/java.util.prefs=ALL-UNNAMED --add-opens=java.base/java.nio.charset=ALL-UNNAMED --add-opens=java.base/java.net=ALL-UNNAMED --add-opens=java.base/java.util.concurrent.atomic=ALL-UNNAMED --add-opens=java.xml/javax.xml.namespace=ALL-UNNAMED -Xmx3G -Dfile.encoding=GBK -Duser.country=CN -Duser.language=zh -Duser.variant -cp C:\Users\18508\.gradle\wrapper\dists\gradle-8.14.3-bin\40dfek2kz346l18gf9ltjsnyd\gradle-8.14.3\lib\gradle-daemon-main-8.14.3.jar -javaagent:C:\Users\18508\.gradle\wrapper\dists\gradle-8.14.3-bin\40dfek2kz346l18gf9ltjsnyd\gradle-8.14.3\lib\agents\gradle-instrumentation-agent-8.14.3.jar org.gradle.launcher.daemon.bootstrap.GradleDaemon 8.14.3
+Successfully started process 'Gradle build daemon'
+An attempt to start the daemon took 3.044 secs.
+The client will now receive all logging from the daemon (pid: 21888). The daemon log file: C:\Users\18508\.gradle\daemon\8.14.3\daemon-21888.out.log
+Daemon will be stopped at the end of the build 
+Using 12 worker leases.
+Configuration on demand is an incubating feature.
+Received JVM installation metadata from 'C:\Program Files\Java\jdk-17': {JAVA_HOME=C:\Program Files\Java\jdk-17, JAVA_VERSION=17.0.7, JAVA_VENDOR=Oracle Corporation, RUNTIME_NAME=Java(TM) SE Runtime Environment, RUNTIME_VERSION=17.0.7+8-LTS-224, VM_NAME=Java HotSpot(TM) 64-Bit Server VM, VM_VERSION=17.0.7+8-LTS-224, VM_VENDOR=Oracle Corporation, OS_ARCH=amd64}
+Watching the file system is configured to be enabled if available
+Now considering [F:\vibecode事情\MC模组\Chunk Porter-wt\t39] as hierarchies to watch
+File system watching is active
+Starting Build
+Invalidating in-memory cache of C:\Users\18508\.gradle\caches\journal-1\file-access.bin
+Caching disabled for Groovy DSL script compilation (cp_settings) because:
+  Build cache is disabled
+  Not worth caching.
+Compiling settings file 'F:\vibecode事情\MC模组\Chunk Porter-wt\t39\settings.gradle' using SubsetScriptTransformer.
+Invalidating in-memory cache of C:\Users\18508\.gradle\caches\journal-1\file-access.bin
+Invalidating in-memory cache of C:\Users\18508\.gradle\caches\journal-1\file-access.bin
+Caching disabled for Groovy DSL script compilation (settings) because:
+  Build cache is disabled
+  Not worth caching.
+Compiling settings file 'F:\vibecode事情\MC模组\Chunk Porter-wt\t39\settings.gradle' using BuildScriptTransformer.
+Settings evaluated using settings file 'F:\vibecode事情\MC模组\Chunk Porter-wt\t39\settings.gradle'.
+Projects loaded. Root project using build file 'F:\vibecode事情\MC模组\Chunk Porter-wt\t39\build.gradle'.
+Included projects: [root project 'chunk-porter', project ':core', project ':fabric-1.18.2', project ':fabric-1.19.2', project ':fabric-1.20.1', project ':fabric-1.20.2', project ':fabric-1.20.4', project ':fabric-1.20.6', project ':forge-1.18.2', project ':forge-1.19.2', project ':forge-1.20.1', project ':forge-1.20.2', project ':forge-1.20.4', project ':forge-1.20.6', project ':forge-qa-harness', project ':neoforge-1.20.2', project ':neoforge-1.20.4', project ':neoforge-1.20.6', project ':neoforge-1.21.1', project ':tools']
+Task path ':core:compileJava' matched project ':core'
+
+> Configure project :
+Evaluating root project 'chunk-porter' using build file 'F:\vibecode事情\MC模组\Chunk Porter-wt\t39\build.gradle'.
+Invalidating in-memory cache of C:\Users\18508\.gradle\caches\journal-1\file-access.bin
+
+> Configure project :core
+Evaluating project ':core' using build file 'F:\vibecode事情\MC模组\Chunk Porter-wt\t39\core\build.gradle'.
+Resolved plugin [id: 'java-library']
+Invalidating in-memory cache of C:\Users\18508\.gradle\caches\journal-1\file-access.bin
+Task name matched 'compileJava'
+Task path ':neoforge-1.20.2:createMinecraftArtifacts' matched project ':neoforge-1.20.2'
+
+> Configure project :neoforge-1.20.2
+Evaluating project ':neoforge-1.20.2' using build file 'F:\vibecode事情\MC模组\Chunk Porter-wt\t39\neoforge-1.20.2\build.gradle'.
+Invalidating in-memory cache of C:\Users\18508\.gradle\caches\journal-1\file-access.bin
+Invalidating in-memory cache of C:\Users\18508\.gradle\caches\8.14.3\fileHashes\fileHashes.bin
+Invalidating in-memory cache of C:\Users\18508\.gradle\caches\8.14.3\fileHashes\resourceHashesCache.bin
+Resolved plugin [id: 'net.neoforged.moddev', version: '2.0.99']
+Invalidating in-memory cache of C:\Users\18508\.gradle\caches\journal-1\file-access.bin
+Invalidating in-memory cache of C:\Users\18508\.gradle\caches\8.14.3\fileHashes\fileHashes.bin
+Invalidating in-memory cache of C:\Users\18508\.gradle\caches\8.14.3\fileHashes\resourceHashesCache.bin
+Java: 17.0.7, JVM: 17.0.7+8-LTS-224 (Oracle Corporation), Arch: amd64
+Task name matched 'createMinecraftArtifacts'
+Selected primary task 'compileJava' from project :core
+Starting process 'command 'C:\Program Files\Java\jdk-21\bin\java.exe''. Working directory: C:\Users\18508\.gradle\.tmp\tmp-jvm14841044698813122028probe Command: C:\Program Files\Java\jdk-21\bin\java.exe -Xmx32m -Xms32m -cp . JavaProbe
+Successfully started process 'command 'C:\Program Files\Java\jdk-21\bin\java.exe''
+Received JVM installation metadata from 'C:\Program Files\Java\jdk-21': {JAVA_HOME=C:\Program Files\Java\jdk-21, JAVA_VERSION=21.0.3, JAVA_VENDOR=Oracle Corporation, RUNTIME_NAME=Java(TM) SE Runtime Environment, RUNTIME_VERSION=21.0.3+7-LTS-152, VM_NAME=Java HotSpot(TM) 64-Bit Server VM, VM_VERSION=21.0.3+7-LTS-152, VM_VENDOR=Oracle Corporation, OS_ARCH=amd64}
+Starting process 'command 'C:\Program Files\Java\jre1.8.0_421\bin\java.exe''. Working directory: C:\Users\18508\.gradle\.tmp\tmp-jvm7358487181811765050probe Command: C:\Program Files\Java\jre1.8.0_421\bin\java.exe -Xmx32m -Xms32m -cp . JavaProbe
+Successfully started process 'command 'C:\Program Files\Java\jre1.8.0_421\bin\java.exe''
+Received JVM installation metadata from 'C:\Program Files\Java\jre1.8.0_421': {JAVA_HOME=C:\Program Files\Java\jre1.8.0_421, JAVA_VERSION=1.8.0_421, JAVA_VENDOR=Oracle Corporation, RUNTIME_NAME=Java(TM) SE Runtime Environment, RUNTIME_VERSION=1.8.0_421-b09, VM_NAME=Java HotSpot(TM) 64-Bit Server VM, VM_VERSION=25.421-b09, VM_VENDOR=Oracle Corporation, OS_ARCH=amd64}
+Starting process 'command 'C:\Users\18508\.jdks\temurin-25\bin\java.exe''. Working directory: C:\Users\18508\.gradle\.tmp\tmp-jvm9676574318038510980probe Command: C:\Users\18508\.jdks\temurin-25\bin\java.exe -Xmx32m -Xms32m -cp . JavaProbe
+Successfully started process 'command 'C:\Users\18508\.jdks\temurin-25\bin\java.exe''
+Received JVM installation metadata from 'C:\Users\18508\.jdks\temurin-25': {JAVA_HOME=C:\Users\18508\.jdks\temurin-25, JAVA_VERSION=25.0.5.1, JAVA_VENDOR=Eclipse Adoptium, RUNTIME_NAME=OpenJDK Runtime Environment, RUNTIME_VERSION=25.0.5.1+2-LTS, VM_NAME=OpenJDK 64-Bit Server VM, VM_VERSION=25.0.5.1+2-LTS, VM_VENDOR=Eclipse Adoptium, OS_ARCH=amd64}
+Starting process 'command 'C:\Program Files\Java\jdk-22\bin\java.exe''. Working directory: C:\Users\18508\.gradle\.tmp\tmp-jvm12021703431073023100probe Command: C:\Program Files\Java\jdk-22\bin\java.exe -Xmx32m -Xms32m -cp . JavaProbe
+Successfully started process 'command 'C:\Program Files\Java\jdk-22\bin\java.exe''
+Received JVM installation metadata from 'C:\Program Files\Java\jdk-22': {JAVA_HOME=C:\Program Files\Java\jdk-22, JAVA_VERSION=22.0.1, JAVA_VENDOR=Oracle Corporation, RUNTIME_NAME=Java(TM) SE Runtime Environment, RUNTIME_VERSION=22.0.1+8-16, VM_NAME=Java HotSpot(TM) 64-Bit Server VM, VM_VERSION=22.0.1+8-16, VM_VENDOR=Oracle Corporation, OS_ARCH=amd64}
+Selected primary task 'createMinecraftArtifacts' from project :neoforge-1.20.2
+All projects evaluated.
+Tasks to be executed: [task ':core:compileJava', task ':neoforge-1.20.2:createMinecraftArtifacts']
+Tasks that were excluded: []
+Resolve mutations for :core:compileJava (Thread[Execution worker Thread 4,5,main]) started.
+destroyer locations for task group 0 (Thread[Execution worker Thread 2,5,main]) started.
+:core:compileJava (Thread[Execution worker Thread 2,5,main]) started.
+
+> Task :core:compileJava UP-TO-DATE
+Caching disabled for task ':core:compileJava' because:
+  Build cache is disabled
+Skipping task ':core:compileJava' as it is up-to-date.
+Resolve mutations for :neoforge-1.20.2:createMinecraftArtifacts (Thread[Execution worker Thread 4,5,main]) started.
+:neoforge-1.20.2:createMinecraftArtifacts (Thread[Execution worker Thread 4,5,main]) started.
+
+> Task :neoforge-1.20.2:createMinecraftArtifacts FAILED
+Invalidating in-memory cache of C:\Users\18508\.gradle\caches\journal-1\file-access.bin
+Variant Selection Exception: org.gradle.internal.component.resolution.failure.exception.VariantSelectionByAttributesException caused by Resolution Failure: org.gradle.internal.component.resolution.failure.type.NoVariantsWithMatchingCapabilitiesFailure
+
+[Incubating] Problems report is available at: file:///F:/vibecode%E4%BA%8B%E6%83%85/MC%E6%A8%A1%E7%BB%84/Chunk%20Porter-wt/t39/build/reports/problems/problems-report.html
+
+FAILURE: Build failed with an exception.
+
+* What went wrong:
+Execution failed for task ':neoforge-1.20.2:createMinecraftArtifacts'.
+> Error while evaluating property 'artifactManifestEntries' of task ':neoforge-1.20.2:createMinecraftArtifacts'.
+   > Could not resolve all artifacts for configuration ':neoforge-1.20.2:neoFormRuntimeDependenciesNeoForgeClasses'.
+      > Could not resolve net.neoforged:neoforge:20.2.93.
+        Required by:
+            project :neoforge-1.20.2
+         > Unable to find a variant with the requested capability: coordinates 'net.neoforged:neoforge-moddev-bundle':
+              - Variant 'compile' provides 'net.neoforged:neoforge:20.2.93'
+              - Variant 'enforced-platform-compile' provides 'net.neoforged:neoforge-derived-enforced-platform:20.2.93'
+              - Variant 'enforced-platform-runtime' provides 'net.neoforged:neoforge-derived-enforced-platform:20.2.93'
+              - Variant 'javadoc' provides 'net.neoforged:neoforge:20.2.93'
+              - Variant 'platform-compile' provides 'net.neoforged:neoforge-derived-platform:20.2.93'
+              - Variant 'platform-runtime' provides 'net.neoforged:neoforge-derived-platform:20.2.93'
+              - Variant 'runtime' provides 'net.neoforged:neoforge:20.2.93'
+              - Variant 'sources' provides 'net.neoforged:neoforge:20.2.93'
+
+
+* Try:
+> Review the variant matching algorithm at https://docs.gradle.org/8.14.3/userguide/variant_attributes.html#sec:abm_algorithm.
+> Run with --stacktrace option to get the stack trace.
+> Run with --debug option to get more log output.
+> Run with --scan to get full insights.
+> Get more help at https://help.gradle.org.
+
+BUILD FAILED in 16s
+2 actionable tasks: 1 executed, 1 up-to-date
+Watched directory hierarchies: [F:\vibecode事情\MC模组\Chunk Porter-wt\t39]
