@@ -1,0 +1,18 @@
+PASS L9 connect localhost 25565 :: connecting to localhost:25565
+INFO L10 wait-world 700 :: waiting for joining a world
+PASS L10 wait-world 700 :: world joined: minecraft:overworld
+INFO L11 wait 200 :: waiting 200 tick(s)
+PASS L12 send tp @s 9.5 -63 10.5 180 0 :: server command sent: tp @s 9.5 -63 10.5 180 0
+INFO L13 wait 20 :: waiting 20 tick(s)
+INFO L15 log client-local commands that must never appear in the server log :: client-local commands that must never appear in the server log
+PASS L16 cmd chunkporter cache info :: client command handled: chunkporter cache info
+PASS L17 cmd chunkporter export --radius 2 --name qa-logcheck.cport :: client command handled: chunkporter export --radius 2 --name qa-logcheck.cport
+PASS L18 assert-file chunkporter/exports/qa-logcheck.cport 400 :: exists: C:\Users\18508\.minecraft\chunkporter\exports\qa-logcheck.cport
+INFO L19 wait 20 :: waiting 20 tick(s)
+PASS L20 cmd chunkporter cache clear :: client command handled: chunkporter cache clear
+INFO L22 log the server log must not know about these lines :: the server log must not know about these lines
+PASS L23 assert-log-absent C:\Users\18508\AppData\Roaming\.minecraft\mcp_launcher\server\1.20.1-forge-47.4.28-vanilla\logs\latest.log chunkporter cache :: log does not contain 'chunkporter cache'
+PASS L24 assert-log-absent C:\Users\18508\AppData\Roaming\.minecraft\mcp_launcher\server\1.20.1-forge-47.4.28-vanilla\logs\latest.log chunkporter export --radius 2 :: log does not contain 'chunkporter export --radius 2'
+PASS L25 screenshot t17-log-absence :: screenshot t17-log-absence.png
+SUMMARY passed=10 failed=0 info=6
+HARNESS-PASS

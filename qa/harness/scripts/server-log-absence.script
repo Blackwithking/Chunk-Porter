@@ -14,10 +14,10 @@ wait 20
 
 log client-local commands that must never appear in the server log
 cmd chunkporter cache info
-cmd chunkporter cache clear
 cmd chunkporter export --radius 2 --name qa-logcheck.cport
 assert-file chunkporter/exports/qa-logcheck.cport 400
 wait 20
+cmd chunkporter cache clear
 
 log the server log must not know about these lines
 assert-log-absent C:\Users\18508\AppData\Roaming\.minecraft\mcp_launcher\server\1.20.1-forge-47.4.28-vanilla\logs\latest.log chunkporter cache

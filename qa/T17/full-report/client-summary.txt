@@ -1,0 +1,38 @@
+PASS L14 connect localhost 25565 :: connecting to localhost:25565
+INFO L15 wait-world 2400 :: waiting for joining a world
+PASS L15 wait-world 2400 :: world joined: minecraft:overworld
+INFO L16 wait 200 :: waiting 200 tick(s)
+INFO L17 log setup: anchor next to the baseline chest at 9,-64,9 :: setup: anchor next to the baseline chest at 9,-64,9
+PASS L18 send gamerule doMobSpawning false :: server command sent: gamerule doMobSpawning false
+PASS L19 send gamerule doDaylightCycle false :: server command sent: gamerule doDaylightCycle false
+PASS L20 send tp @s 9.5 -63 10.5 180 0 :: server command sent: tp @s 9.5 -63 10.5 180 0
+INFO L21 wait 20 :: waiting 20 tick(s)
+INFO L23 log container: open the baseline chest so its Items are captured client-side :: container: open the baseline chest so its Items are captured client-side
+PASS L24 use 9 -64 9 :: used block at BlockPos{x=9, y=-64, z=9}
+INFO L25 wait 30 :: waiting 30 tick(s)
+PASS L26 cmd chunkporter cache info :: client command handled: chunkporter cache info
+INFO L27 wait 10 :: waiting 10 tick(s)
+PASS L28 screenshot t17-flow-chest-open :: screenshot t17-flow-chest-open.png
+INFO L29 wait 20 :: waiting 20 tick(s)
+INFO L31 log export: radius 4 around the player chunk (0,0) :: export: radius 4 around the player chunk (0,0)
+PASS L32 cmd chunkporter export --radius 4 --name qa-flow.cport :: client command handled: chunkporter export --radius 4 --name qa-flow.cport
+PASS L33 assert-file chunkporter/exports/qa-flow.cport 400 :: exists: C:\Users\18508\.minecraft\chunkporter\exports\qa-flow.cport
+INFO L34 wait 20 :: waiting 20 tick(s)
+PASS L35 screenshot t17-flow-source-export :: screenshot t17-flow-source-export.png
+INFO L37 log import: the new-world import leaves the server session by itself :: import: the new-world import leaves the server session by itself
+PASS L38 cmd chunkporter import qa-flow.cport --name qa-t17-flow :: client command handled: chunkporter import qa-flow.cport --name qa-t17-flow
+INFO L39 wait-singleplayer 2400 :: waiting for the imported singleplayer world
+PASS L39 wait-singleplayer 2400 :: integrated server world loaded: minecraft:overworld
+INFO L40 wait 400 :: waiting 400 tick(s)
+INFO L42 log target: reopen the imported chest so the re-export carries the same Items :: target: reopen the imported chest so the re-export carries the same Items
+PASS L43 send tp @s 9.5 -63 10.5 180 0 :: server command sent: tp @s 9.5 -63 10.5 180 0
+INFO L44 wait 20 :: waiting 20 tick(s)
+PASS L45 use 9 -64 9 :: used block at BlockPos{x=9, y=-64, z=9}
+INFO L46 wait 30 :: waiting 30 tick(s)
+PASS L47 cmd chunkporter export --radius 4 --name qa-flow-target.cport :: client command handled: chunkporter export --radius 4 --name qa-flow-target.cport
+PASS L48 assert-file chunkporter/exports/qa-flow-target.cport 400 :: exists: C:\Users\18508\.minecraft\chunkporter\exports\qa-flow-target.cport
+INFO L49 wait 20 :: waiting 20 tick(s)
+PASS L50 screenshot t17-flow-imported-world :: screenshot t17-flow-imported-world.png
+INFO L52 stop :: stopping the client
+SUMMARY passed=18 failed=0 info=18
+HARNESS-PASS

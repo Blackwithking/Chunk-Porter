@@ -1,0 +1,14 @@
+PASS L12 connect localhost 25565 :: connecting to localhost:25565
+INFO L13 wait-world 700 :: waiting for joining a world
+PASS L13 wait-world 700 :: world joined: minecraft:overworld
+INFO L14 wait 200 :: waiting 200 tick(s)
+PASS L15 send gamerule doMobSpawning false :: server command sent: gamerule doMobSpawning false
+PASS L16 send tp @s 8.5 -63 6.5 180 0 :: server command sent: tp @s 8.5 -63 6.5 180 0
+INFO L17 wait 100 :: waiting 100 tick(s)
+INFO L19 log entities: export radius 4 while the named mobs are in range :: entities: export radius 4 while the named mobs are in range
+PASS L20 cmd chunkporter export --radius 4 --name qa-entities.cport :: client command handled: chunkporter export --radius 4 --name qa-entities.cport
+PASS L21 assert-file chunkporter/exports/qa-entities.cport 400 :: exists: C:\Users\18508\.minecraft\chunkporter\exports\qa-entities.cport
+INFO L22 wait 20 :: waiting 20 tick(s)
+PASS L23 screenshot t17-entities-source :: screenshot t17-entities-source.png
+SUMMARY passed=7 failed=0 info=5
+HARNESS-PASS

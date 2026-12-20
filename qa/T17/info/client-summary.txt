@@ -1,0 +1,18 @@
+PASS L9 connect localhost 25565 :: connecting to localhost:25565
+INFO L10 wait-world 2400 :: waiting for joining a world
+PASS L10 wait-world 2400 :: world joined: minecraft:overworld
+INFO L11 wait 200 :: waiting 200 tick(s)
+PASS L12 send tp @s 9.5 -63 10.5 180 0 :: server command sent: tp @s 9.5 -63 10.5 180 0
+INFO L13 wait 20 :: waiting 20 tick(s)
+INFO L15 log info: read back the containers export :: info: read back the containers export
+PASS L16 cmd chunkporter info qa-containers.cport :: client command handled: chunkporter info qa-containers.cport
+INFO L17 wait 20 :: waiting 20 tick(s)
+PASS L18 screenshot t17-info-summary :: screenshot t17-info-summary.png
+INFO L20 log info: usage and error paths (no file named, then a missing file) :: info: usage and error paths (no file named, then a missing file)
+PASS L21 cmd chunkporter info :: client command handled: chunkporter info
+INFO L22 wait 10 :: waiting 10 tick(s)
+PASS L23 cmd chunkporter info does-not-exist.cport :: client command handled: chunkporter info does-not-exist.cport
+INFO L24 wait 10 :: waiting 10 tick(s)
+PASS L25 screenshot t17-info-errors :: screenshot t17-info-errors.png
+SUMMARY passed=8 failed=0 info=8
+HARNESS-PASS

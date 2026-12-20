@@ -1,0 +1,15 @@
+PASS L15 connect localhost 25565 :: connecting to localhost:25565
+INFO L16 wait-world 700 :: waiting for joining a world
+PASS L16 wait-world 700 :: world joined: minecraft:overworld
+INFO L17 wait 200 :: waiting 200 tick(s)
+PASS L18 send tp @s 9.5 -63 10.5 180 0 :: server command sent: tp @s 9.5 -63 10.5 180 0
+INFO L19 wait 20 :: waiting 20 tick(s)
+INFO L21 log streaming guard: the server export path still works :: streaming guard: the server export path still works
+PASS L22 send chunkporter export radius 4 :: server command sent: chunkporter export radius 4
+INFO L23 wait 60 :: waiting 60 tick(s)
+PASS L24 assert-log-contains C:\Users\18508\AppData\Roaming\.minecraft\mcp_launcher\server\1.20.1-forge-47.4.28-vanilla\logs\latest.log Chunk Porter: exported :: log contains 'Chunk Porter: exported'
+INFO L26 log streaming guard: the client must not claim a streamed receipt :: streaming guard: the client must not claim a streamed receipt
+PASS L27 assert-log-absent C:\Users\18508\AppData\Roaming\.minecraft\mcp_launcher\game\logs\latest.log server export received :: log does not contain 'server export received'
+PASS L28 screenshot t17-streaming-guard :: screenshot t17-streaming-guard.png
+SUMMARY passed=7 failed=0 info=6
+HARNESS-PASS
