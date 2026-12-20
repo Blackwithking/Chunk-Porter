@@ -101,7 +101,16 @@ public final class CapturedChunk {
 
     /** Reads a captured chunk written by {@link #toNbt()}. */
     public static CapturedChunk fromNbt(NbtCompound root) {
-        CapturedChunk chunk = new CapturedChunk(ChunkBaseline.fromNbt(NbtSupport.requireCompound(root, "Baseline")));
+        return fromNbt(root, null);
+    }
+
+    /**
+     * Reads a captured chunk whose baseline references a shared snapshot instead of
+     * embedding one.
+     */
+    public static CapturedChunk fromNbt(NbtCompound root, RegistrySnapshot snapshot) {
+        CapturedChunk chunk = new CapturedChunk(
+                ChunkBaseline.fromNbt(NbtSupport.requireCompound(root, "Baseline"), snapshot));
         NbtList deltaList = NbtSupport.requireList(root, "Deltas");
         for (int i = 0; i < deltaList.size(); i++) {
             chunk.appendDelta(ChunkDelta.fromNbt(

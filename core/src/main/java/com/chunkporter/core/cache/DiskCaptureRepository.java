@@ -25,11 +25,13 @@ import com.chunkporter.core.capture.CaptureSource;
 import com.chunkporter.core.capture.ChunkBaseline;
 import com.chunkporter.core.capture.ChunkDelta;
 import com.chunkporter.core.capture.CapturedChunk;
+import com.chunkporter.core.capture.RegistrySnapshot;
 import com.chunkporter.core.cport.CportFormatException;
 
 /**
  * The persistent {@link CaptureSink}: one gzip NBT document per chunk column under
- * {@code <root>/<encoded bucket>/<x>_<z>.nbt.gz}, plus {@code manifest.json}.
+ * {@code <root>/<encoded bucket>/<x>_<z>.nbt.gz}, shared registry snapshots under
+ * {@code <root>/_snapshots/<hash>.nbt.gz}, plus {@code manifest.json}.
  *
  * <p>Write path: the live chunk is kept in memory (so a delta is a cheap append, not
  * a disk read) and the whole document is rewritten per event — small file, temp +
@@ -66,6 +68,10 @@ public final class DiskCaptureRepository implements CaptureSink, Closeable {
     /** Last capture time per bucket, for the degraded (memory-only) info(). */
     private final ConcurrentHashMap<String, Long> lastCaptureMillis =
             new ConcurrentHashMap<String, Long>();
+
+    /** Parsed shared registry snapshots by hash, so a cold load parses each one once. */
+    private final ConcurrentHashMap<String, RegistrySnapshot> parsedSnapshots =
+            new ConcurrentHashMap<String, RegistrySnapshot>();
 
     private final Object writeLock = new Object();
     private final Set<String> reportedWriteFailures = ConcurrentHashMap.newKeySet();
@@ -172,7 +178,7 @@ public final class DiskCaptureRepository implements CaptureSink, Closeable {
             return null;
         }
         try {
-            return CacheEntryCodec.read(file).chunk();
+            return CacheEntryCodec.read(file, CacheEntryCodec.snapshotsDir(root), parsedSnapshots).chunk();
         } catch (IOException | CportFormatException | RuntimeException e) {
             notify(CacheNotifications.corruptEntry(file.toString(), e.toString()));
             return null;
@@ -275,7 +281,7 @@ public final class DiskCaptureRepository implements CaptureSink, Closeable {
             Path temp = file.resolveSibling(file.getFileName().toString() + TEMP_SUFFIX);
             try {
                 Files.createDirectories(file.getParent());
-                CacheEntryCodec.write(temp, source, chunk, System.currentTimeMillis());
+                CacheEntryCodec.writeShared(temp, source, chunk, System.currentTimeMillis());
                 try {
                     Files.move(temp, file, StandardCopyOption.REPLACE_EXISTING,
                             StandardCopyOption.ATOMIC_MOVE);
@@ -342,6 +348,9 @@ public final class DiskCaptureRepository implements CaptureSink, Closeable {
             try (DirectoryStream<Path> dirs = Files.newDirectoryStream(root)) {
                 for (Path dir : dirs) {
                     if (!Files.isDirectory(dir)) {
+                        continue;
+                    }
+                    if (CacheEntryCodec.SNAPSHOT_DIR.equals(dir.getFileName().toString())) {
                         continue;
                     }
                     CacheInfo.BucketSummary summary =

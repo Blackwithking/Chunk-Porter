@@ -9,6 +9,7 @@ inspect and empty it.
 ```
 <gameDir>/chunkporter/cache/
   manifest.json                                  bucket index (see below)
+  _snapshots/<hash>.nbt.gz                       shared registry snapshots (one per registry state)
   <encoded bucket>/<x>_<z>.nbt.gz               one gzip NBT document per chunk column
 ```
 
@@ -41,12 +42,22 @@ triple), so decoding is unambiguous. Example:
 
 Each `<x>_<z>.nbt.gz` is envelope version 1 around the recording model's captured
 chunk: `{EnvelopeVersion:1, SourceId, Dim, X, Z, SavedAtMillis, Generation,
-Baseline, Deltas}`. The baseline carries its **full registry snapshot** (the
-numeric block-state/biome id mapping of the recording session), so an entry stays
-decodable after a restart or a datapack reload. Writes are atomic: temp file +
-move, one small rewrite per captured event. A new full chunk packet for the same
-column overwrites the file and clears its delta log; a chunk being unloaded keeps
-the file (persistence is the point) and only drops the in-memory working copy.
+Baseline, Deltas}`. The baseline's `SnapshotHash` names a shared registry
+snapshot (the numeric block-state/biome id mapping of the recording session) stored
+once under `_snapshots/<hash>.nbt.gz`, so an entry stays decodable after a restart
+or a datapack reload without copying the snapshot into every chunk. Readers also
+still accept an embedded `Snapshot` compound in the baseline (older entries / small
+standalone documents). Writes are atomic: temp file + move; the snapshot file is
+created only when missing and a new full chunk packet for the same column
+overwrites the entry and clears its delta log. A chunk being unloaded keeps the
+file (persistence is the point) and only drops the in-memory working copy.
+
+Why the snapshot is shared: a heavily modded pack can register well over a million
+block-state ids (a 367-mod pack produced **1,493,973** states, i.e. a ~194 MB NBT
+snapshot that gzips to ~4.3 MB). Embedding that in every chunk turned each capture
+write into a multi-second gzip of 194 MB and stalled the client on every block
+update; with the shared store each chunk entry is a few tens of KB and the snapshot
+is serialized once per recorded registry state.
 
 ## Manifest
 
@@ -58,9 +69,9 @@ cache.
 
 ## `cache clear` semantics
 
-Clear deletes every bucket directory and the manifest. Chunks recorded after the
-clear simply start filling the cache again. Entries from an older session are
-gone for good.
+Clear deletes every bucket directory, `_snapshots/` and the manifest. Chunks
+recorded after the clear simply start filling the cache again. Entries from an
+older session are gone for good.
 
 ## Low disk and unwritable roots
 

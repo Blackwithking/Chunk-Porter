@@ -130,11 +130,23 @@ public final class ChunkBaseline {
 
     /** Reads a baseline written by {@link #toNbt()} (the snapshot must be present). */
     public static ChunkBaseline fromNbt(NbtCompound root) {
+        return fromNbt(root, null);
+    }
+
+    /**
+     * Reads a baseline. When {@code snapshot} is non-null it replaces the embedded
+     * {@code Snapshot} compound (used by the cache, which stores one shared snapshot
+     * per cache root and references it by hash).
+     */
+    public static ChunkBaseline fromNbt(NbtCompound root, RegistrySnapshot snapshot) {
         NbtList entities = NbtSupport.requireList(root, "BlockEntities");
         List<NbtCompound> blockEntities = new ArrayList<NbtCompound>(entities.size());
         for (int i = 0; i < entities.size(); i++) {
             blockEntities.add(NbtSupport.requireListCompound(entities, i, "BlockEntities[" + i + "]"));
         }
+        RegistrySnapshot resolved = snapshot != null
+                ? snapshot
+                : RegistrySnapshot.fromNbt(NbtSupport.requireCompound(root, "Snapshot"));
         return new ChunkBaseline(
                 NbtSupport.requireInt(root, "X"),
                 NbtSupport.requireInt(root, "Z"),
@@ -142,7 +154,7 @@ public final class ChunkBaseline {
                 NbtSupport.requireBytes(root, "RawSections"),
                 NbtSupport.requireCompound(root, "Heightmaps"),
                 blockEntities,
-                RegistrySnapshot.fromNbt(NbtSupport.requireCompound(root, "Snapshot")),
+                resolved,
                 NbtSupport.requireLong(root, "Generation"));
     }
 

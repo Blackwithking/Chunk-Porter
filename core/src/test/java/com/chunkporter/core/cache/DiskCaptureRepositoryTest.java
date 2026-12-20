@@ -8,18 +8,22 @@ import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.io.IOException;
+import java.io.InputStream;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.DirectoryStream;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.zip.GZIPInputStream;
 
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
 
 import com.chunkporter.core.capture.CaptureSource;
 import com.chunkporter.core.capture.CapturedChunk;
+import com.chunkporter.core.nbt.NbtCompound;
+import com.chunkporter.core.nbt.NbtReader;
 
 /**
  * The repository's behavioural contract, through real files in temp directories:
@@ -285,12 +289,67 @@ class DiskCaptureRepositoryTest {
         assertNull(repo.load(HOST, 1, 1));
     }
 
+    @Test
+    void sharedSnapshotIsStoredOnceAndNotEmbeddedInChunks() throws Exception {
+        Path root = dir.resolve("cache");
+        DiskCaptureRepository repo = new DiskCaptureRepository(root);
+        repo.onBaseline(HOST, CacheTestFixtures.baseline(1, 1, 1L));
+        repo.onBaseline(HOST, CacheTestFixtures.baseline(2, 2, 1L));
+
+        Path snapshotsDir = root.resolve(CacheEntryCodec.SNAPSHOT_DIR);
+        assertTrue(Files.isDirectory(snapshotsDir), "shared snapshot directory must exist");
+        List<Path> snapshots = dirChildren(snapshotsDir);
+        assertEquals(1, snapshots.size(), "one registry snapshot shared by both chunks");
+
+        Path entry = root.resolve(CacheBucket.of(HOST).encodedName()).resolve("1_1.nbt.gz");
+        NbtCompound raw;
+        try (InputStream in = Files.newInputStream(entry);
+             GZIPInputStream gzip = new GZIPInputStream(in)) {
+            raw = NbtReader.readRoot(gzip).compound();
+        }
+        NbtCompound baseline = (NbtCompound) raw.get("Baseline");
+        assertNull(baseline.get("Snapshot"), "chunk documents must reference the snapshot by hash");
+        assertEquals(CacheTestFixtures.snapshot().hash(),
+                ((com.chunkporter.core.nbt.NbtString) baseline.get("SnapshotHash")).value());
+
+        DiskCaptureRepository cold = new DiskCaptureRepository(root);
+        CapturedChunk loaded = cold.load(HOST, 2, 2);
+        assertNotNull(loaded);
+        assertEquals(CacheTestFixtures.snapshot(), loaded.baseline().snapshot());
+        assertEquals(2, cold.info().entryCount(), "the snapshot directory is not a bucket entry");
+        assertEquals(1, cold.info().bucketCount());
+
+        cold.clear();
+        assertFalse(Files.exists(snapshotsDir), "cache clear removes shared snapshots too");
+        cold.close();
+        repo.close();
+    }
+
+    @Test
+    void missingSharedSnapshotIsReportedAndLoadReturnsNull() throws Exception {
+        CacheTestFixtures.RecordingListener listener = new CacheTestFixtures.RecordingListener();
+        Path root = dir.resolve("cache");
+        DiskCaptureRepository repo = new DiskCaptureRepository(root, listener);
+        repo.onBaseline(HOST, CacheTestFixtures.baseline(3, -7, 1L));
+        Path snapshotsDir = root.resolve(CacheEntryCodec.SNAPSHOT_DIR);
+        for (Path snapshot : dirChildren(snapshotsDir)) {
+            Files.delete(snapshot);
+        }
+
+        assertNull(repo.load(HOST, 3, -7));
+        assertFalse(listener.corruptEntries.isEmpty(), "a missing shared snapshot is a corrupt entry");
+        repo.close();
+    }
+
     // ------------------------------------------------------------------ helpers
 
     private static long sumEntryBytes(Path root) throws IOException {
         long total = 0L;
         for (Path child : dirChildren(root)) {
             if (!Files.isDirectory(child)) {
+                continue;
+            }
+            if (CacheEntryCodec.SNAPSHOT_DIR.equals(child.getFileName().toString())) {
                 continue;
             }
             try (DirectoryStream<Path> files = Files.newDirectoryStream(child)) {
