@@ -1,0 +1,18 @@
+﻿# net.minecraft.network.protocol.game.ClientboundLevelChunkPacketData$BlockEntityInfo
+# 1.21.1 official client mapping: net.minecraft.network.protocol.game.ClientboundLevelChunkPacketData$BlockEntityInfo -> adf$a
+# javap (JDK 21) of the obfuscated class adf$a.class in minecraft_1.21.1_client.jar (SHA1 30c73b1c5da787909b2f73340419fdf13b9def88)
+
+Compiled from "SourceFile"
+class adf$a {
+  public static final yx<wk, adf$a> a;
+  public static final yx<wk, java.util.List<adf$a>> b;
+  final int c;
+  final int d;
+  final dqj<?> e;
+  final ub f;
+  private adf$a(int, int, dqj<?>, ub);
+  private adf$a(wk);
+  private void a(wk);
+  static adf$a a(dqh);
+  static {};
+}

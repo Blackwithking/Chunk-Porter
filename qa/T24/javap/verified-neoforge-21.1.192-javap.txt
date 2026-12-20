@@ -1,0 +1,604 @@
+# Verified against NeoForge 21.1.192 / Minecraft 1.21.1 (official-mapped, NeoForge-patched) jar
+# Source jar at dump time: compiledWithNeoForge_a717d339e13a7cdcf3724bcaeaf59e675e749851_output.jar
+# sha1: 910297e217cb1d4e6f0a6ff95763396167a0edeb
+# (NFRT periodic cache maintenance later regenerated the intermediate as
+#  compiledWithNeoForge_74b969a48de42685cdeee7e72563424aebaaf2bf_output.jar from the same
+#  NeoForge 21.1.192 + NeoForm 1.21.1-20240808.144430 inputs.)
+# classes absent from 1.21.1 (jar tf searches):
+ClientboundChunksPacket: 0
+SerializableChunkData: 0
+
+=== net.minecraft.network.protocol.game.ClientboundLevelChunkWithLightPacket ===
+Compiled from "ClientboundLevelChunkWithLightPacket.java"
+public class net.minecraft.network.protocol.game.ClientboundLevelChunkWithLightPacket implements net.minecraft.network.protocol.Packet<net.minecraft.network.protocol.game.ClientGamePacketListener> {
+  public static final net.minecraft.network.codec.StreamCodec<net.minecraft.network.RegistryFriendlyByteBuf, net.minecraft.network.protocol.game.ClientboundLevelChunkWithLightPacket> STREAM_CODEC;
+  private final int x;
+  private final int z;
+  private final net.minecraft.network.protocol.game.ClientboundLevelChunkPacketData chunkData;
+  private final net.minecraft.network.protocol.game.ClientboundLightUpdatePacketData lightData;
+  public net.minecraft.network.protocol.game.ClientboundLevelChunkWithLightPacket(net.minecraft.world.level.chunk.LevelChunk, net.minecraft.world.level.lighting.LevelLightEngine, java.util.BitSet, java.util.BitSet);
+  private net.minecraft.network.protocol.game.ClientboundLevelChunkWithLightPacket(net.minecraft.network.RegistryFriendlyByteBuf);
+  private void write(net.minecraft.network.RegistryFriendlyByteBuf);
+  public net.minecraft.network.protocol.PacketType<net.minecraft.network.protocol.game.ClientboundLevelChunkWithLightPacket> type();
+  public void handle(net.minecraft.network.protocol.game.ClientGamePacketListener);
+  public int getX();
+  public int getZ();
+  public net.minecraft.network.protocol.game.ClientboundLevelChunkPacketData getChunkData();
+  public net.minecraft.network.protocol.game.ClientboundLightUpdatePacketData getLightData();
+  public void handle(net.minecraft.network.PacketListener);
+  static {};
+}
+
+=== net.minecraft.network.protocol.game.ClientboundLevelChunkPacketData ===
+Compiled from "ClientboundLevelChunkPacketData.java"
+public class net.minecraft.network.protocol.game.ClientboundLevelChunkPacketData {
+  private static final int TWO_MEGABYTES;
+  private final net.minecraft.nbt.CompoundTag heightmaps;
+  private final byte[] buffer;
+  private final java.util.List<net.minecraft.network.protocol.game.ClientboundLevelChunkPacketData$BlockEntityInfo> blockEntitiesData;
+  public net.minecraft.network.protocol.game.ClientboundLevelChunkPacketData(net.minecraft.world.level.chunk.LevelChunk);
+  public net.minecraft.network.protocol.game.ClientboundLevelChunkPacketData(net.minecraft.network.RegistryFriendlyByteBuf, int, int);
+  public void write(net.minecraft.network.RegistryFriendlyByteBuf);
+  private static int calculateChunkSize(net.minecraft.world.level.chunk.LevelChunk);
+  private io.netty.buffer.ByteBuf getWriteBuffer();
+  public static void extractChunkData(net.minecraft.network.FriendlyByteBuf, net.minecraft.world.level.chunk.LevelChunk);
+  public java.util.function.Consumer<net.minecraft.network.protocol.game.ClientboundLevelChunkPacketData$BlockEntityTagOutput> getBlockEntitiesTagsConsumer(int, int);
+  private void getBlockEntitiesTags(net.minecraft.network.protocol.game.ClientboundLevelChunkPacketData$BlockEntityTagOutput, int, int);
+  public net.minecraft.network.FriendlyByteBuf getReadBuffer();
+  public net.minecraft.nbt.CompoundTag getHeightmaps();
+  private void lambda$getBlockEntitiesTagsConsumer$0(int, int, net.minecraft.network.protocol.game.ClientboundLevelChunkPacketData$BlockEntityTagOutput);
+}
+
+=== net.minecraft.network.protocol.game.ClientboundChunkBatchStartPacket ===
+Compiled from "ClientboundChunkBatchStartPacket.java"
+public class net.minecraft.network.protocol.game.ClientboundChunkBatchStartPacket implements net.minecraft.network.protocol.Packet<net.minecraft.network.protocol.game.ClientGamePacketListener> {
+  public static final net.minecraft.network.protocol.game.ClientboundChunkBatchStartPacket INSTANCE;
+  public static final net.minecraft.network.codec.StreamCodec<io.netty.buffer.ByteBuf, net.minecraft.network.protocol.game.ClientboundChunkBatchStartPacket> STREAM_CODEC;
+  private net.minecraft.network.protocol.game.ClientboundChunkBatchStartPacket();
+  public net.minecraft.network.protocol.PacketType<net.minecraft.network.protocol.game.ClientboundChunkBatchStartPacket> type();
+  public void handle(net.minecraft.network.protocol.game.ClientGamePacketListener);
+  public void handle(net.minecraft.network.PacketListener);
+  static {};
+}
+
+=== net.minecraft.network.protocol.game.ClientboundChunkBatchFinishedPacket ===
+Compiled from "ClientboundChunkBatchFinishedPacket.java"
+public final class net.minecraft.network.protocol.game.ClientboundChunkBatchFinishedPacket extends java.lang.Record implements net.minecraft.network.protocol.Packet<net.minecraft.network.protocol.game.ClientGamePacketListener> {
+  private final int batchSize;
+  public static final net.minecraft.network.codec.StreamCodec<net.minecraft.network.FriendlyByteBuf, net.minecraft.network.protocol.game.ClientboundChunkBatchFinishedPacket> STREAM_CODEC;
+  private net.minecraft.network.protocol.game.ClientboundChunkBatchFinishedPacket(net.minecraft.network.FriendlyByteBuf);
+  public net.minecraft.network.protocol.game.ClientboundChunkBatchFinishedPacket(int);
+  private void write(net.minecraft.network.FriendlyByteBuf);
+  public net.minecraft.network.protocol.PacketType<net.minecraft.network.protocol.game.ClientboundChunkBatchFinishedPacket> type();
+  public void handle(net.minecraft.network.protocol.game.ClientGamePacketListener);
+  public final java.lang.String toString();
+  public final int hashCode();
+  public final boolean equals(java.lang.Object);
+  public int batchSize();
+  public void handle(net.minecraft.network.PacketListener);
+  static {};
+}
+
+=== net.minecraft.network.protocol.game.ClientboundSectionBlocksUpdatePacket ===
+Compiled from "ClientboundSectionBlocksUpdatePacket.java"
+public class net.minecraft.network.protocol.game.ClientboundSectionBlocksUpdatePacket implements net.minecraft.network.protocol.Packet<net.minecraft.network.protocol.game.ClientGamePacketListener> {
+  public static final net.minecraft.network.codec.StreamCodec<net.minecraft.network.FriendlyByteBuf, net.minecraft.network.protocol.game.ClientboundSectionBlocksUpdatePacket> STREAM_CODEC;
+  private static final int POS_IN_SECTION_BITS;
+  private final net.minecraft.core.SectionPos sectionPos;
+  private final short[] positions;
+  private final net.minecraft.world.level.block.state.BlockState[] states;
+  public net.minecraft.network.protocol.game.ClientboundSectionBlocksUpdatePacket(net.minecraft.core.SectionPos, it.unimi.dsi.fastutil.shorts.ShortSet, net.minecraft.world.level.chunk.LevelChunkSection);
+  private net.minecraft.network.protocol.game.ClientboundSectionBlocksUpdatePacket(net.minecraft.network.FriendlyByteBuf);
+  private void write(net.minecraft.network.FriendlyByteBuf);
+  public net.minecraft.network.protocol.PacketType<net.minecraft.network.protocol.game.ClientboundSectionBlocksUpdatePacket> type();
+  public void handle(net.minecraft.network.protocol.game.ClientGamePacketListener);
+  public void runUpdates(java.util.function.BiConsumer<net.minecraft.core.BlockPos, net.minecraft.world.level.block.state.BlockState>);
+  public void handle(net.minecraft.network.PacketListener);
+  static {};
+}
+
+=== net.minecraft.network.protocol.game.ClientboundChunksBiomesPacket ===
+Compiled from "ClientboundChunksBiomesPacket.java"
+public final class net.minecraft.network.protocol.game.ClientboundChunksBiomesPacket extends java.lang.Record implements net.minecraft.network.protocol.Packet<net.minecraft.network.protocol.game.ClientGamePacketListener> {
+  private final java.util.List<net.minecraft.network.protocol.game.ClientboundChunksBiomesPacket$ChunkBiomeData> chunkBiomeData;
+  public static final net.minecraft.network.codec.StreamCodec<net.minecraft.network.FriendlyByteBuf, net.minecraft.network.protocol.game.ClientboundChunksBiomesPacket> STREAM_CODEC;
+  private static final int TWO_MEGABYTES;
+  private net.minecraft.network.protocol.game.ClientboundChunksBiomesPacket(net.minecraft.network.FriendlyByteBuf);
+  public net.minecraft.network.protocol.game.ClientboundChunksBiomesPacket(java.util.List<net.minecraft.network.protocol.game.ClientboundChunksBiomesPacket$ChunkBiomeData>);
+  public static net.minecraft.network.protocol.game.ClientboundChunksBiomesPacket forChunks(java.util.List<net.minecraft.world.level.chunk.LevelChunk>);
+  private void write(net.minecraft.network.FriendlyByteBuf);
+  public net.minecraft.network.protocol.PacketType<net.minecraft.network.protocol.game.ClientboundChunksBiomesPacket> type();
+  public void handle(net.minecraft.network.protocol.game.ClientGamePacketListener);
+  public final java.lang.String toString();
+  public final int hashCode();
+  public final boolean equals(java.lang.Object);
+  public java.util.List<net.minecraft.network.protocol.game.ClientboundChunksBiomesPacket$ChunkBiomeData> chunkBiomeData();
+  public void handle(net.minecraft.network.PacketListener);
+  private static void lambda$write$0(net.minecraft.network.FriendlyByteBuf, net.minecraft.network.protocol.game.ClientboundChunksBiomesPacket$ChunkBiomeData);
+  static {};
+}
+
+=== net.minecraft.network.protocol.game.ClientboundForgetLevelChunkPacket ===
+Compiled from "ClientboundForgetLevelChunkPacket.java"
+public final class net.minecraft.network.protocol.game.ClientboundForgetLevelChunkPacket extends java.lang.Record implements net.minecraft.network.protocol.Packet<net.minecraft.network.protocol.game.ClientGamePacketListener> {
+  private final net.minecraft.world.level.ChunkPos pos;
+  public static final net.minecraft.network.codec.StreamCodec<net.minecraft.network.FriendlyByteBuf, net.minecraft.network.protocol.game.ClientboundForgetLevelChunkPacket> STREAM_CODEC;
+  private net.minecraft.network.protocol.game.ClientboundForgetLevelChunkPacket(net.minecraft.network.FriendlyByteBuf);
+  public net.minecraft.network.protocol.game.ClientboundForgetLevelChunkPacket(net.minecraft.world.level.ChunkPos);
+  private void write(net.minecraft.network.FriendlyByteBuf);
+  public net.minecraft.network.protocol.PacketType<net.minecraft.network.protocol.game.ClientboundForgetLevelChunkPacket> type();
+  public void handle(net.minecraft.network.protocol.game.ClientGamePacketListener);
+  public final java.lang.String toString();
+  public final int hashCode();
+  public final boolean equals(java.lang.Object);
+  public net.minecraft.world.level.ChunkPos pos();
+  public void handle(net.minecraft.network.PacketListener);
+  static {};
+}
+
+=== net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket ===
+Compiled from "ClientboundBlockEntityDataPacket.java"
+public class net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket implements net.minecraft.network.protocol.Packet<net.minecraft.network.protocol.game.ClientGamePacketListener> {
+  public static final net.minecraft.network.codec.StreamCodec<net.minecraft.network.RegistryFriendlyByteBuf, net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket> STREAM_CODEC;
+  private final net.minecraft.core.BlockPos pos;
+  private final net.minecraft.world.level.block.entity.BlockEntityType<?> type;
+  private final net.minecraft.nbt.CompoundTag tag;
+  public static net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket create(net.minecraft.world.level.block.entity.BlockEntity, java.util.function.BiFunction<net.minecraft.world.level.block.entity.BlockEntity, net.minecraft.core.RegistryAccess, net.minecraft.nbt.CompoundTag>);
+  public static net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket create(net.minecraft.world.level.block.entity.BlockEntity);
+  private net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket(net.minecraft.core.BlockPos, net.minecraft.world.level.block.entity.BlockEntityType<?>, net.minecraft.nbt.CompoundTag);
+  public net.minecraft.network.protocol.PacketType<net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket> type();
+  public void handle(net.minecraft.network.protocol.game.ClientGamePacketListener);
+  public net.minecraft.core.BlockPos getPos();
+  public net.minecraft.world.level.block.entity.BlockEntityType<?> getType();
+  public net.minecraft.nbt.CompoundTag getTag();
+  public void handle(net.minecraft.network.PacketListener);
+  static {};
+}
+
+=== net.minecraft.network.protocol.game.ClientboundBlockUpdatePacket ===
+Compiled from "ClientboundBlockUpdatePacket.java"
+public class net.minecraft.network.protocol.game.ClientboundBlockUpdatePacket implements net.minecraft.network.protocol.Packet<net.minecraft.network.protocol.game.ClientGamePacketListener> {
+  public static final net.minecraft.network.codec.StreamCodec<net.minecraft.network.RegistryFriendlyByteBuf, net.minecraft.network.protocol.game.ClientboundBlockUpdatePacket> STREAM_CODEC;
+  private final net.minecraft.core.BlockPos pos;
+  private final net.minecraft.world.level.block.state.BlockState blockState;
+  public net.minecraft.network.protocol.game.ClientboundBlockUpdatePacket(net.minecraft.core.BlockPos, net.minecraft.world.level.block.state.BlockState);
+  public net.minecraft.network.protocol.game.ClientboundBlockUpdatePacket(net.minecraft.world.level.BlockGetter, net.minecraft.core.BlockPos);
+  public net.minecraft.network.protocol.PacketType<net.minecraft.network.protocol.game.ClientboundBlockUpdatePacket> type();
+  public void handle(net.minecraft.network.protocol.game.ClientGamePacketListener);
+  public net.minecraft.world.level.block.state.BlockState getBlockState();
+  public net.minecraft.core.BlockPos getPos();
+  public void handle(net.minecraft.network.PacketListener);
+  static {};
+}
+
+=== net.minecraft.world.level.chunk.storage.ChunkSerializer ===
+Compiled from "ChunkSerializer.java"
+public class net.minecraft.world.level.chunk.storage.ChunkSerializer {
+  private static final com.mojang.serialization.Codec<net.minecraft.world.level.chunk.PalettedContainer<net.minecraft.world.level.block.state.BlockState>> BLOCK_STATE_CODEC;
+  private static final org.slf4j.Logger LOGGER;
+  private static final java.lang.String TAG_UPGRADE_DATA;
+  private static final java.lang.String BLOCK_TICKS_TAG;
+  private static final java.lang.String FLUID_TICKS_TAG;
+  public static final java.lang.String X_POS_TAG;
+  public static final java.lang.String Z_POS_TAG;
+  public static final java.lang.String HEIGHTMAPS_TAG;
+  public static final java.lang.String IS_LIGHT_ON_TAG;
+  public static final java.lang.String SECTIONS_TAG;
+  public static final java.lang.String BLOCK_LIGHT_TAG;
+  public static final java.lang.String SKY_LIGHT_TAG;
+  public net.minecraft.world.level.chunk.storage.ChunkSerializer();
+  public static net.minecraft.world.level.chunk.ProtoChunk read(net.minecraft.server.level.ServerLevel, net.minecraft.world.entity.ai.village.poi.PoiManager, net.minecraft.world.level.chunk.storage.RegionStorageInfo, net.minecraft.world.level.ChunkPos, net.minecraft.nbt.CompoundTag);
+  private static void logErrors(net.minecraft.world.level.ChunkPos, int, java.lang.String);
+  private static com.mojang.serialization.Codec<net.minecraft.world.level.chunk.PalettedContainerRO<net.minecraft.core.Holder<net.minecraft.world.level.biome.Biome>>> makeBiomeCodec(net.minecraft.core.Registry<net.minecraft.world.level.biome.Biome>);
+  public static net.minecraft.nbt.CompoundTag write(net.minecraft.server.level.ServerLevel, net.minecraft.world.level.chunk.ChunkAccess);
+  private static void saveTicks(net.minecraft.server.level.ServerLevel, net.minecraft.nbt.CompoundTag, net.minecraft.world.level.chunk.ChunkAccess$TicksToSave);
+  public static net.minecraft.world.level.chunk.status.ChunkType getChunkTypeFromTag(net.minecraft.nbt.CompoundTag);
+  private static net.minecraft.world.level.chunk.LevelChunk$PostLoadProcessor postLoadChunk(net.minecraft.server.level.ServerLevel, net.minecraft.nbt.CompoundTag);
+  private static net.minecraft.nbt.ListTag getListOfCompoundsOrNull(net.minecraft.nbt.CompoundTag, java.lang.String);
+  private static net.minecraft.nbt.CompoundTag packStructureData(net.minecraft.world.level.levelgen.structure.pieces.StructurePieceSerializationContext, net.minecraft.world.level.ChunkPos, java.util.Map<net.minecraft.world.level.levelgen.structure.Structure, net.minecraft.world.level.levelgen.structure.StructureStart>, java.util.Map<net.minecraft.world.level.levelgen.structure.Structure, it.unimi.dsi.fastutil.longs.LongSet>);
+  private static java.util.Map<net.minecraft.world.level.levelgen.structure.Structure, net.minecraft.world.level.levelgen.structure.StructureStart> unpackStructureStart(net.minecraft.world.level.levelgen.structure.pieces.StructurePieceSerializationContext, net.minecraft.nbt.CompoundTag, long);
+  private static java.util.Map<net.minecraft.world.level.levelgen.structure.Structure, it.unimi.dsi.fastutil.longs.LongSet> unpackStructureReferences(net.minecraft.core.RegistryAccess, net.minecraft.world.level.ChunkPos, net.minecraft.nbt.CompoundTag);
+  public static net.minecraft.nbt.ListTag packOffsets(it.unimi.dsi.fastutil.shorts.ShortList[]);
+  private static boolean lambda$unpackStructureReferences$11(net.minecraft.world.level.ChunkPos, net.minecraft.resources.ResourceLocation, long);
+  private static void lambda$postLoadChunk$10(net.minecraft.nbt.ListTag, net.minecraft.server.level.ServerLevel, net.minecraft.nbt.ListTag, net.minecraft.world.level.chunk.LevelChunk);
+  private static java.lang.String lambda$saveTicks$9(net.minecraft.world.level.material.Fluid);
+  private static java.lang.String lambda$saveTicks$8(net.minecraft.world.level.block.Block);
+  private static void lambda$write$7(net.minecraft.nbt.CompoundTag, net.minecraft.nbt.Tag);
+  private static void lambda$write$6(net.minecraft.nbt.CompoundTag, net.minecraft.nbt.Tag);
+  private static java.util.Optional lambda$read$5(java.lang.String);
+  private static java.util.Optional lambda$read$4(java.lang.String);
+  private static java.util.Optional lambda$read$3(java.lang.String);
+  private static java.util.Optional lambda$read$2(java.lang.String);
+  private static void lambda$read$1(net.minecraft.world.level.ChunkPos, int, java.lang.String);
+  private static void lambda$read$0(net.minecraft.world.level.ChunkPos, int, java.lang.String);
+  static {};
+}
+
+=== net.minecraft.world.level.chunk.storage.RegionFile ===
+Compiled from "RegionFile.java"
+public class net.minecraft.world.level.chunk.storage.RegionFile implements java.lang.AutoCloseable {
+  private static final org.slf4j.Logger LOGGER;
+  private static final int SECTOR_BYTES;
+  protected static final int SECTOR_INTS;
+  private static final int CHUNK_HEADER_SIZE;
+  private static final int HEADER_OFFSET;
+  private static final java.nio.ByteBuffer PADDING_BUFFER;
+  private static final java.lang.String EXTERNAL_FILE_EXTENSION;
+  private static final int EXTERNAL_STREAM_FLAG;
+  private static final int EXTERNAL_CHUNK_THRESHOLD;
+  private static final int CHUNK_NOT_PRESENT;
+  final net.minecraft.world.level.chunk.storage.RegionStorageInfo info;
+  private final java.nio.file.Path path;
+  private final java.nio.channels.FileChannel file;
+  private final java.nio.file.Path externalFileDir;
+  final net.minecraft.world.level.chunk.storage.RegionFileVersion version;
+  private final java.nio.ByteBuffer header;
+  private final java.nio.IntBuffer offsets;
+  private final java.nio.IntBuffer timestamps;
+  protected final net.minecraft.world.level.chunk.storage.RegionBitmap usedSectors;
+  public net.minecraft.world.level.chunk.storage.RegionFile(net.minecraft.world.level.chunk.storage.RegionStorageInfo, java.nio.file.Path, java.nio.file.Path, boolean) throws java.io.IOException;
+  public net.minecraft.world.level.chunk.storage.RegionFile(net.minecraft.world.level.chunk.storage.RegionStorageInfo, java.nio.file.Path, java.nio.file.Path, net.minecraft.world.level.chunk.storage.RegionFileVersion, boolean) throws java.io.IOException;
+  public java.nio.file.Path getPath();
+  private java.nio.file.Path getExternalChunkPath(net.minecraft.world.level.ChunkPos);
+  public synchronized java.io.DataInputStream getChunkDataInputStream(net.minecraft.world.level.ChunkPos) throws java.io.IOException;
+  private static int getTimestamp();
+  private static boolean isExternalStreamChunk(byte);
+  private static byte getExternalChunkVersion(byte);
+  private java.io.DataInputStream createChunkInputStream(net.minecraft.world.level.ChunkPos, byte, java.io.InputStream) throws java.io.IOException;
+  private java.io.DataInputStream createExternalChunkInputStream(net.minecraft.world.level.ChunkPos, byte) throws java.io.IOException;
+  private static java.io.ByteArrayInputStream createStream(java.nio.ByteBuffer, int);
+  private int packSectorOffset(int, int);
+  private static int getNumSectors(int);
+  private static int getSectorNumber(int);
+  private static int sizeToSectors(int);
+  public boolean doesChunkExist(net.minecraft.world.level.ChunkPos);
+  public java.io.DataOutputStream getChunkDataOutputStream(net.minecraft.world.level.ChunkPos) throws java.io.IOException;
+  public void flush() throws java.io.IOException;
+  public void clear(net.minecraft.world.level.ChunkPos) throws java.io.IOException;
+  protected synchronized void write(net.minecraft.world.level.ChunkPos, java.nio.ByteBuffer) throws java.io.IOException;
+  private java.nio.ByteBuffer createExternalStub();
+  private net.minecraft.world.level.chunk.storage.RegionFile$CommitOp writeToExternalFile(java.nio.file.Path, java.nio.ByteBuffer) throws java.io.IOException;
+  private void writeHeader() throws java.io.IOException;
+  private int getOffset(net.minecraft.world.level.ChunkPos);
+  public boolean hasChunk(net.minecraft.world.level.ChunkPos);
+  private static int getOffsetIndex(net.minecraft.world.level.ChunkPos);
+  public void close() throws java.io.IOException;
+  private void padToFullSector() throws java.io.IOException;
+  private static void lambda$writeToExternalFile$1(java.nio.file.Path, java.nio.file.Path) throws java.io.IOException;
+  private void lambda$write$0(net.minecraft.world.level.ChunkPos) throws java.io.IOException;
+  static {};
+}
+
+=== net.minecraft.world.level.chunk.storage.RegionFileVersion ===
+Compiled from "RegionFileVersion.java"
+public class net.minecraft.world.level.chunk.storage.RegionFileVersion {
+  private static final org.slf4j.Logger LOGGER;
+  private static final it.unimi.dsi.fastutil.ints.Int2ObjectMap<net.minecraft.world.level.chunk.storage.RegionFileVersion> VERSIONS;
+  private static final it.unimi.dsi.fastutil.objects.Object2ObjectMap<java.lang.String, net.minecraft.world.level.chunk.storage.RegionFileVersion> VERSIONS_BY_NAME;
+  public static final net.minecraft.world.level.chunk.storage.RegionFileVersion VERSION_GZIP;
+  public static final net.minecraft.world.level.chunk.storage.RegionFileVersion VERSION_DEFLATE;
+  public static final net.minecraft.world.level.chunk.storage.RegionFileVersion VERSION_NONE;
+  public static final net.minecraft.world.level.chunk.storage.RegionFileVersion VERSION_LZ4;
+  public static final net.minecraft.world.level.chunk.storage.RegionFileVersion VERSION_CUSTOM;
+  public static final net.minecraft.world.level.chunk.storage.RegionFileVersion DEFAULT;
+  private static volatile net.minecraft.world.level.chunk.storage.RegionFileVersion selected;
+  private final int id;
+  private final java.lang.String optionName;
+  private final net.minecraft.world.level.chunk.storage.RegionFileVersion$StreamWrapper<java.io.InputStream> inputWrapper;
+  private final net.minecraft.world.level.chunk.storage.RegionFileVersion$StreamWrapper<java.io.OutputStream> outputWrapper;
+  private net.minecraft.world.level.chunk.storage.RegionFileVersion(int, java.lang.String, net.minecraft.world.level.chunk.storage.RegionFileVersion$StreamWrapper<java.io.InputStream>, net.minecraft.world.level.chunk.storage.RegionFileVersion$StreamWrapper<java.io.OutputStream>);
+  private static net.minecraft.world.level.chunk.storage.RegionFileVersion register(net.minecraft.world.level.chunk.storage.RegionFileVersion);
+  public static net.minecraft.world.level.chunk.storage.RegionFileVersion fromId(int);
+  public static void configure(java.lang.String);
+  public static net.minecraft.world.level.chunk.storage.RegionFileVersion getSelected();
+  public static boolean isValidVersion(int);
+  public int getId();
+  public java.io.OutputStream wrap(java.io.OutputStream) throws java.io.IOException;
+  public java.io.InputStream wrap(java.io.InputStream) throws java.io.IOException;
+  private static java.io.OutputStream lambda$static$7(java.io.OutputStream) throws java.io.IOException;
+  private static java.io.InputStream lambda$static$6(java.io.InputStream) throws java.io.IOException;
+  private static java.io.OutputStream lambda$static$5(java.io.OutputStream) throws java.io.IOException;
+  private static java.io.InputStream lambda$static$4(java.io.InputStream) throws java.io.IOException;
+  private static java.io.OutputStream lambda$static$3(java.io.OutputStream) throws java.io.IOException;
+  private static java.io.InputStream lambda$static$2(java.io.InputStream) throws java.io.IOException;
+  private static java.io.OutputStream lambda$static$1(java.io.OutputStream) throws java.io.IOException;
+  private static java.io.InputStream lambda$static$0(java.io.InputStream) throws java.io.IOException;
+  static {};
+}
+
+=== net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent ===
+Compiled from "RegisterPayloadHandlersEvent.java"
+public class net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent extends net.neoforged.bus.api.Event implements net.neoforged.fml.event.IModBusEvent {
+  public net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent();
+  public net.neoforged.neoforge.network.registration.PayloadRegistrar registrar(java.lang.String);
+}
+
+=== net.neoforged.neoforge.network.registration.PayloadRegistrar ===
+Compiled from "PayloadRegistrar.java"
+public class net.neoforged.neoforge.network.registration.PayloadRegistrar {
+  private java.lang.String version;
+  private boolean optional;
+  private net.neoforged.neoforge.network.registration.HandlerThread thread;
+  public net.neoforged.neoforge.network.registration.PayloadRegistrar(java.lang.String);
+  private net.neoforged.neoforge.network.registration.PayloadRegistrar(net.neoforged.neoforge.network.registration.PayloadRegistrar);
+  public <T extends net.minecraft.network.protocol.common.custom.CustomPacketPayload> net.neoforged.neoforge.network.registration.PayloadRegistrar playToClient(net.minecraft.network.protocol.common.custom.CustomPacketPayload$Type<T>, net.minecraft.network.codec.StreamCodec<? super net.minecraft.network.RegistryFriendlyByteBuf, T>, net.neoforged.neoforge.network.handling.IPayloadHandler<T>);
+  public <T extends net.minecraft.network.protocol.common.custom.CustomPacketPayload> net.neoforged.neoforge.network.registration.PayloadRegistrar playToServer(net.minecraft.network.protocol.common.custom.CustomPacketPayload$Type<T>, net.minecraft.network.codec.StreamCodec<? super net.minecraft.network.RegistryFriendlyByteBuf, T>, net.neoforged.neoforge.network.handling.IPayloadHandler<T>);
+  public <T extends net.minecraft.network.protocol.common.custom.CustomPacketPayload> net.neoforged.neoforge.network.registration.PayloadRegistrar playBidirectional(net.minecraft.network.protocol.common.custom.CustomPacketPayload$Type<T>, net.minecraft.network.codec.StreamCodec<? super net.minecraft.network.RegistryFriendlyByteBuf, T>, net.neoforged.neoforge.network.handling.IPayloadHandler<T>);
+  public <T extends net.minecraft.network.protocol.common.custom.CustomPacketPayload> net.neoforged.neoforge.network.registration.PayloadRegistrar configurationToClient(net.minecraft.network.protocol.common.custom.CustomPacketPayload$Type<T>, net.minecraft.network.codec.StreamCodec<? super net.minecraft.network.FriendlyByteBuf, T>, net.neoforged.neoforge.network.handling.IPayloadHandler<T>);
+  public <T extends net.minecraft.network.protocol.common.custom.CustomPacketPayload> net.neoforged.neoforge.network.registration.PayloadRegistrar configurationToServer(net.minecraft.network.protocol.common.custom.CustomPacketPayload$Type<T>, net.minecraft.network.codec.StreamCodec<? super net.minecraft.network.FriendlyByteBuf, T>, net.neoforged.neoforge.network.handling.IPayloadHandler<T>);
+  public <T extends net.minecraft.network.protocol.common.custom.CustomPacketPayload> net.neoforged.neoforge.network.registration.PayloadRegistrar configurationBidirectional(net.minecraft.network.protocol.common.custom.CustomPacketPayload$Type<T>, net.minecraft.network.codec.StreamCodec<? super net.minecraft.network.FriendlyByteBuf, T>, net.neoforged.neoforge.network.handling.IPayloadHandler<T>);
+  public <T extends net.minecraft.network.protocol.common.custom.CustomPacketPayload> net.neoforged.neoforge.network.registration.PayloadRegistrar commonToClient(net.minecraft.network.protocol.common.custom.CustomPacketPayload$Type<T>, net.minecraft.network.codec.StreamCodec<? super net.minecraft.network.FriendlyByteBuf, T>, net.neoforged.neoforge.network.handling.IPayloadHandler<T>);
+  public <T extends net.minecraft.network.protocol.common.custom.CustomPacketPayload> net.neoforged.neoforge.network.registration.PayloadRegistrar commonToServer(net.minecraft.network.protocol.common.custom.CustomPacketPayload$Type<T>, net.minecraft.network.codec.StreamCodec<? super net.minecraft.network.FriendlyByteBuf, T>, net.neoforged.neoforge.network.handling.IPayloadHandler<T>);
+  public <T extends net.minecraft.network.protocol.common.custom.CustomPacketPayload> net.neoforged.neoforge.network.registration.PayloadRegistrar commonBidirectional(net.minecraft.network.protocol.common.custom.CustomPacketPayload$Type<T>, net.minecraft.network.codec.StreamCodec<? super net.minecraft.network.FriendlyByteBuf, T>, net.neoforged.neoforge.network.handling.IPayloadHandler<T>);
+  public net.neoforged.neoforge.network.registration.PayloadRegistrar executesOn(net.neoforged.neoforge.network.registration.HandlerThread);
+  public net.neoforged.neoforge.network.registration.PayloadRegistrar versioned(java.lang.String);
+  public net.neoforged.neoforge.network.registration.PayloadRegistrar optional();
+  private <T extends net.minecraft.network.protocol.common.custom.CustomPacketPayload, B extends net.minecraft.network.FriendlyByteBuf> void register(net.minecraft.network.protocol.common.custom.CustomPacketPayload$Type<T>, net.minecraft.network.codec.StreamCodec<? super B, T>, net.neoforged.neoforge.network.handling.IPayloadHandler<T>, java.util.List<net.minecraft.network.ConnectionProtocol>, java.util.Optional<net.minecraft.network.protocol.PacketFlow>, java.lang.String, boolean);
+}
+
+=== net.minecraft.network.protocol.common.custom.CustomPacketPayload ===
+Compiled from "CustomPacketPayload.java"
+public interface net.minecraft.network.protocol.common.custom.CustomPacketPayload {
+  public abstract net.minecraft.network.protocol.common.custom.CustomPacketPayload$Type<? extends net.minecraft.network.protocol.common.custom.CustomPacketPayload> type();
+  public static <B extends io.netty.buffer.ByteBuf, T extends net.minecraft.network.protocol.common.custom.CustomPacketPayload> net.minecraft.network.codec.StreamCodec<B, T> codec(net.minecraft.network.codec.StreamMemberEncoder<B, T>, net.minecraft.network.codec.StreamDecoder<B, T>);
+  public static <T extends net.minecraft.network.protocol.common.custom.CustomPacketPayload> net.minecraft.network.protocol.common.custom.CustomPacketPayload$Type<T> createType(java.lang.String);
+  public static <B extends net.minecraft.network.FriendlyByteBuf> net.minecraft.network.codec.StreamCodec<B, net.minecraft.network.protocol.common.custom.CustomPacketPayload> codec(net.minecraft.network.protocol.common.custom.CustomPacketPayload$FallbackProvider<B>, java.util.List<net.minecraft.network.protocol.common.custom.CustomPacketPayload$TypeAndCodec<? super B, ?>>, net.minecraft.network.ConnectionProtocol, net.minecraft.network.protocol.PacketFlow);
+  public default net.minecraft.network.protocol.common.ClientboundCustomPayloadPacket toVanillaClientbound();
+  public default net.minecraft.network.protocol.common.ServerboundCustomPayloadPacket toVanillaServerbound();
+  private static net.minecraft.resources.ResourceLocation lambda$codec$0(net.minecraft.network.protocol.common.custom.CustomPacketPayload$TypeAndCodec);
+}
+
+=== net.minecraft.network.codec.StreamCodec ===
+Compiled from "StreamCodec.java"
+public interface net.minecraft.network.codec.StreamCodec<B, V> extends net.minecraft.network.codec.StreamDecoder<B, V>, net.minecraft.network.codec.StreamEncoder<B, V> {
+  public static <B, V> net.minecraft.network.codec.StreamCodec<B, V> of(net.minecraft.network.codec.StreamEncoder<B, V>, net.minecraft.network.codec.StreamDecoder<B, V>);
+  public static <B, V> net.minecraft.network.codec.StreamCodec<B, V> ofMember(net.minecraft.network.codec.StreamMemberEncoder<B, V>, net.minecraft.network.codec.StreamDecoder<B, V>);
+  public static <B, V> net.minecraft.network.codec.StreamCodec<B, V> unit(V);
+  public default <O> net.minecraft.network.codec.StreamCodec<B, O> apply(net.minecraft.network.codec.StreamCodec$CodecOperation<B, V, O>);
+  public default <O> net.minecraft.network.codec.StreamCodec<B, O> map(java.util.function.Function<? super V, ? extends O>, java.util.function.Function<? super O, ? extends V>);
+  public default <O extends io.netty.buffer.ByteBuf> net.minecraft.network.codec.StreamCodec<O, V> mapStream(java.util.function.Function<O, ? extends B>);
+  public default <U> net.minecraft.network.codec.StreamCodec<B, U> dispatch(java.util.function.Function<? super U, ? extends V>, java.util.function.Function<? super V, ? extends net.minecraft.network.codec.StreamCodec<? super B, ? extends U>>);
+  public static <B, C, T1> net.minecraft.network.codec.StreamCodec<B, C> composite(net.minecraft.network.codec.StreamCodec<? super B, T1>, java.util.function.Function<C, T1>, java.util.function.Function<T1, C>);
+  public static <B, C, T1, T2> net.minecraft.network.codec.StreamCodec<B, C> composite(net.minecraft.network.codec.StreamCodec<? super B, T1>, java.util.function.Function<C, T1>, net.minecraft.network.codec.StreamCodec<? super B, T2>, java.util.function.Function<C, T2>, java.util.function.BiFunction<T1, T2, C>);
+  public static <B, C, T1, T2, T3> net.minecraft.network.codec.StreamCodec<B, C> composite(net.minecraft.network.codec.StreamCodec<? super B, T1>, java.util.function.Function<C, T1>, net.minecraft.network.codec.StreamCodec<? super B, T2>, java.util.function.Function<C, T2>, net.minecraft.network.codec.StreamCodec<? super B, T3>, java.util.function.Function<C, T3>, com.mojang.datafixers.util.Function3<T1, T2, T3, C>);
+  public static <B, C, T1, T2, T3, T4> net.minecraft.network.codec.StreamCodec<B, C> composite(net.minecraft.network.codec.StreamCodec<? super B, T1>, java.util.function.Function<C, T1>, net.minecraft.network.codec.StreamCodec<? super B, T2>, java.util.function.Function<C, T2>, net.minecraft.network.codec.StreamCodec<? super B, T3>, java.util.function.Function<C, T3>, net.minecraft.network.codec.StreamCodec<? super B, T4>, java.util.function.Function<C, T4>, com.mojang.datafixers.util.Function4<T1, T2, T3, T4, C>);
+  public static <B, C, T1, T2, T3, T4, T5> net.minecraft.network.codec.StreamCodec<B, C> composite(net.minecraft.network.codec.StreamCodec<? super B, T1>, java.util.function.Function<C, T1>, net.minecraft.network.codec.StreamCodec<? super B, T2>, java.util.function.Function<C, T2>, net.minecraft.network.codec.StreamCodec<? super B, T3>, java.util.function.Function<C, T3>, net.minecraft.network.codec.StreamCodec<? super B, T4>, java.util.function.Function<C, T4>, net.minecraft.network.codec.StreamCodec<? super B, T5>, java.util.function.Function<C, T5>, com.mojang.datafixers.util.Function5<T1, T2, T3, T4, T5, C>);
+  public static <B, C, T1, T2, T3, T4, T5, T6> net.minecraft.network.codec.StreamCodec<B, C> composite(net.minecraft.network.codec.StreamCodec<? super B, T1>, java.util.function.Function<C, T1>, net.minecraft.network.codec.StreamCodec<? super B, T2>, java.util.function.Function<C, T2>, net.minecraft.network.codec.StreamCodec<? super B, T3>, java.util.function.Function<C, T3>, net.minecraft.network.codec.StreamCodec<? super B, T4>, java.util.function.Function<C, T4>, net.minecraft.network.codec.StreamCodec<? super B, T5>, java.util.function.Function<C, T5>, net.minecraft.network.codec.StreamCodec<? super B, T6>, java.util.function.Function<C, T6>, com.mojang.datafixers.util.Function6<T1, T2, T3, T4, T5, T6, C>);
+  public static <B, T> net.minecraft.network.codec.StreamCodec<B, T> recursive(java.util.function.UnaryOperator<net.minecraft.network.codec.StreamCodec<B, T>>);
+  public default <S extends B> net.minecraft.network.codec.StreamCodec<S, V> cast();
+}
+
+=== net.neoforged.neoforge.network.PacketDistributor ===
+Compiled from "PacketDistributor.java"
+public final class net.neoforged.neoforge.network.PacketDistributor {
+  private net.neoforged.neoforge.network.PacketDistributor();
+  public static void sendToServer(net.minecraft.network.protocol.common.custom.CustomPacketPayload, net.minecraft.network.protocol.common.custom.CustomPacketPayload...);
+  public static void sendToPlayer(net.minecraft.server.level.ServerPlayer, net.minecraft.network.protocol.common.custom.CustomPacketPayload, net.minecraft.network.protocol.common.custom.CustomPacketPayload...);
+  public static void sendToPlayersInDimension(net.minecraft.server.level.ServerLevel, net.minecraft.network.protocol.common.custom.CustomPacketPayload, net.minecraft.network.protocol.common.custom.CustomPacketPayload...);
+  public static void sendToPlayersNear(net.minecraft.server.level.ServerLevel, net.minecraft.server.level.ServerPlayer, double, double, double, double, net.minecraft.network.protocol.common.custom.CustomPacketPayload, net.minecraft.network.protocol.common.custom.CustomPacketPayload...);
+  public static void sendToAllPlayers(net.minecraft.network.protocol.common.custom.CustomPacketPayload, net.minecraft.network.protocol.common.custom.CustomPacketPayload...);
+  public static void sendToPlayersTrackingEntity(net.minecraft.world.entity.Entity, net.minecraft.network.protocol.common.custom.CustomPacketPayload, net.minecraft.network.protocol.common.custom.CustomPacketPayload...);
+  public static void sendToPlayersTrackingEntityAndSelf(net.minecraft.world.entity.Entity, net.minecraft.network.protocol.common.custom.CustomPacketPayload, net.minecraft.network.protocol.common.custom.CustomPacketPayload...);
+  public static void sendToPlayersTrackingChunk(net.minecraft.server.level.ServerLevel, net.minecraft.world.level.ChunkPos, net.minecraft.network.protocol.common.custom.CustomPacketPayload, net.minecraft.network.protocol.common.custom.CustomPacketPayload...);
+  private static net.minecraft.network.protocol.Packet<?> makeClientboundPacket(net.minecraft.network.protocol.common.custom.CustomPacketPayload, net.minecraft.network.protocol.common.custom.CustomPacketPayload...);
+}
+
+=== net.neoforged.neoforge.network.handling.IPayloadHandler ===
+Compiled from "IPayloadHandler.java"
+public interface net.neoforged.neoforge.network.handling.IPayloadHandler<T extends net.minecraft.network.protocol.common.custom.CustomPacketPayload> {
+  public abstract void handle(T, net.neoforged.neoforge.network.handling.IPayloadContext);
+}
+
+=== net.neoforged.neoforge.network.handling.IPayloadContext ===
+Compiled from "IPayloadContext.java"
+public interface net.neoforged.neoforge.network.handling.IPayloadContext {
+  public abstract net.neoforged.neoforge.common.extensions.ICommonPacketListener listener();
+  public default net.minecraft.network.Connection connection();
+  public abstract net.minecraft.world.entity.player.Player player();
+  public default void reply(net.minecraft.network.protocol.common.custom.CustomPacketPayload);
+  public default void disconnect(net.minecraft.network.chat.Component);
+  public abstract java.util.concurrent.CompletableFuture<java.lang.Void> enqueueWork(java.lang.Runnable);
+  public abstract <T> java.util.concurrent.CompletableFuture<T> enqueueWork(java.util.function.Supplier<T>);
+  public abstract net.minecraft.network.protocol.PacketFlow flow();
+  public default net.minecraft.network.ConnectionProtocol protocol();
+  public default void handle(net.minecraft.network.protocol.Packet<?>);
+  public abstract void handle(net.minecraft.network.protocol.common.custom.CustomPacketPayload);
+  public abstract void finishCurrentTask(net.minecraft.server.network.ConfigurationTask$Type);
+  public default io.netty.channel.ChannelHandlerContext channelHandlerContext();
+}
+
+=== net.neoforged.neoforge.common.extensions.ICommonPacketListener ===
+Compiled from "ICommonPacketListener.java"
+public interface net.neoforged.neoforge.common.extensions.ICommonPacketListener extends net.minecraft.network.PacketListener {
+  public abstract void send(net.minecraft.network.protocol.Packet<?>);
+  public abstract void send(net.minecraft.network.protocol.common.custom.CustomPacketPayload);
+  public abstract void disconnect(net.minecraft.network.chat.Component);
+  public abstract net.minecraft.network.Connection getConnection();
+  public abstract net.minecraft.util.thread.ReentrantBlockableEventLoop<?> getMainThreadEventLoop();
+  public default boolean hasChannel(net.minecraft.resources.ResourceLocation);
+  public default boolean hasChannel(net.minecraft.network.protocol.common.custom.CustomPacketPayload$Type<?>);
+  public default boolean hasChannel(net.minecraft.network.protocol.common.custom.CustomPacketPayload);
+  public abstract net.neoforged.neoforge.network.connection.ConnectionType getConnectionType();
+}
+
+=== net.neoforged.neoforge.client.event.RegisterClientCommandsEvent ===
+Compiled from "RegisterClientCommandsEvent.java"
+public class net.neoforged.neoforge.client.event.RegisterClientCommandsEvent extends net.neoforged.bus.api.Event {
+  private final com.mojang.brigadier.CommandDispatcher<net.minecraft.commands.CommandSourceStack> dispatcher;
+  private final net.minecraft.commands.CommandBuildContext context;
+  public net.neoforged.neoforge.client.event.RegisterClientCommandsEvent(com.mojang.brigadier.CommandDispatcher<net.minecraft.commands.CommandSourceStack>, net.minecraft.commands.CommandBuildContext);
+  public com.mojang.brigadier.CommandDispatcher<net.minecraft.commands.CommandSourceStack> getDispatcher();
+  public net.minecraft.commands.CommandBuildContext getBuildContext();
+}
+
+=== net.neoforged.neoforge.client.ClientCommandHandler ===
+Compiled from "ClientCommandHandler.java"
+public class net.neoforged.neoforge.client.ClientCommandHandler {
+  private static final org.apache.logging.log4j.Logger LOGGER;
+  private static com.mojang.brigadier.CommandDispatcher<net.minecraft.commands.CommandSourceStack> commands;
+  public net.neoforged.neoforge.client.ClientCommandHandler();
+  public static void init();
+  private static void handleClientPlayerLogin(net.neoforged.neoforge.client.event.ClientPlayerNetworkEvent$LoggingIn);
+  public static com.mojang.brigadier.CommandDispatcher<net.minecraft.commands.SharedSuggestionProvider> mergeServerCommands(com.mojang.brigadier.CommandDispatcher<net.minecraft.commands.SharedSuggestionProvider>, net.minecraft.commands.CommandBuildContext);
+  public static com.mojang.brigadier.CommandDispatcher<net.minecraft.commands.CommandSourceStack> getDispatcher();
+  public static net.neoforged.neoforge.client.ClientCommandSourceStack getSource();
+  private static <S> void copy(com.mojang.brigadier.tree.CommandNode<S>, com.mojang.brigadier.tree.CommandNode<S>);
+  public static boolean runCommand(java.lang.String);
+  private static net.minecraft.network.chat.Style lambda$runCommand$5(net.minecraft.network.chat.MutableComponent, net.minecraft.network.chat.Style);
+  private static net.minecraft.network.chat.Style lambda$runCommand$4(com.mojang.brigadier.StringReader, net.minecraft.network.chat.Style);
+  private static com.mojang.brigadier.tree.CommandNode lambda$copy$3(com.mojang.brigadier.tree.CommandNode);
+  private static com.mojang.brigadier.suggestion.SuggestionProvider lambda$mergeServerCommands$2(com.mojang.brigadier.suggestion.SuggestionProvider);
+  private static java.util.concurrent.CompletableFuture lambda$mergeServerCommands$1(com.mojang.brigadier.context.CommandContext, com.mojang.brigadier.suggestion.SuggestionsBuilder) throws com.mojang.brigadier.exceptions.CommandSyntaxException;
+  private static int lambda$mergeServerCommands$0(com.mojang.brigadier.context.CommandContext) throws com.mojang.brigadier.exceptions.CommandSyntaxException;
+  static {};
+}
+
+=== net.neoforged.neoforge.client.event.ClientPlayerNetworkEvent ===
+Compiled from "ClientPlayerNetworkEvent.java"
+public abstract class net.neoforged.neoforge.client.event.ClientPlayerNetworkEvent extends net.neoforged.bus.api.Event {
+  private final net.minecraft.client.multiplayer.MultiPlayerGameMode multiPlayerGameMode;
+  private final net.minecraft.client.player.LocalPlayer player;
+  private final net.minecraft.network.Connection connection;
+  protected net.neoforged.neoforge.client.event.ClientPlayerNetworkEvent(net.minecraft.client.multiplayer.MultiPlayerGameMode, net.minecraft.client.player.LocalPlayer, net.minecraft.network.Connection);
+  public net.minecraft.client.multiplayer.MultiPlayerGameMode getMultiPlayerGameMode();
+  public net.minecraft.client.player.LocalPlayer getPlayer();
+  public net.minecraft.network.Connection getConnection();
+}
+
+=== net.neoforged.neoforge.client.event.ClientTickEvent ===
+Compiled from "ClientTickEvent.java"
+public abstract class net.neoforged.neoforge.client.event.ClientTickEvent extends net.neoforged.bus.api.Event {
+  public net.neoforged.neoforge.client.event.ClientTickEvent();
+}
+
+=== net.neoforged.neoforge.event.tick.ServerTickEvent ===
+Compiled from "ServerTickEvent.java"
+public abstract class net.neoforged.neoforge.event.tick.ServerTickEvent extends net.neoforged.bus.api.Event {
+  private final java.util.function.BooleanSupplier hasTime;
+  private final net.minecraft.server.MinecraftServer server;
+  protected net.neoforged.neoforge.event.tick.ServerTickEvent(java.util.function.BooleanSupplier, net.minecraft.server.MinecraftServer);
+  public boolean hasTime();
+  public net.minecraft.server.MinecraftServer getServer();
+}
+
+=== net.neoforged.neoforge.event.entity.player.PlayerEvent ===
+Compiled from "PlayerEvent.java"
+public abstract class net.neoforged.neoforge.event.entity.player.PlayerEvent extends net.neoforged.neoforge.event.entity.living.LivingEvent {
+  private final net.minecraft.world.entity.player.Player player;
+  public net.neoforged.neoforge.event.entity.player.PlayerEvent(net.minecraft.world.entity.player.Player);
+  public net.minecraft.world.entity.player.Player getEntity();
+  public net.minecraft.world.entity.LivingEntity getEntity();
+  public net.minecraft.world.entity.Entity getEntity();
+}
+
+=== net.neoforged.neoforge.common.ModConfigSpec ===
+Compiled from "ModConfigSpec.java"
+public class net.neoforged.neoforge.common.ModConfigSpec implements net.neoforged.fml.config.IConfigSpec {
+  private final java.util.Map<java.util.List<java.lang.String>, java.lang.String> levelComments;
+  private final java.util.Map<java.util.List<java.lang.String>, java.lang.String> levelTranslationKeys;
+  private final com.electronwill.nightconfig.core.UnmodifiableConfig spec;
+  private final com.electronwill.nightconfig.core.UnmodifiableConfig values;
+  private net.neoforged.fml.config.IConfigSpec$ILoadedConfig loadedConfig;
+  private static final org.apache.logging.log4j.Logger LOGGER;
+  private static final com.google.common.base.Joiner LINE_JOINER;
+  private static final com.google.common.base.Joiner DOT_JOINER;
+  private static final com.google.common.base.Splitter DOT_SPLITTER;
+  private net.neoforged.neoforge.common.ModConfigSpec(com.electronwill.nightconfig.core.UnmodifiableConfig, com.electronwill.nightconfig.core.UnmodifiableConfig, java.util.Map<java.util.List<java.lang.String>, java.lang.String>, java.util.Map<java.util.List<java.lang.String>, java.lang.String>);
+  public boolean isEmpty();
+  public java.lang.String getLevelComment(java.util.List<java.lang.String>);
+  public java.lang.String getLevelTranslationKey(java.util.List<java.lang.String>);
+  public void acceptConfig(net.neoforged.fml.config.IConfigSpec$ILoadedConfig);
+  public void validateSpec(net.neoforged.fml.config.ModConfig);
+  public boolean isLoaded();
+  public com.electronwill.nightconfig.core.UnmodifiableConfig getSpec();
+  public com.electronwill.nightconfig.core.UnmodifiableConfig getValues();
+  private void forEachValue(java.lang.Iterable<java.lang.Object>, java.util.function.Consumer<net.neoforged.neoforge.common.ModConfigSpec$ConfigValue<?>>);
+  public void afterReload();
+  public void resetCaches(net.neoforged.neoforge.common.ModConfigSpec$RestartType);
+  public void save();
+  public boolean isCorrect(com.electronwill.nightconfig.core.UnmodifiableCommentedConfig);
+  public void correct(com.electronwill.nightconfig.core.CommentedConfig);
+  public int correct(com.electronwill.nightconfig.core.CommentedConfig, com.electronwill.nightconfig.core.ConfigSpec$CorrectionListener);
+  public int correct(com.electronwill.nightconfig.core.CommentedConfig, com.electronwill.nightconfig.core.ConfigSpec$CorrectionListener, com.electronwill.nightconfig.core.ConfigSpec$CorrectionListener);
+  private int correct(com.electronwill.nightconfig.core.UnmodifiableConfig, com.electronwill.nightconfig.core.UnmodifiableCommentedConfig, java.util.LinkedList<java.lang.String>, java.util.List<java.lang.String>, com.electronwill.nightconfig.core.ConfigSpec$CorrectionListener, com.electronwill.nightconfig.core.ConfigSpec$CorrectionListener, boolean);
+  private boolean stringsMatchNormalizingNewLines(java.lang.String, java.lang.String);
+  private static java.util.List<java.lang.String> split(java.lang.String);
+  private static void lambda$correct$6(com.electronwill.nightconfig.core.ConfigSpec$CorrectionAction, java.util.List, java.lang.Object, java.lang.Object);
+  private static void lambda$isCorrect$5(com.electronwill.nightconfig.core.ConfigSpec$CorrectionAction, java.util.List, java.lang.Object, java.lang.Object);
+  private static void lambda$resetCaches$4(net.neoforged.neoforge.common.ModConfigSpec$RestartType, net.neoforged.neoforge.common.ModConfigSpec$ConfigValue);
+  private void lambda$forEachValue$3(java.util.function.Consumer, java.lang.Object);
+  private static void lambda$validateSpec$2(net.neoforged.fml.config.ModConfig, net.neoforged.neoforge.common.ModConfigSpec$ConfigValue);
+  private static void lambda$acceptConfig$1(com.electronwill.nightconfig.core.ConfigSpec$CorrectionAction, java.util.List, java.lang.Object, java.lang.Object);
+  private static void lambda$acceptConfig$0(com.electronwill.nightconfig.core.ConfigSpec$CorrectionAction, java.util.List, java.lang.Object, java.lang.Object);
+  static {};
+}
+
+=== net.neoforged.neoforge.internal.versions.neoforge.NeoForgeVersion ===
+Compiled from "NeoForgeVersion.java"
+public class net.neoforged.neoforge.internal.versions.neoforge.NeoForgeVersion {
+  private static final org.apache.logging.log4j.Logger LOGGER;
+  public static final java.lang.String MOD_ID;
+  private static final java.lang.String version;
+  private static final java.lang.String fmlVersion;
+  public net.neoforged.neoforge.internal.versions.neoforge.NeoForgeVersion();
+  public static java.lang.String getFmlVersion();
+  public static java.lang.String getVersion();
+  public static net.neoforged.fml.VersionChecker$Status getStatus();
+  public static java.lang.String getTarget();
+  private static java.lang.String lambda$static$1();
+  private static java.lang.String lambda$static$0();
+  static {};
+}
+
+=== net.minecraft.resources.ResourceLocation ===
+Compiled from "ResourceLocation.java"
+public final class net.minecraft.resources.ResourceLocation implements java.lang.Comparable<net.minecraft.resources.ResourceLocation> {
+  public static final com.mojang.serialization.Codec<net.minecraft.resources.ResourceLocation> CODEC;
+  public static final net.minecraft.network.codec.StreamCodec<io.netty.buffer.ByteBuf, net.minecraft.resources.ResourceLocation> STREAM_CODEC;
+  public static final com.mojang.brigadier.exceptions.SimpleCommandExceptionType ERROR_INVALID;
+  public static final char NAMESPACE_SEPARATOR;
+  public static final java.lang.String DEFAULT_NAMESPACE;
+  public static final java.lang.String REALMS_NAMESPACE;
+  private final java.lang.String namespace;
+  private final java.lang.String path;
+  static final boolean $assertionsDisabled;
+  private net.minecraft.resources.ResourceLocation(java.lang.String, java.lang.String);
+  private static net.minecraft.resources.ResourceLocation createUntrusted(java.lang.String, java.lang.String);
+  public static net.minecraft.resources.ResourceLocation fromNamespaceAndPath(java.lang.String, java.lang.String);
+  public static net.minecraft.resources.ResourceLocation parse(java.lang.String);
+  public static net.minecraft.resources.ResourceLocation withDefaultNamespace(java.lang.String);
+  public static net.minecraft.resources.ResourceLocation tryParse(java.lang.String);
+  public static net.minecraft.resources.ResourceLocation tryBuild(java.lang.String, java.lang.String);
+  public static net.minecraft.resources.ResourceLocation bySeparator(java.lang.String, char);
+  public static net.minecraft.resources.ResourceLocation tryBySeparator(java.lang.String, char);
+  public static com.mojang.serialization.DataResult<net.minecraft.resources.ResourceLocation> read(java.lang.String);
+  public java.lang.String getPath();
+  public java.lang.String getNamespace();
+  public net.minecraft.resources.ResourceLocation withPath(java.lang.String);
+  public net.minecraft.resources.ResourceLocation withPath(java.util.function.UnaryOperator<java.lang.String>);
+  public net.minecraft.resources.ResourceLocation withPrefix(java.lang.String);
+  public net.minecraft.resources.ResourceLocation withSuffix(java.lang.String);
+  public java.lang.String toString();
+  public boolean equals(java.lang.Object);
+  public int hashCode();
+  public int compareTo(net.minecraft.resources.ResourceLocation);
+  public int compareNamespaced(net.minecraft.resources.ResourceLocation);
+  public java.lang.String toDebugFileName();
+  public java.lang.String toLanguageKey();
+  public java.lang.String toShortLanguageKey();
+  public java.lang.String toLanguageKey(java.lang.String);
+  public java.lang.String toLanguageKey(java.lang.String, java.lang.String);
+  private static java.lang.String readGreedy(com.mojang.brigadier.StringReader);
+  public static net.minecraft.resources.ResourceLocation read(com.mojang.brigadier.StringReader) throws com.mojang.brigadier.exceptions.CommandSyntaxException;
+  public static net.minecraft.resources.ResourceLocation readNonEmpty(com.mojang.brigadier.StringReader) throws com.mojang.brigadier.exceptions.CommandSyntaxException;
+  public static boolean isAllowedInResourceLocation(char);
+  public static boolean isValidPath(java.lang.String);
+  public static boolean isValidNamespace(java.lang.String);
+  private static java.lang.String assertValidNamespace(java.lang.String, java.lang.String);
+  public static boolean validPathChar(char);
+  public static boolean validNamespaceChar(char);
+  private static java.lang.String assertValidPath(java.lang.String, java.lang.String);
+  public int compareTo(java.lang.Object);
+  private static java.lang.String lambda$read$0(java.lang.String, net.minecraft.ResourceLocationException);
+  static {};
+}

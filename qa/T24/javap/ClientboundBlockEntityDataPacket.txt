@@ -1,0 +1,21 @@
+﻿# net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket
+# 1.21.1 official client mapping: net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket -> acb
+# javap (JDK 21) of the obfuscated class acb.class in minecraft_1.21.1_client.jar (SHA1 30c73b1c5da787909b2f73340419fdf13b9def88)
+
+Compiled from "SourceFile"
+public class acb implements zg<abu> {
+  public static final yx<wk, acb> a;
+  private final jd b;
+  private final dqj<?> c;
+  private final ub d;
+  public static acb a(dqh, java.util.function.BiFunction<dqh, ka, ub>);
+  public static acb a(dqh);
+  private acb(jd, dqj<?>, ub);
+  public zi<acb> a();
+  public void a(abu);
+  public jd b();
+  public dqj<?> e();
+  public ub f();
+  public void a(wf);
+  static {};
+}

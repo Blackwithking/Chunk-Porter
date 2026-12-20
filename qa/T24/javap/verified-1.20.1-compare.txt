@@ -1,0 +1,134 @@
+# 1.20.1 Forge 47.3.0 comparison (official-mapped)
+1bd1cd90af2f3604a5acf309aa7abc7747e9b49b */c/Users/18508/.gradle/caches/forge_gradle/minecraft_user_repo/net/minecraftforge/forge/1.20.1-47.3.0_mapped_official_1.20.1/forge-1.20.1-47.3.0_mapped_official_1.20.1.jar
+ClientboundChunksPacket: 0
+SerializableChunkData: 0
+ClientboundChunkBatchStartPacket: 0
+ClientboundChunkBatchFinishedPacket: 0
+
+=== net.minecraft.world.level.chunk.storage.ChunkSerializer ===
+Compiled from "ChunkSerializer.java"
+public class net.minecraft.world.level.chunk.storage.ChunkSerializer {
+  public static final java.lang.String X_POS_TAG;
+  public static final java.lang.String Z_POS_TAG;
+  public static final java.lang.String HEIGHTMAPS_TAG;
+  public static final java.lang.String IS_LIGHT_ON_TAG;
+  public static final java.lang.String SECTIONS_TAG;
+  public static final java.lang.String BLOCK_LIGHT_TAG;
+  public static final java.lang.String SKY_LIGHT_TAG;
+  public net.minecraft.world.level.chunk.storage.ChunkSerializer();
+  public static net.minecraft.world.level.chunk.ProtoChunk read(net.minecraft.server.level.ServerLevel, net.minecraft.world.entity.ai.village.poi.PoiManager, net.minecraft.world.level.ChunkPos, net.minecraft.nbt.CompoundTag);
+  public static net.minecraft.nbt.CompoundTag write(net.minecraft.server.level.ServerLevel, net.minecraft.world.level.chunk.ChunkAccess);
+  public static net.minecraft.world.level.chunk.ChunkStatus$ChunkType getChunkTypeFromTag(net.minecraft.nbt.CompoundTag);
+  public static net.minecraft.nbt.ListTag packOffsets(it.unimi.dsi.fastutil.shorts.ShortList[]);
+  static {};
+}
+
+=== net.minecraft.world.level.chunk.storage.RegionFile ===
+Compiled from "RegionFile.java"
+public class net.minecraft.world.level.chunk.storage.RegionFile implements java.lang.AutoCloseable {
+  protected static final int SECTOR_INTS;
+  final net.minecraft.world.level.chunk.storage.RegionFileVersion version;
+  protected final net.minecraft.world.level.chunk.storage.RegionBitmap usedSectors;
+  public net.minecraft.world.level.chunk.storage.RegionFile(java.nio.file.Path, java.nio.file.Path, boolean) throws java.io.IOException;
+  public net.minecraft.world.level.chunk.storage.RegionFile(java.nio.file.Path, java.nio.file.Path, net.minecraft.world.level.chunk.storage.RegionFileVersion, boolean) throws java.io.IOException;
+  public synchronized java.io.DataInputStream getChunkDataInputStream(net.minecraft.world.level.ChunkPos) throws java.io.IOException;
+  public boolean doesChunkExist(net.minecraft.world.level.ChunkPos);
+  public java.io.DataOutputStream getChunkDataOutputStream(net.minecraft.world.level.ChunkPos) throws java.io.IOException;
+  public void flush() throws java.io.IOException;
+  public void clear(net.minecraft.world.level.ChunkPos) throws java.io.IOException;
+  protected synchronized void write(net.minecraft.world.level.ChunkPos, java.nio.ByteBuffer) throws java.io.IOException;
+  public boolean hasChunk(net.minecraft.world.level.ChunkPos);
+  public void close() throws java.io.IOException;
+  static {};
+}
+
+=== net.minecraft.world.level.LevelSettings ===
+Compiled from "LevelSettings.java"
+public final class net.minecraft.world.level.LevelSettings {
+  public net.minecraft.world.level.LevelSettings(java.lang.String, net.minecraft.world.level.GameType, boolean, net.minecraft.world.Difficulty, boolean, net.minecraft.world.level.GameRules, net.minecraft.world.level.WorldDataConfiguration);
+  public net.minecraft.world.level.LevelSettings(java.lang.String, net.minecraft.world.level.GameType, boolean, net.minecraft.world.Difficulty, boolean, net.minecraft.world.level.GameRules, net.minecraft.world.level.WorldDataConfiguration, com.mojang.serialization.Lifecycle);
+  public static net.minecraft.world.level.LevelSettings parse(com.mojang.serialization.Dynamic<?>, net.minecraft.world.level.WorldDataConfiguration);
+  public java.lang.String levelName();
+  public net.minecraft.world.level.GameType gameType();
+  public boolean hardcore();
+  public net.minecraft.world.Difficulty difficulty();
+  public boolean allowCommands();
+  public net.minecraft.world.level.GameRules gameRules();
+  public net.minecraft.world.level.WorldDataConfiguration getDataConfiguration();
+  public net.minecraft.world.level.LevelSettings withGameType(net.minecraft.world.level.GameType);
+  public net.minecraft.world.level.LevelSettings withDifficulty(net.minecraft.world.Difficulty);
+  public net.minecraft.world.level.LevelSettings withDataConfiguration(net.minecraft.world.level.WorldDataConfiguration);
+  public net.minecraft.world.level.LevelSettings copy();
+  public net.minecraft.world.level.LevelSettings withLifecycle(com.mojang.serialization.Lifecycle);
+  public com.mojang.serialization.Lifecycle getLifecycle();
+}
+
+=== net.minecraft.server.WorldLoader ===
+Compiled from "WorldLoader.java"
+public class net.minecraft.server.WorldLoader {
+  public net.minecraft.server.WorldLoader();
+  public static <D, R> java.util.concurrent.CompletableFuture<R> load(net.minecraft.server.WorldLoader$InitConfig, net.minecraft.server.WorldLoader$WorldDataSupplier<D>, net.minecraft.server.WorldLoader$ResultFactory<D, R>, java.util.concurrent.Executor, java.util.concurrent.Executor);
+  static {};
+}
+
+=== net.minecraft.world.level.storage.PrimaryLevelData ===
+Compiled from "PrimaryLevelData.java"
+public class net.minecraft.world.level.storage.PrimaryLevelData implements net.minecraft.world.level.storage.ServerLevelData,net.minecraft.world.level.storage.WorldData {
+  protected static final java.lang.String PLAYER;
+  protected static final java.lang.String WORLD_GEN_SETTINGS;
+  public net.minecraft.world.level.storage.PrimaryLevelData(net.minecraft.world.level.LevelSettings, net.minecraft.world.level.levelgen.WorldOptions, net.minecraft.world.level.storage.PrimaryLevelData$SpecialWorldProperty, com.mojang.serialization.Lifecycle);
+  public static <T> net.minecraft.world.level.storage.PrimaryLevelData parse(com.mojang.serialization.Dynamic<T>, com.mojang.datafixers.DataFixer, int, net.minecraft.nbt.CompoundTag, net.minecraft.world.level.LevelSettings, net.minecraft.world.level.storage.LevelVersion, net.minecraft.world.level.storage.PrimaryLevelData$SpecialWorldProperty, net.minecraft.world.level.levelgen.WorldOptions, com.mojang.serialization.Lifecycle);
+  public net.minecraft.nbt.CompoundTag createTag(net.minecraft.core.RegistryAccess, net.minecraft.nbt.CompoundTag);
+  public int getXSpawn();
+  public int getYSpawn();
+  public int getZSpawn();
+  public float getSpawnAngle();
+  public long getGameTime();
+  public long getDayTime();
+  public net.minecraft.nbt.CompoundTag getLoadedPlayerTag();
+  public void setXSpawn(int);
+  public void setYSpawn(int);
+  public void setZSpawn(int);
+  public void setSpawnAngle(float);
+  public void setGameTime(long);
+  public void setDayTime(long);
+  public void setSpawn(net.minecraft.core.BlockPos, float);
+  public java.lang.String getLevelName();
+  public int getVersion();
+  public int getClearWeatherTime();
+  public void setClearWeatherTime(int);
+  public boolean isThundering();
+  public void setThundering(boolean);
+  public int getThunderTime();
+  public void setThunderTime(int);
+  public boolean isRaining();
+  public void setRaining(boolean);
+  public int getRainTime();
+  public void setRainTime(int);
+  public net.minecraft.world.level.GameType getGameType();
+  public void setGameType(net.minecraft.world.level.GameType);
+  public boolean isHardcore();
+  public boolean getAllowCommands();
+  public boolean isInitialized();
+  public void setInitialized(boolean);
+  public net.minecraft.world.level.GameRules getGameRules();
+  public net.minecraft.world.level.border.WorldBorder$Settings getWorldBorder();
+  public void setWorldBorder(net.minecraft.world.level.border.WorldBorder$Settings);
+  public net.minecraft.world.Difficulty getDifficulty();
+  public void setDifficulty(net.minecraft.world.Difficulty);
+  public boolean isDifficultyLocked();
+  public void setDifficultyLocked(boolean);
+  public net.minecraft.world.level.timers.TimerQueue<net.minecraft.server.MinecraftServer> getScheduledEvents();
+  public void fillCrashReportCategory(net.minecraft.CrashReportCategory, net.minecraft.world.level.LevelHeightAccessor);
+  public net.minecraft.world.level.levelgen.WorldOptions worldGenOptions();
+  public boolean isFlatWorld();
+  public boolean isDebugWorld();
+  public com.mojang.serialization.Lifecycle worldGenSettingsLifecycle();
+  public net.minecraft.world.level.dimension.end.EndDragonFight$Data endDragonFightData();
+  public void setEndDragonFightData(net.minecraft.world.level.dimension.end.EndDragonFight$Data);
+  public net.minecraft.world.level.WorldDataConfiguration getDataConfiguration();
+  public void setDataConfiguration(net.minecraft.world.level.WorldDataConfiguration);
+  public net.minecraft.nbt.CompoundTag getCustomBossEvents();
+  public void setCustomBossEvents(net.minecraft.nbt.CompoundTag);
+  public int getWanderingTraderSpawnDelay();
+  public void setWanderingTraderSpawnDelay(int);

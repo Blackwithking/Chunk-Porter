@@ -1,0 +1,59 @@
+T24 batch-edge evidence
+========================
+
+What was tested (real JUnit 5 run, not a mock):
+  core/src/test/java/com/chunkporter/core/capture/ChunkBatchTrackerTest.java
+  compiled and executed by Gradle 8.14.3 with JDK 17 on the existing :core:test task.
+  Suite result from core/build/test-results/test/TEST-com.chunkporter.core.capture.ChunkBatchTrackerTest.xml:
+    tests="8" skipped="0" failures="0" errors="0"
+
+Command:
+  ./gradlew.bat --no-daemon --console=plain :core:test
+  (Gradle 8.14.3 wrapper, JAVA_HOME=jdk-17; full clean-build log: qa/T24/build.log)
+  :core:test total: 44 suites, 382 tests, 0 failures, 0 errors (374 existing + 8 new).
+  BUILD SUCCESSFUL
+
+Edge cases covered by the suite:
+  - supersededBatchIsReportedIncomplete() (0.002s)
+  - batchSpanningTicksKeepsEveryFrameWithoutGap() (0.0s)
+  - sessionEndClosesOpenBatchAsIncomplete() (0.0s)
+  - framesWithoutBatchMarkersCountAsUnbatched() (0.0s)
+  - finishWithoutStartReportsGap() (0.0s)
+  - announcedBatchSizeLargerThanReceivedReportsMissingFrames() (0.0s)
+  - resetClearsCountersAndOpenBatch() (0.0s)
+  - duplicateCoordinateInsideOneBatchIsCountedSeparately() (0.0s)
+
+Key edge (the T24 failure mode, batched/framed packet across ticks):
+  batchSpanningTicksKeepsEveryFrameWithoutGap()
+    onBatchStart -> frames (0,0),(1,0) -> onTick -> frames (2,0) -> onTick ->
+    frame (3,0) -> onBatchFinished(4)
+    asserts: framesReceived=4, batchesStarted=1, batchesFinished=1,
+             batchesSpanningTicks=1, unbatchedFrames=0, incompleteBatches=0,
+             gaps empty. Tick boundaries never discard or defer an open batch.
+
+Missing-frame edge (short/cut-off batch must not lose recorded chunks):
+  announcedBatchSizeLargerThanReceivedReportsMissingFrames()
+    start -> 2 frames -> finished(5)
+    asserts: framesReceived=2 (both kept), one gap with announced=5, received=2,
+             missingFrames=3, reason="count-mismatch".
+
+Other edges:
+  - supersededBatchIsReportedIncomplete: a new batch start closes the previous
+    open batch as "superseded-by-new-batch" (gap announced=-1, received=1).
+  - sessionEndClosesOpenBatchAsIncomplete: disconnect mid-batch records
+    "session-ended-mid-batch" and keeps the 2 received frames.
+  - finishWithoutStartReportsGap: finished(3) with no start -> gap missingFrames=3.
+  - framesWithoutBatchMarkersCountAsUnbatched: 1.20.1-style stream (no markers)
+    -> 3 unbatched frames, 0 gaps.
+  - duplicateCoordinateInsideOneBatchIsCountedSeparately: duplicate (3,3) in one
+    batch -> framesReceived=2, duplicateFrames=1, no gap against finished(2).
+  - resetClearsCountersAndOpenBatch: session reset clears all counters and gaps.
+
+Why this models 1.21.1 correctly:
+  javap of the real NeoForge 21.1.192 / Minecraft 1.21.1 jar shows no
+  ClientboundChunksPacket. Chunks still arrive as individual
+  ClientboundLevelChunkWithLightPacket frames wrapped between
+  ClientboundChunkBatchStartPacket and ClientboundChunkBatchFinishedPacket; the
+  server PlayerChunkSender paces them with desiredChunksPerTick, so one logical
+  batch can span ticks. NeoForge CaptureManager delivers each baseline immediately
+  and reports it to ChunkBatchTracker afterwards (see docs/era-1.21.md section 3).
