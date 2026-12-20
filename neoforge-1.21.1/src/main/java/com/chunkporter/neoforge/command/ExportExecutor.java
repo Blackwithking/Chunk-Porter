@@ -18,6 +18,7 @@ import com.mojang.logging.LogUtils;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.network.chat.Component;
+import net.minecraft.network.protocol.game.ServerboundChatCommandPacket;
 import org.slf4j.Logger;
 
 /**
@@ -48,7 +49,7 @@ final class ExportExecutor implements SubcommandExecutor {
                     feedback("commands.chunkporter.export.join_first_server_export");
                     return;
                 }
-                player.connection.sendCommand(serverCommand);
+                player.connection.send(new ServerboundChatCommandPacket(serverCommand));
                 return;
             }
             usage("commands.chunkporter.export.error_positional");

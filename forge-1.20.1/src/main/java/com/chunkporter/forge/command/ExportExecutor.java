@@ -48,7 +48,9 @@ final class ExportExecutor implements SubcommandExecutor {
                     feedback("commands.chunkporter.export.join_first_server_export");
                     return;
                 }
-                player.connection.sendCommand(serverCommand);
+                if (!player.connection.sendUnsignedCommand(serverCommand)) {
+                    LOGGER.warn("[chunkporter] server export forward was not sent: {}", serverCommand);
+                }
                 return;
             }
             usage("commands.chunkporter.export.error_positional");
