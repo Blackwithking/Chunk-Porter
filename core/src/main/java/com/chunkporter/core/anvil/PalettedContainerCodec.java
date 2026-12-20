@@ -79,21 +79,49 @@ public final class PalettedContainerCodec {
         this.dirty = dirty;
     }
 
-    /** Reads the block-state container of one section. */
-    public static PalettedContainerCodec readBlocks(WireReader reader) throws CportFormatException {
-        return read(reader, BLOCK_ENTRIES, BLOCK_MIN_BITS, BLOCK_MAX_INDIRECT_BITS,
-                BLOCK_MAX_CANONICAL_BITS, 1 << BLOCK_MAX_INDIRECT_BITS, "block_states");
+    /**
+     * How the packed data array length is framed on the wire.
+     *
+     * <p>1.20.1..1.21.1 write a VarInt long count before the packed longs (and a
+     * zero long count after a single-valued palette). 26.3 writes the longs at a
+     * fixed size derived from the bits byte and the cell count, with no length
+     * prefix, and a single-valued container carries no trailing data array.</p>
+     */
+    public enum DataArrayFormat {
+        /** 1.20.1..1.21.1: VarInt long count (and a zero length after single value). */
+        VARINT_LENGTH,
+        /** 26.x: fixed-size packed longs, no length prefix. */
+        FIXED_SIZE
     }
 
-    /** Reads the biome container of one section. */
+    /** Reads the block-state container of one section (1.20.1..1.21.1 wire). */
+    public static PalettedContainerCodec readBlocks(WireReader reader) throws CportFormatException {
+        return readBlocks(reader, DataArrayFormat.VARINT_LENGTH);
+    }
+
+    /** Reads the block-state container of one section in the given wire format. */
+    public static PalettedContainerCodec readBlocks(WireReader reader, DataArrayFormat format)
+            throws CportFormatException {
+        return read(reader, BLOCK_ENTRIES, BLOCK_MIN_BITS, BLOCK_MAX_INDIRECT_BITS,
+                BLOCK_MAX_CANONICAL_BITS, 1 << BLOCK_MAX_INDIRECT_BITS, "block_states", format);
+    }
+
+    /** Reads the biome container of one section (1.20.1..1.21.1 wire). */
     public static PalettedContainerCodec readBiomes(WireReader reader) throws CportFormatException {
+        return readBiomes(reader, DataArrayFormat.VARINT_LENGTH);
+    }
+
+    /** Reads the biome container of one section in the given wire format. */
+    public static PalettedContainerCodec readBiomes(WireReader reader, DataArrayFormat format)
+            throws CportFormatException {
         return read(reader, BIOME_ENTRIES, BIOME_MIN_BITS, BIOME_MAX_INDIRECT_BITS,
-                BIOME_MAX_CANONICAL_BITS, BIOME_ENTRIES, "biomes");
+                BIOME_MAX_CANONICAL_BITS, BIOME_ENTRIES, "biomes", format);
     }
 
     private static PalettedContainerCodec read(WireReader reader, int entryCount, int minBits,
                                                int maxIndirectBits, int maxCanonicalBits,
-                                               int maxPaletteEntries, String what)
+                                               int maxPaletteEntries, String what,
+                                               DataArrayFormat format)
             throws CportFormatException {
         int bits = reader.readUnsignedByte();
         if (bits > 32) {
@@ -101,11 +129,13 @@ public final class PalettedContainerCodec {
         }
         if (bits == 0) {
             int value = requireNonNegative(reader.readVarInt(), what + " single palette value");
-            int dataLength = requireNonNegative(reader.readVarInt(), what + " data length");
-            if (dataLength != 0) {
-                throw new CportFormatException(what
-                        + ": single-valued palette must have a zero data array length, found "
-                        + dataLength);
+            if (format == DataArrayFormat.VARINT_LENGTH) {
+                int dataLength = requireNonNegative(reader.readVarInt(), what + " data length");
+                if (dataLength != 0) {
+                    throw new CportFormatException(what
+                            + ": single-valued palette must have a zero data array length, found "
+                            + dataLength);
+                }
             }
             int[] oneValue = {value};
             return new PalettedContainerCodec(entryCount, minBits, maxIndirectBits,
@@ -116,8 +146,7 @@ public final class PalettedContainerCodec {
         int longCount;
         if (bits > maxIndirectBits) {
             // Direct palette: the wire carries registry ids, not palette indices.
-            longCount = requireNonNegative(reader.readVarInt(), what + " long count");
-            checkLongCount(longCount, entryCount, bits, what);
+            longCount = readLongCount(reader, entryCount, bits, what, format);
             long[] longs = readLongs(reader, longCount);
             int[] rawIds = unpack(longs, bits, entryCount, null, what);
             return fromDirect(entryCount, minBits, maxIndirectBits, maxCanonicalBits,
@@ -136,12 +165,27 @@ public final class PalettedContainerCodec {
         for (int i = 0; i < paletteSize; i++) {
             palette[i] = requireNonNegative(reader.readVarInt(), what + " palette id " + i);
         }
-        longCount = requireNonNegative(reader.readVarInt(), what + " long count");
-        checkLongCount(longCount, entryCount, bits, what);
+        longCount = readLongCount(reader, entryCount, bits, what, format);
         long[] longs = readLongs(reader, longCount);
         int[] indices = unpack(longs, bits, entryCount, palette, what);
         return new PalettedContainerCodec(entryCount, minBits, maxIndirectBits,
                 maxCanonicalBits, maxPaletteEntries, bits, false, palette, indices, longs, false);
+    }
+
+    private static int readLongCount(WireReader reader, int entryCount, int bits, String what,
+                                     DataArrayFormat format) throws CportFormatException {
+        int expected = expectedLongCount(entryCount, bits);
+        if (format == DataArrayFormat.FIXED_SIZE) {
+            return expected;
+        }
+        int longCount = requireNonNegative(reader.readVarInt(), what + " long count");
+        checkLongCount(longCount, entryCount, bits, what);
+        return longCount;
+    }
+
+    private static int expectedLongCount(int entryCount, int bits) {
+        int perLong = 64 / bits;
+        return (entryCount + perLong - 1) / perLong;
     }
 
     private static PalettedContainerCodec fromDirect(int entryCount, int minBits,

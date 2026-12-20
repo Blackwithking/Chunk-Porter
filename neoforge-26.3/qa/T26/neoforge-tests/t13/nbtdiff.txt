@@ -1,0 +1,9 @@
+Chunk Porter T13 offline round trip
+source: real recording cache (C:\Users\18508\.minecraft\chunkporter\cache)
+interchange file: F:\vibecode事情\MC模组\Chunk Porter-wt\t26\neoforge-26.3\qa\T26\neoforge-tests\t13\import-sample.cport (1074 bytes)
+
+chunk (0,0): 24 sections, 5 block entities, Compound(2 entries) -> OK
+chunk (1,0): 24 sections, 1 block entities, Compound(2 entries) -> OK
+chunk (0,1): 24 sections, 0 block entities, Compound(2 entries) -> OK
+
+RESULT: PASS - 0 differences

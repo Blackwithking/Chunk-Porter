@@ -1,0 +1,9 @@
+{
+  "id": "26.3",
+  "type": "release",
+  "url": "https://piston-meta.mojang.com/v1/packages/8a56e718e635b6285e362744be29149f3402cc6c/26.3.json",
+  "time": "2026-12-17T06:59:49+00:00",
+  "releaseTime": "2026-09-15T11:23:02+00:00",
+  "sha1": "8a56e718e635b6285e362744be29149f3402cc6c",
+  "complianceLevel": 1
+}

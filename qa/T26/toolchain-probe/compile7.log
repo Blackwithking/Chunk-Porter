@@ -1,0 +1,27 @@
+To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/9.2.1/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
+Daemon will be stopped at the end of the build 
+
+[Incubating] Problems report is available at: file:///F:/vibecode%E4%BA%8B%E6%83%85/MC%E6%A8%A1%E7%BB%84/Chunk%20Porter-wt/t26/qa/T26/toolchain-probe/build/reports/problems/problems-report.html
+
+FAILURE: Build failed with an exception.
+
+* Where:
+Build file 'F:\vibecode事情\MC模组\Chunk Porter-wt\t26\qa\T26\toolchain-probe\build.gradle' line: 19
+
+* What went wrong:
+Could not compile build file 'F:\vibecode事情\MC模组\Chunk Porter-wt\t26\qa\T26\toolchain-probe\build.gradle'.
+> startup failed:
+  build file 'F:\vibecode事情\MC模组\Chunk Porter-wt\t26\qa\T26\toolchain-probe\build.gradle': 19: Unexpected character: '"' @ line 19, column 48.
+     content { includeGroupByRegex "net\.neof
+                                   ^
+  
+  1 error
+
+
+* Try:
+> Run with --stacktrace option to get the stack trace.
+> Run with --info or --debug option to get more log output.
+> Run with --scan to generate a Build Scan (powered by Develocity).
+> Get more help at https://help.gradle.org.
+
+BUILD FAILED in 8s

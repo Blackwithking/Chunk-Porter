@@ -1,0 +1,57 @@
+plugins {
+    id 'net.neoforged.moddev' version '2.0.150'
+}
+
+repositories {
+    maven {
+        name = 'CleanroomMC-NeoForged'
+        url = 'https://maven.cleanroommc.com/'
+        content {
+            includeGroupByRegex "net[.]neoforged([.].*)?"
+            excludeModule 'net.neoforged', 'minecraft-dependencies'
+        }
+    }
+    maven { url = 'https://mirrors.cloud.tencent.com/nexus/repository/maven-public/' }
+    maven { url = 'https://maven.aliyun.com/repository/public/' }
+    maven { url = 'https://libraries.minecraft.net/' }
+    maven { url = 'https://repo.stellardrift.ca/maven/internal/' }
+    maven {
+        name = 'BMCLAPI-fallback'
+        url = 'https://bmclapi2.bangbang93.com/maven/'
+        content { includeGroupByRegex "net[.]neoforged([.].*)?" }
+    }
+    maven { url = uri('offline-repo') }
+    mavenCentral()
+}
+
+def rewrite = { repo ->
+    if (repo instanceof MavenArtifactRepository) {
+        def url = repo.url.toString()
+        if (url.contains('maven.minecraftforge.net') || url.contains('maven.neoforged.net/releases')) {
+            repo.url = uri('https://maven.cleanroommc.com/')
+            repo.content {
+                includeGroupByRegex "net[.]neoforged([.].*)?"
+                excludeModule 'net.neoforged', 'minecraft-dependencies'
+            }
+        } else if (url.contains('maven.neoforged.net/mojang-meta')) {
+            repo.url = rootProject.uri('offline-repo')
+        }
+    }
+}
+repositories.all { repo -> rewrite(repo) }
+repositories.whenObjectAdded { repo -> rewrite(repo) }
+
+neoForge {
+    version = '26.3.0.119'
+    mods {
+        probe {
+            sourceSet sourceSets.main
+        }
+    }
+}
+
+tasks.register('probe') {
+    doLast {
+        println "PROBE_OK java=${System.getProperty 'java.version'} gradle=${gradle.gradleVersion}"
+    }
+}

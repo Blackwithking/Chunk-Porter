@@ -1,0 +1,27 @@
+To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/9.2.1/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
+Daemon will be stopped at the end of the build 
+> Task :createMinecraftArtifacts
+> Task :createMinecraftArtifacts FAILED
+
+FAILURE: Build failed with an exception.
+
+* What went wrong:
+Execution failed for task ':createMinecraftArtifacts'.
+> Error while evaluating property 'artifactManifestEntries' of task ':createMinecraftArtifacts'.
+   > Could not resolve all artifacts for configuration ':neoFormRuntimeDependenciesCompileClasspath'.
+      > Could not resolve com.electronwill.night-config:core:3.9.0.
+        Required by:
+            root project 't26-toolchain-probe' > net.neoforged:neoforge:26.3.0.119
+         > Could not resolve com.electronwill.night-config:core:3.9.0.
+            > Could not get resource 'https://bmclapi2.bangbang93.com/maven/com/electronwill/night-config/core/3.9.0/core-3.9.0.module'.
+               > Could not GET 'https://bmclapi2.bangbang93.com/maven/com/electronwill/night-config/core/3.9.0/core-3.9.0.module'. Received status code 502 from server: Bad Gateway
+> There are 67 more failures with identical causes.
+
+* Try:
+> Run with --stacktrace option to get the stack trace.
+> Run with --info or --debug option to get more log output.
+> Run with --scan to generate a Build Scan (powered by Develocity).
+> Get more help at https://help.gradle.org.
+
+BUILD FAILED in 1m 32s
+1 actionable task: 1 executed

@@ -1,0 +1,47 @@
+T26 build/test gate verdict — VERIFIED PASS (2026-12-20)
+=========================================================
+
+Environment
+- Worktree: F:\vibecode事情\MC模组\Chunk Porter-wt\t26 (branch chunk-porter/t26)
+- core tests: JDK 17 (Temurin 17.0.7, system JAVA_HOME)
+- neoforge-26.3: Gradle 9.2.1 wrapper, JDK 25 (Temurin 25.0.5.1+2,
+  C:/Tools/jdk25/jdk-25.0.5.1+2, verified in jdk25.txt)
+
+Commands actually run in this session (exit codes observed)
+
+1) :core:clean :core:test (JDK 17)
+   .\gradlew.bat --no-daemon --console=plain :core:clean :core:test
+   -> BUILD SUCCESSFUL in 39s, exit code 0.
+   Full log: qa/T26/core-test.log.
+   Covers the new 26.3 core additions: fixed-size paletted-container wire
+   format (PalettedContainerCodec / ChunkSectionCodec / DeltaReplayer /
+   CanonicalChunkParser) and AnvilChunkConverter 26.3 disk palette
+   normalization (see AnvilChunkConverter26PaletteTest,
+   ModernSectionWireTest).
+
+2) neoforge-26.3 clean build + test (JDK 25)
+   cd neoforge-26.3 && JAVA_HOME=C:/Tools/jdk25/jdk-25.0.5.1+2
+   .\gradlew.bat --no-daemon --console=plain clean build
+   -> BUILD SUCCESSFUL in 50s, exit code 0, 18 actionable tasks.
+   Full log: qa/T26/build.log.
+   All 30 tests PASSED, 0 failed:
+   - ConfigValidationTest: 17 passed
+   - LangParityTest: 2 passed (84 identical keys en/zh)
+   - IntoCurrentOfflineProofTest: 3 passed
+   - RegionWriterIntegrationTest: 8 passed
+   Build compiles the module against the real NeoForge 26.3.0.119 /
+   Minecraft 26.3 (DataVersion 5023) jars via ModDevGradle 2.0.150.
+   Build/test-time notes (both verified by these runs): Gradle 9 needs an
+   explicit junit-platform-launcher runtime dependency; FML 12's
+   RequiredSystemFiles cannot load resources from a jar under a non-ASCII
+   checkout path, so the build stages MDG's patched Minecraft jar to
+   java.io.tmpdir/chunkporter-26.3-test/ on the test classpath.
+
+Scope of this PASS
+- This is a build + unit-test gate verdict only. Every item requiring a
+  real 26.3 game run (live client recording, mixin application in-game,
+  payload transfer, commands, config files, world creation/import,
+  --into-current, container/entity capture, pause-menu return,
+  server-side export, 26.4) is NOT verified here; see
+  qa/T26/DEFERRED-STATUS.md for the full deferred list. No live-game PASS
+  is claimed by this file.

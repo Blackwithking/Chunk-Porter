@@ -45,6 +45,17 @@ public final class CanonicalChunkParser {
      */
     public static NbtCompound toCanonical(CapturedChunk chunk, int minSectionY, int sectionCount)
             throws CportFormatException {
+        return toCanonical(chunk, minSectionY, sectionCount,
+                PalettedContainerCodec.DataArrayFormat.VARINT_LENGTH);
+    }
+
+    /**
+     * Parses a captured chunk with an explicit section window and paletted-container
+     * wire format (26.3 captures omit the long-array length prefix).
+     */
+    public static NbtCompound toCanonical(CapturedChunk chunk, int minSectionY, int sectionCount,
+                                          PalettedContainerCodec.DataArrayFormat sectionFormat)
+            throws CportFormatException {
         if (chunk == null) {
             throw new IllegalArgumentException("chunk must not be null");
         }
@@ -53,10 +64,10 @@ public final class CanonicalChunkParser {
         }
         ChunkBaseline baseline = chunk.baseline();
         List<ChunkSectionCodec> sections = new ArrayList<ChunkSectionCodec>(
-                ChunkSectionCodec.readAll(baseline.rawSectionBytes(), sectionCount));
+                ChunkSectionCodec.readAll(baseline.rawSectionBytes(), sectionCount, sectionFormat));
         List<NbtCompound> blockEntities = new ArrayList<NbtCompound>(baseline.blockEntities());
         new DeltaReplayer(baseline.x(), baseline.z(), minSectionY, sectionCount, sections,
-                blockEntities, baseline.snapshot()).applyAll(chunk.deltas());
+                blockEntities, baseline.snapshot(), sectionFormat).applyAll(chunk.deltas());
         return new ChunkCanonicalizer(baseline.snapshot(), minSectionY)
                 .canonicalize(sections, blockEntities, baseline.heightmaps());
     }

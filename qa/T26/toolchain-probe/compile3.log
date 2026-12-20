@@ -1,0 +1,24 @@
+To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/9.2.1/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
+Daemon will be stopped at the end of the build 
+
+FAILURE: Build failed with an exception.
+
+* What went wrong:
+A problem occurred configuring root project 't26-toolchain-probe'.
+> Could not resolve all artifacts for configuration 'classpath'.
+   > Could not resolve net.neoforged:moddev-gradle:2.0.150.
+     Required by:
+         buildscript of root project 't26-toolchain-probe' > net.neoforged.moddev:net.neoforged.moddev.gradle.plugin:2.0.150
+      > Repository maven is disabled due to earlier error below:
+         > Could not download net.neoforged.moddev.gradle.plugin-2.0.150.jar (net.neoforged.moddev:net.neoforged.moddev.gradle.plugin:2.0.150)
+            > Could not get resource 'https://maven.cleanroommc.com/net/neoforged/moddev/net.neoforged.moddev.gradle.plugin/2.0.150/net.neoforged.moddev.gradle.plugin-2.0.150.jar'.
+               > Could not HEAD 'https://nexus.jsdu.cn/repository/net/neoforged/moddev/net.neoforged.moddev.gradle.plugin/2.0.150/net.neoforged.moddev.gradle.plugin-2.0.150.jar'.
+                  > Read timed out
+
+* Try:
+> Run with --stacktrace option to get the stack trace.
+> Run with --info or --debug option to get more log output.
+> Run with --scan to generate a Build Scan (powered by Develocity).
+> Get more help at https://help.gradle.org.
+
+BUILD FAILED in 1m 50s

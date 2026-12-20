@@ -1,0 +1,266 @@
+plugins {
+    // ModDevGradle 2.0.150 is the toolchain named by the 26.3 MDK
+    // (MDK-26.3-ModDevGradle: Gradle 9.2.1 + Java 25).
+    id 'net.neoforged.moddev' version '2.0.150'
+}
+
+version = mod_version
+group = mod_group_id
+
+base {
+    archivesName = mod_id
+}
+
+java.toolchain.languageVersion = JavaLanguageVersion.of(25)
+
+println "Java: ${System.getProperty 'java.version'}, JVM: ${System.getProperty 'java.vm.version'} (${System.getProperty 'java.vendor'}), Arch: ${System.getProperty 'os.arch'}"
+
+def chinaMirrors = providers.gradleProperty('chinaMirrors').getOrElse('true').toBoolean()
+
+allprojects {
+    repositories {
+        if (chinaMirrors) {
+            // Direct LZU mirror of BMCLAPI: the mirrors.cernet.edu.cn redirector may
+            // also pick the dead ustc node (connection refused), so the working
+            // regional mirror is pinned here.
+            // It carries neoforge (including -moddev-config.json), fancymodloader,
+            // installertools, etc., but NOT neoform:26.3-1.
+            maven {
+                name = 'LZU-BMCLAPI-NeoForged'
+                url = 'https://mirror.lzu.edu.cn/bmclapi/'
+                content {
+                    includeGroupByRegex "net[.]neoforged([.].*)?"
+                    excludeModule 'net.neoforged', 'minecraft-dependencies'
+                    excludeModule 'net.neoforged', 'neoform'
+                }
+            }
+            // CleanroomMC's proxy carries the neoform:26.3-1 zip NFRT needs.
+            // Restrict it to NeoForged groups and skip minecraft-dependencies, which is
+            // served from the checked-in offline-repo metadata instead of the proxy.
+            maven {
+                name = 'CleanroomMC-NeoForged'
+                url = 'https://maven.cleanroommc.com/'
+                content {
+                    includeGroupByRegex "net[.]neoforged([.].*)?"
+                    excludeModule 'net.neoforged', 'minecraft-dependencies'
+                }
+            }
+            maven {
+                name = 'Tencent'
+                url = 'https://mirrors.cloud.tencent.com/nexus/repository/maven-public/'
+            }
+            maven {
+                name = 'Aliyun'
+                url = 'https://maven.aliyun.com/repository/public/'
+            }
+            maven {
+                name = 'MinecraftLibraries'
+                url = 'https://libraries.minecraft.net/'
+            }
+            maven {
+                name = 'StellarDriftInternal'
+                url = 'https://repo.stellardrift.ca/maven/internal/'
+            }
+        }
+        mavenCentral()
+    }
+}
+
+repositories {
+    // Checked-in Gradle module metadata for net.neoforged:minecraft-dependencies:26.3
+    // (upstream publishes it only on maven.neoforged.net/mojang-meta, unreachable here).
+    maven {
+        name = 'LocalMojangMeta'
+        url = uri('offline-repo')
+    }
+}
+
+// Rewrite the official NeoForge repositories added by ModDevGradle/NFRT.
+//  - releases   -> CleanroomMC mirror (serves 26.3 neoforge/neoform/NFRT artifacts)
+//  - mojang-meta -> checked-in offline metadata for minecraft-dependencies:26.3
+def rewriteRepository = { repo ->
+    if (repo instanceof org.gradle.api.artifacts.repositories.MavenArtifactRepository) {
+        def url = repo.url.toString()
+        if (url.contains("maven.neoforged.net/releases")) {
+            repo.url = uri("https://mirror.lzu.edu.cn/bmclapi/")
+            repo.content {
+                includeGroupByRegex "net[.]neoforged([.].*)?"
+                excludeModule 'net.neoforged', 'minecraft-dependencies'
+                excludeModule 'net.neoforged', 'neoform'
+            }
+        } else if (url.contains("maven.neoforged.net/mojang-meta")) {
+            repo.url = rootProject.uri("offline-repo")
+        }
+    }
+}
+if (chinaMirrors) {
+    allprojects {
+        repositories.all { repo -> rewriteRepository(repo) }
+        repositories.whenObjectAdded { repo -> rewriteRepository(repo) }
+    }
+}
+
+neoForge {
+    version = '26.3.0.119'
+
+    runs {
+        client {
+            client()
+        }
+    }
+
+    mods {
+        chunkporter {
+            sourceSet sourceSets.main
+        }
+    }
+
+    // Put the patched Minecraft/NeoForge classes and the mod's own classes on the
+    // JUnit compile and runtime classpaths.
+    unitTest {
+        enable()
+        testedMod = mods.chunkporter
+    }
+}
+
+dependencies {
+    // Platform-independent core logic.
+    implementation project(':core')
+
+    testImplementation platform('org.junit:junit-bom:5.10.2')
+    testImplementation 'org.junit.jupiter:junit-jupiter'
+    // Gradle 9 no longer supplies the JUnit Platform launcher automatically.
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+}
+
+// FML 12's dev game-content classloader only contains the mod's own source-set
+// output folders (plus NeoForge/Minecraft), not project dependency jars. Copy the
+// compiled core classes into a generated output directory of the main source set
+// so FML's InDevFolderLocator exposes them to the mod alongside its own classes
+// (in production the jar task also bundles them).
+def coreClassesDir = layout.buildDirectory.dir('generated/core-classes')
+def copyCoreClasses = tasks.register('copyCoreClasses', Sync) {
+    from project(':core').sourceSets.main.output.classesDirs
+    into coreClassesDir
+}
+sourceSets.main.output.dir(coreClassesDir, builtBy: copyCoreClasses)
+
+
+tasks.named('processResources', ProcessResources).configure {
+    filteringCharset = 'UTF-8'
+    dependsOn tasks.named('compileJava')
+    var replaceProperties = [
+            minecraft_version      : '26.3',
+            minecraft_version_range: '[26.3,26.4)',
+            neoforge_version       : '26.3.0.119',
+            neoforge_version_range : '[26.3,)',
+            loader_version_range   : '[12,)',
+            mod_id                 : mod_id,
+            mod_name               : mod_name,
+            mod_license            : mod_license,
+            mod_version            : mod_version,
+            mod_authors            : mod_authors,
+            mod_description        : mod_description,
+    ]
+    inputs.properties replaceProperties
+
+    filesMatching(['META-INF/neoforge.mods.toml', 'pack.mcmeta']) {
+        expand replaceProperties + [project: project]
+    }
+}
+
+tasks.named('jar', Jar).configure {
+    // core classes reach the jar through sourceSets.main.output (copyCoreClasses);
+    // no duplicate from(project(':core')) entry here.
+
+    manifest {
+        attributes([
+                'Specification-Title'     : mod_id,
+                'Specification-Vendor'    : mod_authors,
+                'Specification-Version'   : '1',
+                'Implementation-Title'    : project.name,
+                'Implementation-Version'  : project.jar.archiveVersion,
+                'Implementation-Vendor'   : mod_authors,
+                'Implementation-Timestamp': new Date().format("yyyy-MM-dd'T'HH:mm:ssZ")
+        ])
+    }
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+}
+
+test {
+    useJUnitPlatform()
+    // Keep this module's evidence under qa/T26 instead of rewriting the 1.20.1
+    // modules' committed T13/T14/T19 evidence files.
+    systemProperty 'chunkporter.qaDir', rootProject.file('qa/T26/neoforge-tests/t13').absolutePath
+    systemProperty 'chunkporter.t14QaDir', rootProject.file('qa/T26/neoforge-tests/t14').absolutePath
+    systemProperty 'chunkporter.t19QaDir', rootProject.file('qa/T26/neoforge-tests/t19').absolutePath
+    testLogging {
+        events 'passed', 'failed', 'skipped'
+        showStandardStreams = true
+    }
+}
+
+// FML 12's RequiredSystemFiles locates Minecraft classes with
+// ClassLoader.getResources("net/minecraft/DetectedVersion.class"). On this
+// workspace the checkout lives under a path containing CJK characters, and the
+// JVM's class loader does not expose resources from a jar whose path is
+// non-ASCII (verified: same jar copied to an ASCII path is found). Stage the
+// MDG-patched Minecraft jar under an ASCII path and put that copy on the test
+// classpath instead of the in-workspace build/moddev/artifacts jar.
+def nonAsciiProjectPath = !rootProject.projectDir.absolutePath.toCharArray().every { (int) it < 128 }
+def stagedMinecraftJar = new File(
+        new File(System.getProperty('java.io.tmpdir'), 'chunkporter-26.3-test'),
+        'minecraft-patched-26.3.0.119.jar')
+if (nonAsciiProjectPath) {
+    tasks.register('stageMinecraftJarForJunit', Copy) {
+        dependsOn 'createMinecraftArtifacts'
+        from layout.buildDirectory.file('moddev/artifacts/minecraft-patched-26.3.0.119.jar')
+        into stagedMinecraftJar.parentFile
+    }
+    tasks.named('test', Test).configure {
+        dependsOn 'stageMinecraftJarForJunit'
+        def originalJar = layout.buildDirectory
+                .file('moddev/artifacts/minecraft-patched-26.3.0.119.jar')
+                .get().asFile.canonicalPath
+        classpath = project.files(classpath.filter { File f -> f.canonicalPath != originalJar },
+                stagedMinecraftJar)
+    }
+
+    // Gradle 9.2.1's test worker cannot load classes from a classpath directory
+    // under a non-ASCII (CJK) path (verified with a minimal project: ASCII path
+    // passes, same project under a CJK path fails with ClassNotFoundException).
+    // Stage the included :core main/test outputs under an ASCII temp directory
+    // and substitute them on :core:test's classpath.
+    def stagedCoreRoot = new File(
+            new File(System.getProperty('java.io.tmpdir'), 'chunkporter-26.3-core-test'), 'staged')
+    def stagedCoreMain = new File(stagedCoreRoot, 'main')
+    def stagedCoreTest = new File(stagedCoreRoot, 'test')
+    def stageCoreForJunit = tasks.register('stageCoreForJunit', Sync) {
+        from(project(':core').sourceSets.main.output.classesDirs) { into 'main' }
+        from(project(':core').sourceSets.main.output.resourcesDir) { into 'main' }
+        from(project(':core').sourceSets.test.output.classesDirs) { into 'test' }
+        from(project(':core').sourceSets.test.output.resourcesDir) { into 'test' }
+        into stagedCoreRoot
+    }
+    project(':core') {
+        afterEvaluate { coreProject ->
+            def coreBuildDir = coreProject.layout.buildDirectory
+            coreProject.tasks.named('test', Test).configure { t ->
+                dependsOn stageCoreForJunit
+                def replaced = [
+                        coreBuildDir.dir('classes/java/main').get().asFile,
+                        coreBuildDir.dir('resources/main').get().asFile,
+                        coreBuildDir.dir('classes/java/test').get().asFile,
+                        coreBuildDir.dir('resources/test').get().asFile,
+                ].collect { it.canonicalPath } as Set
+                t.testClassesDirs = coreProject.files(stagedCoreTest)
+                t.classpath = coreProject.files(
+                        t.classpath.filter { File f -> !replaced.contains(f.canonicalPath) },
+                        stagedCoreTest, stagedCoreMain)
+            }
+        }
+    }
+}

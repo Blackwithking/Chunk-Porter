@@ -1,0 +1,135 @@
+To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/9.2.1/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
+Daemon will be stopped at the end of the build 
+> Task :createMinecraftArtifacts
+Loaded 123 artifacts from F:\vibecode..\MC..\Chunk Porter-wt\t26\qa\T26\toolchain-probe\build\tmp\createMinecraftArtifacts\nfrt_artifact_manifest.properties
+[1m*** Started working on [4mdownloadManifest[23;0m[23;0m
+  DL    https://piston-meta.mojang.com/mc/game/version_manifest_v2.json
+ [1m[92mDONE [23;0m Completed [4mdownloadManifest[23;0m in 2.56s
+[1m*** Started working on [4mdownloadJson[23;0m[23;0m
+  DL    https://piston-meta.mojang.com/mc/game/version_manifest_v2.json
+  DL    https://piston-meta.mojang.com/v1/packages/8a56e718e635b6285e362744be29149f3402cc6c/26.3.json
+ [1m[92mDONE [23;0m Completed [4mdownloadJson[23;0m in 1.59s
+[1m*** Started working on [4mdownloadClient[23;0m[23;0m
+[1m*** Started working on [4mdownloadServer[23;0m[23;0m
+  DL    https://piston-data.mojang.com/v1/objects/e877b6a07acd633fb3bb475002175cec036e7b87/client.jar
+  DL    https://piston-data.mojang.com/v1/objects/33680f5f2ac32864d6d7cf5e56a705fdb3e05f4c/server.jar
+ [1m[92mDONE [23;0m Completed [4mdownloadClient[23;0m in 22.27s
+ [1m[92mDONE [23;0m Completed [4mdownloadServer[23;0m in 60.58s
+[1m*** Started working on [4mpreProcessJar[23;0m[23;0m
+ RUN   Running external tool net.neoforged.installertools:installertools:4.0.17:fatjar
+ [1m[92mDONE [23;0m Completed [4mpreProcessJar[23;0m in 4.07s
+[1m*** Started working on [4mdecompile[23;0m[23;0m
+  [33mWARNING: [23;0mcom.mojang:jtracy:1.14.38:natives-windows is not present in the artifact manifest
+  DL    https://libraries.minecraft.net/com/mojang/jtracy/1.14.38/jtracy-1.14.38-natives-windows.jar
+  [33mWARNING: [23;0morg.jspecify:jspecify:1.0.0 is not present in the artifact manifest
+  DL    https://libraries.minecraft.net/org/jspecify/jspecify/1.0.0/jspecify-1.0.0.jar
+  [33mWARNING: [23;0morg.lwjgl:lwjgl-freetype:3.4.3-mojang-2.15.0:natives-windows is not present in the artifact manifest
+  DL    https://libraries.minecraft.net/org/lwjgl/lwjgl-freetype/3.4.3-mojang-2.15.0/lwjgl-freetype-3.4.3-mojang-2.15.0-natives-windows.jar
+  [33mWARNING: [23;0morg.lwjgl:lwjgl-freetype:3.4.3-mojang-2.15.0:natives-windows-arm64 is not present in the artifact manifest
+  DL    https://libraries.minecraft.net/org/lwjgl/lwjgl-freetype/3.4.3-mojang-2.15.0/lwjgl-freetype-3.4.3-mojang-2.15.0-natives-windows-arm64.jar
+  [33mWARNING: [23;0morg.lwjgl:lwjgl-jemalloc:3.4.3:natives-windows is not present in the artifact manifest
+  DL    https://libraries.minecraft.net/org/lwjgl/lwjgl-jemalloc/3.4.3/lwjgl-jemalloc-3.4.3-natives-windows.jar
+  [33mWARNING: [23;0morg.lwjgl:lwjgl-jemalloc:3.4.3:natives-windows-arm64 is not present in the artifact manifest
+  DL    https://libraries.minecraft.net/org/lwjgl/lwjgl-jemalloc/3.4.3/lwjgl-jemalloc-3.4.3-natives-windows-arm64.jar
+  [33mWARNING: [23;0morg.lwjgl:lwjgl-openal:3.4.3:natives-windows is not present in the artifact manifest
+  DL    https://libraries.minecraft.net/org/lwjgl/lwjgl-openal/3.4.3/lwjgl-openal-3.4.3-natives-windows.jar
+  [33mWARNING: [23;0morg.lwjgl:lwjgl-openal:3.4.3:natives-windows-arm64 is not present in the artifact manifest
+  DL    https://libraries.minecraft.net/org/lwjgl/lwjgl-openal/3.4.3/lwjgl-openal-3.4.3-natives-windows-arm64.jar
+  [33mWARNING: [23;0morg.lwjgl:lwjgl-opengl:3.4.3:natives-windows is not present in the artifact manifest
+  DL    https://libraries.minecraft.net/org/lwjgl/lwjgl-opengl/3.4.3/lwjgl-opengl-3.4.3-natives-windows.jar
+  [33mWARNING: [23;0morg.lwjgl:lwjgl-opengl:3.4.3:natives-windows-arm64 is not present in the artifact manifest
+  DL    https://libraries.minecraft.net/org/lwjgl/lwjgl-opengl/3.4.3/lwjgl-opengl-3.4.3-natives-windows-arm64.jar
+  [33mWARNING: [23;0morg.lwjgl:lwjgl-sdl:3.4.3:natives-windows is not present in the artifact manifest
+  DL    https://libraries.minecraft.net/org/lwjgl/lwjgl-sdl/3.4.3/lwjgl-sdl-3.4.3-natives-windows.jar
+  [33mWARNING: [23;0morg.lwjgl:lwjgl-sdl:3.4.3:natives-windows-arm64 is not present in the artifact manifest
+  DL    https://libraries.minecraft.net/org/lwjgl/lwjgl-sdl/3.4.3/lwjgl-sdl-3.4.3-natives-windows-arm64.jar
+  [33mWARNING: [23;0morg.lwjgl:lwjgl-shaderc:3.4.3:natives-windows is not present in the artifact manifest
+  DL    https://libraries.minecraft.net/org/lwjgl/lwjgl-shaderc/3.4.3/lwjgl-shaderc-3.4.3-natives-windows.jar
+  [33mWARNING: [23;0morg.lwjgl:lwjgl-shaderc:3.4.3:natives-windows-arm64 is not present in the artifact manifest
+  DL    https://libraries.minecraft.net/org/lwjgl/lwjgl-shaderc/3.4.3/lwjgl-shaderc-3.4.3-natives-windows-arm64.jar
+  [33mWARNING: [23;0morg.lwjgl:lwjgl-spvc:3.4.3:natives-windows is not present in the artifact manifest
+  DL    https://libraries.minecraft.net/org/lwjgl/lwjgl-spvc/3.4.3/lwjgl-spvc-3.4.3-natives-windows.jar
+  [33mWARNING: [23;0morg.lwjgl:lwjgl-spvc:3.4.3:natives-windows-arm64 is not present in the artifact manifest
+  DL    https://libraries.minecraft.net/org/lwjgl/lwjgl-spvc/3.4.3/lwjgl-spvc-3.4.3-natives-windows-arm64.jar
+  [33mWARNING: [23;0morg.lwjgl:lwjgl-stb:3.4.3:natives-windows is not present in the artifact manifest
+  DL    https://libraries.minecraft.net/org/lwjgl/lwjgl-stb/3.4.3/lwjgl-stb-3.4.3-natives-windows.jar
+  [33mWARNING: [23;0morg.lwjgl:lwjgl-stb:3.4.3:natives-windows-arm64 is not present in the artifact manifest
+  DL    https://libraries.minecraft.net/org/lwjgl/lwjgl-stb/3.4.3/lwjgl-stb-3.4.3-natives-windows-arm64.jar
+  [33mWARNING: [23;0morg.lwjgl:lwjgl-vma:3.4.3:natives-windows is not present in the artifact manifest
+  DL    https://libraries.minecraft.net/org/lwjgl/lwjgl-vma/3.4.3/lwjgl-vma-3.4.3-natives-windows.jar
+  [33mWARNING: [23;0morg.lwjgl:lwjgl-vma:3.4.3:natives-windows-arm64 is not present in the artifact manifest
+  DL    https://libraries.minecraft.net/org/lwjgl/lwjgl-vma/3.4.3/lwjgl-vma-3.4.3-natives-windows-arm64.jar
+  [33mWARNING: [23;0morg.lwjgl:lwjgl:3.4.3:natives-windows is not present in the artifact manifest
+  DL    https://libraries.minecraft.net/org/lwjgl/lwjgl/3.4.3/lwjgl-3.4.3-natives-windows.jar
+  [33mWARNING: [23;0morg.lwjgl:lwjgl:3.4.3:natives-windows-arm64 is not present in the artifact manifest
+  DL    https://libraries.minecraft.net/org/lwjgl/lwjgl/3.4.3/lwjgl-3.4.3-natives-windows-arm64.jar
+ RUN   Running external tool org.jetbrains.java.decompiler.main.decompiler.ConsoleDecompiler
+ [1m[92mDONE [23;0m Completed [4mdecompile[23;0m in 98.63s
+[1m*** Started working on [4mpatch[23;0m[23;0m
+ RUN   Running external tool io.codechicken:DiffPatch:2.0.0.36:all
+ [1m[92mDONE [23;0m Completed [4mpatch[23;0m in 33.29s
+[1m*** Started working on [4mapplyNeoforgePatches[23;0m[23;0m
+ RUN   Running external tool io.codechicken:DiffPatch:2.0.0.36:all
+ [1m[92mDONE [23;0m Completed [4mapplyNeoforgePatches[23;0m in 16.80s
+[1m*** Started working on [4mtransformSources[23;0m[23;0m
+  [33mWARNING: [23;0mcom.mojang:jtracy:1.14.38:natives-windows is not present in the artifact manifest
+  [33mWARNING: [23;0morg.jspecify:jspecify:1.0.0 is not present in the artifact manifest
+  [33mWARNING: [23;0morg.lwjgl:lwjgl-freetype:3.4.3-mojang-2.15.0:natives-windows is not present in the artifact manifest
+  [33mWARNING: [23;0morg.lwjgl:lwjgl-freetype:3.4.3-mojang-2.15.0:natives-windows-arm64 is not present in the artifact manifest
+  [33mWARNING: [23;0morg.lwjgl:lwjgl-jemalloc:3.4.3:natives-windows is not present in the artifact manifest
+  [33mWARNING: [23;0morg.lwjgl:lwjgl-jemalloc:3.4.3:natives-windows-arm64 is not present in the artifact manifest
+  [33mWARNING: [23;0morg.lwjgl:lwjgl-openal:3.4.3:natives-windows is not present in the artifact manifest
+  [33mWARNING: [23;0morg.lwjgl:lwjgl-openal:3.4.3:natives-windows-arm64 is not present in the artifact manifest
+  [33mWARNING: [23;0morg.lwjgl:lwjgl-opengl:3.4.3:natives-windows is not present in the artifact manifest
+  [33mWARNING: [23;0morg.lwjgl:lwjgl-opengl:3.4.3:natives-windows-arm64 is not present in the artifact manifest
+  [33mWARNING: [23;0morg.lwjgl:lwjgl-sdl:3.4.3:natives-windows is not present in the artifact manifest
+  [33mWARNING: [23;0morg.lwjgl:lwjgl-sdl:3.4.3:natives-windows-arm64 is not present in the artifact manifest
+  [33mWARNING: [23;0morg.lwjgl:lwjgl-shaderc:3.4.3:natives-windows is not present in the artifact manifest
+  [33mWARNING: [23;0morg.lwjgl:lwjgl-shaderc:3.4.3:natives-windows-arm64 is not present in the artifact manifest
+  [33mWARNING: [23;0morg.lwjgl:lwjgl-spvc:3.4.3:natives-windows is not present in the artifact manifest
+  [33mWARNING: [23;0morg.lwjgl:lwjgl-spvc:3.4.3:natives-windows-arm64 is not present in the artifact manifest
+  [33mWARNING: [23;0morg.lwjgl:lwjgl-stb:3.4.3:natives-windows is not present in the artifact manifest
+  [33mWARNING: [23;0morg.lwjgl:lwjgl-stb:3.4.3:natives-windows-arm64 is not present in the artifact manifest
+  [33mWARNING: [23;0morg.lwjgl:lwjgl-vma:3.4.3:natives-windows is not present in the artifact manifest
+  [33mWARNING: [23;0morg.lwjgl:lwjgl-vma:3.4.3:natives-windows-arm64 is not present in the artifact manifest
+  [33mWARNING: [23;0morg.lwjgl:lwjgl:3.4.3:natives-windows is not present in the artifact manifest
+  [33mWARNING: [23;0morg.lwjgl:lwjgl:3.4.3:natives-windows-arm64 is not present in the artifact manifest
+ RUN   Running external tool net.neoforged.jst:jst-cli-bundle:2.0.11
+ [1m[92mDONE [23;0m Completed [4mtransformSources[23;0m in 35.81s
+[1m*** Started working on [4mrecompile[23;0m[23;0m
+  [33mWARNING: [23;0mcom.mojang:jtracy:1.14.38:natives-windows is not present in the artifact manifest
+  [33mWARNING: [23;0morg.lwjgl:lwjgl-freetype:3.4.3-mojang-2.15.0:natives-windows is not present in the artifact manifest
+  [33mWARNING: [23;0morg.lwjgl:lwjgl-freetype:3.4.3-mojang-2.15.0:natives-windows-arm64 is not present in the artifact manifest
+  [33mWARNING: [23;0morg.lwjgl:lwjgl-jemalloc:3.4.3:natives-windows is not present in the artifact manifest
+  [33mWARNING: [23;0morg.lwjgl:lwjgl-jemalloc:3.4.3:natives-windows-arm64 is not present in the artifact manifest
+  [33mWARNING: [23;0morg.lwjgl:lwjgl-openal:3.4.3:natives-windows is not present in the artifact manifest
+  [33mWARNING: [23;0morg.lwjgl:lwjgl-openal:3.4.3:natives-windows-arm64 is not present in the artifact manifest
+  [33mWARNING: [23;0morg.lwjgl:lwjgl-opengl:3.4.3:natives-windows is not present in the artifact manifest
+  [33mWARNING: [23;0morg.lwjgl:lwjgl-opengl:3.4.3:natives-windows-arm64 is not present in the artifact manifest
+  [33mWARNING: [23;0morg.lwjgl:lwjgl-sdl:3.4.3:natives-windows is not present in the artifact manifest
+  [33mWARNING: [23;0morg.lwjgl:lwjgl-sdl:3.4.3:natives-windows-arm64 is not present in the artifact manifest
+  [33mWARNING: [23;0morg.lwjgl:lwjgl-shaderc:3.4.3:natives-windows is not present in the artifact manifest
+  [33mWARNING: [23;0morg.lwjgl:lwjgl-shaderc:3.4.3:natives-windows-arm64 is not present in the artifact manifest
+  [33mWARNING: [23;0morg.lwjgl:lwjgl-spvc:3.4.3:natives-windows is not present in the artifact manifest
+  [33mWARNING: [23;0morg.lwjgl:lwjgl-spvc:3.4.3:natives-windows-arm64 is not present in the artifact manifest
+  [33mWARNING: [23;0morg.lwjgl:lwjgl-stb:3.4.3:natives-windows is not present in the artifact manifest
+  [33mWARNING: [23;0morg.lwjgl:lwjgl-stb:3.4.3:natives-windows-arm64 is not present in the artifact manifest
+  [33mWARNING: [23;0morg.lwjgl:lwjgl-vma:3.4.3:natives-windows is not present in the artifact manifest
+  [33mWARNING: [23;0morg.lwjgl:lwjgl-vma:3.4.3:natives-windows-arm64 is not present in the artifact manifest
+  [33mWARNING: [23;0morg.lwjgl:lwjgl:3.4.3:natives-windows is not present in the artifact manifest
+  [33mWARNING: [23;0morg.lwjgl:lwjgl:3.4.3:natives-windows-arm64 is not present in the artifact manifest
+ 105 items on the compile classpath
+ 0 items on the sourcepath
+ Compiling 7301 source files
+Copied 21494 resource files
+ [1m[92mDONE [23;0m Completed [4mrecompile[23;0m in 149.18s
+[1m*** Started working on [4mmergeWithSources[23;0m[23;0m
+ [1m[92mDONE [23;0m Completed [4mmergeWithSources[23;0m in 7.78s
+Total runtime: 413.92s
+
+
+> Task :compileJava
+
+BUILD SUCCESSFUL in 9m 30s
+2 actionable tasks: 2 executed
+Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.2.1/userguide/configuration_cache_enabling.html
