@@ -1,0 +1,33 @@
+# T17 pause-menu buttons (topic: pause-buttons) - client script for forge-qa-harness.
+#
+# The pause-menu "Return to Source" split buttons (T40) are not in the t17
+# worktree; the import-into-new-world PAUSE overlay (T12) is. This script
+# drives the import flow into a singleplayer world and screenshots the pause
+# menu there, which is the button surface this tree actually has. The button
+# itself cannot be clicked by the script vocabulary (no mouse support by
+# design); the screenshot is the human-checkable artifact and a later harness
+# version may add an `open-pause` directive.
+#
+# Artifacts: qa/T17/pause-buttons/ (client-summary.txt, screenshots).
+connect localhost 25565
+wait-world 2400
+wait 200
+send gamerule doMobSpawning false
+send tp @s 9.5 -63 10.5 180 0
+wait 20
+
+log containers first: open the chest so the export carries Items
+use 9 -64 9
+wait 30
+cmd chunkporter export --radius 4 --name qa-pause.cport
+assert-file chunkporter/exports/qa-pause.cport 400
+wait 20
+
+log pause-buttons: import creates a singleplayer world; pause it for the button check
+cmd chunkporter import qa-pause.cport --name qa-t17-pause
+wait-singleplayer 2400
+wait 400
+screenshot t17-pause-imported-world
+
+finish
+stop

@@ -33,6 +33,9 @@ final class ImportExecutor implements SubcommandExecutor {
 
     @Override
     public void execute(CommandLine command) {
+        if (!ChatFeedback.requireWorld()) {
+            return;
+        }
         if (command.hasFlag("into-current")) {
             ChatFeedback.line("[Chunk Porter] --into-current is not available yet"
                     + " - implemented in T14.");

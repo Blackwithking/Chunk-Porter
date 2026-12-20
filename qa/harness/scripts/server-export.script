@@ -1,0 +1,33 @@
+# T17 server export from the client (topic: server-export) - client script for
+# forge-qa-harness.
+#
+# The dedicated-server console checks (OP export, permission-0 denial,
+# over-cap refusal) already passed and are captured in
+# qa/T17/server-export/server-summary.txt with their script
+# qa/T17/server-export/non-op-and-cap.txt. This script adds the operator-side
+# path: the positional export form typed by a player is forwarded to the
+# dedicated server. The server-side artifact name carries a timestamp, so the
+# machine assertion is the server's own log line; the .cport listing for
+# CportSummary is collected offline from the server directory.
+#
+# Artifacts: qa/T17/server-export/ (client-summary.txt, screenshots; the
+# server-side export line in the server log).
+connect localhost 25565
+wait-world 2400
+wait 200
+send tp @s 9.5 -63 10.5 180 0
+wait 20
+
+log server-export: the player forwards an export to the dedicated server
+send chunkporter export radius 4
+wait 60
+assert-log-contains C:\Users\18508\AppData\Roaming\.minecraft\mcp_launcher\server\1.20.1-forge-47.4.28-vanilla\logs\latest.log Chunk Porter: exported
+screenshot t17-server-export-forwarded
+
+log server-export: an unknown positional form must be refused client-side
+send chunkporter export nonsense 1
+wait 20
+screenshot t17-server-export-refused
+
+finish
+stop

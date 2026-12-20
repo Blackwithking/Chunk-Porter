@@ -1,0 +1,31 @@
+# T17 streaming (topic: streaming) - client script for forge-qa-harness.
+#
+# The t17 worktree predates the T16 merge: the server->client chunk streaming
+# (SimpleChannel transfer, part files, SHA-256 verified receipt) is not in this
+# tree. This script guards that honest state - a forwarded server export still
+# completes, but the client must NOT report a streamed receipt and no streamed
+# .cport may appear in the client's exports directory.
+#
+# After the T16 merge, replace the guard block with:
+#   assert-log-contains logs/latest.log server export received
+#   assert-log-contains logs/latest.log SHA-256 verified
+# (the streamed file name carries a timestamp; list it offline for CportSummary).
+#
+# Artifacts: qa/T17/streaming/ (client-summary.txt, screenshots).
+connect localhost 25565
+wait-world 2400
+wait 200
+send tp @s 9.5 -63 10.5 180 0
+wait 20
+
+log streaming guard: the server export path still works
+send chunkporter export radius 4
+wait 60
+assert-log-contains C:\Users\18508\AppData\Roaming\.minecraft\mcp_launcher\server\1.20.1-forge-47.4.28-vanilla\logs\latest.log Chunk Porter: exported
+
+log streaming guard: the client must not claim a streamed receipt
+assert-log-absent C:\Users\18508\AppData\Roaming\.minecraft\mcp_launcher\game\logs\latest.log server export received
+screenshot t17-streaming-guard
+
+finish
+stop

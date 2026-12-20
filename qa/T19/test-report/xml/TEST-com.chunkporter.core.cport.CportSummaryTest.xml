@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.chunkporter.core.cport.CportSummaryTest" tests="7" skipped="0" failures="0" errors="0" timestamp="2026-12-19T15:34:16" hostname="SINE" time="0.003">
+  <properties/>
+  <testcase name="radiusHeaderPrintsEveryFieldInOrder()" classname="com.chunkporter.core.cport.CportSummaryTest" time="0.001"/>
+  <testcase name="rectHeaderShowsStoredCorners()" classname="com.chunkporter.core.cport.CportSummaryTest" time="0.0"/>
+  <testcase name="linesAreUnmodifiable()" classname="com.chunkporter.core.cport.CportSummaryTest" time="0.001"/>
+  <testcase name="shortFingerprintKeepsShortValuesWhole()" classname="com.chunkporter.core.cport.CportSummaryTest" time="0.0"/>
+  <testcase name="verdictComparesHashesCaseInsensitively()" classname="com.chunkporter.core.cport.CportSummaryTest" time="0.001"/>
+  <testcase name="verdictIsUnknownWithoutACurrentFingerprint()" classname="com.chunkporter.core.cport.CportSummaryTest" time="0.0"/>
+  <testcase name="veryLongFingerprintIsShortenedAndHasNoFullLine()" classname="com.chunkporter.core.cport.CportSummaryTest" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

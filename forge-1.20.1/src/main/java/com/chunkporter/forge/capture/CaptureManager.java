@@ -26,6 +26,7 @@ import com.chunkporter.core.nbt.NbtCompound;
 import com.chunkporter.core.nbt.NbtInt;
 import com.chunkporter.core.nbt.NbtList;
 import com.chunkporter.core.nbt.NbtString;
+import com.chunkporter.forge.config.ClientConfig;
 import com.chunkporter.forge.mixin.LevelChunkPacketDataAccessor;
 import com.mojang.logging.LogUtils;
 import net.minecraft.client.Minecraft;
@@ -462,7 +463,8 @@ public final class CaptureManager {
                             "chunkporter/debug").toPath();
                     sink = new DebugDumpSink(root);
                 } else {
-                    sink = new DiskCaptureRepository(cacheRoot(), CACHE_LISTENER);
+                    sink = new DiskCaptureRepository(cacheRoot(), CACHE_LISTENER,
+                            ClientConfig.lowDiskThresholdMiB() * 1024L * 1024L);
                 }
             }
             return sink;
@@ -470,22 +472,27 @@ public final class CaptureManager {
     }
 
     /**
-     * The persistent cache root. Defaults to {@code <gameDir>/chunkporter/cache};
-     * {@code -Dchunkporter.cache.dir=<path>} overrides it so a test instance (or a
-     * user) can relocate the cache without waiting for the TOML config (T19).
-     * Relative overrides resolve against the game directory, never the JVM's
-     * working directory.
+     * The persistent cache root. {@code -Dchunkporter.cache.dir=<path>} overrides
+     * everything (tests and advanced users); otherwise the
+     * {@code cacheDirectory} key of {@code chunkporter-client.toml} is used.
+     * Relative values (the default {@code chunkporter/cache} and relative overrides
+     * alike) resolve against the game directory, never the JVM's working directory.
      */
     private static Path cacheRoot() {
-        String configured = System.getProperty(CACHE_DIR_PROPERTY);
-        if (configured != null && !configured.trim().isEmpty()) {
-            java.io.File path = new java.io.File(configured.trim());
+        String override = System.getProperty(CACHE_DIR_PROPERTY);
+        if (override != null && !override.trim().isEmpty()) {
+            java.io.File path = new java.io.File(override.trim());
             if (!path.isAbsolute()) {
-                path = new java.io.File(Minecraft.getInstance().gameDirectory, configured.trim());
+                path = new java.io.File(Minecraft.getInstance().gameDirectory, override.trim());
             }
             return path.toPath();
         }
-        return new java.io.File(Minecraft.getInstance().gameDirectory, "chunkporter/cache").toPath();
+        String configured = ClientConfig.cacheDirectory();
+        java.io.File path = new java.io.File(configured);
+        if (!path.isAbsolute()) {
+            path = new java.io.File(Minecraft.getInstance().gameDirectory, configured);
+        }
+        return path.toPath();
     }
 
     /**

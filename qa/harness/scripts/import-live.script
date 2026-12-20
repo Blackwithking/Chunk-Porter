@@ -1,0 +1,33 @@
+# T17 import live checks (topic: import-live) - client script for forge-qa-harness.
+#
+# The WIP run died before its import step, so the import verdict is open. This
+# script is the reusable import half: it assumes qa-live.cport already exists
+# (run containers.script or the flow script first, or copy any .cport into
+# <gameDir>/chunkporter/exports/) and drives the new-world import, the relight
+# wait, the assertion that the created save exists on disk, and the re-export.
+#
+# Artifacts: qa/T17/import-live/ (client-summary.txt, qa-live-target.cport,
+# screenshots).
+connect localhost 25565
+wait-world 2400
+wait 200
+send tp @s 9.5 -63 10.5 180 0
+wait 20
+
+log import-live: create a new world from the prepared export
+cmd chunkporter import qa-live.cport --name qa-t17-live
+wait-singleplayer 2400
+wait 400
+
+log import-live: the created save must exist on disk
+assert-dir saves/qa-t17-live 400
+screenshot t17-import-live-world
+
+log import-live: re-export the imported world for the nbtdiff comparison
+cmd chunkporter export --radius 4 --name qa-live-target.cport
+assert-file chunkporter/exports/qa-live-target.cport 400
+wait 20
+screenshot t17-import-live-reexport
+
+finish
+stop

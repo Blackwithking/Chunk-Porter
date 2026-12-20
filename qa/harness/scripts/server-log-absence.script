@@ -1,0 +1,28 @@
+# T17 server-log absence (topic: server-log-absence) - client script for forge-qa-harness.
+#
+# Proves the client-local /chunkporter commands never reach the dedicated
+# server: after running them, the SERVER's latest.log must not contain them.
+# (Paths are absolute - they are the MCP launcher's fixed install locations;
+# adjust to the live run's actual server directory if it moved.)
+#
+# Artifacts: qa/T17/server-log-absence/ (client-summary.txt, screenshots).
+connect localhost 25565
+wait-world 2400
+wait 200
+send tp @s 9.5 -63 10.5 180 0
+wait 20
+
+log client-local commands that must never appear in the server log
+cmd chunkporter cache info
+cmd chunkporter cache clear
+cmd chunkporter export --radius 2 --name qa-logcheck.cport
+assert-file chunkporter/exports/qa-logcheck.cport 400
+wait 20
+
+log the server log must not know about these lines
+assert-log-absent C:\Users\18508\AppData\Roaming\.minecraft\mcp_launcher\server\1.20.1-forge-47.4.28-vanilla\logs\latest.log chunkporter cache
+assert-log-absent C:\Users\18508\AppData\Roaming\.minecraft\mcp_launcher\server\1.20.1-forge-47.4.28-vanilla\logs\latest.log chunkporter export --radius 2
+screenshot t17-log-absence
+
+finish
+stop

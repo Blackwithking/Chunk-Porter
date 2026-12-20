@@ -1,0 +1,39 @@
+FIX1 defect-1 evidence: server export must tolerate an empty entities region
+=============================================================================
+
+Harness symptom (T17 live run, dedicated server, fresh flat world):
+  Chunk Porter: export of rect 0,0 to 3,3 failed: region file r.0.0.mca is
+  truncated: 0 byte(s), expected at least 8192
+  at com.chunkporter.forge.server.ServerExporter.readRegionEntities(ServerExporter.java:174)
+
+Root cause:
+  AnvilRegionReader.readChunk (core) threw CportFormatException for ANY region
+  file shorter than the 8192-byte header. On a brand-new server world the
+  entities/ region file is legitimately 0 bytes (vanilla's EntityStorage
+  creates it lazily; the 8 KiB header is only flushed with the first entity),
+  so every export of an untouched range failed.
+
+Fix:
+  core/src/main/java/com/chunkporter/core/anvil/AnvilRegionReader.java
+  readChunk now returns null (slot absent -> "no entities here") when the
+  region file is 0 bytes. Missing file and header-only (all-zero location
+  words) already returned null before. Corruption is still reported when the
+  header claims sectors outside the file or a payload is unreadable.
+  ServerExporter.readRegionEntities maps null -> skip -> empty entity list;
+  no change needed there.
+
+Regression tests (core/src/test/java/com/chunkporter/core/anvil/AnvilRegionReaderTest.java),
+run with: gradlew :core:test --tests com.chunkporter.core.anvil.AnvilRegionReaderTest
+(BUILD SUCCESSFUL, exit 0):
+
+  absentFileAndEmptySlotReturnNull   PASSED  (missing path + header-only zeros -> null)
+  zeroByteRegionFileIsTreatedAsEmpty PASSED  (NEW: 0-byte file -> null)
+  bogusSectorOffsetIsRejected        PASSED  (NEW: valid header, location word
+                                             claims sector 4000 -> CportFormatException
+                                             "points outside the file")
+  truncatedHeaderIsRejected          PASSED  (partial 100-byte header still rejected)
+  truncatedPayloadIsRejected         PASSED  (unreadable payload still rejected)
+  ... 7 pre-existing reader tests, all PASSED (12 total, 0 failures, 0 errors)
+
+Full test report: qa/FIX1/test-report/  |  full build: qa/FIX1/build.log
+RESULT: PASS - an empty entities region yields an empty entity list and export proceeds.
