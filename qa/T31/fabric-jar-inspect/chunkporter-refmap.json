@@ -1,0 +1,50 @@
+{
+  "mappings": {
+    "com/chunkporter/fabric/mixin/ChunkPacketCaptureMixin": {
+      "handleBlockEntityData": "Lnet/minecraft/class_634;method_11094(Lnet/minecraft/class_2622;)V",
+      "handleBlockUpdate": "Lnet/minecraft/class_634;method_11136(Lnet/minecraft/class_2626;)V",
+      "handleChunkBlocksUpdate": "Lnet/minecraft/class_634;method_11100(Lnet/minecraft/class_2637;)V",
+      "handleForgetLevelChunk": "Lnet/minecraft/class_634;method_11107(Lnet/minecraft/class_2666;)V",
+      "handleLevelChunk": "Lnet/minecraft/class_634;method_11128(Lnet/minecraft/class_2672;)V"
+    },
+    "com/chunkporter/fabric/mixin/CompoundContainerAccessor": {
+      "container1": "field_5769:Lnet/minecraft/class_1263;",
+      "container2": "field_5771:Lnet/minecraft/class_1263;"
+    },
+    "com/chunkporter/fabric/mixin/ContainerCaptureMixin": {
+      "handleBlockEntityData": "Lnet/minecraft/class_634;method_11094(Lnet/minecraft/class_2622;)V",
+      "handleBlockUpdate": "Lnet/minecraft/class_634;method_11136(Lnet/minecraft/class_2626;)V",
+      "handleChunkBlocksUpdate": "Lnet/minecraft/class_634;method_11100(Lnet/minecraft/class_2637;)V",
+      "handleContainerClose": "Lnet/minecraft/class_634;method_11102(Lnet/minecraft/class_2645;)V",
+      "handleContainerContent": "Lnet/minecraft/class_634;method_11153(Lnet/minecraft/class_2649;)V",
+      "handleContainerSetSlot": "Lnet/minecraft/class_634;method_11109(Lnet/minecraft/class_2653;)V",
+      "handleLevelChunk": "Lnet/minecraft/class_634;method_11128(Lnet/minecraft/class_2672;)V",
+      "handleOpenScreen": "Lnet/minecraft/class_634;method_17587(Lnet/minecraft/class_3944;)V"
+    }
+  },
+  "data": {
+    "named:intermediary": {
+      "com/chunkporter/fabric/mixin/ChunkPacketCaptureMixin": {
+        "handleBlockEntityData": "Lnet/minecraft/class_634;method_11094(Lnet/minecraft/class_2622;)V",
+        "handleBlockUpdate": "Lnet/minecraft/class_634;method_11136(Lnet/minecraft/class_2626;)V",
+        "handleChunkBlocksUpdate": "Lnet/minecraft/class_634;method_11100(Lnet/minecraft/class_2637;)V",
+        "handleForgetLevelChunk": "Lnet/minecraft/class_634;method_11107(Lnet/minecraft/class_2666;)V",
+        "handleLevelChunk": "Lnet/minecraft/class_634;method_11128(Lnet/minecraft/class_2672;)V"
+      },
+      "com/chunkporter/fabric/mixin/CompoundContainerAccessor": {
+        "container1": "field_5769:Lnet/minecraft/class_1263;",
+        "container2": "field_5771:Lnet/minecraft/class_1263;"
+      },
+      "com/chunkporter/fabric/mixin/ContainerCaptureMixin": {
+        "handleBlockEntityData": "Lnet/minecraft/class_634;method_11094(Lnet/minecraft/class_2622;)V",
+        "handleBlockUpdate": "Lnet/minecraft/class_634;method_11136(Lnet/minecraft/class_2626;)V",
+        "handleChunkBlocksUpdate": "Lnet/minecraft/class_634;method_11100(Lnet/minecraft/class_2637;)V",
+        "handleContainerClose": "Lnet/minecraft/class_634;method_11102(Lnet/minecraft/class_2645;)V",
+        "handleContainerContent": "Lnet/minecraft/class_634;method_11153(Lnet/minecraft/class_2649;)V",
+        "handleContainerSetSlot": "Lnet/minecraft/class_634;method_11109(Lnet/minecraft/class_2653;)V",
+        "handleLevelChunk": "Lnet/minecraft/class_634;method_11128(Lnet/minecraft/class_2672;)V",
+        "handleOpenScreen": "Lnet/minecraft/class_634;method_17587(Lnet/minecraft/class_3944;)V"
+      }
+    }
+  }
+}

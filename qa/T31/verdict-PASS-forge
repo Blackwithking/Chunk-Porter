@@ -1,0 +1,31 @@
+T31 happy-path build gate: :forge-1.16.5:build  VERDICT PASS (build gate only)
+
+Date: 2026-12-21 (worktree Chunk Porter-wt/t31, branch chunk-porter/t31)
+Command:  JAVA_HOME='C:\Program Files\Java\jdk-17' gradlew.bat --no-daemon --console=plain :forge-1.16.5:build
+Result:   BUILD SUCCESSFUL in 38s (exit 0). Full log: qa/T31/forge-build.log
+
+Verified (build gate):
+- compileJava + compileTestJava green (Java 17 toolchain, --release 8 bytecode).
+- test: 29 tests completed, 0 failed
+  (ConfigValidationTest 17, LangParityTest 2, IntoCurrentOfflineProofTest 3,
+   RegionWriterIntegrationTest 7).
+- jar + reobfJar produced: forge-1.16.5/build/libs/chunkporter-1.0.0+1.20.1-forge.jar
+  (filename follows the repo-wide mod_version convention; the 1.16.5 binding lives
+  in META-INF/mods.toml depends.minecraft [1.16.5,1.17) and mappings channel).
+- Mixin wiring verified inside the built jar (qa/T31/jar-inspect/):
+  * manifest carries 'MixinConfigs: chunkporter.mixins.json';
+  * chunkporter.refmap.json maps all 9 hooked handlers + 2 accessors to the SRG
+    names of forge-1.16.5-36.2.42 (func_147263_a, func_147287_a, func_147234_a,
+    func_147273_a, func_184326_a, func_217272_a, func_147241_a, func_147266_a,
+    func_147276_a; field_70477_b, field_70478_c).
+- SRG names verified with javap -p against the real
+  forge-1.16.5-36.2.42-srg.jar (NOT from memory): every hooked member exists with
+  the exact parameter type (SChunkDataPacket, SMultiBlockChangePacket,
+  SChangeBlockPacket, SUpdateTileEntityPacket, SUnloadChunkPacket,
+  SOpenWindowPacket, SWindowItemsPacket, SSetSlotPacket, SCloseWindowPacket;
+  DoubleSidedInventory fields are final IInventory).
+- core classes bundled (159 com/chunkporter/core/** entries) and everything ships
+  as Java 8 bytecode (major version 52 for core and forge classes).
+
+Not verified here (DEFERRED): live 1.16.5 client/server regression. See
+qa/T31/DEFERRED-STATUS.md.

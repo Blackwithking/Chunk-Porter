@@ -1,0 +1,284 @@
+To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/8.14.3/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
+Daemon JVM discovery is an incubating feature.
+Daemon will be stopped at the end of the build 
+
+> Configure project :fabric-1.16.5
+Fabric Loom: 1.10.5
+
+> Configure project :fabric-1.18.2
+Fabric Loom: 1.10.5
+
+> Configure project :fabric-1.19.2
+Fabric Loom: 1.10.5
+
+> Configure project :fabric-1.20.1
+Fabric Loom: 1.10.5
+
+> Configure project :fabric-1.20.2
+Fabric Loom: 1.10.5
+
+> Configure project :fabric-1.20.4
+Fabric Loom: 1.10.5
+
+> Configure project :fabric-1.20.6
+Fabric Loom: 1.10.5
+
+> Configure project :fabric-1.21.1
+Fabric Loom: 1.10.5
+
+> Configure project :forge-1.14.4
+Java: 21.0.3, JVM: 21.0.3+7-LTS-152 (Oracle Corporation), Arch: amd64
+Neither the 'eclipse' nor the 'idea' plugins were found, but IDE resource copy has been enabled.
+
+> Configure project :forge-1.16.5
+Java: 21.0.3, JVM: 21.0.3+7-LTS-152 (Oracle Corporation), Arch: amd64
+Neither the 'eclipse' nor the 'idea' plugins were found, but IDE resource copy has been enabled.
+
+> Configure project :forge-1.18.2
+Java: 21.0.3, JVM: 21.0.3+7-LTS-152 (Oracle Corporation), Arch: amd64
+Neither the 'eclipse' nor the 'idea' plugins were found, but IDE resource copy has been enabled.
+
+> Configure project :forge-1.19.2
+Java: 21.0.3, JVM: 21.0.3+7-LTS-152 (Oracle Corporation), Arch: amd64
+Neither the 'eclipse' nor the 'idea' plugins were found, but IDE resource copy has been enabled.
+
+> Configure project :forge-1.20.1
+Java: 21.0.3, JVM: 21.0.3+7-LTS-152 (Oracle Corporation), Arch: amd64
+Neither the 'eclipse' nor the 'idea' plugins were found, but IDE resource copy has been enabled.
+
+> Configure project :forge-1.20.2
+Java: 21.0.3, JVM: 21.0.3+7-LTS-152 (Oracle Corporation), Arch: amd64
+Neither the 'eclipse' nor the 'idea' plugins were found, but IDE resource copy has been enabled.
+
+> Configure project :forge-1.20.4
+Java: 21.0.3, JVM: 21.0.3+7-LTS-152 (Oracle Corporation), Arch: amd64
+Neither the 'eclipse' nor the 'idea' plugins were found, but IDE resource copy has been enabled.
+
+> Configure project :forge-1.20.6
+Java: 21.0.3, JVM: 21.0.3+7-LTS-152 (Oracle Corporation), Arch: amd64
+Neither the 'eclipse' nor the 'idea' plugins were found, but IDE resource copy has been enabled.
+
+> Configure project :forge-1.21.1
+Java: 21.0.3, JVM: 21.0.3+7-LTS-152 (Oracle Corporation), Arch: amd64
+Neither the 'eclipse' nor the 'idea' plugins were found, but IDE resource copy has been enabled.
+
+> Configure project :neoforge-1.20.2
+Java: 21.0.3, JVM: 21.0.3+7-LTS-152 (Oracle Corporation), Arch: amd64
+
+> Configure project :neoforge-1.20.4
+Java: 21.0.3, JVM: 21.0.3+7-LTS-152 (Oracle Corporation), Arch: amd64
+
+> Configure project :neoforge-1.20.6
+Java: 21.0.3, JVM: 21.0.3+7-LTS-152 (Oracle Corporation), Arch: amd64
+
+> Configure project :neoforge-1.21.1
+Java: 21.0.3, JVM: 21.0.3+7-LTS-152 (Oracle Corporation), Arch: amd64
+
+> Task :core:compileJava UP-TO-DATE
+
+> Task :forge-1.16.5:compileJava
+Note: SpongePowered MIXIN Annotation Processor Version=0.8.5
+Note: Supported obfuscation types: ObfuscationServiceMCP supports [notch] ObfuscationServiceFG3 supports [searge]
+Note: Loading searge mappings from F:\vibecode事情\MC模组\Chunk Porter-wt\t31\forge-1.16.5\mixin-mappings.tsrg
+Note: Writing refmap to F:\vibecode事情\MC模组\Chunk Porter-wt\t31\forge-1.16.5\build\mixin\chunkporter.refmap.json
+Note: Writing refmap to F:\vibecode事情\MC模组\Chunk Porter-wt\t31\forge-1.16.5\build\mixin\chunkporter.refmap.json
+Note: Writing refmap to F:\vibecode事情\MC模组\Chunk Porter-wt\t31\forge-1.16.5\build\mixin\chunkporter.refmap.json
+Note: Writing refmap to F:\vibecode事情\MC模组\Chunk Porter-wt\t31\forge-1.16.5\build\mixin\chunkporter.refmap.json
+F:\vibecode事情\MC模组\Chunk Porter-wt\t31\forge-1.16.5\src\main\java\com\chunkporter\forge\capture\CaptureManager.java:227: error: cannot find symbol
+                for (SMultiBlockChangePacket.UpdateData update : packet.getUpdates()) {
+                                                                       ^
+  symbol:   method getUpdates()
+  location: variable packet of type SMultiBlockChangePacket
+F:\vibecode事情\MC模组\Chunk Porter-wt\t31\forge-1.16.5\src\main\java\com\chunkporter\forge\capture\CaptureManager.java:227: error: cannot find symbol
+                for (SMultiBlockChangePacket.UpdateData update : packet.getUpdates()) {
+                                            ^
+  symbol:   class UpdateData
+  location: class SMultiBlockChangePacket
+F:\vibecode事情\MC模组\Chunk Porter-wt\t31\forge-1.16.5\src\main\java\com\chunkporter\forge\capture\CaptureManager.java:356: error: cannot find symbol
+            Path root = minecraft.getSingleplayerServer().getWorldPath(LevelResource.ROOT)
+                                                                       ^
+  symbol:   variable LevelResource
+  location: class CaptureManager
+F:\vibecode事情\MC模组\Chunk Porter-wt\t31\forge-1.16.5\src\main\java\com\chunkporter\forge\capture\CaptureManager.java:539: error: cannot find symbol
+        Registry<Biome> biomes = Registry.BIOME;
+                                         ^
+  symbol:   variable BIOME
+  location: class Registry
+F:\vibecode事情\MC模组\Chunk Porter-wt\t31\forge-1.16.5\src\main\java\com\chunkporter\forge\capture\CaptureManager.java:584: error: cannot find symbol
+        return IStateHolder.getName(property, value);
+               ^
+  symbol:   variable IStateHolder
+  location: class CaptureManager
+F:\vibecode事情\MC模组\Chunk Porter-wt\t31\forge-1.16.5\src\main\java\com\chunkporter\forge\client\pause\PauseScreenButtons.java:121: error: incompatible types: String cannot be converted to ITextComponent
+                new TranslationTextComponent(RETURN_KEY).getString(),
+                                                                  ^
+F:\vibecode事情\MC模组\Chunk Porter-wt\t31\forge-1.16.5\src\main\java\com\chunkporter\forge\client\pause\PauseScreenButtons.java:160: error: cannot find symbol
+        ServerWorld overworld = server.getLevel(Level.OVERWORLD);
+                                                ^
+  symbol:   variable Level
+  location: class PauseScreenButtons
+F:\vibecode事情\MC模组\Chunk Porter-wt\t31\forge-1.16.5\src\main\java\com\chunkporter\forge\client\pause\PauseScreenButtons.java:164: error: cannot find symbol
+        Path root = overworld.getLevelStorage().getFolder().toPath()
+                             ^
+  symbol:   method getLevelStorage()
+  location: variable overworld of type ServerWorld
+F:\vibecode事情\MC模组\Chunk Porter-wt\t31\forge-1.16.5\src\main\java\com\chunkporter\forge\command\ExportExecutor.java:113: error: incompatible types: String cannot be converted to ResourceLocation
+                level.dimension().location().toString();
+                                                     ^
+F:\vibecode事情\MC模组\Chunk Porter-wt\t31\forge-1.16.5\src\main\java\com\chunkporter\forge\container\ContainerCaptureManager.java:400: error: cannot find symbol
+                for (SMultiBlockChangePacket.UpdateData update : packet.getUpdates()) {
+                                                                       ^
+  symbol:   method getUpdates()
+  location: variable packet of type SMultiBlockChangePacket
+F:\vibecode事情\MC模组\Chunk Porter-wt\t31\forge-1.16.5\src\main\java\com\chunkporter\forge\container\ContainerCaptureManager.java:400: error: cannot find symbol
+                for (SMultiBlockChangePacket.UpdateData update : packet.getUpdates()) {
+                                            ^
+  symbol:   class UpdateData
+  location: class SMultiBlockChangePacket
+F:\vibecode事情\MC模组\Chunk Porter-wt\t31\forge-1.16.5\src\main\java\com\chunkporter\forge\container\ContainerCaptureManager.java:564: error: cannot find symbol
+                    : overworld.getLevelStorage().getFolder().toPath().toAbsolutePath().normalize();
+                               ^
+  symbol:   method getLevelStorage()
+  location: variable overworld of type ServerWorld
+F:\vibecode事情\MC模组\Chunk Porter-wt\t31\forge-1.16.5\src\main\java\com\chunkporter\forge\network\ChunkPorterChannel.java:96: error: cannot find symbol
+        CHANNEL.messageBuilder(TransferHeaderMessage.class, ID_HEADER).direction(NetworkDirection.PLAY_TO_CLIENT)
+                                                                      ^
+  symbol:   method direction(NetworkDirection)
+  location: class MessageBuilder<TransferHeaderMessage>
+F:\vibecode事情\MC模组\Chunk Porter-wt\t31\forge-1.16.5\src\main\java\com\chunkporter\forge\network\ChunkPorterChannel.java:101: error: cannot find symbol
+        CHANNEL.messageBuilder(TransferDataMessage.class, ID_DATA).direction(NetworkDirection.PLAY_TO_CLIENT)
+                                                                  ^
+  symbol:   method direction(NetworkDirection)
+  location: class MessageBuilder<TransferDataMessage>
+F:\vibecode事情\MC模组\Chunk Porter-wt\t31\forge-1.16.5\src\main\java\com\chunkporter\forge\network\ChunkPorterChannel.java:106: error: cannot find symbol
+        CHANNEL.messageBuilder(TransferEndMessage.class, ID_END).direction(NetworkDirection.PLAY_TO_CLIENT)
+                                                                ^
+  symbol:   method direction(NetworkDirection)
+  location: class MessageBuilder<TransferEndMessage>
+F:\vibecode事情\MC模组\Chunk Porter-wt\t31\forge-1.16.5\src\main\java\com\chunkporter\forge\network\ChunkPorterChannel.java:111: error: cannot find symbol
+        CHANNEL.messageBuilder(TransferAckMessage.class, ID_ACK).direction(NetworkDirection.PLAY_TO_SERVER)
+                                                                ^
+  symbol:   method direction(NetworkDirection)
+  location: class MessageBuilder<TransferAckMessage>
+F:\vibecode事情\MC模组\Chunk Porter-wt\t31\forge-1.16.5\src\main\java\com\chunkporter\forge\network\ChunkPorterChannel.java:116: error: cannot find symbol
+        CHANNEL.messageBuilder(TransferAbortMessage.class, ID_ABORT).direction(NetworkDirection.PLAY_TO_CLIENT)
+                                                                    ^
+  symbol:   method direction(NetworkDirection)
+  location: class MessageBuilder<TransferAbortMessage>
+F:\vibecode事情\MC模组\Chunk Porter-wt\t31\forge-1.16.5\src\main\java\com\chunkporter\forge\server\ServerExportCommand.java:67: error: cannot find symbol
+        CommandDispatcher<CommandSource> dispatcher = event.getCommandDispatcher();
+                                                           ^
+  symbol:   method getCommandDispatcher()
+  location: variable event of type FMLServerStartingEvent
+F:\vibecode事情\MC模组\Chunk Porter-wt\t31\forge-1.16.5\src\main\java\com\chunkporter\forge\server\ServerExportCommand.java:98: error: cannot find symbol
+        ChunkPos center = new ChunkPos((int) entity.x >> 4, (int) entity.z >> 4);
+                                                   ^
+  symbol:   variable x
+  location: variable entity of type Entity
+F:\vibecode事情\MC模组\Chunk Porter-wt\t31\forge-1.16.5\src\main\java\com\chunkporter\forge\server\ServerExportCommand.java:98: error: cannot find symbol
+        ChunkPos center = new ChunkPos((int) entity.x >> 4, (int) entity.z >> 4);
+                                                                        ^
+  symbol:   variable z
+  location: variable entity of type Entity
+F:\vibecode事情\MC模组\Chunk Porter-wt\t31\forge-1.16.5\src\main\java\com\chunkporter\forge\server\ServerExporter.java:117: error: cannot find symbol
+        return level.getLevelStorage().getFolder().toPath().resolve(EXPORT_DIR);
+                    ^
+  symbol:   method getLevelStorage()
+  location: variable level of type ServerWorld
+F:\vibecode事情\MC模组\Chunk Porter-wt\t31\forge-1.16.5\src\main\java\com\chunkporter\forge\server\ServerExporter.java:192: error: cannot find symbol
+        for (Biome biome : Registry.BIOME) {
+                                   ^
+  symbol:   variable BIOME
+  location: class Registry
+F:\vibecode事情\MC模组\Chunk Porter-wt\t31\forge-1.16.5\src\main\java\com\chunkporter\forge\server\ServerExporter.java:193: error: cannot find symbol
+            int id = Registry.BIOME.getId(biome);
+                             ^
+  symbol:   variable BIOME
+  location: class Registry
+F:\vibecode事情\MC模组\Chunk Porter-wt\t31\forge-1.16.5\src\main\java\com\chunkporter\forge\server\ServerExporter.java:199: error: cannot find symbol
+        for (Biome biome : Registry.BIOME) {
+                                   ^
+  symbol:   variable BIOME
+  location: class Registry
+F:\vibecode事情\MC模组\Chunk Porter-wt\t31\forge-1.16.5\src\main\java\com\chunkporter\forge\server\ServerExporter.java:200: error: cannot find symbol
+            int id = Registry.BIOME.getId(biome);
+                             ^
+  symbol:   variable BIOME
+  location: class Registry
+F:\vibecode事情\MC模组\Chunk Porter-wt\t31\forge-1.16.5\src\main\java\com\chunkporter\forge\server\ServerExporter.java:201: error: cannot find symbol
+            net.minecraft.util.ResourceLocation key = Registry.BIOME.getKey(biome);
+                                                              ^
+  symbol:   variable BIOME
+  location: class Registry
+F:\vibecode事情\MC模组\Chunk Porter-wt\t31\forge-1.16.5\src\main\java\com\chunkporter\forge\world\IntoCurrentImporter.java:171: error: cannot find symbol
+        Path worldDir = level.getLevelStorage().getFolder().toPath().toAbsolutePath().normalize();
+                             ^
+  symbol:   method getLevelStorage()
+  location: variable level of type ServerWorld
+F:\vibecode事情\MC模组\Chunk Porter-wt\t31\forge-1.16.5\src\main\java\com\chunkporter\forge\world\RegionWriterImpl.java:124: error: cannot find symbol
+        for (ResourceLocation name : Registry.BIOME.keySet()) {
+                                             ^
+  symbol:   variable BIOME
+  location: class Registry
+F:\vibecode事情\MC模组\Chunk Porter-wt\t31\forge-1.16.5\src\main\java\com\chunkporter\forge\world\RegionWriterImpl.java:129: error: cannot find symbol
+        for (Biome biome : Registry.BIOME) {
+                                   ^
+  symbol:   variable BIOME
+  location: class Registry
+F:\vibecode事情\MC模组\Chunk Porter-wt\t31\forge-1.16.5\src\main\java\com\chunkporter\forge\world\RegionWriterImpl.java:130: error: cannot find symbol
+            ResourceLocation key = Registry.BIOME.getKey(biome);
+                                           ^
+  symbol:   variable BIOME
+  location: class Registry
+F:\vibecode事情\MC模组\Chunk Porter-wt\t31\forge-1.16.5\src\main\java\com\chunkporter\forge\world\RegionWriterImpl.java:132: error: cannot find symbol
+                biomeIds.put(key.toString(), Integer.valueOf(Registry.BIOME.getId(biome)));
+                                                                     ^
+  symbol:   variable BIOME
+  location: class Registry
+F:\vibecode事情\MC模组\Chunk Porter-wt\t31\forge-1.16.5\src\main\java\com\chunkporter\forge\world\RegionWriterImpl.java:205: error: cannot find symbol
+        for (Biome biome : Registry.BIOME) {
+                                   ^
+  symbol:   variable BIOME
+  location: class Registry
+F:\vibecode事情\MC模组\Chunk Porter-wt\t31\forge-1.16.5\src\main\java\com\chunkporter\forge\world\RegionWriterImpl.java:206: error: cannot find symbol
+            ResourceLocation key = Registry.BIOME.getKey(biome);
+                                           ^
+  symbol:   variable BIOME
+  location: class Registry
+F:\vibecode事情\MC模组\Chunk Porter-wt\t31\forge-1.16.5\src\main\java\com\chunkporter\forge\world\RegionWriterImpl.java:208: error: cannot find symbol
+                ids.put(key.toString(), Integer.valueOf(Registry.BIOME.getId(biome)));
+                                                                ^
+  symbol:   variable BIOME
+  location: class Registry
+F:\vibecode事情\MC模组\Chunk Porter-wt\t31\forge-1.16.5\src\main\java\com\chunkporter\forge\world\RelightWaiter.java:47: error: cannot find symbol
+        net.minecraft.util.ResourceLocation name = DIMENSION_NAME_PLACEHOLDER(type);
+                                                                              ^
+  symbol:   variable type
+  location: class RelightWaiter
+F:\vibecode事情\MC模组\Chunk Porter-wt\t31\forge-1.16.5\src\main\java\com\chunkporter\forge\world\SourceSession.java:49: error: cannot find symbol
+                    : overworld.getLevelStorage().getFolder().toPath().toAbsolutePath().normalize();
+                               ^
+  symbol:   method getLevelStorage()
+  location: variable overworld of type ServerWorld
+Note: Some input files use or override a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.
+Note: Some messages have been simplified; recompile with -Xdiags:verbose to get full output
+36 errors
+
+> Task :forge-1.16.5:compileJava FAILED
+
+[Incubating] Problems report is available at: file:///F:/vibecode%E4%BA%8B%E6%83%85/MC%E6%A8%A1%E7%BB%84/Chunk%20Porter-wt/t31/build/reports/problems/problems-report.html
+
+FAILURE: Build failed with an exception.
+
+* What went wrong:
+Execution failed for task ':forge-1.16.5:compileJava'.
+> Compilation failed; see the compiler output below.
+  Note: SpongePowered MIXIN Annotation Processor Version=0.8.5
+  36 errors
+
+* Try:
+> Run with --scan to get full insights.
+
+BUILD FAILED in 40s
+2 actionable tasks: 1 executed, 1 up-to-date

@@ -1,0 +1,29 @@
+T31 happy-path build gate: :fabric-1.16.5:build  VERDICT PASS (build gate only)
+
+Date: 2026-12-21 (worktree Chunk Porter-wt/t31, branch chunk-porter/t31)
+Command:  JAVA_HOME='C:\Program Files\Java\jdk-17' gradlew.bat --no-daemon --console=plain :fabric-1.16.5:build
+Result:   BUILD SUCCESSFUL (exit 0; first full build 34s). Log: qa/T31/fabric-build.log
+
+Verified (build gate):
+- Loom 1.10.5, minecraft com.mojang:minecraft:1.16.5, official Mojang mappings
+  (loom cache: loom.mappings.1_16_5.layered+hash.2198-v2 - real 1.16.5 mappings,
+  not a copied 1.18.2 cache).
+- fabric-api 0.42.0+1.16 (the last Fabric API build for the 1.16 band) resolves
+  and compiles; fabric-loader 0.16.14.
+- Built jar: fabric-1.16.5/build/libs/chunkporter-1.0.0+1.20.1-forge.jar
+  (repo-wide mod_version convention; 1.16.5 binding in fabric.mod.json).
+- fabric.mod.json inside the built jar (qa/T31/fabric-jar-inspect/):
+  id=chunkporter, version=1.0.0+1.20.1-forge (repo-wide mod_version),
+  environment=client, entrypoints main/client, depends minecraft "~1.16.5",
+  fabricloader ">=0.14.0", java ">=8" - not a 1.20.1 copy-paste.
+- chunkporter-refmap.json inside the jar is loom-generated and maps all mixin
+  handlers/accessors to intermediary names (class_634 method_11128 etc.).
+- core classes bundled (159 com/chunkporter/core/** entries).
+- command executors are stubs exactly like the committed fabric-1.20.1 module
+  (export/import pipeline is T10, not T31 scope).
+
+:core:test was run in the same session: 424 tests, 0 failures, 0 errors
+(qa/T31/fabric-core-build.log).
+
+Not verified here (DEFERRED): live 1.16.5 client regression. See
+qa/T31/DEFERRED-STATUS.md.

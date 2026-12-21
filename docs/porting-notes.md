@@ -612,6 +612,7 @@ Live in-game regression is deferred to the T37/T17 harness (the MCP launcher
 cannot run 1.14.4 here); see `qa/T29/DEFERRED-STATUS.md`.
 
 
+
 ## 13. 1.15.2 target (`forge-1.15.2`, T30)
 
 Second legacy-band target: Minecraft 1.15.2, Forge 31.2.60, official mappings
@@ -746,4 +747,108 @@ Toolchain selection (probes in `qa/T35/original-toolchain-probes.txt`):
   `build.log` (standalone FG 1.2 build), `build-core-test.log`,
   `original-toolchain-probes.txt`, and `DEFERRED-STATUS.md`.
 
+## 15. 1.16.5 targets (`forge-1.16.5`, `fabric-1.16.5`, T31)
+
+### 15.1 Forge naming reality (MCP class names + official member names)
+
+ForgeGradle 6 with `mappings channel: 'official'` on the 1.14–1.16 band does
+NOT produce full Mojang class names (that is what Loom's
+`officialMojangMappings` does). It keeps the MCP class names from
+`mcp_config-joined.tsrg` and applies only the official member names. The two
+targets therefore use different spellings for the same game:
+
+| Mojang official (Fabric) | Forge 'official' (1.16.5 MCP) |
+| --- | --- |
+| `net.minecraft.client.multiplayer.ClientPacketListener` | `net.minecraft.client.network.play.ClientPlayNetHandler` |
+| `net.minecraft.world.level.Level` | `net.minecraft.world.World` |
+| `net.minecraft.nbt.CompoundTag` | `net.minecraft.nbt.CompoundNBT` |
+| `net.minecraft.world.inventory.AbstractContainerMenu` | `net.minecraft.inventory.container.Container` |
+| `net.minecraft.world.CompoundContainer` | `net.minecraft.inventory.DoubleSidedInventory` |
+| `net.minecraft.world.level.dimension.LevelStem` | `net.minecraft.world.Dimension` |
+| `net.minecraft.world.level.levelgen.WorldGenSettings` | `net.minecraft.world.gen.settings.DimensionGeneratorSettings` |
+| `net.minecraft.resources.ResourceKey` | `net.minecraft.util.RegistryKey` |
+| `net.minecraft.core.RegistryAccess$RegistryHolder` | `net.minecraft.util.registry.DynamicRegistries$Impl` |
+| `net.minecraft.world.level.storage.LevelStorageSource$LevelStorageAccess` | `net.minecraft.world.storage.SaveFormat$LevelSave` |
+| `net.minecraft.client.Minecraft$ServerStem` | `net.minecraft.client.Minecraft$PackManager` |
+| `net.minecraft.world.level.storage.LevelResource` | `net.minecraft.world.storage.FolderName` |
+
+The complete 1.16.5 official→MCP class map is committed as
+`qa/T31/official-to-mcp-class-map.txt` (built by joining Loom's
+`mappings-base.tiny` with the MCPConfig joined tsrg; 5445 classes), and the
+compile classpath class list as `qa/T31/mc-1.16.5-mapped-classes.txt`.
+Mixin source must use the Forge spellings; `mixin-mappings.tsrg` then uses
+IDENTITY class lines (MCP class name = SRG class name) plus the member rows with
+source-side descriptors — the 1.14.4 layout works verbatim because the hooked
+members did not change between 1.14.4 and 1.16.5.
+
+### 15.2 Forge API drift fixed in the 1.16.5 glue
+
+- `SMultiBlockChangePacket` was rewritten in 1.16.2: no `UpdateData` inner
+  class, no `getUpdates()`; use `runUpdates(BiConsumer<BlockPos, BlockState>)`.
+- `ServerWorld#getLevelStorage()` is gone (it returned `SaveHandler` in
+  1.14). The world root is `MinecraftServer#getWorldPath(FolderName.ROOT)`.
+- `Entity` lost the public `x`/`z` fields; use `getX()`/`getZ()`.
+- `Registry.BIOME` (1.14 static field) is gone; `WorldGenRegistries.BIOME`
+  (official `BuiltinRegistries`) replaces it, and
+  `DynamicRegistries#registryOrThrow(Registry.BIOME_REGISTRY)` on a live
+  registry holder. CAUTION: `WorldGenRegistries` class-initialization bootstraps
+  `NoiseChunkGenerator` and fails outside a running game
+  (`NullPointerException: Registry.key() because ... is null`), so unit tests
+  must not touch it — the offline tests use a synthetic `minecraft:plains` table.
+- Commands register through `RegisterCommandsEvent#getDispatcher()`;
+  `FMLServerStartingEvent#getCommandDispatcher()` no longer exists.
+- `Button` takes `ITextComponent` (Forge-added ctor); passing a plain
+  `String` does not compile.
+- `SimpleChannel.MessageBuilder` takes the direction in
+  `messageBuilder(Class, int, NetworkDirection)`; the chained
+  `.direction(...)` from 1.14.4 is gone.
+- Dimension identity is `World#dimension()` (`RegistryKey<World>`, exists in
+  1.16 already); `dimensionType()` returns `net.minecraft.world.DimensionType`.
+
+### 15.3 Capture-side section window
+
+Every 1.16.5 dimension is 256 blocks tall: 16 sections, lowest Y 0 — there is no
+negative section Y anywhere in the band. `ExportPipeline` therefore pins the
+capture parse window to `DimensionWindow.STANDARD` (0/16) instead of
+`DimensionWindow.of()`, whose overworld entry is the 1.20.1 window (−4/24) and
+would make `ChunkSectionCodec.readAll` demand 24 sections from a 16-section
+payload. (Committed `forge-1.14.4` still uses `DimensionWindow.of()` — a
+T29 follow-up, see `qa/T31/DEFERRED-STATUS.md`.)
+
+### 15.4 Chunk data (1.16 target direction)
+
+- Export (server): `ChunkSerializer.write` produces `{DataVersion=2586,
+  Level:{...}}`; `core.anvil.LegacySectionCodec` already understands the
+  1.16/1.17 era (data versions 2529–2730): non-straddling section data and
+  `Level.Biomes` as 1024 per-cell ids (`sectionY * 64 + cell`).
+- Import (offline writer): `world/Legacy16Composer` writes the same shape —
+  `DataVersion=2586`, 1.16 sections (per-long packed, no straddling; all-air
+  sections carry no Palette/BlockStates), `Level.Biomes` int[1024] flattened
+  from the canonical per-section 4×4×4 cells, entities inside
+  `Level.Entities`, `Status="full"`, `isLightOn=0`.
+- `RegionFile` ctor changed to `(File regionFile, File cacheDir, boolean
+  sync)`; `doesChunkExist`/`getChunkDataInputStream` keep their names.
+
+### 15.5 Fabric target
+
+Loom 1.10.5 works fine for 1.16.5 (the plan's "old Loom" note is not a
+constraint): `minecraft com.mojang:minecraft:1.16.5` +
+`loom.officialMojangMappings()` gives the full Mojang names, so the fabric
+glue keeps the 1.18-style spellings (`ClientPacketListener`,
+`CompoundContainer`, `WorldGenSettings`) that Forge cannot use on this
+band. Fabric API `0.42.0+1.16` is the last build for the band (a wrong version
+fails dependency resolution at configure time — `qa/T31/fabric-api-diff.txt`).
+Loom generates `chunkporter-refmap.json` (intermediary targets) inside the
+jar automatically; command executors are stubs, mirroring the committed
+`fabric-1.20.1` module (the export pipeline is T10, not T31 scope).
+
+### 15.6 Verification status
+
+`:forge-1.16.5:build` green (29 tests, jar + reobf + refmap with all 9 SRG
+targets javap-verified against `forge-1.16.5-36.2.42-srg.jar`, core bundled
+as Java 8 bytecode — `qa/T31/verdict-PASS-forge`),
+`:fabric-1.16.5:build` green (`qa/T31/verdict-PASS-fabric`),
+`:core:test` green (424 tests — `qa/T31/fabric-core-build.log`). Live
+in-game regression is deferred with the T37/T17 batch; see
+`qa/T31/DEFERRED-STATUS.md`.
 

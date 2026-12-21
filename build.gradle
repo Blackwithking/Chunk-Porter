@@ -27,6 +27,27 @@ allprojects {
     }
 }
 
+// ForgeGradle serves the net.minecraft group (mappings_<channel>, client/server
+// artifacts) through its own virtual repositories; the real artifacts never exist
+// on the China mirrors. Worse, BMCLAPI's anti-bot challenge answers unknown paths
+// with HTTP 200 + an HTML page, which Gradle then caches as the artifact and
+// ForgeGradle chokes on ("zip END header not found" / "Invalid patcher dependency").
+// Keep the mirrors out of that group entirely (T31, forge-1.16.5 setup).
+if (chinaMirrors) {
+    allprojects {
+        repositories.matching { it.name in ['BMCLAPI', 'Tencent', 'Aliyun'] }.all {
+            content { excludeGroup 'net.minecraft' }
+        }
+    }
+    allprojects {
+        repositories.whenObjectAdded { repo ->
+            if (repo.name in ['BMCLAPI', 'Tencent', 'Aliyun']) {
+                repo.content { excludeGroup 'net.minecraft' }
+            }
+        }
+    }
+}
+
 // ForgeGradle and ModDevGradle add the official Forge/NeoForge Mavens
 // automatically. In China they are often very slow (and maven.neoforged.net is
 // unreachable here), so rewrite them when chinaMirrors is enabled:

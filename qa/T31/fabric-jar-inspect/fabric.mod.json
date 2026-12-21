@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 1,
+  "id": "chunkporter",
+  "version": "1.0.0+1.20.1-forge",
+  "name": "Chunk Porter",
+  "description": "Portable chunk and structure data: export, import and port chunks between Minecraft worlds and versions. | 便携的区块与结构数据搬运工具：在 Minecraft 存档与版本之间导出、导入和搬移区块。",
+  "authors": [
+    "Future Gadgets Team"
+  ],
+  "license": "MIT",
+  "environment": "client",
+  "entrypoints": {
+    "main": [
+      "com.chunkporter.fabric.ChunkPorter"
+    ],
+    "client": [
+      "com.chunkporter.fabric.ChunkPorterClient"
+    ]
+  },
+  "mixins": [
+    "chunkporter.mixins.json"
+  ],
+  "depends": {
+    "fabricloader": ">=0.14.0",
+    "fabric-api": "*",
+    "minecraft": "~1.16.5",
+    "java": ">=8"
+  }
+}

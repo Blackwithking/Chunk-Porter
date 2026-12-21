@@ -1,0 +1,13 @@
+net/minecraft/client/network/play/ClientPlayNetHandler net/minecraft/client/network/play/ClientPlayNetHandler
+	handleLevelChunk (Lnet/minecraft/network/play/server/SChunkDataPacket;)V func_147263_a
+	handleChunkBlocksUpdate (Lnet/minecraft/network/play/server/SMultiBlockChangePacket;)V func_147287_a
+	handleBlockUpdate (Lnet/minecraft/network/play/server/SChangeBlockPacket;)V func_147234_a
+	handleBlockEntityData (Lnet/minecraft/network/play/server/SUpdateTileEntityPacket;)V func_147273_a
+	handleForgetLevelChunk (Lnet/minecraft/network/play/server/SUnloadChunkPacket;)V func_184326_a
+	handleOpenScreen (Lnet/minecraft/network/play/server/SOpenWindowPacket;)V func_217272_a
+	handleContainerContent (Lnet/minecraft/network/play/server/SWindowItemsPacket;)V func_147241_a
+	handleContainerSetSlot (Lnet/minecraft/network/play/server/SSetSlotPacket;)V func_147266_a
+	handleContainerClose (Lnet/minecraft/network/play/server/SCloseWindowPacket;)V func_147276_a
+net/minecraft/inventory/DoubleSidedInventory net/minecraft/inventory/DoubleSidedInventory
+	container1 field_70477_b
+	container2 field_70478_c

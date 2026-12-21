@@ -1,0 +1,32 @@
+T31 failure path: declaring a wrong Fabric API version must fail the build
+
+Procedure
+1. fabric-1.16.5/build.gradle was edited:
+   - modImplementation "net.fabricmc.fabric-api:fabric-api:0.42.0+1.16"
+   + modImplementation "net.fabricmc.fabric-api:fabric-api:99.99.0+1.16"
+2. gradlew.bat --no-daemon --console=plain :fabric-1.16.5:build
+   (raw output: qa/T31/fabric-api-diff-raw.log)
+3. The edit was reverted (git diff of the module is clean again) and the build
+   re-run: BUILD SUCCESSFUL in 45s (tail of qa/T31/fabric-build.log).
+
+Observed failure (exit 1, dependency resolution fails at configure time):
+
+  A problem occurred configuring project ':fabric-1.16.5'.
+  > Could not resolve all files for configuration ':fabric-1.16.5:modImplementation'.
+     > Could not find net.fabricmc.fabric-api:fabric-api:99.99.0+1.16.
+       Searched in the following locations:
+         - https://bmclapi2.bangbang93.com/maven/.../fabric-api-99.99.0+1.16.pom
+         - https://mirrors.cloud.tencent.com/.../fabric-api-99.99.0+1.16.pom
+         - https://maven.aliyun.com/.../fabric-api-99.99.0+1.16.pom
+         - https://libraries.minecraft.net/.../fabric-api-99.99.0+1.16.(pom|jar)
+         - https://repo.maven.apache.org/maven2/.../fabric-api-99.99.0+1.16.(pom|jar)
+         - loom-cache minecraftMaven locations
+         - https://maven.fabricmc.net/.../fabric-api-99.99.0+1.16.pom
+       Required by:
+           project :fabric-1.16.5
+  BUILD FAILED in 24s
+
+Conclusion: a wrong Fabric API version declaration is caught at build time by
+dependency resolution before any compile/test task runs. The declared version
+0.42.0+1.16 is the last Fabric API build of the 1.16 band and resolves cleanly
+from the Fabric Maven (see fabric-core-build.log).
