@@ -1,0 +1,17 @@
+T35 toolchain selection probes (2026-12-21): why the ORIGINAL ForgeGradle
+1.2-SNAPSHOT (still hosted on maven.minecraftforge.net, metadata reachable)
+cannot be used on this machine and the maintained anatawa12 fork
+(com.anatawa12.forge:ForgeGradle:1.2-1.1.1) is used instead.
+
+s3 Minecraft.Download 1.7.10.json (FG1.2 original MC json)
+  https://s3.amazonaws.com/Minecraft.Download/versions/1.7.10/1.7.10.json
+  -> URLError: <urlopen error [Errno 11004] getaddrinfo failed>
+s3 Minecraft.Download client jar (FG1.2 original)
+  https://s3.amazonaws.com/Minecraft.Download/versions/1.7.10/1.7.10.jar
+  -> URLError: <urlopen error [Errno 11004] getaddrinfo failed>
+mcpbot bspk.rs (FG1.2 original mappings)
+  http://mcpbot.bspk.rs/mcp_snapshot/20140925-1.7.10/mcp_snapshot-20140925-1.7.10.zip
+  -> URLError: <urlopen error [Errno 11001] getaddrinfo failed>
+piston-meta version manifest (fork path)
+  https://piston-meta.mojang.com/mc/game/version_manifest.json
+  -> 200

@@ -1,0 +1,20 @@
+T35 corruption contract: malformed 1.7.10 roots are rejected
+with a CportFormatException naming the offender; no partial
+canonical output is produced and the input tree is never mutated.
+
+[DataVersion=1343 present (1.12.2 shape, wrong era)]
+chunk carries a DataVersion (1343): that is not a 1.7.10 chunk; use the 1.12.2 codec (LegacyNumericCodec)
+[Level.Biomes byte[128] instead of byte[256]]
+Level.Biomes must have 256 bytes, found 128
+[Level.HeightMap byte[100] instead of byte[256]]
+Level.HeightMap must have 256 bytes, found 100
+[Section Y=0 Blocks byte[100] instead of byte[4096]]
+Level.Sections[0].Blocks must have 4096 bytes, found 100
+[Section Y=16 outside 0..15]
+Level.Sections[0]: Y=16 is outside 0..15
+[unknown biome id 77]
+unknown legacy biome ID 77
+[unknown numeric item id 5555 in the chest]
+source registry is missing: Level.TileEntities[0].Items[0]: unknown numeric item id 5555
+[root without a Level compound]
+chunk requires compound 'Level'

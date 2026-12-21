@@ -1,0 +1,6 @@
+full-tree equality (original vs rebuilt 1.7.10 root): EQUAL
+mystery cell 8 (id/meta): 3721/5 (expect 3721/5)
+mystery cell 9 (id/meta): 3721/7 (expect 3721/7)
+Add nibble array restored for the modded section (Y=1): OK
+extreme modded id restored (4095/15): OK
+chest short id + re-encoded item (id=278 Damage=156): OK

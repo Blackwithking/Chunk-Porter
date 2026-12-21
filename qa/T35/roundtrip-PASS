@@ -1,0 +1,1 @@
+T35-ROUNDTRIP-PASS (offline: 1.7.10 root -> canonical -> golden NBT -> 1.7.10 root, exact same-era round trip, JDK 8 runtime)

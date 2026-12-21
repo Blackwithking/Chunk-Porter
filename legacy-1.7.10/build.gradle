@@ -1,0 +1,97 @@
+// Chunk Porter — legacy 1.7.10 standalone build (T35)
+//
+// DELIBERATELY ISOLATED Gradle build, same pattern as legacy-1.12.2 (see
+// docs/porting-notes.md §"1.12.2 standalone build"): the 1.7.10 toolchain
+// (ForgeGradle 1.2 era) is incompatible with the modern Gradle 8 multi-project
+// at the repository root, so this directory carries its own Gradle wrapper and
+// build script; the produced artifact is copied into the main repository's
+// releases/ directory.
+//
+// Build (from this directory, JDK 8 required):
+//   set JAVA_HOME=C:\Tools\jdk8\jdk8u514-b01
+//   gradlew.bat setupCIWorkspace build releaseJar
+//
+// Toolchain notes (docs/era-1.7.10.md §8):
+// - Plugin: the maintained anatawa12 ForgeGradle 1.2 fork
+//   (com.anatawa12.forge:ForgeGradle:1.2-1.1.1, Maven Central). The ORIGINAL
+//   ForgeGradle 1.2-SNAPSHOT is still hosted on maven.minecraftforge.net, but
+//   it downloads Minecraft from the dead s3.amazonaws.com/Minecraft.Download
+//   endpoints and mappings from the dead mcpbot server — both were verified
+//   dead in qa/T35/ (see DEFERRED-STATUS.md). The fork resolves the version
+//   JSON through the live piston-meta manifest and MCP mappings through
+//   maven.minecraftforge.net/de/oceanlabs/mcp (both verified reachable).
+// - Forge target: 1.7.10-10.13.4.1614-1.7.10, mappings snapshot_20140925
+//   (the newest 1.7.10 snapshot channel hosted on Forge's maven).
+// - The only dependency on the main repo is the pre-built `core` jar, which is
+//   pure Java 8 bytecode and is injected as a file dependency.
+
+buildscript {
+    repositories {
+        mavenCentral()
+        maven { url = 'https://maven.minecraftforge.net' }
+    }
+    dependencies {
+        classpath 'com.anatawa12.forge:ForgeGradle:1.2-1.1.1'
+    }
+}
+apply plugin: 'forge'
+
+version = '1.0.0-alpha.1'
+group = 'com.chunkporter'
+archivesBaseName = 'chunkporter-1.7.10-forge'
+
+sourceCompatibility = targetCompatibility = '1.8'
+compileJava {
+    sourceCompatibility = targetCompatibility = '1.8'
+    options.encoding = 'UTF-8'
+}
+
+// Resolve the core jar from the main repo's build output. Run `gradlew :core:jar`
+// in the repository root (JDK 17 fine — output is Java 8 bytecode) before this build.
+def coreJar = file('../core/build/libs/core-1.0.0+1.20.1-forge.jar')
+if (!coreJar.exists()) {
+    def candidates = fileTree(dir: '../core/build/libs', include: 'core-*.jar').files
+    if (candidates) coreJar = candidates.first()
+}
+repositories {
+    mavenCentral()
+}
+dependencies {
+    compile files(coreJar)
+    // coremod surface: launchwrapper carries IClassTransformer, the ASM library
+    // is shaded in asm-debug-all (both are runtime-only in the game libs but must
+    // be compile-time visible here — T36 wires the capture coremod on them)
+    compile 'net.minecraft:launchwrapper:1.11'
+    compile 'org.ow2.asm:asm-debug-all:5.2'
+}
+
+minecraft {
+    version = '1.7.10-10.13.4.1614-1.7.10'
+    runDir = 'run'
+    mappings = 'snapshot_20140925'
+}
+
+processResources {
+    inputs.property 'version', project.version
+    inputs.property 'mcversion', project.minecraft.version
+    from(sourceSets.main.resources.srcDirs) {
+        include 'mcmod.info'
+        expand 'version': project.version, 'mcversion': project.minecraft.version
+    }
+    from(sourceSets.main.resources.srcDirs) {
+        exclude 'mcmod.info'
+    }
+}
+
+// Bundle the core classes into the mod jar (Forge has no runtime classpath entry
+// for the sibling build's output — same rule as the main repo's Forge modules).
+jar {
+    from zipTree(coreJar)
+}
+
+// Copy the finished artifact into the main repository's releases directory.
+task releaseJar(type: Copy, dependsOn: build) {
+    from jar
+    into '../releases/'
+    rename { 'chunkporter-1.7.10-forge-' + version + '.jar' }
+}
