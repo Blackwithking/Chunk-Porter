@@ -1,0 +1,12 @@
+capture replay: sections=2 chestItems=1 OK
+export: qa\T34\run\flow.cport (679 bytes)
+level.dat written + validated: qa\T34\run\saves\chunk_porter qa 160,-48 20261220\level.dat
+import: wrote region r.0.-1.mca
+level-dat.txt written
+missing-id.txt written
+level.dat write/read-back: OK
+nbtdiff source-vs-imported: EQUAL
+delta applied on import (Y=1 all stone): OK
+chest item re-encoded (id=278 Damage=156): OK
+biomes round trip (desert strip): OK
+T34-FULL-FLOW-PASS (offline: capture wire -> replay -> cport -> level.dat -> region -> read-back -> semantic diff, JDK 8 runtime)

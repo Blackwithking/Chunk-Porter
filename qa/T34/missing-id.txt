@@ -1,0 +1,6 @@
+T34 missing-id contract on the import path: the target registry
+lost the chest orientation and log axis states the imported chunk
+needs (a modpack without those states); the whole import aborts
+with one batched error before any region write in that call.
+
+import failed for 1 chunk(s): chunk 10,-3: target registry is missing mapped blocks/items: sections[0] palette[1]: target registry has no id for 'minecraft:chest'

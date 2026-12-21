@@ -45,6 +45,11 @@ if (!coreJar.exists()) {
 }
 dependencies {
     compile files(coreJar)
+    // coremod surface: launchwrapper carries IClassTransformer, the ASM library
+    // is shaded in asm-debug-all (both are runtime-only in the game libs but must
+    // be compile-time visible here)
+    compile 'net.minecraft:launchwrapper:1.12'
+    compile 'org.ow2.asm:asm-debug-all:5.2'
 }
 
 minecraft {
@@ -68,8 +73,15 @@ processResources {
 
 // Bundle the core classes into the mod jar (Forge has no runtime classpath entry
 // for the sibling build's output — same rule as the main repo's Forge modules).
+// The coremod manifest attributes register the ASM capture transformer (T34).
 jar {
     from zipTree(coreJar)
+    manifest {
+        attributes(
+            'FMLCorePlugin': 'com.chunkporter.legacy12.coremod.ChunkPorterLoadingPlugin',
+            'FMLCorePluginContainsFMLMod': 'true'
+        )
+    }
 }
 
 // Copy the finished artifact into the main repository's releases directory.

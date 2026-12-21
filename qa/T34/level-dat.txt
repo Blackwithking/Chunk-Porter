@@ -1,0 +1,12 @@
+T34 level.dat failure contract: a wrong/missing field is caught
+before the world is handed to the game (the 1.12 save loader reads
+only Anvil-version 19133 files; the writer validates on create and
+re-validates after the write).
+
+[version=19132 (pre-Anvil McRegion)]
+level.dat 'version' must be 19133 (Anvil); a wrong version is rejected by the 1.12 save loader
+[LevelName emptied]
+level.dat needs a non-empty 'LevelName'
+[DataVersion=1519 (1.13 — outside the 1.12 band)]
+level.dat 'DataVersion' must be inside the 1.12 band (1139..1343)
+[good file re-read after write: OK]

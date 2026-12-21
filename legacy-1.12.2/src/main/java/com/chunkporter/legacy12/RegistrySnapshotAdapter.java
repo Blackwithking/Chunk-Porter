@@ -2,6 +2,7 @@ package com.chunkporter.legacy12;
 
 import com.chunkporter.core.legacyid.LegacyItemCodec;
 import com.chunkporter.core.legacyid.LegacyNumericCodec;
+import com.chunkporter.core.legacyid.LegacyWireCodec;
 import com.chunkporter.core.nbt.NbtCompound;
 import com.chunkporter.core.nbt.NbtString;
 import com.chunkporter.core.nbt.NbtTag;
@@ -41,6 +42,8 @@ public final class RegistrySnapshotAdapter {
     private static volatile Map<String, NbtCompound> stateTable;
     /** Cached expansion of canonical state key → {id, meta} (built lazily). */
     private static volatile Map<String, int[]> stateTableInverse;
+    /** Cached 1.12 global state id → {id, meta} (capture side, built lazily). */
+    private static volatile Map<Integer, int[]> globalStateTable;
 
     private RegistrySnapshotAdapter() {
     }
@@ -119,6 +122,19 @@ public final class RegistrySnapshotAdapter {
                 }
             };
 
+    /**
+     * Capture: 1.12 global state id (the {@code Block.BLOCK_STATE_IDS} enumeration
+     * the chunk packet palette carries) → this instance's {@code [blockId, meta]}.
+     * Built from the live registries once per session, like the other tables.
+     */
+    public static final LegacyWireCodec.GlobalStateMapper GLOBAL_MAPPER =
+            new LegacyWireCodec.GlobalStateMapper() {
+                public int[] blockIdMeta(int globalStateId) {
+                    ensureGlobalTable();
+                    return globalStateTable.get(Integer.valueOf(globalStateId));
+                }
+            };
+
     // ------------------------------------------------------------------ tables
 
     /** Convenience count for the start-up log (block states in the snapshot). */
@@ -150,6 +166,31 @@ public final class RegistrySnapshotAdapter {
             return;
         }
         buildTables();
+    }
+
+    private static synchronized void ensureGlobalTable() {
+        if (globalStateTable != null) {
+            return;
+        }
+        Map<Integer, int[]> global = new LinkedHashMap<Integer, int[]>();
+        for (Object obj : Block.REGISTRY) {
+            Block block = (Block) obj;
+            ResourceLocation key = Block.REGISTRY.getNameForObject(block);
+            if (key == null) {
+                continue;
+            }
+            int numericId = Block.REGISTRY.getIDForObject(block);
+            if (numericId < 0) {
+                continue;
+            }
+            for (IBlockState state : (java.util.Collection<IBlockState>)
+                    block.getBlockState().getValidStates()) {
+                int globalId = Block.BLOCK_STATE_IDS.get(state);
+                global.put(Integer.valueOf(globalId),
+                        new int[] { numericId, block.getMetaFromState(state) });
+            }
+        }
+        globalStateTable = global;
     }
 
     private static void buildTables() {
