@@ -1,0 +1,5 @@
+# T36 构建/单元测试门禁通过（2026-12-21）
+
+- root :core:test: 478 tests, 0 failed (Legacy7WireCodecTest, Legacy7ImportPipelineTest, Legacy7LevelDatTest, Legacy7SectionCodecTest 均绿)
+- legacy-1.7.10 (JDK 8, ForgeGradle 1.2-1.1.1): BUILD SUCCESSFUL，重混淆后的 chunkporter-1.7.10-forge-1.0.0-alpha.1.jar，捆绑 core 类，主版本 52；releaseJar 已拷贝至 master releases/
+- 注意：这是“构建/单元测试门禁”，不含任何游戏内 live 验证——所有 live 回归（实时导出/导入/nbtdiff）按计划延期到 T17/T37 批次；见 qa/T36/DEFERRED-STATUS.md。

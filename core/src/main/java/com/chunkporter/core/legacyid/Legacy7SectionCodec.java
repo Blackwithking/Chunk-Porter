@@ -147,7 +147,13 @@ public final class Legacy7SectionCodec {
         NbtCompound level = requireCompound(root, "Level");
         requireNoDataVersion(level, "Level");
         NbtByteArray storedBiomes = requireByteArray(level, "Biomes", BIOME_BYTES, "Level");
-        requireByteArray(level, "HeightMap", HEIGHTMAP_BYTES, "Level");
+        // HeightMap is optional: the 1.7.10 S21 packet carries none (the client
+        // regenerates it), so a wire-derived root converts without one; a root
+        // that does carry one must have the era's byte[256] shape.
+        NbtTag storedHeightMap = level.get("HeightMap");
+        if (storedHeightMap != null) {
+            requireByteArray(level, "HeightMap", HEIGHTMAP_BYTES, "Level");
+        }
         NbtList rawSections = requireList(level, "Sections", "Level");
 
         List<String> missing = new ArrayList<String>();
@@ -195,8 +201,9 @@ public final class Legacy7SectionCodec {
         }
         putUnique(canonical, used, "sections", sections);
         putUnique(canonical, used, "Biomes", storedBiomes);
-        putUnique(canonical, used, "HeightMap", requireByteArray(level, "HeightMap",
-                HEIGHTMAP_BYTES, "Level"));
+        if (storedHeightMap != null) {
+            putUnique(canonical, used, "HeightMap", storedHeightMap);
+        }
         putUnique(canonical, used, "Entities", convertItemList(level.get("Entities"),
                 items, "Level.Entities", missing));
         putUnique(canonical, used, "block_entities", convertItemList(level.get("TileEntities"),

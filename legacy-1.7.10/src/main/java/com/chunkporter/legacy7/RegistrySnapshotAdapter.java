@@ -4,6 +4,8 @@ import java.util.LinkedHashMap;
 import java.util.Map;
 
 import com.chunkporter.core.legacyid.Legacy7SectionCodec;
+import com.chunkporter.core.legacyid.LegacyItemCodec;
+import com.chunkporter.core.legacyid.LegacyNumericCodec;
 import com.chunkporter.core.nbt.NbtCompound;
 import com.chunkporter.core.nbt.NbtInt;
 import com.chunkporter.core.nbt.NbtString;
@@ -66,9 +68,9 @@ public final class RegistrySnapshotAdapter {
     }
 
     /** Export-side item resolver: numeric item id → registry name. */
-    public static LegacyItemResolver exportItemResolver() {
+    public static LegacyItemCodec.ItemIdResolver exportItemResolver() {
         final FMLControlledNamespacedRegistry<Item> items = GameData.getItemRegistry();
-        return new LegacyItemResolver() {
+        return new LegacyItemCodec.ItemIdResolver() {
             public String name(int itemId) {
                 Item item = items.getObjectById(itemId);
                 if (item == null) {
@@ -80,8 +82,8 @@ public final class RegistrySnapshotAdapter {
     }
 
     /** Export-side biome resolver: numeric biome id → biome name. */
-    public static LegacyNumericBiomeResolver exportBiomeResolver() {
-        return new LegacyNumericBiomeResolver() {
+    public static LegacyNumericCodec.BiomeNameResolver exportBiomeResolver() {
+        return new LegacyNumericCodec.BiomeNameResolver() {
             public String name(int biomeId) {
                 BiomeGenBase[] biomes = BiomeGenBase.getBiomeGenArray();
                 if (biomeId < 0 || biomeId >= biomes.length) {
@@ -116,9 +118,9 @@ public final class RegistrySnapshotAdapter {
     }
 
     /** Import-side item encoder: registry name → target instance numeric id. */
-    public static LegacyItemEncoder importItemEncoder() {
+    public static LegacyItemCodec.ItemIdEncoder importItemEncoder() {
         final FMLControlledNamespacedRegistry<Item> items = GameData.getItemRegistry();
-        return new LegacyItemEncoder() {
+        return new LegacyItemCodec.ItemIdEncoder() {
             public Integer id(String itemName) {
                 Item item = items.getObject(itemName);
                 return item == null ? null : Integer.valueOf(items.getIDForObject(item));
@@ -127,8 +129,8 @@ public final class RegistrySnapshotAdapter {
     }
 
     /** Import-side biome encoder: biome name → target numeric id. */
-    public static LegacyBiomeIdEncoder importBiomeEncoder() {
-        return new LegacyBiomeIdEncoder() {
+    public static LegacyNumericCodec.BiomeIdEncoder importBiomeEncoder() {
+        return new LegacyNumericCodec.BiomeIdEncoder() {
             public Integer id(String biomeName) {
                 BiomeGenBase[] biomes = BiomeGenBase.getBiomeGenArray();
                 for (int i = 0; i < biomes.length; i++) {
@@ -153,25 +155,5 @@ public final class RegistrySnapshotAdapter {
         return "minecraft:" + registryName;
     }
 
-    // era resolver interfaces (avoid hard 1.7.10 types in core-facing signatures)
-
-    /** Numeric item id → registry name, or null when unknown. */
-    public interface LegacyItemResolver {
-        String name(int itemId);
-    }
-
-    /** Registry name → target instance numeric item id, or null when unknown. */
-    public interface LegacyItemEncoder {
-        Integer id(String itemName);
-    }
-
-    /** Numeric biome id → biome name, or null when unknown. */
-    public interface LegacyNumericBiomeResolver {
-        String name(int biomeId);
-    }
-
-    /** Biome name → target numeric biome id, or null when unknown. */
-    public interface LegacyBiomeIdEncoder {
-        Integer id(String biomeName);
-    }
+    // era resolver interfaces are the core ones (LegacyItemCodec / LegacyNumericCodec)
 }

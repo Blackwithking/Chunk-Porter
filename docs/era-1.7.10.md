@@ -7,8 +7,8 @@ NBT from Minecraft **1.7.10** into the canonical 1.18-style chunk `Data` compoun
 reuses the T33 conversion engine (`LegacyNumericCodec`, `LegacyItemCodec`,
 `biomeSection`, `buildLegacySection`) where the layouts are identical, but the
 root shape, the metadata contract and the build chain are 1.7.10-specific. The
-import side, the world-creation flow and the capture layer are **T36**
-deliverables.
+import side, the world-creation flow and the capture layer are the **T36**
+deliverables, documented in §7 and §11 below.
 
 **Verification method.** Every layout fact below marked *(jar)* was verified
 against the **real vanilla 1.7.10 client jar** (SHA-1
@@ -152,16 +152,73 @@ verbatim array (the export side guarantees it), so the approximation only ever
 affects cross-era imports, and it is never silently *absent* — a rebuilt array is
 always written.
 
-## 7. Capture layer (recorded here, implemented in T36)
+## 7. Capture layer (implemented in T36, verified by javap)
 
-*(plan)* The 1.7.10 chunk baseline packet is
-`net.minecraft.network.play.server.S21PacketChunkData`; tile entities arrive via
-the update-tile-entity packet, not the chunk packet. The chunk payload carries
-**no heightmap** — the client/generator recomputes it — and carries the `Add`
-(extended-id) nibble arrays on the wire through the extended-ids bitmask. Like
-1.12.2, 1.7.10 Forge has no Mixin support: capture is a coremod/ASM transformer.
-The wire parser for this layout is a T36 deliverable; T35 fixes only the chunk
-NBT contract it will feed.
+The 1.7.10 chunk baseline packet is
+`net.minecraft.network.play.server.S21PacketChunkData` (obf `gx`). Every layout
+fact below was **re-verified at T36 integration time** by reading the bytecode
+(`javap -c`) of the real vanilla 1.7.10 client jar: `gx`'s
+`writePacketData`/`readPacketData`, `Chunk.fillChunk` (the reader),
+`S21PacketChunkData.func_149269_a` (the payload producer),
+`ExtendedBlockStorage`'s array getters, and `WorldProvider.hasNoSky` — not from
+memory.
+
+**Packet header** (`writePacketData`):
+
+```
+int    chunkX                 func_149273_e()
+int    chunkZ                 func_149271_f()
+bool   loadExistingChunks     func_149274_i()   // full chunk / world-load packet
+short  chunkMask              func_149276_g()   // primary bitmap: sections present
+short  addMask                func_149270_h()   // secondary bitmap: Add arrays
+int    dataLength, byte[dataLength]             // zlib payload (inflated before fillChunk)
+```
+
+**Payload (after inflate)** — unlike 1.12.2 the arrays are **grouped by array
+kind**, not per-section interleaved; each array is byte-for-byte the same
+packing the Anvil `Level.Sections` entry uses:
+
+```
+for each section y ascending with chunkMask bit set:
+    byte[4096] Blocks        getBlockLSBArray   (verbatim)
+    byte[2048] Data          getMetadataArray   (nibbles, verbatim)
+    byte[2048] BlockLight    getBlocklightArray (skipped — recomputed)
+    byte[2048] SkyLight      getSkylightArray   (only when !world.provider.hasNoSky)
+for each section y ascending with addMask bit set:
+    byte[2048] Add           getBlockMSBArray   (verbatim)
+byte[256] Biomes             chunk.getBiomeArray — only when loadExistingChunks
+```
+
+Corrections to the T35-era plan notes: the payload **does** carry the biome
+array (its tail, gated on the load-existing flag — the reader stores it into the
+chunk's biome array), it carries **no heightmap** (the client regenerates it),
+and it carries **no tile entities at all** — they ride
+`S35PacketUpdateTileEntity` (obf `gf`: `int x, short y, int z, ubyte type,
+NBT compound`, accessors `func_148856_c`/`func_148854_e`/`func_148853_f`/
+`func_148855_d`/`func_148857_g`, all unmapped in snapshot_20140925 and therefore
+SRG-named in both dev and production runtimes).
+
+Core implements this in `Legacy7WireCodec`: it parses the **inflated** payload
+into the `{Level:{xPos, zPos, Sections, Biomes?}}` root the Anvil adapter
+consumes, stores Blocks/Data/Add verbatim, enforces the addMask ⊆ chunkMask
+invariant (the producer only sets secondary bits for sections in the primary
+bitmap), and rejects truncation/trailing bytes by position. The
+S21 accessor set is unmapped in snapshot_20140925, so the glue calls the
+`func_*` names directly — identical in dev and production runtimes.
+
+**Known capture limitation (deferred)**: during initial world load the 1.7.10
+server streams fresh chunks in `S26PacketMapChunkBulk` packets (obf `gz`), which
+share the per-chunk payload layout through `func_149269_a` but carry many chunks
+per packet. T36 hooks only S21 (the plan-mandated hook) plus S35 — chunks that
+arrive solely as bulk traffic (fresh unexplored terrain) are not recorded. The
+offline harness exercises the S21 path; an S26 hook is future work.
+
+Like 1.12.2, 1.7.10 Forge has no Mixin support: capture is a coremod/ASM
+device — `ChunkPorterLoadingPlugin` + `ChunkCaptureTransformer` head-inject into
+`NetHandlerPlayClient.handleChunkData` (`func_147263_a`,
+`(Lnet/minecraft/network/play/server/S21PacketChunkData;)V`) and
+`handleUpdateTileEntity` (`func_147273_a`,
+`(Lnet/minecraft/network/play/server/S35PacketUpdateTileEntity;)V`).
 
 ## 8. Build chain: ForgeGradle 1.2, Gradle 2.x-era, JDK 8
 
@@ -223,3 +280,51 @@ binary fixture `core/src/test/resources/golden/legacy-1.7.10.nbt` and
 `qa/T35/roundtrip-1.7.10.txt` are produced by `qa/T35/LegacyFixtureTool35.java`,
 compiled and run under the **JDK 8 toolchain** to prove the core bytecode runs
 on Java 8 — the same runtime the 1.7.10 game uses.
+
+
+## 11. Import side and full flow (T36)
+
+**level.dat layout (verified)**: the field set was read from the constant pool
+of `WorldInfo` (obf `ays`) in the same vanilla 1.7.10 client jar: `RandomSeed`,
+`generatorName`, `generatorVersion`, `generatorOptions`, `GameType`,
+`MapFeatures`, `SpawnX/Y/Z`, `Time`, `DayTime`, `LastPlayed`, `SizeOnDisk`,
+`LevelName`, `version`, `rainTime`, `raining`, `thunderTime`, `thundering`,
+`hardcore`, `initialized`, `allowCommands`, `Player`, `Dimension`, `GameRules` —
+and **no `DataVersion`** (the string constant does not exist anywhere in the
+jar; a level.dat carrying one is rejected as a wrong-era artifact by
+`Legacy7LevelDat.validate`). The `GameRules` default set was read from the
+constant pool of `GameRules` (obf `agy`): `doFireTick`, `mobGriefing`,
+`keepInventory`, `doMobSpawning`, `doMobLoot`, `doTileDrops`,
+`commandBlockOutput`, `naturalRegeneration`, `doDaylightCycle` —
+`randomTickSpeed` and `doWeatherCycle` do not exist in 1.7.10 and are not
+written.
+
+**Import write-back**: `LegacyImportPipeline.convertAllLegacy7` converts every
+`ChunkEntry` through `Legacy7SectionCodec.fromCanonical` with the target
+instance encoders (`RegistrySnapshotAdapter.import*Encoder()` — raw-id +
+`cport_legacy_meta` in, exact metadata out) and stamps `Level.xPos`/`zPos` from
+the container entries; all chunks are converted before any error is thrown, so a
+missing id aborts the whole import with one batched message and no region byte
+is written. Region files go through the shared core `AnvilRegionWriter` (the
+Anvil region layout never changed between 1.2 and current).
+
+**Programmatic world creation**: 1.7.10 has no creation API; the era path
+(`LegacyWorldCreator`, the 1.12.2 counterpart) writes a save directory under
+`<mcDataDir>/saves` holding the validated gzipped `level.dat` plus an empty
+`region/` folder, then the player selects the world in the instance's world
+list. `ChunkPorterSource` rides in `Data` (unknown tags are ignored by vanilla).
+
+**In-game flow**: `/chunkporter export|import` is registered through Forge's
+`ClientCommandHandler` (1.7.10 has no client command event); the capture
+coremod records S21/S35 packets (§7); the export manager replays the store,
+converts through the live registry snapshot and writes the `.cport`.
+
+**Offline harness**: `qa/T36/LegacyFixtureTool36.java` drives the full data
+path on pure Java 8 (compiled and run under the JDK 8 toolchain):
+synthesized S21 payloads (grouped-array layout incl. an Add-carrying modded
+section) + an S35 tile-entity record → `LegacyCaptureReplay` → canonical →
+`.cport` → `Legacy7LevelDat` world → `convertAllLegacy7` → region write →
+`AnvilRegionReader` read-back → `NbtDiffer`. Failure evidence:
+`qa/T36/anvil-legacy.txt` (wrong-era `level.dat` rejections, truncated/corrupt
+region file rejections with attribution) and `qa/T36/missing-id.txt` (batched
+import error, no partial region write).

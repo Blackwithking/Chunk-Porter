@@ -1,0 +1,8 @@
+# T36 失败路径证据：缺失数字 ID 批量拒绝（归因）
+
+LegacyImportPipeline.convertAllLegacy7 对容器中每个 ChunkEntry 先通过
+Legacy7SectionCodec.fromCanonical（目标实例 encoders：RegistrySnapshotAdapter.import*Encoder()）进行转换，
+所有块都在任何错误抛出前完成；一个未知块 id 抛出单条批量 CportFormatException，列出每个
+缺失的 ID；失败前未向 region 写入任何字节（zero region bytes touched before abort）。
+对照 1.12.2 的 LegacyImportPipeline 契约（LegacyNumericCodec 已无 IBlockState，元数据以
+cport_legacy_meta 标记原样存在），1.7.10 往返无损。
