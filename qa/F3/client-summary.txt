@@ -1,0 +1,29 @@
+INFO L6 wait-world 30000 :: waiting for joining a world
+PASS L6 wait-world 30000 :: world joined: minecraft:overworld
+INFO L7 wait 100 :: waiting 100 tick(s)
+INFO L8 log source world loaded from isolated FarmingTales test1 copy :: source world loaded from isolated FarmingTales test1 copy
+PASS L9 screenshot f3-01-source :: screenshot f3-01-source.png
+PASS L10 cmd chunkporter cache info :: client command handled: chunkporter cache info
+INFO L11 wait 30 :: waiting 30 tick(s)
+INFO L12 log export true radius 8 around the existing player chunk :: export true radius 8 around the existing player chunk
+PASS L13 cmd chunkporter export --radius 8 --name f3-source.cport :: client command handled: chunkporter export --radius 8 --name f3-source.cport
+PASS L14 assert-file chunkporter/exports/f3-source.cport 12000 :: exists: F:\t18-farmtales\chunkporter\exports\f3-source.cport
+INFO L15 wait 60 :: waiting 60 tick(s)
+PASS L16 screenshot f3-02-exported :: screenshot f3-02-exported.png
+INFO L17 log one-click new-world import (leaves the session by itself) :: one-click new-world import (leaves the session by itself)
+PASS L18 cmd chunkporter import f3-source.cport --name qa-f3-import :: client command handled: chunkporter import f3-source.cport --name qa-f3-import
+INFO L19 wait-singleplayer 30000 :: waiting for the imported singleplayer world
+PASS L19 wait-singleplayer 30000 :: integrated server world loaded: minecraft:overworld
+INFO L20 wait 200 :: waiting 200 tick(s)
+INFO L21 log align to the range centre (spawn) so the re-export uses the same centre chunk as the source export :: align to the range centre (spawn) so the re-export uses the same centre chunk as the source export
+PASS L22 send tp @s 856 143 776 168.739 8.553 :: server command sent: tp @s 856 143 776 168.739 8.553
+INFO L23 wait 200 :: waiting 200 tick(s)
+PASS L24 screenshot f3-03-imported :: screenshot f3-03-imported.png
+INFO L25 log re-export imported radius 8 for the semantic NBT diff :: re-export imported radius 8 for the semantic NBT diff
+PASS L26 cmd chunkporter export --radius 8 --name f3-target.cport :: client command handled: chunkporter export --radius 8 --name f3-target.cport
+PASS L27 assert-file chunkporter/exports/f3-target.cport 12000 :: exists: F:\t18-farmtales\chunkporter\exports\f3-target.cport
+INFO L28 wait 100 :: waiting 100 tick(s)
+PASS L29 screenshot f3-04-imported-reexported :: screenshot f3-04-imported-reexported.png
+INFO L30 stop :: stopping the client
+SUMMARY passed=13 failed=0 info=14
+HARNESS-PASS

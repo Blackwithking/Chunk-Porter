@@ -1,0 +1,30 @@
+# F3 real-environment full-story QA on the FarmingTales Forge 1.20.1 isolated copy
+# (same fallback policy as T18: 367-mod copy at F:/t18-farmtales, never the user's instance).
+# Story: source session (radius 8 around the player chunk) -> export -> the import
+# command leaves the session and creates a new singleplayer world in one step ->
+# align to the source position -> re-export radius 8 for the semantic NBT diff.
+wait-world 30000
+wait 100
+log source world loaded from isolated FarmingTales test1 copy
+screenshot f3-01-source
+cmd chunkporter cache info
+wait 30
+log export true radius 8 around the existing player chunk
+cmd chunkporter export --radius 8 --name f3-source.cport
+assert-file chunkporter/exports/f3-source.cport 12000
+wait 60
+screenshot f3-02-exported
+log one-click new-world import (leaves the session by itself)
+cmd chunkporter import f3-source.cport --name qa-f3-import
+wait-singleplayer 30000
+wait 200
+log align to the range centre (spawn) so the re-export uses the same centre chunk as the source export
+send tp @s 856 143 776 168.739 8.553
+wait 200
+screenshot f3-03-imported
+log re-export imported radius 8 for the semantic NBT diff
+cmd chunkporter export --radius 8 --name f3-target.cport
+assert-file chunkporter/exports/f3-target.cport 12000
+wait 100
+screenshot f3-04-imported-reexported
+stop
