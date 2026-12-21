@@ -1,0 +1,5 @@
+Chunk Porter T13 spawn placement (1.15.2 target)
+source: synthetic canonical chunks
+range centre chunk: 0,0
+centre column local (8,8) highest non-air Y: 1
+spawn: 8,2,8

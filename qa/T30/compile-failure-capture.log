@@ -1,0 +1,107 @@
+To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/8.14.3/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
+Daemon JVM discovery is an incubating feature.
+Daemon will be stopped at the end of the build 
+
+> Configure project :fabric-1.18.2
+Fabric Loom: 1.10.5
+
+> Configure project :fabric-1.19.2
+Fabric Loom: 1.10.5
+
+> Configure project :fabric-1.20.1
+Fabric Loom: 1.10.5
+
+> Configure project :fabric-1.20.2
+Fabric Loom: 1.10.5
+
+> Configure project :fabric-1.20.4
+Fabric Loom: 1.10.5
+
+> Configure project :fabric-1.20.6
+Fabric Loom: 1.10.5
+
+> Configure project :fabric-1.21.1
+Fabric Loom: 1.10.5
+
+> Configure project :forge-1.14.4
+Java: 21.0.3, JVM: 21.0.3+7-LTS-152 (Oracle Corporation), Arch: amd64
+Neither the 'eclipse' nor the 'idea' plugins were found, but IDE resource copy has been enabled.
+
+> Configure project :forge-1.15.2
+Java: 21.0.3, JVM: 21.0.3+7-LTS-152 (Oracle Corporation), Arch: amd64
+Neither the 'eclipse' nor the 'idea' plugins were found, but IDE resource copy has been enabled.
+
+> Configure project :forge-1.18.2
+Java: 21.0.3, JVM: 21.0.3+7-LTS-152 (Oracle Corporation), Arch: amd64
+Neither the 'eclipse' nor the 'idea' plugins were found, but IDE resource copy has been enabled.
+
+> Configure project :forge-1.19.2
+Java: 21.0.3, JVM: 21.0.3+7-LTS-152 (Oracle Corporation), Arch: amd64
+Neither the 'eclipse' nor the 'idea' plugins were found, but IDE resource copy has been enabled.
+
+> Configure project :forge-1.20.1
+Java: 21.0.3, JVM: 21.0.3+7-LTS-152 (Oracle Corporation), Arch: amd64
+Neither the 'eclipse' nor the 'idea' plugins were found, but IDE resource copy has been enabled.
+
+> Configure project :forge-1.20.2
+Java: 21.0.3, JVM: 21.0.3+7-LTS-152 (Oracle Corporation), Arch: amd64
+Neither the 'eclipse' nor the 'idea' plugins were found, but IDE resource copy has been enabled.
+
+> Configure project :forge-1.20.4
+Java: 21.0.3, JVM: 21.0.3+7-LTS-152 (Oracle Corporation), Arch: amd64
+Neither the 'eclipse' nor the 'idea' plugins were found, but IDE resource copy has been enabled.
+
+> Configure project :forge-1.20.6
+Java: 21.0.3, JVM: 21.0.3+7-LTS-152 (Oracle Corporation), Arch: amd64
+Neither the 'eclipse' nor the 'idea' plugins were found, but IDE resource copy has been enabled.
+
+> Configure project :forge-1.21.1
+Java: 21.0.3, JVM: 21.0.3+7-LTS-152 (Oracle Corporation), Arch: amd64
+Neither the 'eclipse' nor the 'idea' plugins were found, but IDE resource copy has been enabled.
+
+> Configure project :neoforge-1.20.2
+Java: 21.0.3, JVM: 21.0.3+7-LTS-152 (Oracle Corporation), Arch: amd64
+
+> Configure project :neoforge-1.20.4
+Java: 21.0.3, JVM: 21.0.3+7-LTS-152 (Oracle Corporation), Arch: amd64
+
+> Configure project :neoforge-1.20.6
+Java: 21.0.3, JVM: 21.0.3+7-LTS-152 (Oracle Corporation), Arch: amd64
+
+> Configure project :neoforge-1.21.1
+Java: 21.0.3, JVM: 21.0.3+7-LTS-152 (Oracle Corporation), Arch: amd64
+
+> Task :core:compileJava UP-TO-DATE
+
+> Task :forge-1.15.2:compileJava
+Note: SpongePowered MIXIN Annotation Processor Version=0.8.5
+Note: Supported obfuscation types: ObfuscationServiceMCP supports [notch] ObfuscationServiceFG3 supports [searge]
+Note: Loading searge mappings from F:\vibecode事情\MC模组\Chunk Porter-wt\t30\forge-1.15.2\mixin-mappings.tsrg
+Note: Writing refmap to F:\vibecode事情\MC模组\Chunk Porter-wt\t30\forge-1.15.2\build\mixin\chunkporter.refmap.json
+Note: Writing refmap to F:\vibecode事情\MC模组\Chunk Porter-wt\t30\forge-1.15.2\build\mixin\chunkporter.refmap.json
+F:\vibecode事情\MC模组\Chunk Porter-wt\t30\forge-1.15.2\src\main\java\com\chunkporter\forge\world\RegionWriterImpl.java:30: error: cannot find symbol
+import net.minecraft.util.registry.DynamicRegistries;
+                                  ^
+  symbol:   class DynamicRegistries
+  location: package net.minecraft.util.registry
+Note: Writing refmap to F:\vibecode事情\MC模组\Chunk Porter-wt\t30\forge-1.15.2\build\mixin\chunkporter.refmap.json
+Note: Writing refmap to F:\vibecode事情\MC模组\Chunk Porter-wt\t30\forge-1.15.2\build\mixin\chunkporter.refmap.json
+1 error
+
+> Task :forge-1.15.2:compileJava FAILED
+
+[Incubating] Problems report is available at: file:///F:/vibecode%E4%BA%8B%E6%83%85/MC%E6%A8%A1%E7%BB%84/Chunk%20Porter-wt/t30/build/reports/problems/problems-report.html
+
+FAILURE: Build failed with an exception.
+
+* What went wrong:
+Execution failed for task ':forge-1.15.2:compileJava'.
+> Compilation failed; see the compiler output below.
+  Note: SpongePowered MIXIN Annotation Processor Version=0.8.5
+  1 error
+
+* Try:
+> Run with --scan to get full insights.
+
+BUILD FAILED in 35s
+2 actionable tasks: 1 executed, 1 up-to-date

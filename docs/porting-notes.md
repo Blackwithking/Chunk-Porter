@@ -611,3 +611,57 @@ targets verified — `qa/T29/build.log`), `:core:test` green (402 tests —
 Live in-game regression is deferred to the T37/T17 harness (the MCP launcher
 cannot run 1.14.4 here); see `qa/T29/DEFERRED-STATUS.md`.
 
+## 13. 1.15.2 target (`forge-1.15.2`, T30)
+
+Second legacy-band target: Minecraft 1.15.2, Forge 31.2.60, official mappings
+(`mappings channel: 'official', version: '1.15.2'` — Mojang has published
+official maps for every version since 1.14.4), same build shape as §12:
+JDK 17 toolchain + `options.release = 8`, MCP pipeline on the shared T28
+JDK 8 toolchain, one `mixin-mappings.tsrg` per module.
+
+### 13.1 Drift vs 1.14.4 (all verified by javap — see `qa/T30/diff-notes.txt`)
+
+- **Chunk NBT**: layout identical to 1.14.4 except DataVersion 2230 and
+  `Level.Biomes` int[256] → int[1024] per-4×4×4-cell ids (index
+  `sectionY * 64 + cell`). The canonical per-section biome containers map
+  one-to-one (no column collapsing — vertical biome variation survives); the
+  straddling `BlockStates` packing, `Status = "full"`, chunk-embedded entities
+  and verbatim heightmaps are unchanged.
+- **Mixin hooks**: all 9 `ClientPlayNetHandler` handlers and both
+  `DoubleSidedInventory` fields keep their 1.14.4 SRG names in the 1.15.2
+  SRG jar (`func_147263_a` … `func_147276_a`, `field_70477_b/field_70478_c`),
+  so the tsrg is content-identical to the 1.14.4 one.
+- **`Entity` positions**: 1.14.4 official had public `x/y/z`; 1.15.2 makes
+  them private with `getX()/getY()/getZ()` (compile error on transplant).
+- **`RegionFile`**: `RegionFile(File)` → `RegionFile(File, File)`; the second
+  argument is the folder for oversized-chunk (`.mcc`) data — pass the region
+  directory itself.
+- **Forge network API**: `SimpleChannel.MessageBuilder.direction(...)` is
+  gone in Forge 31.x; the direction is an argument of
+  `messageBuilder(Class, int, NetworkDirection)`.
+- **`pack.mcmeta`**: pack_format 4 → 5 (resource pack format of 1.15–1.16.1).
+- **Still-absent Forge APIs** (compared to 1.20.1):
+  `SimpleChannel#isRemotePresent` and `FMLClientSetupEvent#enqueueWork`
+  arrive in 1.16.x; `RegisterCommandsEvent` exists in 1.15.2 but the module
+  keeps the proven `FMLServerStartingEvent#getCommandDispatcher()`
+  registration path from T29.
+
+### 13.2 Verification status
+
+`:forge-1.15.2:build` green (30 tests — the T13 round trip grew a per-cell
+biome assertion for the 1024-entry array; jar + reobf + refmap with all 9 SRG
+targets verified — `qa/T30/build.log`), `:core:test` green (424 tests —
+`qa/T30/core-test.log`). Glue + bundled core ship as major-version-52
+bytecode (verified from the built jar's class headers). The plan's QA failure
+path (a 1.16-only class name in a 1.15.2 build caught at compile time) is
+captured in `qa/T30/diff-notes.txt` §4. Live in-game regression is deferred
+to the T37/T17 harness (same constraint as §12.4); see
+`qa/T30/DEFERRED-STATUS.md`.
+
+Environment note for future bring-ups: from a cold ForgeGradle cache,
+BMCLAPI may serve an anti-bot page instead of `mcp_config` zips to non-browser
+download clients, which ForgeGradle then caches as a corrupt archive
+("Invalid patcher dependency … zip END header not found"). Re-seeding the
+cache file with the real zip (sha1-matched against upstream) resolves it;
+nothing in the repo changes. Details in `qa/T30/diff-notes.txt` §5.
+

@@ -1,0 +1,130 @@
+T30 — 1.15.2 Forge target: drift notes vs 1.14.4 (T29 baseline)
+================================================================
+
+The module is a thin transplant of forge-1.14.4 (T29). This file records every
+point where 1.15.2 actually differs, how each was verified, and the QA failure
+path required by the plan (a 1.16-only class name misused in a 1.15.2 build).
+
+## 1. Verified with javap against the real 1.15.2 jars
+
+Jars used (all produced by this machine's ForgeGradle 6.0.54 pipeline):
+
+- SRG names:  mcp_repo/net/minecraft/joined/1.15.2-20200515.085601/joined-1.15.2-20200515.085601-srg.jar
+- Official:   minecraft_user_repo/net/minecraftforge/forge/1.15.2-31.2.60_mapped_official_1.15.2/
+              forge-1.15.2-31.2.60_mapped_official_1.15.2.jar
+
+### 1a. Mixin hooks — all 9 SRG targets UNCHANGED from 1.14.4
+
+javap over ClientPlayNetHandler in the 1.15.2 SRG jar returns exactly the
+1.14.4 SRG names, so forge-1.15.2/mixin-mappings.tsrg is byte-identical in
+content to the 1.14.4 one:
+
+  handleLevelChunk(SChunkDataPacket)               func_147263_a
+  handleChunkBlocksUpdate(SMultiBlockChangePacket) func_147287_a
+  handleBlockUpdate(SChangeBlockPacket)            func_147234_a
+  handleBlockEntityData(SUpdateTileEntityPacket)   func_147273_a
+  handleForgetLevelChunk(SUnloadChunkPacket)       func_184326_a
+  handleOpenScreen(SOpenWindowPacket)              func_217272_a
+  handleContainerContent(SWindowItemsPacket)       func_147241_a
+  handleContainerSetSlot(SSetSlotPacket)           func_147266_a
+  handleContainerClose(SCloseWindowPacket)         func_147276_a
+
+DoubleSidedInventory accessor fields also unchanged:
+  container1 = field_70477_b, container2 = field_70478_c
+
+Cross-checked end to end: the built jar's chunkporter.refmap.json carries all
+9 handlers + 2 accessor fields (15 refmap entries) with these SRG targets, and
+the compile-time Mixin annotation processor (fed by mixin-mappings.tsrg)
+validated every @Inject/@Accessor target against the mapped jar.
+
+### 1b. Chunk NBT — same 1.14 layout, two changes
+
+- DataVersion 1976 -> 2230 (minecraft.wiki/Java_Edition_1.15.2: data version 2230).
+- Level.Biomes int[256] (per-column) -> int[1024] (per-4x4x4-cell,
+  index sectionY*64 + cell). The canonical per-section biome containers now map
+  one-to-one into the column array (see docs/era-1.14-1.17.md section 4); the
+  1.14 column collapsing is gone and vertical biome variation survives.
+  Sections, straddling BlockStates packing, Status "full", Level.Entities and
+  verbatim heightmaps are identical to 1.14.4.
+
+## 2. Compile-level drift caught by the build (all fixed)
+
+### 2a. Entity position fields made private
+
+1.14.4 official mappings: Entity has public double x/y/z. 1.15.2: private,
+with public final getX()/getY()/getZ(). javap on the 1.15.2 mapped jar:
+
+  private double x;  private double y;  private double z;
+  public final double getX();  public final double getZ();
+
+Compile error in the transplanted source:
+
+  ServerExportCommand.java:98: error: x has private access in Entity
+  ServerExportCommand.java:98: error: z has private access in Entity
+
+Fix: `entity.x`/`entity.z` -> `entity.getX()`/`entity.getZ()`.
+
+### 2b. RegionFile constructor
+
+1.14.4: `new RegionFile(File)`. 1.15.2 adds the oversized-chunk (.mcc) external
+folder parameter; javap shows:
+
+  public RegionFile(File, File)          // file, externalChunksDir
+  public RegionFile(Path, Path, RegionFileVersion)
+
+Bytecode check of the Path constructor confirms param 1 -> filePath and
+param 2 -> externalFileDir. Fix in RegionWriterImpl.OpenRegions and in the
+integration test: second argument = the region directory itself (vanilla's own
+choice for where .mcc files go).
+
+### 2c. SimpleChannel.MessageBuilder.direction() removed
+
+Forge 31.x (1.15.2) dropped the direction(...) builder setter; the direction is
+an argument of messageBuilder(Class, int, NetworkDirection) (javap of
+net.minecraftforge.fml.network.simple.SimpleChannel$MessageBuilder). Five
+compile errors, one per transfer message. Fix: moved the direction into the
+messageBuilder call in ChunkPorterChannel.register().
+
+## 3. Explicit, non-compile 1.15.2 notes
+
+- pack.mcmeta pack_format 4 -> 5 (resource pack format for 1.15-1.16.1,
+  minecraft.wiki / pack-format tables).
+- Forge 28.2.28 -> 31.2.60; `mappings official 1.15.2` resolves — Mojang has
+  published official maps for every version since 1.14.4, so the same channel
+  as T29 works (recorded in qa/T30/build.log).
+- The 1.14.4 workarounds still compile and are kept: RegisterCommandsEvent
+  EXISTS in 1.15.2 Forge but the module keeps the FMLServerStartingEvent
+  dispatcher registration from T29 (same behaviour, one proven path);
+  SimpleChannel#isRemotePresent still absent (added 1.16.x); FMLClientSetupEvent
+  #enqueueWork still absent (added 1.16.x).
+- 1.15 still packs section indices as the straddling stream (bit = cell*bits),
+  and biome heightmap data stays in the 1.14/1.15 straddling form; both are
+  handled by the shared legacy band logic (docs/era-1.14-1.17.md section 1).
+
+## 4. QA failure path (plan: misuse a 1.16-only class name)
+
+Injected `import net.minecraft.util.registry.DynamicRegistries;` (a 1.16-only
+class) into RegionWriterImpl and ran :forge-1.15.2:compileJava — the 1.15.2
+build catches it at compile time, exactly as the plan requires:
+
+  > Task :forge-1.15.2:compileJava FAILED
+  F:\...\forge-1.15.2\src\main\java\com\chunkporter\forge\world\RegionWriterImpl.java:30:
+    error: cannot find symbol
+  import net.minecraft.util.registry.DynamicRegistries;
+    symbol:   class DynamicRegistries
+  1 error
+
+Reverted immediately; the final qa/T30/build.log is the clean green build.
+
+## 5. Environment note (not a code drift)
+
+The first three build attempts failed with "Invalid patcher dependency:
+de.oceanlabs.mcp:mcp_config:1.15.2-20200515.085601@zip" wrapping
+"zip END header not found": BMCLAPI intermittently serves a JavaScript
+anti-bot challenge page (~985 bytes) to non-browser download clients, and
+ForgeGradle cached that page as mcp_config-1.15.2.zip / mcp.zip together with
+its md5. Fix was to download the real zip once (675,404 bytes, sha1
+5711d9b33408935d4484078dd1985c59de875ab6, matching both upstream .sha1
+endpoints) into the two cache locations. Nothing in the repo needed changing;
+noted here because the same failure can hit any future version-band bring-up
+from a cold cache.
