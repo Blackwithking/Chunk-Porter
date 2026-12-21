@@ -36,9 +36,15 @@ class MalformedSectionTest {
     }
 
     @Test
-    void blockCountAbove4096IsRejected() {
-        byte[] raw = new WireBytes().u16(4097).bytes();
-        record("blockCount 4097", () -> ChunkSectionCodec.readAll(raw, 1));
+    void blockCountAbove4096IsToleratedLikeVanilla() throws Exception {
+        byte[] raw = new WireBytes()
+                .u16(4448)
+                .u8(0).varInt(0).varInt(0)
+                .u8(0).varInt(0).varInt(0)
+                .bytes();
+        List<ChunkSectionCodec> sections = ChunkSectionCodec.readAll(raw, 1);
+        assertEquals(1, sections.size());
+        assertEquals(4448, sections.get(0).nonEmptyBlockCount());
     }
 
     @Test
@@ -54,9 +60,16 @@ class MalformedSectionTest {
     }
 
     @Test
-    void trailingNonZeroBytesAreRejected() {
-        byte[] raw = concat(emptySection(), new byte[] {0x7F});
-        record("trailing bytes", () -> ChunkSectionCodec.readAll(raw, 1));
+    void trailingBytesAfterAllSectionsAreIgnored() throws Exception {
+        byte[] trailer = new byte[23 * 8];
+        for (int i = 0; i < 23; i++) {
+            System.arraycopy(emptySection(), 0, trailer, i * 8, 8);
+        }
+        trailer[6] = 0x5D;
+        List<ChunkSectionCodec> sections =
+                ChunkSectionCodec.readAll(concat(emptySection(), trailer), 1);
+        assertEquals(1, sections.size());
+        assertEquals(1, sections.get(0).blockStates().paletteSize());
     }
 
     @Test

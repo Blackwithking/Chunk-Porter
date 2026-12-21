@@ -26,13 +26,17 @@ public final class ChunkSectionCodec {
 
     /**
      * Decodes exactly {@code sectionCount} sections from the concatenated section
-     * bytes of a chunk packet and requires the payload to be exhausted afterwards.
+     * bytes of a chunk packet.
      *
-     * <p>Vanilla allocates the packet buffer with {@code calculateChunkSize}, which
-     * can over-estimate by one byte per single-valued block palette, leaving zero
-     * padding after the last real section. That padding is tolerated (only all-zero
-     * trailing bytes are accepted); any other leftover is a format violation, so a
-     * partial chunk is never returned.</p>
+     * <p>Vanilla reads the same way: exactly {@code sectionCount} sections, without
+     * validating the trailing region. Two real-world quirks of modded 1.20.1 senders
+     * (observed in a 367-mod pack) are therefore tolerated: trailing bytes after the
+     * last section (vanilla buffer over-allocation can leave zero padding, and some
+     * modded senders append extra copies of the last section) and a
+     * {@code nonEmptyBlockCount} above 4096 (vanilla stores it as a raw short and
+     * never validates it; the block-state container still validates the actual
+     * cells). Truncation and malformed containers remain hard errors, so a partial
+     * chunk is never returned.</p>
      */
     public static List<ChunkSectionCodec> readAll(byte[] rawSectionBytes, int sectionCount)
             throws CportFormatException {
@@ -53,18 +57,9 @@ public final class ChunkSectionCodec {
         List<ChunkSectionCodec> sections = new ArrayList<ChunkSectionCodec>(sectionCount);
         for (int i = 0; i < sectionCount; i++) {
             int blockCount = reader.readUnsignedShort();
-            if (blockCount > 4096) {
-                throw new CportFormatException("section " + i + ": non-empty block count "
-                        + blockCount + " exceeds 4096");
-            }
             PalettedContainerCodec blocks = PalettedContainerCodec.readBlocks(reader, format);
             PalettedContainerCodec biomes = PalettedContainerCodec.readBiomes(reader, format);
             sections.add(new ChunkSectionCodec(blockCount, blocks, biomes));
-        }
-        if (reader.remaining() > 0 && !reader.remainingBytesAreZero()) {
-            throw new CportFormatException("trailing bytes after " + sectionCount
-                    + " section(s): " + reader.remaining() + " byte(s) at offset "
-                    + reader.position());
         }
         return Collections.unmodifiableList(sections);
     }
