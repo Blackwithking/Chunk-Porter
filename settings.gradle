@@ -51,7 +51,17 @@ include 'forge-1.21.1'
 include 'fabric-1.21.1'
 
 // T39: Minecraft 1.20.2-1.20.6 batched-chunk protocol band.
-include 'forge-1.20.2', 'neoforge-1.20.2', 'fabric-1.20.2'
+include 'forge-1.20.2', 'fabric-1.20.2'
+// T39 deferred target: NeoForge 20.2.93's Gradle module metadata (the
+// neoForge-moddev-bundle capability) is not served by any mirror reachable from
+// this network, so ModDevGradle cannot resolve it here (see
+// qa/T39/DEFERRED-STATUS.md section 2; neoforge-1.20.4 covers the band). The
+// module is kept out of the default root build so `clean build` stays green;
+// opt in to reproduce the resolution failure:
+//   ./gradlew -PincludeDeferredNeoForge1202=true :neoforge-1.20.2:build
+if (providers.gradleProperty('includeDeferredNeoForge1202').getOrElse('false').toBoolean()) {
+    include 'neoforge-1.20.2'
+}
 include 'forge-1.20.4', 'neoforge-1.20.4', 'fabric-1.20.4'
 include 'forge-1.20.6', 'neoforge-1.20.6'
 // Fabric Loom 1.10.5 refuses to configure a 1.20.6 project unless Gradle itself
