@@ -515,14 +515,7 @@ public final class LegacyNumericCodec {
             }
         }
 
-        boolean anyHigh = false;
-        for (int id : ids) {
-            if ((id & 0xFFFF) > 0xFF) {
-                anyHigh = true;
-                break;
-            }
-        }
-        if (!anyHigh) {
+        if (!anyHigh(ids)) {
             // an all-air section is omitted, as vanilla does
             boolean allAir = true;
             for (int id : ids) {
@@ -536,17 +529,6 @@ public final class LegacyNumericCodec {
             }
         }
 
-        byte[] blocks = new byte[CELLS];
-        byte[] meta = new byte[NIBBLE_BYTES];
-        byte[] add = new byte[NIBBLE_BYTES];
-        for (int cell = 0; cell < CELLS; cell++) {
-            int id = ids[cell];
-            blocks[cell] = (byte) (id & 0xFF);
-            meta[cell / 2] |= (byte) (((id >>> 16) & 0xF) << ((cell % 2) * 4));
-            if (anyHigh) {
-                add[cell / 2] |= (byte) (((id >>> 8) & 0xF) << ((cell % 2) * 4));
-            }
-        }
         NbtCompound out = new NbtCompound();
         for (Map.Entry<String, NbtTag> entry : section.entries()) {
             String key = entry.getKey();
@@ -556,6 +538,37 @@ public final class LegacyNumericCodec {
             }
             out.put(key, entry.getValue());
         }
+        NbtCompound arrays = buildLegacySection(y, ids);
+        for (Map.Entry<String, NbtTag> entry : arrays.entries()) {
+            out.put(entry.getKey(), entry.getValue());
+        }
+        return out;
+    }
+
+    /**
+     * Builds the {@code Y}/{@code Blocks}/{@code Data}/{@code Add} section compound
+     * from per-cell values packed as {@code (meta << 16) | blockId}. The {@code Add}
+     * nibble array is emitted only when at least one id exceeds 255 (vanilla omits
+     * all-zero {@code Add} arrays).
+     */
+    public static NbtCompound buildLegacySection(int y, int[] idMetaPerCell) {
+        if (idMetaPerCell == null || idMetaPerCell.length != CELLS) {
+            throw new IllegalArgumentException("idMetaPerCell must hold " + CELLS + " cells");
+        }
+        boolean anyHigh = anyHigh(idMetaPerCell);
+        byte[] blocks = new byte[CELLS];
+        byte[] meta = new byte[NIBBLE_BYTES];
+        byte[] add = new byte[NIBBLE_BYTES];
+        for (int cell = 0; cell < CELLS; cell++) {
+            int id = idMetaPerCell[cell] & 0xFFFF;
+            int m = (idMetaPerCell[cell] >>> 16) & 0xF;
+            blocks[cell] = (byte) (id & 0xFF);
+            meta[cell / 2] |= (byte) (m << ((cell % 2) * 4));
+            if (anyHigh) {
+                add[cell / 2] |= (byte) (((id >>> 8) & 0xF) << ((cell % 2) * 4));
+            }
+        }
+        NbtCompound out = new NbtCompound();
         out.put("Y", new NbtByte((byte) y));
         out.put("Blocks", new NbtByteArray(blocks));
         out.put("Data", new NbtByteArray(meta));
@@ -563,6 +576,16 @@ public final class LegacyNumericCodec {
             out.put("Add", new NbtByteArray(add));
         }
         return out;
+    }
+
+    /** True when at least one packed value carries a block id above 255. */
+    private static boolean anyHigh(int[] idMetaPerCell) {
+        for (int value : idMetaPerCell) {
+            if ((value & 0xFFFF) > 0xFF) {
+                return true;
+            }
+        }
+        return false;
     }
 
     private static boolean paletteEntryHasProperties(NbtCompound entry) {

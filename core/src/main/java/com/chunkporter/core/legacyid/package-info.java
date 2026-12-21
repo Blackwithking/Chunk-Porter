@@ -3,6 +3,6 @@
  * numeric block ids ({@code Blocks}/{@code Data}/{@code Add}), numeric biomes and
  * pre-flattening item NBT into the canonical 1.18-style chunk format and back.
  * All Minecraft-facing registry resolution is injected by the caller; this package
- * contains no {@code net.minecraft} imports and stays Java-8 compatible.
+ * contains no Minecraft imports and stays Java-8 compatible.
  */
 package com.chunkporter.core.legacyid;

@@ -142,3 +142,75 @@ fixture `core/src/test/resources/golden/legacy-1.12.2.nbt` and the
 `qa/T33/roundtrip-PASS` / `qa/T33/missing-id.txt` evidence are produced by
 `qa/T33/LegacyFixtureTool12.java`, **compiled and run under the JDK 8 toolchain**
 (`.toolchain-t28/jdk8u514-b01`) to prove the core bytecode runs on Java 8.
+
+## 8. Import side and programmatic world creation (T34)
+
+T34 adds the write-back half: canonical → 1.12.2 region files, the programmatic
+new-world flow, and the capture layer that feeds the export path.
+
+### 8.1 Region write-back
+
+The Anvil region file layout (8 KiB header, sector-addressed payloads,
+compression ids 1/2/3, the optional 0x80 external flag) is identical from 1.2 to
+current, so the shared core `AnvilRegionWriter`
+(`com.chunkporter.core.anvil`) is used unchanged: converted chunk roots are
+zlib-compressed, written under the empty root name vanilla expects, merged into
+existing region files byte-for-byte for untouched slots, and moved into place
+atomically (`.mca.cporttmp` → rename). 1.12 region files never use the external
+flag (no 1 MB+ chunks), but the writer still re-inlines `.mcc` payloads correctly
+when importing into a region file that happens to carry one.
+
+The chunk roots themselves are built by `LegacyNumericCodec.fromCanonical` (T33):
+the old `Level` layout, `Blocks`/`Data` plus `Add` only when some id exceeds 255,
+all-air sections omitted, `Biomes` restored from the canonical root's verbatim
+copy, tile entities and entities re-encoded against the **target instance's**
+FML registries (numeric ids re-derived locally — the source's ids are never
+reused, §3). Every unresolvable state/item/biome is collected across all chunks
+into one `CportFormatException` (`LegacyImportPipeline.convertAll`) **before**
+a single region byte is written; a corrupt or partial chunk is impossible.
+
+### 8.2 Programmatic new world — internal API path differences
+
+The 1.20.1 flow builds a world through `CreateWorldScreen`/`WorldStem`/
+`PrimaryLevelData` and lets vanilla write `level.dat`. 1.12.2 has **no public
+creation API** either, but its construction path is simpler and fully
+file-driven, which the flow exploits:
+
+- 1.20.1: `WorldStem.load` → `LevelStorageSource.createAccess` →
+  `PrimaryLevelData` (Tag) → `WorldServer` construction with dimension options;
+  the game serializes `level.dat` itself.
+- 1.12.2: the save loader (`AnvilSaveHandler` + `WorldInfo`) reconstructs the
+  world purely from `{Data: {...}}` NBT fields in `level.dat`:
+  `version=19133` (Anvil), `DataVersion=1343`, `LevelName`, `RandomSeed`,
+  `generatorName=default`, `GameType`, spawn `SpawnX/Y/Z`, `GameRules`,
+  `LastPlayed`. Writing a save directory that carries exactly this file plus an
+  (initially empty) `region/` folder makes the world selectable and loadable on
+  next start — the game generates terrain lazily for chunks the import did not
+  write.
+
+The glue is `LegacyWorldCreator` (loader module): shared `WorldNaming` rules,
+`Data.ChunkPorterSource` source mark (vanilla ignores unknown tags),
+`LegacyLevelDat.create` → `validate` → `write` → **read-back validate** so a
+corrupt level.dat surfaces at import time, not at game startup. The deliberate
+failure capture (`qa/T34/level-dat.txt`) records the rejection contract:
+wrong `version` (19132 pre-Anvil), emptied `LevelName`, or a `DataVersion`
+outside the 1.12 band is refused by the writer's validator — the same fields the
+1.12 save loader itself requires.
+
+### 8.3 Capture layer (export feeding)
+
+1.12.2 Forge has no Mixin support and no chunk-packet events, so capture is a
+coremod: `ChunkPorterLoadingPlugin` (`FMLCorePlugin` manifest attribute)
+registers `ChunkCaptureTransformer`, an ASM `IClassTransformer` injecting a
+`CaptureHook.onChunkData`/`onUpdateTileEntity` call at the head of
+`NetHandlerPlayClient.handleChunkData` (`func_147263_a`) and
+`handleUpdateTileEntity` (`func_147273_a`). The injected call passes the packet
+as `Object` and references only the hook class, so the same bytecode works in the
+MCP dev runtime and the SRG production runtime. `CaptureHook` copies the packet
+buffer, converts tile entities through `NbtBridge` (re-serialization through the
+standard compressed NBT stream — no per-type accessors needed), and parses the
+section data with `LegacyWireCodec` into the same legacy root shape the Anvil
+adapter consumes; `LegacyCaptureReplay` merges baselines, partial deltas (section
+bitmask) and tile-entity updates in sequence order. Export replays the store,
+converts through `LegacyNumericCodec.toCanonical` and writes the `.cport`
+container (`LegacyExportManager`).

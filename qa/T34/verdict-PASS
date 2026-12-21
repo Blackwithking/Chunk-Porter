@@ -1,0 +1,6 @@
+level.dat write/read-back: OK
+nbtdiff source-vs-imported: EQUAL
+delta applied on import (Y=1 all stone): OK
+chest item re-encoded (id=278 Damage=156): OK
+biomes round trip (desert strip): OK
+T34-FULL-FLOW-PASS (offline: capture wire -> replay -> cport -> level.dat -> region -> read-back -> semantic diff, JDK 8 runtime)
