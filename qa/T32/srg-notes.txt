@@ -1,0 +1,77 @@
+Chunk Porter T32: 1.17.1 SRG crosswalk evidence
+================================================
+
+Forge 1.17.1 (37.1.1) production runtime is SRG-named (new `m_XXXXX_`/`f_XXXXX_`
+scheme, introduced with 1.17), so `forge-1.17.1/mixin-mappings.tsrg` maps every
+hooked member from its official name to the runtime SRG name. The mapping was
+crosswalked from two sha1-verified upstream files, never from memory:
+
+1. Official names: Mojang 1.17.1 client.txt
+   https://piston-data.mojang.com/v1/objects/e4d540e0cba05a6097e885dffdf363e621f87d3f/client.txt
+   SHA-1 e4d540e0cba05a6097e885dffdf363e621f87d3f (matches the 1.17.1 version
+   JSON `downloads.client_mappings.sha1`).
+   Format: proguard, `official.Class -> obf:` + `ret officialMember(params) -> obf`.
+   In 1.17.1 every `ClientPacketListener.handle*` method obfuscates to `a`
+   (distinct descriptors), so disambiguation used the full obf descriptor built
+   from the proguard parameter types mapped through the class crosswalk.
+
+2. SRG names: de.oceanlabs.mcp:mcp_config:1.17.1-20210706.113038
+   https://bmclapi2.bangbang93.com/maven/de/oceanlabs/mcp/mcp_config/1.17.1-20210706.113038/mcp_config-1.17.1-20210706.113038.zip
+   SHA-1 167aca7986a92c1cc87ad5d7d9588983f2e81f5e (verified after download; see
+   the cache-reseed note below). Contains config/joined.tsrg in tsrg2 format,
+   obf -> SRG (columns: obf name, placeholder official name, SRG, id).
+
+Crosswalk chain: official member -> obf member (client.txt) -> SRG (joined.tsrg),
+matched per class on (obf member, obf descriptor).
+
+Resulting tsrg (all re-verified against the built jar's chunkporter.refmap.json,
+which the Mixin 0.8.5 annotation processor generates from the tsrg):
+
+net/minecraft/client/multiplayer/ClientPacketListener
+  handleLevelChunk        (ClientboundLevelChunkPacket)             m_5623_   (1.18 renamed to handleLevelChunkWithLight / m_183388_)
+  handleChunkBlocksUpdate (ClientboundSectionBlocksUpdatePacket)    m_5771_   (same id as 1.18.2)
+  handleBlockUpdate       (ClientboundBlockUpdatePacket)            m_6773_   (same)
+  handleBlockEntityData   (ClientboundBlockEntityDataPacket)        m_7545_   (same)
+  handleForgetLevelChunk  (ClientboundForgetLevelChunkPacket)       m_5729_   (same)
+  handleOpenScreen        (ClientboundOpenScreenPacket)             m_5980_   (same)
+  handleContainerContent  (ClientboundContainerSetContentPacket)    m_6837_   (same)
+  handleContainerSetSlot  (ClientboundContainerSetSlotPacket)       m_5735_   (same)
+  handleContainerClose    (ClientboundContainerClosePacket)         m_7776_   (same)
+net/minecraft/world/CompoundContainer
+  container1                                                        f_18910_  (same as 1.18.2)
+  container2                                                        f_18911_  (same as 1.18.2)
+
+Runtime Mixin version: 0.8.4 (Forge 37.1.1 mapped POM, dependency verified with
+`javap` on its CompatibilityLevel enum: JAVA_6..JAVA_18 supported), so the
+chunkporter.mixins.json compatibilityLevel JAVA_16 is in range.
+
+Classes verified by javap against the built jar (qa/T32/forge-build.log for the
+build; manual javap session recorded here):
+- reobf applied: CaptureManager.class references SRG members (m_/f_XXXXX_)
+- refmap in the jar carries every target above
+- glue bytecode major 60 (Java 16), bundled core major 52 (Java 8)
+
+BMCLAPI anti-bot cache corruption (same failure T30 recorded for 1.15.2):
+ForgeGradle cached anti-bot HTML pages instead of real archives for
+  - maven_downloader/de/oceanlabs/mcp/mcp_config/1.17.1/mcp_config-1.17.1.zip (alias)
+  - minecraft_repo/versions/1.17.1/mcp.zip
+  - maven_downloader/net/minecraft/mappings_official/1.17.1/mappings_official-1.17.1.zip
+(The zip EN entries end with "zip END header not found" and the file content is
+a <script> anti-bot page; BMCLAPI returns 200 + HTML for such requests.) The
+fix that stuck: rerun the build with -PchinaMirrors=false so FG downloads from
+the real Forge maven / piston directly (both reachable); the versioned
+mcp_config zip and client.txt were additionally reseeded sha1-verified. Nothing
+in the repo changes for this.
+
+Also verified from the same files (docs/porting-notes.md section 15):
+- 1.17.1 has NO ClientboundLevelChunkWithLightPacket / ClientboundLevelChunkPacketData
+  (the chunk-with-light split is a 1.18 change): the column arrives in one
+  ClientboundLevelChunkPacket with public getReadBuffer(), getHeightmaps(),
+  getBlockEntitiesTags(), getBiomes().
+- LevelHeightAccessor.getMinSection()/getSectionsCount() exist in 1.17.
+- RegionFile ctors: (File, File, boolean) and (Path, Path, RegionFileVersion, boolean);
+  the 1.18 (Path, Path, boolean) form does not exist yet.
+- DimensionType.minY()/height() exist; DimensionType.getStorageFolder(ResourceKey, File).
+- WorldStem does not exist; world creation is CreateWorldScreen/WorldPreset +
+  Minecraft#loadLevel, LevelStorageAccess has no close() and no getDimensionPath().
+- FlatLevelGeneratorSettings lives in net.minecraft.world.level.levelgen.flat.

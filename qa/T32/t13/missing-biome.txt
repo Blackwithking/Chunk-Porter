@@ -1,0 +1,6 @@
+Chunk Porter T13 missing-biome failure path (1.17.1 target)
+missing biome: minecraft:plains
+exception: com.chunkporter.forge.world.RegionWriterImpl$MissingBiomesException
+message: the target registry is missing 1 biome(s): minecraft:plains
+region dir exists: false
+RESULT: PASS - explicit error, no partial world written

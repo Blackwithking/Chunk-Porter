@@ -1,0 +1,46 @@
+Chunk Porter T32 QA failure probe: Java 16 syntax under legacy release targets
+==============================================================================
+
+The 1.17.1 glue compiles with --release 16 (the 1.17 band runs on a Java 16
+runtime); the legacy bands (1.14/1.15/1.16) compile with --release 8 and core
+stays --release 8. This scratch compile proves javac rejects Java 16 syntax
+(records, pattern-matching instanceof) when an older release target is
+requested, and compiles cleanly at --release 16.
+
+Toolchain: JDK 17.0.7 javac (the repo wrapper JDK), scratch sources under
+a temp directory; nothing in the repo is touched.
+
+Source (Java16Syntax.java): a record, a pattern-matching instanceof and a
+static main, i.e. exactly the Java 16 features a careless port would use.
+
+=== javac --release 8 ===
+warning: [options] source value 8 is obsolete and will be removed in a future release
+warning: [options] target value 8 is obsolete and will be removed in a future release
+warning: [options] To suppress warnings about obsolete options, use -Xlint:-options.
+Java16Syntax.java:5: error: records are not supported in -source 8
+public record Java16Syntax(int x, int y) {
+       ^
+  (use -source 16 or higher to enable records)
+Java16Syntax.java:12: error: pattern matching in instanceof is not supported in -source 8
+        if (o instanceof Java16Syntax r) {
+                                      ^
+  (use -source 16 or higher to enable pattern matching in instanceof)
+2 errors
+3 warnings
+exit=1 (REJECTED)
+
+=== javac --release 11 ===
+Java16Syntax.java:5: error: records are not supported in -source 11
+public record Java16Syntax(int x, int y) {
+       ^
+  (use -source 16 or higher to enable records)
+Java16Syntax.java:12: error: pattern matching in instanceof is not supported in -source 11
+        if (o instanceof Java16Syntax r) {
+                                      ^
+  (use -source 16 or higher to enable pattern matching in instanceof)
+2 errors
+exit=1 (REJECTED)
+
+=== javac --release 16 ===
+(no output)
+exit=0 (compiled)

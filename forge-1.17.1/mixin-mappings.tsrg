@@ -1,0 +1,25 @@
+# Chunk Porter 1.17.1 mixin targets: official member name -> runtime SRG name.
+# Forge 1.17.1 production runtime is SRG-named (same scheme as every band up to
+# 1.20.1), so the Mixin annotation processor maps every hooked member through
+# this file into chunkporter.refmap.json.
+#
+# Sources (sha1-verified upstream files, see qa/T32/srg-notes.txt):
+#  - official names: Mojang client.txt for 1.17.1
+#    (piston-data v1/objects/e4d540e0cba05a6097e885dffdf363e621f87d3f/client.txt)
+#  - SRG names: de.oceanlabs.mcp:mcp_config:1.17.1-20210706.113038 joined.tsrg
+#    (tsrg2, obf->srg), crosswalked through the obf class/member names in
+#    client.txt. Method disambiguation used the full obf descriptor.
+# The runtime Mixin is 0.8.4 (Forge 37.1.1 POM, javap-verified enum levels).
+net/minecraft/client/multiplayer/ClientPacketListener net/minecraft/client/multiplayer/ClientPacketListener
+	handleLevelChunk (Lnet/minecraft/network/protocol/game/ClientboundLevelChunkPacket;)V m_5623_
+	handleChunkBlocksUpdate (Lnet/minecraft/network/protocol/game/ClientboundSectionBlocksUpdatePacket;)V m_5771_
+	handleBlockUpdate (Lnet/minecraft/network/protocol/game/ClientboundBlockUpdatePacket;)V m_6773_
+	handleBlockEntityData (Lnet/minecraft/network/protocol/game/ClientboundBlockEntityDataPacket;)V m_7545_
+	handleForgetLevelChunk (Lnet/minecraft/network/protocol/game/ClientboundForgetLevelChunkPacket;)V m_5729_
+	handleOpenScreen (Lnet/minecraft/network/protocol/game/ClientboundOpenScreenPacket;)V m_5980_
+	handleContainerContent (Lnet/minecraft/network/protocol/game/ClientboundContainerSetContentPacket;)V m_6837_
+	handleContainerSetSlot (Lnet/minecraft/network/protocol/game/ClientboundContainerSetSlotPacket;)V m_5735_
+	handleContainerClose (Lnet/minecraft/network/protocol/game/ClientboundContainerClosePacket;)V m_7776_
+net/minecraft/world/CompoundContainer net/minecraft/world/CompoundContainer
+	container1 f_18910_
+	container2 f_18911_

@@ -49,6 +49,10 @@ include 'forge-1.15.2'
 include 'neoforge-1.21.1'
 include 'forge-1.21.1'
 include 'fabric-1.21.1'
+// T32: Minecraft 1.17.1 targets (Forge 37.1.1 + Fabric, legacy Level-wrapped
+// chunk NBT with 0..15 sections; official names already use the 1.17+ scheme).
+include 'forge-1.17.1'
+include 'fabric-1.17.1'
 
 // T39: Minecraft 1.20.2-1.20.6 batched-chunk protocol band.
 include 'forge-1.20.2', 'fabric-1.20.2'

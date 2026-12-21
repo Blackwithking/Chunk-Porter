@@ -1,0 +1,16 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "com.chunkporter.forge.mixin",
+  "compatibilityLevel": "JAVA_16",
+  "refmap": "chunkporter.refmap.json",
+  "mixins": [],
+  "client": [
+    "ChunkPacketCaptureMixin",
+    "ContainerCaptureMixin",
+    "CompoundContainerAccessor"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

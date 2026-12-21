@@ -26,6 +26,9 @@ dist/
 .codegraph/
 .omo/
 
+# Per-lane local JDK toolchains (downloaded per version band, never committed)
+.toolchain-*/
+
 # Standalone legacy build artifacts
 qa/T33/tool-classes8/
 qa/T35/classes/

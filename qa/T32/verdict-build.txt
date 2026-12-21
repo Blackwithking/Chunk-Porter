@@ -1,0 +1,28 @@
+Chunk Porter T32 build-gate verdict
+====================================
+
+Gate: BUILD ONLY. Both 1.17.1 targets compile, package and pass their offline
+tests on the shared Gradle 8.14.3 wrapper (JDK 17 launcher, daemon JVM
+toolchain 21 per gradle/gradle-daemon-jvm.properties; ForgeGradle MCP pipeline
+on a real JDK 16 toolchain at .toolchain-t32/jdk-16.0.2).
+
+Commands (run in the t32 worktree, quoted paths, sequential):
+  $env:JAVA_HOME='C:\Program Files\Java\jdk-17'
+  .\gradlew.bat --no-daemon --console=plain -PchinaMirrors=false :forge-1.17.1:build
+  .\gradlew.bat --no-daemon --console=plain -PchinaMirrors=false :fabric-1.17.1:build
+
+Results:
+  :forge-1.17.1:build   BUILD SUCCESSFUL  (30 tests, 0 failures; jar + reobf
+                        + chunkporter.refmap.json with all 11 SRG targets)
+  :fabric-1.17.1:build  BUILD SUCCESSFUL  (no module tests, repo convention;
+                        remapJar output verified to carry intermediary names)
+
+Evidence in qa/T32/: forge-build.log, fabric-build.log, srg-notes.txt,
+java16.txt (the plan's failure-path probe), nbtdiff/missing-biome/spawn
+evidence under qa/T32/t13/ (written by the forge module tests with
+chunkporter.qaDir=qa/T32/t13).
+
+LIVE GAME REGRESSION: NOT RUN and NOT CLAIMED. A verdict-PASS marker for the
+live in-game regression (the plan's `qa/T32/verdict-PASS` x2) is deferred to
+the T37/T17 harness batch, same as T29/T30; see DEFERRED-STATUS.md. The MCP
+launcher cannot run a 1.17.1 client here, and a build gate is not a live pass.
