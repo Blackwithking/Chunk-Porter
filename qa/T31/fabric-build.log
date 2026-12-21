@@ -1,0 +1,206 @@
+To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/8.14.3/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
+Daemon JVM discovery is an incubating feature.
+Daemon will be stopped at the end of the build 
+
+> Configure project :fabric-1.16.5
+Fabric Loom: 1.10.5
+
+> Configure project :fabric-1.18.2
+Fabric Loom: 1.10.5
+
+> Configure project :fabric-1.19.2
+Fabric Loom: 1.10.5
+
+> Configure project :fabric-1.20.1
+Fabric Loom: 1.10.5
+
+> Configure project :fabric-1.20.2
+Fabric Loom: 1.10.5
+
+> Configure project :fabric-1.20.4
+Fabric Loom: 1.10.5
+
+> Configure project :fabric-1.20.6
+Fabric Loom: 1.10.5
+
+> Configure project :fabric-1.21.1
+Fabric Loom: 1.10.5
+
+> Configure project :forge-1.14.4
+Java: 21.0.3, JVM: 21.0.3+7-LTS-152 (Oracle Corporation), Arch: amd64
+Neither the 'eclipse' nor the 'idea' plugins were found, but IDE resource copy has been enabled.
+
+> Configure project :forge-1.16.5
+Java: 21.0.3, JVM: 21.0.3+7-LTS-152 (Oracle Corporation), Arch: amd64
+Neither the 'eclipse' nor the 'idea' plugins were found, but IDE resource copy has been enabled.
+
+> Configure project :forge-1.18.2
+Java: 21.0.3, JVM: 21.0.3+7-LTS-152 (Oracle Corporation), Arch: amd64
+Neither the 'eclipse' nor the 'idea' plugins were found, but IDE resource copy has been enabled.
+
+> Configure project :forge-1.19.2
+Java: 21.0.3, JVM: 21.0.3+7-LTS-152 (Oracle Corporation), Arch: amd64
+Neither the 'eclipse' nor the 'idea' plugins were found, but IDE resource copy has been enabled.
+
+> Configure project :forge-1.20.1
+Java: 21.0.3, JVM: 21.0.3+7-LTS-152 (Oracle Corporation), Arch: amd64
+Neither the 'eclipse' nor the 'idea' plugins were found, but IDE resource copy has been enabled.
+
+> Configure project :forge-1.20.2
+Java: 21.0.3, JVM: 21.0.3+7-LTS-152 (Oracle Corporation), Arch: amd64
+Neither the 'eclipse' nor the 'idea' plugins were found, but IDE resource copy has been enabled.
+
+> Configure project :forge-1.20.4
+Java: 21.0.3, JVM: 21.0.3+7-LTS-152 (Oracle Corporation), Arch: amd64
+Neither the 'eclipse' nor the 'idea' plugins were found, but IDE resource copy has been enabled.
+
+> Configure project :forge-1.20.6
+Java: 21.0.3, JVM: 21.0.3+7-LTS-152 (Oracle Corporation), Arch: amd64
+Neither the 'eclipse' nor the 'idea' plugins were found, but IDE resource copy has been enabled.
+
+> Configure project :forge-1.21.1
+Java: 21.0.3, JVM: 21.0.3+7-LTS-152 (Oracle Corporation), Arch: amd64
+Neither the 'eclipse' nor the 'idea' plugins were found, but IDE resource copy has been enabled.
+
+> Configure project :neoforge-1.20.2
+Java: 21.0.3, JVM: 21.0.3+7-LTS-152 (Oracle Corporation), Arch: amd64
+
+> Configure project :neoforge-1.20.4
+Java: 21.0.3, JVM: 21.0.3+7-LTS-152 (Oracle Corporation), Arch: amd64
+
+> Configure project :neoforge-1.20.6
+Java: 21.0.3, JVM: 21.0.3+7-LTS-152 (Oracle Corporation), Arch: amd64
+
+> Configure project :neoforge-1.21.1
+Java: 21.0.3, JVM: 21.0.3+7-LTS-152 (Oracle Corporation), Arch: amd64
+
+> Task :core:compileJava UP-TO-DATE
+> Task :core:processResources NO-SOURCE
+> Task :core:classes UP-TO-DATE
+> Task :fabric-1.16.5:compileJava UP-TO-DATE
+> Task :fabric-1.16.5:processResources
+> Task :fabric-1.16.5:classes
+> Task :fabric-1.16.5:jar
+> Task :fabric-1.16.5:compileTestJava NO-SOURCE
+> Task :fabric-1.16.5:processIncludeJars
+> Task :core:jar
+> Task :fabric-1.16.5:processTestResources NO-SOURCE
+> Task :fabric-1.16.5:testClasses UP-TO-DATE
+> Task :fabric-1.16.5:test NO-SOURCE
+> Task :fabric-1.16.5:validateAccessWidener NO-SOURCE
+> Task :fabric-1.16.5:check UP-TO-DATE
+> Task :fabric-1.16.5:remapJar
+> Task :fabric-1.16.5:remapSourcesJar SKIPPED
+> Task :fabric-1.16.5:assemble
+> Task :fabric-1.16.5:build
+
+BUILD SUCCESSFUL in 34s
+7 actionable tasks: 5 executed, 2 up-to-date
+To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/8.14.3/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
+Daemon JVM discovery is an incubating feature.
+Daemon will be stopped at the end of the build 
+
+> Configure project :fabric-1.16.5
+Fabric Loom: 1.10.5
+Previous process has disowned the lock due to abrupt termination.
+Found existing cache lock file (ACQUIRED_PREVIOUS_OWNER_DISOWNED), rebuilding loom cache. This may have been caused by a failed or canceled build.
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+Using of the official minecraft mappings is at your own risk!
+Please make sure to read and understand the following license:
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+# (c) 2020 Microsoft Corporation. These mappings are provided "as-is" and you bear the risk of using them. You may copy and use the mappings for development purposes, but you may not redistribute the mappings complete and unmodified. Microsoft makes no warranties, express or implied, with respect to the mappings provided here.  Use and modification of this document or the source code (in any form) of Minecraft: Java Edition is governed by the Minecraft End User License Agreement available at https://account.mojang.com/documents/minecraft_eula.
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+:remapping 45 mods from modImplementation (java-api)
+:remapping 45 mods from modImplementation (java-runtime)
+
+> Configure project :fabric-1.18.2
+Fabric Loom: 1.10.5
+
+> Configure project :fabric-1.19.2
+Fabric Loom: 1.10.5
+
+> Configure project :fabric-1.20.1
+Fabric Loom: 1.10.5
+
+> Configure project :fabric-1.20.2
+Fabric Loom: 1.10.5
+
+> Configure project :fabric-1.20.4
+Fabric Loom: 1.10.5
+
+> Configure project :fabric-1.20.6
+Fabric Loom: 1.10.5
+
+> Configure project :fabric-1.21.1
+Fabric Loom: 1.10.5
+
+> Configure project :forge-1.14.4
+Java: 21.0.3, JVM: 21.0.3+7-LTS-152 (Oracle Corporation), Arch: amd64
+Neither the 'eclipse' nor the 'idea' plugins were found, but IDE resource copy has been enabled.
+
+> Configure project :forge-1.16.5
+Java: 21.0.3, JVM: 21.0.3+7-LTS-152 (Oracle Corporation), Arch: amd64
+Neither the 'eclipse' nor the 'idea' plugins were found, but IDE resource copy has been enabled.
+
+> Configure project :forge-1.18.2
+Java: 21.0.3, JVM: 21.0.3+7-LTS-152 (Oracle Corporation), Arch: amd64
+Neither the 'eclipse' nor the 'idea' plugins were found, but IDE resource copy has been enabled.
+
+> Configure project :forge-1.19.2
+Java: 21.0.3, JVM: 21.0.3+7-LTS-152 (Oracle Corporation), Arch: amd64
+Neither the 'eclipse' nor the 'idea' plugins were found, but IDE resource copy has been enabled.
+
+> Configure project :forge-1.20.1
+Java: 21.0.3, JVM: 21.0.3+7-LTS-152 (Oracle Corporation), Arch: amd64
+Neither the 'eclipse' nor the 'idea' plugins were found, but IDE resource copy has been enabled.
+
+> Configure project :forge-1.20.2
+Java: 21.0.3, JVM: 21.0.3+7-LTS-152 (Oracle Corporation), Arch: amd64
+Neither the 'eclipse' nor the 'idea' plugins were found, but IDE resource copy has been enabled.
+
+> Configure project :forge-1.20.4
+Java: 21.0.3, JVM: 21.0.3+7-LTS-152 (Oracle Corporation), Arch: amd64
+Neither the 'eclipse' nor the 'idea' plugins were found, but IDE resource copy has been enabled.
+
+> Configure project :forge-1.20.6
+Java: 21.0.3, JVM: 21.0.3+7-LTS-152 (Oracle Corporation), Arch: amd64
+Neither the 'eclipse' nor the 'idea' plugins were found, but IDE resource copy has been enabled.
+
+> Configure project :forge-1.21.1
+Java: 21.0.3, JVM: 21.0.3+7-LTS-152 (Oracle Corporation), Arch: amd64
+Neither the 'eclipse' nor the 'idea' plugins were found, but IDE resource copy has been enabled.
+
+> Configure project :neoforge-1.20.2
+Java: 21.0.3, JVM: 21.0.3+7-LTS-152 (Oracle Corporation), Arch: amd64
+
+> Configure project :neoforge-1.20.4
+Java: 21.0.3, JVM: 21.0.3+7-LTS-152 (Oracle Corporation), Arch: amd64
+
+> Configure project :neoforge-1.20.6
+Java: 21.0.3, JVM: 21.0.3+7-LTS-152 (Oracle Corporation), Arch: amd64
+
+> Configure project :neoforge-1.21.1
+Java: 21.0.3, JVM: 21.0.3+7-LTS-152 (Oracle Corporation), Arch: amd64
+
+> Task :core:compileJava UP-TO-DATE
+> Task :core:processResources NO-SOURCE
+> Task :core:classes UP-TO-DATE
+> Task :fabric-1.16.5:compileJava UP-TO-DATE
+> Task :fabric-1.16.5:processResources UP-TO-DATE
+> Task :fabric-1.16.5:classes UP-TO-DATE
+> Task :fabric-1.16.5:jar UP-TO-DATE
+> Task :fabric-1.16.5:compileTestJava NO-SOURCE
+> Task :fabric-1.16.5:processIncludeJars UP-TO-DATE
+> Task :core:jar UP-TO-DATE
+> Task :fabric-1.16.5:processTestResources NO-SOURCE
+> Task :fabric-1.16.5:testClasses UP-TO-DATE
+> Task :fabric-1.16.5:test NO-SOURCE
+> Task :fabric-1.16.5:validateAccessWidener NO-SOURCE
+> Task :fabric-1.16.5:check UP-TO-DATE
+> Task :fabric-1.16.5:remapJar
+> Task :fabric-1.16.5:remapSourcesJar SKIPPED
+> Task :fabric-1.16.5:assemble
+> Task :fabric-1.16.5:build
+
+BUILD SUCCESSFUL in 45s
+7 actionable tasks: 1 executed, 6 up-to-date

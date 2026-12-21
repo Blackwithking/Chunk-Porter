@@ -1,0 +1,15 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "com.chunkporter.fabric.mixin",
+  "compatibilityLevel": "JAVA_8",
+  "client": [
+    "ChunkPacketCaptureMixin",
+    "ContainerCaptureMixin",
+    "CompoundContainerAccessor"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  },
+  "refmap": "chunkporter-refmap.json"
+}

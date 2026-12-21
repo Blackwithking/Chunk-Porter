@@ -1,0 +1,50 @@
+{
+  "mappings": {
+    "com/chunkporter/forge/mixin/ChunkPacketCaptureMixin": {
+      "handleLevelChunk": "Lnet/minecraft/client/network/play/ClientPlayNetHandler;func_147263_a(Lnet/minecraft/network/play/server/SChunkDataPacket;)V",
+      "handleChunkBlocksUpdate": "Lnet/minecraft/client/network/play/ClientPlayNetHandler;func_147287_a(Lnet/minecraft/network/play/server/SMultiBlockChangePacket;)V",
+      "handleBlockEntityData": "Lnet/minecraft/client/network/play/ClientPlayNetHandler;func_147273_a(Lnet/minecraft/network/play/server/SUpdateTileEntityPacket;)V",
+      "handleForgetLevelChunk": "Lnet/minecraft/client/network/play/ClientPlayNetHandler;func_184326_a(Lnet/minecraft/network/play/server/SUnloadChunkPacket;)V",
+      "handleBlockUpdate": "Lnet/minecraft/client/network/play/ClientPlayNetHandler;func_147234_a(Lnet/minecraft/network/play/server/SChangeBlockPacket;)V"
+    },
+    "com/chunkporter/forge/mixin/ContainerCaptureMixin": {
+      "handleContainerSetSlot": "Lnet/minecraft/client/network/play/ClientPlayNetHandler;func_147266_a(Lnet/minecraft/network/play/server/SSetSlotPacket;)V",
+      "handleContainerClose": "Lnet/minecraft/client/network/play/ClientPlayNetHandler;func_147276_a(Lnet/minecraft/network/play/server/SCloseWindowPacket;)V",
+      "handleLevelChunk": "Lnet/minecraft/client/network/play/ClientPlayNetHandler;func_147263_a(Lnet/minecraft/network/play/server/SChunkDataPacket;)V",
+      "handleOpenScreen": "Lnet/minecraft/client/network/play/ClientPlayNetHandler;func_217272_a(Lnet/minecraft/network/play/server/SOpenWindowPacket;)V",
+      "handleChunkBlocksUpdate": "Lnet/minecraft/client/network/play/ClientPlayNetHandler;func_147287_a(Lnet/minecraft/network/play/server/SMultiBlockChangePacket;)V",
+      "handleContainerContent": "Lnet/minecraft/client/network/play/ClientPlayNetHandler;func_147241_a(Lnet/minecraft/network/play/server/SWindowItemsPacket;)V",
+      "handleBlockEntityData": "Lnet/minecraft/client/network/play/ClientPlayNetHandler;func_147273_a(Lnet/minecraft/network/play/server/SUpdateTileEntityPacket;)V",
+      "handleBlockUpdate": "Lnet/minecraft/client/network/play/ClientPlayNetHandler;func_147234_a(Lnet/minecraft/network/play/server/SChangeBlockPacket;)V"
+    },
+    "com/chunkporter/forge/mixin/CompoundContainerAccessor": {
+      "container1": "field_70477_b:Lnet/minecraft/inventory/IInventory;",
+      "container2": "field_70478_c:Lnet/minecraft/inventory/IInventory;"
+    }
+  },
+  "data": {
+    "searge": {
+      "com/chunkporter/forge/mixin/ChunkPacketCaptureMixin": {
+        "handleLevelChunk": "Lnet/minecraft/client/network/play/ClientPlayNetHandler;func_147263_a(Lnet/minecraft/network/play/server/SChunkDataPacket;)V",
+        "handleChunkBlocksUpdate": "Lnet/minecraft/client/network/play/ClientPlayNetHandler;func_147287_a(Lnet/minecraft/network/play/server/SMultiBlockChangePacket;)V",
+        "handleBlockEntityData": "Lnet/minecraft/client/network/play/ClientPlayNetHandler;func_147273_a(Lnet/minecraft/network/play/server/SUpdateTileEntityPacket;)V",
+        "handleForgetLevelChunk": "Lnet/minecraft/client/network/play/ClientPlayNetHandler;func_184326_a(Lnet/minecraft/network/play/server/SUnloadChunkPacket;)V",
+        "handleBlockUpdate": "Lnet/minecraft/client/network/play/ClientPlayNetHandler;func_147234_a(Lnet/minecraft/network/play/server/SChangeBlockPacket;)V"
+      },
+      "com/chunkporter/forge/mixin/ContainerCaptureMixin": {
+        "handleContainerSetSlot": "Lnet/minecraft/client/network/play/ClientPlayNetHandler;func_147266_a(Lnet/minecraft/network/play/server/SSetSlotPacket;)V",
+        "handleContainerClose": "Lnet/minecraft/client/network/play/ClientPlayNetHandler;func_147276_a(Lnet/minecraft/network/play/server/SCloseWindowPacket;)V",
+        "handleLevelChunk": "Lnet/minecraft/client/network/play/ClientPlayNetHandler;func_147263_a(Lnet/minecraft/network/play/server/SChunkDataPacket;)V",
+        "handleOpenScreen": "Lnet/minecraft/client/network/play/ClientPlayNetHandler;func_217272_a(Lnet/minecraft/network/play/server/SOpenWindowPacket;)V",
+        "handleChunkBlocksUpdate": "Lnet/minecraft/client/network/play/ClientPlayNetHandler;func_147287_a(Lnet/minecraft/network/play/server/SMultiBlockChangePacket;)V",
+        "handleContainerContent": "Lnet/minecraft/client/network/play/ClientPlayNetHandler;func_147241_a(Lnet/minecraft/network/play/server/SWindowItemsPacket;)V",
+        "handleBlockEntityData": "Lnet/minecraft/client/network/play/ClientPlayNetHandler;func_147273_a(Lnet/minecraft/network/play/server/SUpdateTileEntityPacket;)V",
+        "handleBlockUpdate": "Lnet/minecraft/client/network/play/ClientPlayNetHandler;func_147234_a(Lnet/minecraft/network/play/server/SChangeBlockPacket;)V"
+      },
+      "com/chunkporter/forge/mixin/CompoundContainerAccessor": {
+        "container1": "field_70477_b:Lnet/minecraft/inventory/IInventory;",
+        "container2": "field_70478_c:Lnet/minecraft/inventory/IInventory;"
+      }
+    }
+  }
+}

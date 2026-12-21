@@ -1,0 +1,35 @@
+To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/8.14.3/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
+Daemon JVM discovery is an incubating feature.
+Daemon will be stopped at the end of the build 
+
+> Configure project :fabric-1.16.5
+Fabric Loom: 1.10.5
+
+FAILURE: Build failed with an exception.
+
+* What went wrong:
+A problem occurred configuring project ':fabric-1.16.5'.
+> Could not resolve all files for configuration ':fabric-1.16.5:modImplementation'.
+   > Could not find net.fabricmc.fabric-api:fabric-api:99.99.0+1.16.
+     Searched in the following locations:
+       - https://bmclapi2.bangbang93.com/maven/net/fabricmc/fabric-api/fabric-api/99.99.0+1.16/fabric-api-99.99.0+1.16.pom
+       - https://mirrors.cloud.tencent.com/nexus/repository/maven-public/net/fabricmc/fabric-api/fabric-api/99.99.0+1.16/fabric-api-99.99.0+1.16.pom
+       - https://maven.aliyun.com/repository/public/net/fabricmc/fabric-api/fabric-api/99.99.0+1.16/fabric-api-99.99.0+1.16.pom
+       - https://libraries.minecraft.net/net/fabricmc/fabric-api/fabric-api/99.99.0+1.16/fabric-api-99.99.0+1.16.pom
+       - https://libraries.minecraft.net/net/fabricmc/fabric-api/fabric-api/99.99.0+1.16/fabric-api-99.99.0+1.16.jar
+       - https://repo.maven.apache.org/maven2/net/fabricmc/fabric-api/fabric-api/99.99.0+1.16/fabric-api-99.99.0+1.16.jar
+       - https://repo.maven.apache.org/maven2/net/fabricmc/fabric-api/fabric-api/99.99.0+1.16/fabric-api-99.99.0+1.16.pom
+       - file:/F:/vibecode%E4%BA%8B%E6%83%85/MC%E6%A8%A1%E7%BB%84/Chunk%20Porter-wt/t31/.gradle/loom-cache/remapped_mods/net/fabricmc/fabric-api/fabric-api/99.99.0+1.16/fabric-api-99.99.0+1.16.pom
+       - file:/C:/Users/18508/.gradle/caches/fabric-loom/minecraftMaven/net/fabricmc/fabric-api/fabric-api/99.99.0+1.16/fabric-api-99.99.0+1.16.pom
+       - file:/F:/vibecode%E4%BA%8B%E6%83%85/MC%E6%A8%A1%E7%BB%84/Chunk%20Porter-wt/t31/.gradle/loom-cache/minecraftMaven/net/fabricmc/fabric-api/fabric-api/99.99.0+1.16/fabric-api-99.99.0+1.16.pom
+       - https://maven.fabricmc.net/net/fabricmc/fabric-api/fabric-api/99.99.0+1.16/fabric-api-99.99.0+1.16.pom
+     Required by:
+         project :fabric-1.16.5
+
+* Try:
+> Run with --stacktrace option to get the stack trace.
+> Run with --info or --debug option to get more log output.
+> Run with --scan to get full insights.
+> Get more help at https://help.gradle.org.
+
+BUILD FAILED in 24s
