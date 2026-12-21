@@ -1,0 +1,32 @@
+T20 CI / release dry-run record — 2026-12-21
+=============================================
+
+Workflow file: .github/workflows/release.yml
+  trigger: push tag 'v*'
+  steps: checkout -> JDK 17 (temurin) -> gradle/actions/setup-gradle@v4
+         -> ./gradlew clean build --no-daemon
+         -> collect forge-1.20.1/build/libs/chunkporter-*.jar into dist/
+         -> softprops/action-gh-release@v2 (generate_release_notes: true)
+
+Status of the real CI run: NOT EXECUTED — requires pushing the tag to GitHub,
+which is a user step (no remote push was made). The same commands were run
+locally on this machine (JDK 17 launcher, Gradle wrapper 8.14.3):
+
+  $ ./gradlew.bat --no-daemon --console=plain clean build
+    BUILD SUCCESSFUL in 9m 43s  (all modules, 72 tasks; log: T20 build archive)
+  $ ./gradlew.bat --no-daemon --console=plain :core:test
+    BUILD SUCCESSFUL in 41s      (444 tests, 0 failures)
+  $ ./gradlew.bat --no-daemon --console=plain :forge-1.20.1:build
+    BUILD SUCCESSFUL             (29 tests, 0 failures)
+  $ ./gradlew.bat --no-daemon --console=plain :fabric-1.20.1:build
+    BUILD SUCCESSFUL             (no tests)
+
+Artifact produced locally:
+  forge-1.20.1/build/libs/chunkporter-1.0.0+1.20.1-forge.jar  (452442 bytes)
+  contents checked in qa/T20/jar-check.txt
+
+User steps remaining to finish the release:
+  1. git tag v1.0.0+1.20.1-forge && git push --tags   (runs release.yml -> release asset)
+  2. upload the jar to Modrinth with docs/publish/modrinth.md copy
+  3. upload the jar to CurseForge with docs/publish/curseforge.md copy
+  4. verify the published pages (version, file, no required dependencies)

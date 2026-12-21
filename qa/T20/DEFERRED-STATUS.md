@@ -1,35 +1,31 @@
-# T20 — P1 release engineering: status
+# T20 — P1 release engineering: status (2026-12-21)
 
-Prepared on 2026-12-20 in the main worktree (master), while the T22/T23/T24/T17
-lanes run in parallel worktrees.
+## Delivered & verified
 
-## Delivered in this pass
-
-| Deliverable | Path | Verified |
+| Deliverable | Path | Verification |
 |---|---|---|
-| Bilingual README with command reference, fidelity grading table, config, build, explicit non-goals | `README.md` | `qa/T20/doc-audit.txt`: 0 FAIL (subcommands/flags/server literals vs code, links, honesty checks) |
-| Release checklist (including user-only upload steps) | `RELEASE_CHECKLIST.md` | checklist exists; T18 gate explicit |
-| Tag-triggered release workflow (single release asset = 1.20.1 Forge jar) | `.github/workflows/release.yml` | YAML written; not executed (requires a pushed tag — user step) |
+| Bilingual README incl. command reference, fidelity grading table, config, build, non-goals, **Verification status** | `README.md` | `qa/T20/doc-audit.txt`: 0 FAIL |
+| Release checklist (user-only steps marked) | `RELEASE_CHECKLIST.md` | ticked items have repo evidence |
+| Tag-triggered release workflow (1.20.1 Forge jar asset) | `.github/workflows/release.yml` | YAML in repo; local same-command build green (`qa/T20/ci-release.log`) |
 | Modrinth listing copy (EN + zh_cn) | `docs/publish/modrinth.md` | fidelity text cross-checked against `docs/fidelity.md` |
 | CurseForge listing copy (EN + zh_cn) | `docs/publish/curseforge.md` | same |
-| Changelog | `CHANGELOG.md` | — |
-| Version number `1.0.0+1.20.1-forge` | `gradle.properties` (`mod_version`) | build verified in this pass |
-| Doc-audit failure sensitivity | `qa/T20/doc-audit-failure.txt` | injected `/chunkporter preflight` → `/chunkporter preflite` mismatch was caught (`FAIL subcommand 'preflight'`), README restored afterwards |
+| Changelog | `CHANGELOG.md` | updated with T17/T18 verification status |
+| Version `1.0.0+1.20.1-forge` | `gradle.properties` | jar name `chunkporter-1.0.0+1.20.1-forge.jar` produced |
+| Doc-audit script + failure capture | `qa/T20/audit.sh`, `doc-audit.txt`, `doc-audit-failure.txt` | injected misspelling caught (`FAIL subcommand 'preflight'`) |
+| Jar content check | `qa/T20/jar-check.txt` | mods.toml, lang, mixins, refmap, 159 core classes, no harness |
+| CI dry-run log | `qa/T20/ci-release.log` | local build/tests green |
 
-## Not yet satisfied — why T20 is NOT checked off
+## Still user steps (not blockers for the deliverables above)
 
-1. **Depends on T18** (FarmingTales 367-mod high-pressure QA). T18 is still open
-   (no live game launcher in this session's tool set; it needs the real
-   FarmingTales instance). The checklist and README deliberately do not claim
-   T18 passed.
-2. **CI release on a tag is not executed**: pushing a tag / creating a GitHub
-   release is a user-authorized step; no remote push was made. `release.yml` is
-   written and follows the existing `build.yml` pattern (JDK 17, wrapper).
-3. **Modrinth / CurseForge uploads** are user steps by plan definition (account
-   credentials are not held by the agent).
+1. Push the tag `v1.0.0+1.20.1-forge` (or create the GitHub release) so
+   `.github/workflows/release.yml` actually runs and attaches the jar. No remote push was
+   made (no push permission requested).
+2. Upload the jar to Modrinth / CurseForge with the copy in `docs/publish/` (account
+   credentials are held by the user).
 
-## How to finish T20 after T18
+## Dependency note
 
-1. Run the checklist `## 3 冒烟` + `## 4 自动回归与高压实测` and attach the T18 report.
-2. Review the release workflow once on a real tag (`v1.0.0+1.20.1-forge`).
-3. Upload the jar with `docs/publish/*.md` copy, then tick the user steps.
+T18 (FarmingTales 367-mod live test) is complete: `qa/T18/farmtales-report.md`
+(export 277 chunks → import → re-export 280 chunks, zero crashes; residual nbtdiff
+differences attributed to live-world ticking; limitation: no maid/drawers block entities
+in that save). README/CHANGELOG now state exactly that, without overclaiming.

@@ -15,6 +15,7 @@ First release for Minecraft 1.20.1 (Forge 47.3.0+, Java 17).
   dual button ("Return to Server or World").
 - i18n (zh_cn / en_us), Forge TOML configs, release workflow and publishing copy.
 
-Known gaps at this version: live automated regression verdict and 367-mod
-high-pressure QA are tracked in `qa/T17` / `qa/T18`; additional Minecraft
-versions are delivered by later targets.
+Verified at this version: automated export/import regression harness on Forge 1.20.1
+(`qa/T17/verdict-PASS`, 8/8 topics `HARNESS-PASS`) and a live run in the 367-mod
+FarmingTales ForgeⅡ pack (`qa/T18/farmtales-report.md`, zero crashes; see its known
+limits). Additional Minecraft versions are delivered by later targets.

@@ -1,0 +1,12 @@
+T20 jar check — 2026-12-21T05:19:39Z
+jar: forge-1.20.1/build/libs/chunkporter-1.0.0+1.20.1-forge.jar (452442 bytes)
+     2410  2026-12-20 14:56   META-INF/mods.toml
+        0  1970-01-12 06:58   assets/chunkporter/lang/
+     8112  2026-12-20 14:56   assets/chunkporter/lang/en_us.json
+     8383  2026-12-20 14:56   assets/chunkporter/lang/zh_cn.json
+      390  2026-12-20 14:56   chunkporter.mixins.json
+     5754  2026-12-20 14:56   chunkporter.refmap.json
+core classes: 159
+chunkporterqa entries: 0
+MixinConfigs: chunkporter.mixins.json
+core net.minecraft hits: 0

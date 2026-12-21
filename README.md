@@ -124,6 +124,19 @@ The mod jar is produced at `forge-1.20.1/build/libs/chunkporter-<version>.jar`.
 - **No silent data loss**: the export preflight lists unsynced containers and
   `--strict` refuses the export until you open them.
 
+## Verification status
+
+- Automated regression harness on Forge 1.20.1 (real dedicated server + client on the SRG
+  production runtime): `qa/T17/verdict-PASS` — all 8 topics `HARNESS-PASS`
+  (flow-export-import 18/18, server-export 3/3, containers 12/12, info 8/8, entities 7/7,
+  server-log-absence 10/10, streaming 7/7, pause-buttons 10/10). `nbtdiff` across 81 chunks:
+  identical except 3 slimes that spawned in the imported world.
+- High-pressure live run in the 367-mod FarmingTales ForgeⅡ pack: `qa/T18/farmtales-report.md`
+  — export 277 chunks → import into a new world → re-export 280 chunks, zero crashes; the
+  residual `nbtdiff` differences are live-world ticking (amethyst/plant growth, Create machine
+  timers) and chunks recorded only after the import. Known limit: that save contains no
+  maid/Storage Drawers block entities to exercise.
+
 ## Documentation
 
 - [`docs/commands.md`](docs/commands.md) — command reference
