@@ -1,0 +1,169 @@
+	- chunkporter 1.0.0+1.20.1-forge
+	- chunkporterqa 1.0.0-qa
+[2112月2026 13:10:24.833] [modloading-worker-0/INFO] [com.chunkporter.forge.ChunkPorter/]: Chunk Porter (Forge 1.20.1) loaded
+[2112月2026 13:10:25.089] [modloading-worker-0/INFO] [com.chunkporter.qa.QaHarness/]: [chunkporterqa] client harness armed
+[2112月2026 13:11:01.021] [Render thread/INFO] [Configured/]: Registering config factory for mod chunkporter. Found 2 config(s)
+[2112月2026 13:11:28.377] [Render thread/INFO] [com.chunkporter.forge.container.ContainerCaptureManager/]: [chunkporter] container capture disarmed
+[2112月2026 13:11:28.380] [Render thread/INFO] [com.chunkporter.forge.capture.CaptureManager/]: [chunkporter] chunk capture disarmed
+[2112月2026 13:11:41.637] [Render thread/INFO] [com.chunkporter.qa.ClientRunner/]: [chunkporterqa] client script F:\t18-farmtales\farmtales-client.script loaded (36 steps), summary F:\t18-farmtales\qa-client-summary.txt
+[2112月2026 13:11:41.637] [Render thread/INFO] [com.chunkporter.qa.ClientRunner/]: [chunkporterqa] INFO L4 wait-world 30000 :: waiting for joining a world
+[2112月2026 13:11:42.221] [Render thread/INFO] [com.chunkporter.forge.container.ContainerCaptureManager/]: [chunkporter] container capture armed
+[2112月2026 13:11:42.221] [Render thread/INFO] [com.chunkporter.forge.capture.CaptureManager/]: [chunkporter] chunk capture armed
+[2112月2026 13:11:44.725] [Netty Local Client IO #0/INFO] [com.chunkporter.forge.capture.CaptureManager/]: [chunkporter] registry snapshot 92a5540e7093 (1493973 block states, 195 biomes)
+[2112月2026 13:11:47.078] [Netty Local Client IO #0/INFO] [com.chunkporter.forge.capture.CaptureManager/]: [chunkporter] recording chunk packets for test1 / minecraft:overworld
+[2112月2026 13:12:02.878] [Render thread/INFO] [com.chunkporter.qa.ClientRunner/]: [chunkporterqa] PASS L4 wait-world 30000 :: world joined: minecraft:overworld
+[2112月2026 13:12:02.880] [Render thread/INFO] [com.chunkporter.qa.ClientRunner/]: [chunkporterqa] INFO L5 wait 100 :: waiting 100 tick(s)
+[2112月2026 13:12:14.048] [Render thread/INFO] [com.chunkporter.qa.ClientRunner/]: [chunkporterqa] INFO L6 log source world loaded from isolated FarmingTales test1 copy :: source world loaded from isolated FarmingTales test1 copy
+[2112月2026 13:12:14.060] [Render thread/INFO] [com.chunkporter.qa.ClientRunner/]: [chunkporterqa] PASS L7 screenshot t18-source-initial :: screenshot t18-source-initial.png
+[2112月2026 13:12:14.090] [Render thread/INFO] [com.chunkporter.forge.command.CacheExecutor/]: 缓存：1 个分组，313 个区块，2.3 MB
+[2112月2026 13:12:14.091] [Render thread/INFO] [com.chunkporter.forge.command.CacheExecutor/]:   test1 / minecraft:overworld - 313 个区块，2.3 MB
+[2112月2026 13:12:14.091] [Render thread/INFO] [com.chunkporter.qa.ClientRunner/]: [chunkporterqa] PASS L8 cmd chunkporter cache info :: client command handled: chunkporter cache info
+[2112月2026 13:12:14.091] [Render thread/INFO] [com.chunkporter.qa.ClientRunner/]: [chunkporterqa] INFO L9 wait 30 :: waiting 30 tick(s)
+[2112月2026 13:12:15.593] [Render thread/INFO] [com.chunkporter.qa.ClientRunner/]: [chunkporterqa] INFO L10 log export true radius 8 around the existing player chunk (52,48) :: export true radius 8 around the existing player chunk (52,48)
+[2112月2026 13:12:19.921] [Render thread/INFO] [com.chunkporter.forge.export.ExportPipeline/]: [chunkporter] export wrote 277 chunks (12 missing, 0 merged containers, 347 unsynced) to F:\t18-farmtales\chunkporter\exports\farmtales-source.cport (2315659 bytes)
+[2112月2026 13:12:19.923] [Render thread/INFO] [com.chunkporter.forge.command.ExportExecutor/]: 未同步 UNVERIFIABLE minecraft:mob_spawner at 846, -19, 640
+[2112月2026 13:12:19.923] [Render thread/INFO] [com.chunkporter.forge.command.ExportExecutor/]: 未同步 UNVERIFIABLE lootr:lootr_chest at 843, -19, 641
+[2112月2026 13:12:19.924] [Render thread/INFO] [com.chunkporter.forge.command.ExportExecutor/]: 未同步 UNVERIFIABLE quark:monster_box at 851, -23, 647
+[2112月2026 13:12:19.924] [Render thread/INFO] [com.chunkporter.forge.command.ExportExecutor/]: 未同步 UNVERIFIABLE lootr:lootr_chest at 906, -49, 655
+[2112月2026 13:12:19.924] [Render thread/INFO] [com.chunkporter.forge.command.ExportExecutor/]: 未同步 UNVERIFIABLE minecraft:brushable_block at 767, 57, 670
+[2112月2026 13:12:19.924] [Render thread/INFO] [com.chunkporter.forge.command.ExportExecutor/]: 未同步 UNVERIFIABLE quark:monster_box at 842, -46, 659
+[2112月2026 13:12:19.925] [Render thread/INFO] [com.chunkporter.forge.command.ExportExecutor/]: 未同步 UNVERIFIABLE lootr:lootr_chest at 923, -49, 662
+[2112月2026 13:12:19.925] [Render thread/INFO] [com.chunkporter.forge.command.ExportExecutor/]: 未同步 UNVERIFIABLE compost:composter at 954, -49, 662
+[2112月2026 13:12:19.925] [Render thread/INFO] [com.chunkporter.forge.command.ExportExecutor/]: 未同步 NOT_SYNCED minecraft:campfire at 957, -49, 658
+[2112月2026 13:12:19.925] [Render thread/INFO] [com.chunkporter.forge.command.ExportExecutor/]: 未同步 NOT_SYNCED minecraft:barrel at 953, -51, 663
+[2112月2026 13:12:19.925] [Render thread/INFO] [com.chunkporter.forge.command.ExportExecutor/]: 未同步 NOT_SYNCED minecraft:barrel at 954, -50, 663
+[2112月2026 13:12:19.926] [Render thread/INFO] [com.chunkporter.forge.command.ExportExecutor/]: 未同步 UNVERIFIABLE compost:composter at 954, -51, 662
+[2112月2026 13:12:19.926] [Render thread/INFO] [com.chunkporter.forge.command.ExportExecutor/]: 未同步 NOT_SYNCED minecraft:barrel at 954, -51, 661
+[2112月2026 13:12:19.926] [Render thread/INFO] [com.chunkporter.forge.command.ExportExecutor/]: 未同步 NOT_SYNCED minecraft:barrel at 953, -51, 662
+[2112月2026 13:12:19.926] [Render thread/INFO] [com.chunkporter.forge.command.ExportExecutor/]: 未同步 NOT_SYNCED minecraft:barrel at 954, -50, 662
+[2112月2026 13:12:19.926] [Render thread/INFO] [com.chunkporter.forge.command.ExportExecutor/]: 未同步 UNVERIFIABLE compost:composter at 954, -51, 664
+[2112月2026 13:12:19.927] [Render thread/INFO] [com.chunkporter.forge.command.ExportExecutor/]: 未同步 NOT_SYNCED minecraft:barrel at 954, -51, 663
+[2112月2026 13:12:19.927] [Render thread/INFO] [com.chunkporter.forge.command.ExportExecutor/]: 未同步 NOT_SYNCED minecraft:barrel at 954, -51, 656
+[2112月2026 13:12:19.927] [Render thread/INFO] [com.chunkporter.forge.command.ExportExecutor/]: 未同步 NOT_SYNCED minecraft:barrel at 953, -51, 656
+[2112月2026 13:12:19.927] [Render thread/INFO] [com.chunkporter.forge.command.ExportExecutor/]: 未同步 NOT_SYNCED minecraft:campfire at 957, -49, 657
+[2112月2026 13:12:19.927] [Render thread/INFO] [com.chunkporter.forge.command.ExportExecutor/]: 未同步 UNVERIFIABLE compost:composter at 954, -51, 657
+[2112月2026 13:12:19.927] [Render thread/INFO] [com.chunkporter.forge.command.ExportExecutor/]: 未同步 NOT_SYNCED minecraft:barrel at 775, -49, 680
+[2112月2026 13:12:19.928] [Render thread/INFO] [com.chunkporter.forge.command.ExportExecutor/]: 未同步 UNVERIFIABLE lootr:lootr_chest at 775, -49, 685
+[2112月2026 13:12:19.928] [Render thread/INFO] [com.chunkporter.forge.command.ExportExecutor/]: 未同步 NOT_SYNCED minecraft:barrel at 775, -49, 679
+[2112月2026 13:12:19.928] [Render thread/INFO] [com.chunkporter.forge.command.ExportExecutor/]: 未同步 NOT_SYNCED minecraft:barrel at 774, -49, 680
+[2112月2026 13:12:19.928] [Render thread/INFO] [com.chunkporter.forge.command.ExportExecutor/]: 未同步 NOT_SYNCED minecraft:barrel at 775, -48, 680
+[2112月2026 13:12:19.928] [Render thread/INFO] [com.chunkporter.forge.command.ExportExecutor/]: 未同步 UNVERIFIABLE lootr:lootr_chest at 788, -45, 683
+[2112月2026 13:12:19.928] [Render thread/INFO] [com.chunkporter.forge.command.ExportExecutor/]: 未同步 UNVERIFIABLE lootr:lootr_chest at 784, -45, 677
+[2112月2026 13:12:19.928] [Render thread/INFO] [com.chunkporter.forge.command.ExportExecutor/]: 未同步 UNVERIFIABLE lootr:lootr_chest at 820, -50, 674
+[2112月2026 13:12:19.929] [Render thread/INFO] [com.chunkporter.forge.command.ExportExecutor/]: 未同步 UNVERIFIABLE lootr:lootr_chest at 822, -50, 686
+[2112月2026 13:12:19.929] [Render thread/INFO] [com.chunkporter.forge.command.ExportExecutor/]: 未同步 UNVERIFIABLE lootr:lootr_chest at 829, -43, 692
+[2112月2026 13:12:19.929] [Render thread/INFO] [com.chunkporter.forge.command.ExportExecutor/]: 未同步 NOT_SYNCED minecraft:chest at 933, -36, 690
+[2112月2026 13:12:19.929] [Render thread/INFO] [com.chunkporter.forge.command.ExportExecutor/]: 未同步 UNVERIFIABLE lootr:lootr_chest at 797, -49, 719
+[2112月2026 13:12:19.929] [Render thread/INFO] [com.chunkporter.forge.command.ExportExecutor/]: 未同步 UNVERIFIABLE lootr:lootr_chest at 819, -50, 719
+[2112月2026 13:12:19.929] [Render thread/INFO] [com.chunkporter.forge.command.ExportExecutor/]: 未同步 NOT_SYNCED minecraft:lectern at 862, -51, 705
+[2112月2026 13:12:19.930] [Render thread/INFO] [com.chunkporter.forge.command.ExportExecutor/]: 未同步 NOT_SYNCED minecraft:barrel at 870, -49, 715
+[2112月2026 13:12:19.930] [Render thread/INFO] [com.chunkporter.forge.command.ExportExecutor/]: 未同步 NOT_SYNCED minecraft:barrel at 875, -49, 715
+[2112月2026 13:12:19.930] [Render thread/INFO] [com.chunkporter.forge.command.ExportExecutor/]: 未同步 NOT_SYNCED minecraft:chest at 872, -42, 705
+[2112月2026 13:12:19.930] [Render thread/INFO] [com.chunkporter.forge.command.ExportExecutor/]: 未同步 NOT_SYNCED minecraft:barrel at 875, -50, 715
+[2112月2026 13:12:19.930] [Render thread/INFO] [com.chunkporter.forge.command.ExportExecutor/]: 未同步 NOT_SYNCED minecraft:barrel at 875, -50, 716
+[2112月2026 13:12:19.932] [Render thread/INFO] [com.chunkporter.forge.command.ExportExecutor/]:   ……还有 307 个未同步容器
+[2112月2026 13:12:19.932] [Render thread/INFO] [com.chunkporter.forge.command.ExportExecutor/]: 导出预检：范围内有 347 个未同步/未知容器。
+[2112月2026 13:12:19.933] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] 已导出 277 个区块（其中 12 个缺失）到 F:\t18-farmtales\chunkporter\exports\farmtales-source.cport（2.2 MB）
+[2112月2026 13:12:19.933] [Render thread/INFO] [com.chunkporter.forge.command.ExportExecutor/]: 已导出 277 个区块（其中 12 个缺失）到 F:\t18-farmtales\chunkporter\exports\farmtales-source.cport（2.2 MB）
+[2112月2026 13:12:19.933] [Render thread/INFO] [com.chunkporter.forge.command.ExportExecutor/]: 范围内以下区块没有记录数据：44,40; 45,40; 59,40; 60,40; 44,41; 60,41; 44,55; 60,55; 44,56; 45,56; 59,56; 60,56
+[2112月2026 13:12:19.933] [Render thread/INFO] [com.chunkporter.qa.ClientRunner/]: [chunkporterqa] PASS L11 cmd chunkporter export --radius 8 --name farmtales-source.cport :: client command handled: chunkporter export --radius 8 --name farmtales-source.cport
+[2112月2026 13:12:19.934] [Render thread/INFO] [com.chunkporter.qa.ClientRunner/]: [chunkporterqa] PASS L12 assert-file chunkporter/exports/farmtales-source.cport 12000 :: exists: F:\t18-farmtales\chunkporter\exports\farmtales-source.cport
+[2112月2026 13:12:19.934] [Render thread/INFO] [com.chunkporter.qa.ClientRunner/]: [chunkporterqa] INFO L13 wait 60 :: waiting 60 tick(s)
+[2112月2026 13:12:22.496] [Render thread/INFO] [com.chunkporter.qa.ClientRunner/]: [chunkporterqa] PASS L14 screenshot t18-source-exported :: screenshot t18-source-exported.png
+[2112月2026 13:12:22.497] [Render thread/INFO] [com.chunkporter.qa.ClientRunner/]: [chunkporterqa] INFO L15 log import into a fresh world, keeping source coordinates :: import into a fresh world, keeping source coordinates
+[2112月2026 13:12:22.499] [Render thread/INFO] [com.chunkporter.forge.command.ImportExecutor/]: 正在根据 farmtales-source.cport 创建新的 superflat 世界……
+[2112月2026 13:12:22.591] [Render thread/INFO] [com.chunkporter.forge.container.ContainerCaptureManager/]: [chunkporter] container capture disarmed
+[2112月2026 13:12:22.602] [Render thread/INFO] [com.chunkporter.forge.capture.CaptureManager/]: [chunkporter] chunk capture disarmed; 737 chunk documents written to F:\t18-farmtales\chunkporter\cache
+[2112月2026 13:12:34.128] [Render thread/INFO] [com.chunkporter.forge.world.WorldCreator/]: Chunk Porter created world 'qa-farmtales-import' (minecraft:flat), save dir F:\t18-farmtales\saves\qa-farmtales-import, import F:\t18-farmtales\chunkporter\exports\far
+[2112月2026 13:12:34.956] [Render thread/INFO] [com.chunkporter.forge.world.RegionWriterImpl/]: Chunk Porter: spawn set to BlockPos{x=840, y=144, z=776} for 277 imported chunk(s)
+[2112月2026 13:12:34.956] [Render thread/INFO] [com.chunkporter.forge.world.RegionWriterImpl/]: Chunk Porter: wrote 277 chunk(s) of minecraft:overworld into F:\t18-farmtales\saves\qa-farmtales-import (shift 0,0 chunks, CoordMode=original)
+[2112月2026 13:12:34.956] [Render thread/INFO] [com.chunkporter.forge.container.ContainerCaptureManager/]: [chunkporter] container capture disarmed
+[2112月2026 13:12:34.956] [Render thread/INFO] [com.chunkporter.forge.capture.CaptureManager/]: [chunkporter] chunk capture disarmed
+[2112月2026 13:12:35.197] [Server thread/WARN] [fuzs.nightconfigfixes.config.ConfigSpecWrapper/CORE]: Configuration file F:\t18-farmtales\saves\qa-farmtales-import\serverconfig\chunkporter-server.toml is not correct. Correcting
+[2112月2026 13:12:41.995] [Render thread/INFO] [com.chunkporter.forge.world.RelightWaiter/]: Chunk Porter: waiting for the light engine to relight 277 imported chunk(s) in minecraft:overworld (timeout 60000 ms)
+[2112月2026 13:12:44.001] [Render thread/INFO] [com.chunkporter.forge.world.RelightWaiter/]: Chunk Porter: relight converged: 277/277 chunk(s) isLightOn, no pending light work in minecraft:overworld
+[2112月2026 13:12:44.001] [Render thread/INFO] [com.chunkporter.qa.ClientRunner/]: [chunkporterqa] PASS L16 cmd chunkporter import farmtales-source.cport --name qa-farmtales-import :: client command handled: chunkporter import farmtales-source.cport --name qa
+[2112月2026 13:12:44.001] [Render thread/INFO] [com.chunkporter.qa.ClientRunner/]: [chunkporterqa] INFO L17 wait-singleplayer 30000 :: waiting for the imported singleplayer world
+[2112月2026 13:12:44.085] [Render thread/INFO] [com.chunkporter.forge.container.ContainerCaptureManager/]: [chunkporter] container capture armed
+[2112月2026 13:12:44.085] [Render thread/INFO] [com.chunkporter.forge.capture.CaptureManager/]: [chunkporter] chunk capture armed
+[2112月2026 13:12:46.285] [Netty Local Client IO #1/INFO] [com.chunkporter.forge.capture.CaptureManager/]: [chunkporter] registry snapshot 08863f5e3737 (1493973 block states, 195 biomes)
+[2112月2026 13:12:48.309] [Netty Local Client IO #1/INFO] [com.chunkporter.forge.capture.CaptureManager/]: [chunkporter] recording chunk packets for qa-farmtales-import / minecraft:overworld
+[2112月2026 13:12:57.586] [Render thread/INFO] [com.chunkporter.qa.ClientRunner/]: [chunkporterqa] PASS L17 wait-singleplayer 30000 :: integrated server world loaded: minecraft:overworld
+[2112月2026 13:12:57.586] [Render thread/INFO] [com.chunkporter.qa.ClientRunner/]: [chunkporterqa] INFO L18 wait 200 :: waiting 200 tick(s)
+[2112月2026 13:13:07.649] [Render thread/INFO] [com.chunkporter.qa.ClientRunner/]: [chunkporterqa] INFO L19 log align to the source position so the re-export uses the same center chunk :: align to the source position so the re-export uses the same center chun
+[2112月2026 13:13:07.661] [Render thread/INFO] [com.chunkporter.qa.ClientRunner/]: [chunkporterqa] PASS L20 send tp @s 847.5975 143 781.9149 168.739 8.553 :: server command sent: tp @s 847.5975 143 781.9149 168.739 8.553
+[2112月2026 13:13:07.662] [Render thread/INFO] [com.chunkporter.qa.ClientRunner/]: [chunkporterqa] INFO L21 wait 200 :: waiting 200 tick(s)
+[2112月2026 13:13:16.162] [Render thread/ERROR] [com.chunkporter.forge.capture.CaptureManager/]: [chunkporter] cache write failed for delta log of 53,48 in qa-farmtales-import%%minecraft%3Aoverworld
+	at com.chunkporter.core.capture.CapturedChunk.appendDelta(CapturedChunk.java:63) ~[?:?]
+	at com.chunkporter.core.cache.DiskCaptureRepository.onDelta(DiskCaptureRepository.java:173) ~[?:?]
+	at com.chunkporter.forge.capture.CaptureManager$3.run(CaptureManager.java:248) ~[?:?]
+	at com.chunkporter.forge.capture.CaptureManager.guard(CaptureManager.java:620) ~[?:?]
+	at com.chunkporter.forge.capture.CaptureManager.onSectionBlocksUpdate(CaptureManager.java:220) ~[?:?]
+	at net.minecraft.client.multiplayer.ClientPacketListener.handler$bhc000$chunkporter$captureSectionBlocks(ClientPacketListener.java:5071) ~[?:?]
+[2112月2026 13:13:20.696] [Render thread/INFO] [com.chunkporter.qa.ClientRunner/]: [chunkporterqa] PASS L22 screenshot t18-imported-initial :: screenshot t18-imported-initial.png
+[2112月2026 13:13:20.696] [Render thread/INFO] [com.chunkporter.qa.ClientRunner/]: [chunkporterqa] INFO L23 log walk to the Create machine cluster in the imported world and open a creative crate :: walk to the Create machine cluster in the imported world and 
+[2112月2026 13:13:20.697] [Render thread/INFO] [com.chunkporter.qa.ClientRunner/]: [chunkporterqa] PASS L24 send tp @s 861.5 144.5 764.5 180 0 :: server command sent: tp @s 861.5 144.5 764.5 180 0
+[2112月2026 13:13:20.697] [Render thread/INFO] [com.chunkporter.qa.ClientRunner/]: [chunkporterqa] INFO L25 wait 40 :: waiting 40 tick(s)
+[2112月2026 13:13:22.742] [Render thread/INFO] [com.chunkporter.qa.ClientRunner/]: [chunkporterqa] PASS L26 screenshot t18-imported-create-base :: screenshot t18-imported-create-base.png
+[2112月2026 13:13:22.775] [Render thread/INFO] [com.chunkporter.qa.ClientRunner/]: [chunkporterqa] FAIL L27 use 861 143 762 :: block use not accepted at BlockPos{x=861, y=143, z=762}
+[2112月2026 13:13:22.775] [Render thread/INFO] [com.chunkporter.qa.ClientRunner/]: [chunkporterqa] INFO L28 wait 40 :: waiting 40 tick(s)
+[2112月2026 13:13:24.793] [Render thread/INFO] [com.chunkporter.qa.ClientRunner/]: [chunkporterqa] PASS L29 screenshot t18-imported-create-crate-open :: screenshot t18-imported-create-crate-open.png
+[2112月2026 13:13:24.793] [Render thread/INFO] [com.chunkporter.qa.ClientRunner/]: [chunkporterqa] INFO L30 log return to the source position for the re-export :: return to the source position for the re-export
+[2112月2026 13:13:24.794] [Render thread/INFO] [com.chunkporter.qa.ClientRunner/]: [chunkporterqa] PASS L31 send tp @s 847.5975 143 781.9149 168.739 8.553 :: server command sent: tp @s 847.5975 143 781.9149 168.739 8.553
+[2112月2026 13:13:24.794] [Render thread/INFO] [com.chunkporter.qa.ClientRunner/]: [chunkporterqa] INFO L32 wait 200 :: waiting 200 tick(s)
+[2112月2026 13:13:34.841] [Render thread/INFO] [com.chunkporter.qa.ClientRunner/]: [chunkporterqa] INFO L33 log re-export imported radius 8 for semantic NBT diff :: re-export imported radius 8 for semantic NBT diff
+[2112月2026 13:13:38.665] [Render thread/INFO] [com.chunkporter.forge.export.ExportPipeline/]: [chunkporter] export wrote 280 chunks (9 missing, 0 merged containers, 347 unsynced) to F:\t18-farmtales\chunkporter\exports\farmtales-target.cport (2316432 bytes)
+[2112月2026 13:13:38.665] [Render thread/INFO] [com.chunkporter.forge.command.ExportExecutor/]: 未同步 UNVERIFIABLE minecraft:mob_spawner at 846, -19, 640
+[2112月2026 13:13:38.666] [Render thread/INFO] [com.chunkporter.forge.command.ExportExecutor/]: 未同步 UNVERIFIABLE lootr:lootr_chest at 843, -19, 641
+[2112月2026 13:13:38.666] [Render thread/INFO] [com.chunkporter.forge.command.ExportExecutor/]: 未同步 UNVERIFIABLE quark:monster_box at 851, -23, 647
+[2112月2026 13:13:38.666] [Render thread/INFO] [com.chunkporter.forge.command.ExportExecutor/]: 未同步 UNVERIFIABLE lootr:lootr_chest at 906, -49, 655
+[2112月2026 13:13:38.666] [Render thread/INFO] [com.chunkporter.forge.command.ExportExecutor/]: 未同步 UNVERIFIABLE minecraft:brushable_block at 767, 57, 670
+[2112月2026 13:13:38.666] [Render thread/INFO] [com.chunkporter.forge.command.ExportExecutor/]: 未同步 UNVERIFIABLE quark:monster_box at 842, -46, 659
+[2112月2026 13:13:38.666] [Render thread/INFO] [com.chunkporter.forge.command.ExportExecutor/]: 未同步 UNVERIFIABLE lootr:lootr_chest at 923, -49, 662
+[2112月2026 13:13:38.667] [Render thread/INFO] [com.chunkporter.forge.command.ExportExecutor/]: 未同步 UNVERIFIABLE compost:composter at 954, -49, 662
+[2112月2026 13:13:38.667] [Render thread/INFO] [com.chunkporter.forge.command.ExportExecutor/]: 未同步 NOT_SYNCED minecraft:campfire at 957, -49, 658
+[2112月2026 13:13:38.667] [Render thread/INFO] [com.chunkporter.forge.command.ExportExecutor/]: 未同步 NOT_SYNCED minecraft:barrel at 953, -51, 663
+[2112月2026 13:13:38.667] [Render thread/INFO] [com.chunkporter.forge.command.ExportExecutor/]: 未同步 NOT_SYNCED minecraft:barrel at 954, -50, 663
+[2112月2026 13:13:38.667] [Render thread/INFO] [com.chunkporter.forge.command.ExportExecutor/]: 未同步 UNVERIFIABLE compost:composter at 954, -51, 662
+[2112月2026 13:13:38.667] [Render thread/INFO] [com.chunkporter.forge.command.ExportExecutor/]: 未同步 NOT_SYNCED minecraft:barrel at 954, -51, 661
+[2112月2026 13:13:38.668] [Render thread/INFO] [com.chunkporter.forge.command.ExportExecutor/]: 未同步 NOT_SYNCED minecraft:barrel at 953, -51, 662
+[2112月2026 13:13:38.668] [Render thread/INFO] [com.chunkporter.forge.command.ExportExecutor/]: 未同步 NOT_SYNCED minecraft:barrel at 954, -50, 662
+[2112月2026 13:13:38.668] [Render thread/INFO] [com.chunkporter.forge.command.ExportExecutor/]: 未同步 UNVERIFIABLE compost:composter at 954, -51, 664
+[2112月2026 13:13:38.668] [Render thread/INFO] [com.chunkporter.forge.command.ExportExecutor/]: 未同步 NOT_SYNCED minecraft:barrel at 954, -51, 663
+[2112月2026 13:13:38.668] [Render thread/INFO] [com.chunkporter.forge.command.ExportExecutor/]: 未同步 NOT_SYNCED minecraft:barrel at 954, -51, 656
+[2112月2026 13:13:38.668] [Render thread/INFO] [com.chunkporter.forge.command.ExportExecutor/]: 未同步 NOT_SYNCED minecraft:barrel at 953, -51, 656
+[2112月2026 13:13:38.669] [Render thread/INFO] [com.chunkporter.forge.command.ExportExecutor/]: 未同步 NOT_SYNCED minecraft:campfire at 957, -49, 657
+[2112月2026 13:13:38.669] [Render thread/INFO] [com.chunkporter.forge.command.ExportExecutor/]: 未同步 UNVERIFIABLE compost:composter at 954, -51, 657
+[2112月2026 13:13:38.669] [Render thread/INFO] [com.chunkporter.forge.command.ExportExecutor/]: 未同步 NOT_SYNCED minecraft:barrel at 775, -49, 680
+[2112月2026 13:13:38.669] [Render thread/INFO] [com.chunkporter.forge.command.ExportExecutor/]: 未同步 UNVERIFIABLE lootr:lootr_chest at 775, -49, 685
+[2112月2026 13:13:38.669] [Render thread/INFO] [com.chunkporter.forge.command.ExportExecutor/]: 未同步 NOT_SYNCED minecraft:barrel at 775, -49, 679
+[2112月2026 13:13:38.669] [Render thread/INFO] [com.chunkporter.forge.command.ExportExecutor/]: 未同步 NOT_SYNCED minecraft:barrel at 774, -49, 680
+[2112月2026 13:13:38.669] [Render thread/INFO] [com.chunkporter.forge.command.ExportExecutor/]: 未同步 NOT_SYNCED minecraft:barrel at 775, -48, 680
+[2112月2026 13:13:38.669] [Render thread/INFO] [com.chunkporter.forge.command.ExportExecutor/]: 未同步 UNVERIFIABLE lootr:lootr_chest at 788, -45, 683
+[2112月2026 13:13:38.669] [Render thread/INFO] [com.chunkporter.forge.command.ExportExecutor/]: 未同步 UNVERIFIABLE lootr:lootr_chest at 784, -45, 677
+[2112月2026 13:13:38.671] [Render thread/INFO] [com.chunkporter.forge.command.ExportExecutor/]: 未同步 UNVERIFIABLE lootr:lootr_chest at 820, -50, 674
+[2112月2026 13:13:38.671] [Render thread/INFO] [com.chunkporter.forge.command.ExportExecutor/]: 未同步 UNVERIFIABLE lootr:lootr_chest at 822, -50, 686
+[2112月2026 13:13:38.671] [Render thread/INFO] [com.chunkporter.forge.command.ExportExecutor/]: 未同步 UNVERIFIABLE lootr:lootr_chest at 829, -43, 692
+[2112月2026 13:13:38.671] [Render thread/INFO] [com.chunkporter.forge.command.ExportExecutor/]: 未同步 NOT_SYNCED minecraft:chest at 933, -36, 690
+[2112月2026 13:13:38.671] [Render thread/INFO] [com.chunkporter.forge.command.ExportExecutor/]: 未同步 UNVERIFIABLE lootr:lootr_chest at 797, -49, 719
+[2112月2026 13:13:38.671] [Render thread/INFO] [com.chunkporter.forge.command.ExportExecutor/]: 未同步 UNVERIFIABLE lootr:lootr_chest at 819, -50, 719
+[2112月2026 13:13:38.672] [Render thread/INFO] [com.chunkporter.forge.command.ExportExecutor/]: 未同步 NOT_SYNCED minecraft:lectern at 862, -51, 705
+[2112月2026 13:13:38.672] [Render thread/INFO] [com.chunkporter.forge.command.ExportExecutor/]: 未同步 NOT_SYNCED minecraft:barrel at 870, -49, 715
+[2112月2026 13:13:38.672] [Render thread/INFO] [com.chunkporter.forge.command.ExportExecutor/]: 未同步 NOT_SYNCED minecraft:barrel at 875, -49, 715
+[2112月2026 13:13:38.672] [Render thread/INFO] [com.chunkporter.forge.command.ExportExecutor/]: 未同步 NOT_SYNCED minecraft:chest at 872, -42, 705
+[2112月2026 13:13:38.672] [Render thread/INFO] [com.chunkporter.forge.command.ExportExecutor/]: 未同步 NOT_SYNCED minecraft:barrel at 875, -50, 715
+[2112月2026 13:13:38.672] [Render thread/INFO] [com.chunkporter.forge.command.ExportExecutor/]: 未同步 NOT_SYNCED minecraft:barrel at 875, -50, 716
+[2112月2026 13:13:38.672] [Render thread/INFO] [com.chunkporter.forge.command.ExportExecutor/]:   ……还有 307 个未同步容器
+[2112月2026 13:13:38.673] [Render thread/INFO] [com.chunkporter.forge.command.ExportExecutor/]: 导出预检：范围内有 347 个未同步/未知容器。
+[2112月2026 13:13:38.673] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] 已导出 280 个区块（其中 9 个缺失）到 F:\t18-farmtales\chunkporter\exports\farmtales-target.cport（2.2 MB）
+[2112月2026 13:13:38.673] [Render thread/INFO] [com.chunkporter.forge.command.ExportExecutor/]: 已导出 280 个区块（其中 9 个缺失）到 F:\t18-farmtales\chunkporter\exports\farmtales-target.cport（2.2 MB）
+[2112月2026 13:13:38.673] [Render thread/INFO] [com.chunkporter.forge.command.ExportExecutor/]: 范围内以下区块没有记录数据：44,40; 45,40; 44,41; 44,55; 60,55; 44,56; 45,56; 59,56; 60,56
+[2112月2026 13:13:38.673] [Render thread/INFO] [com.chunkporter.qa.ClientRunner/]: [chunkporterqa] PASS L34 cmd chunkporter export --radius 8 --name farmtales-target.cport :: client command handled: chunkporter export --radius 8 --name farmtales-target.cport
+[2112月2026 13:13:38.674] [Render thread/INFO] [com.chunkporter.qa.ClientRunner/]: [chunkporterqa] PASS L35 assert-file chunkporter/exports/farmtales-target.cport 12000 :: exists: F:\t18-farmtales\chunkporter\exports\farmtales-target.cport
+[2112月2026 13:13:38.674] [Render thread/INFO] [com.chunkporter.qa.ClientRunner/]: [chunkporterqa] INFO L36 wait 100 :: waiting 100 tick(s)
+[2112月2026 13:13:43.193] [Render thread/INFO] [com.chunkporter.qa.ClientRunner/]: [chunkporterqa] PASS L37 screenshot t18-imported-reexported :: screenshot t18-imported-reexported.png
+[2112月2026 13:13:43.194] [Render thread/INFO] [com.chunkporter.qa.ClientRunner/]: [chunkporterqa] INFO L38 log no maid entity or Storage Drawers block entity exists anywhere in the source save (offline NBT scan) :: no maid entity or Storage Drawers block ent
+[2112月2026 13:13:43.194] [Render thread/INFO] [com.chunkporter.qa.ClientRunner/]: [chunkporterqa] INFO L39 stop :: stopping the client
+[2112月2026 13:13:43.195] [Render thread/INFO] [com.chunkporter.qa.ClientRunner/]: [chunkporterqa] harness finished: passed=17 failed=1 info=20
+[2112月2026 13:13:43.310] [Render thread/INFO] [com.chunkporter.forge.container.ContainerCaptureManager/]: [chunkporter] container capture disarmed
+[2112月2026 13:13:43.321] [Render thread/INFO] [com.chunkporter.forge.capture.CaptureManager/]: [chunkporter] chunk capture disarmed; 1645 chunk documents written to F:\t18-farmtales\chunkporter\cache

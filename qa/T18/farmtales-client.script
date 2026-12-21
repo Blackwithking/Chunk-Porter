@@ -1,0 +1,39 @@
+# T18 FarmingTales 客户端 QA；quickPlaySingleplayer test1
+# 源存档玩家位于 (847.5975, 143, 781.9149)，区块 (52,48)，面朝 Create 基地（偏北）。
+# 服务端/单机视距 8 区块 => 半径 8 导出的 17x17 区块与客户端收到的区块范围重合。
+wait-world 30000
+wait 100
+log source world loaded from isolated FarmingTales test1 copy
+screenshot t18-source-initial
+cmd chunkporter cache info
+wait 30
+log export true radius 8 around the existing player chunk (52,48)
+cmd chunkporter export --radius 8 --name farmtales-source.cport
+assert-file chunkporter/exports/farmtales-source.cport 12000
+wait 60
+screenshot t18-source-exported
+log import into a fresh world, keeping source coordinates
+cmd chunkporter import farmtales-source.cport --name qa-farmtales-import
+wait-singleplayer 30000
+wait 200
+log align to the source position so the re-export uses the same center chunk
+send tp @s 847.5975 143 781.9149 168.739 8.553
+wait 200
+screenshot t18-imported-initial
+log walk to the Create machine cluster in the imported world and open a creative crate
+send tp @s 861.5 144.5 764.5 180 0
+wait 40
+screenshot t18-imported-create-base
+use 861 143 762
+wait 40
+screenshot t18-imported-create-crate-open
+log return to the source position for the re-export
+send tp @s 847.5975 143 781.9149 168.739 8.553
+wait 200
+log re-export imported radius 8 for semantic NBT diff
+cmd chunkporter export --radius 8 --name farmtales-target.cport
+assert-file chunkporter/exports/farmtales-target.cport 12000
+wait 100
+screenshot t18-imported-reexported
+log no maid entity or Storage Drawers block entity exists anywhere in the source save (offline NBT scan)
+stop

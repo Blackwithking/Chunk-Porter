@@ -1,0 +1,66 @@
+To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/8.14.3/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
+Daemon will be stopped at the end of the build 
+
+> Configure project :fabric-1.18.2
+Fabric Loom: 1.5.8
+
+> Configure project :fabric-1.19.2
+Fabric Loom: 1.5.8
+
+> Configure project :fabric-1.20.1
+Fabric Loom: 1.5.8
+
+> Configure project :forge-1.18.2
+Java: 17.0.7, JVM: 17.0.7+8-LTS-224 (Oracle Corporation), Arch: amd64
+Neither the 'eclipse' nor the 'idea' plugins were found, but IDE resource copy has been enabled.
+
+> Configure project :forge-1.19.2
+Java: 17.0.7, JVM: 17.0.7+8-LTS-224 (Oracle Corporation), Arch: amd64
+Neither the 'eclipse' nor the 'idea' plugins were found, but IDE resource copy has been enabled.
+
+> Configure project :forge-1.20.1
+Java: 17.0.7, JVM: 17.0.7+8-LTS-224 (Oracle Corporation), Arch: amd64
+Neither the 'eclipse' nor the 'idea' plugins were found, but IDE resource copy has been enabled.
+
+> Configure project :neoforge-1.21.1
+Java: 17.0.7, JVM: 17.0.7+8-LTS-224 (Oracle Corporation), Arch: amd64
+
+> Task :core:compileJava UP-TO-DATE
+> Task :core:processResources NO-SOURCE
+> Task :core:classes UP-TO-DATE
+> Task :forge-1.20.1:compileJava UP-TO-DATE
+> Task :forge-1.20.1:processResources UP-TO-DATE
+> Task :forge-1.20.1:classes UP-TO-DATE
+> Task :forge-1.20.1:jar
+> Task :forge-1.20.1:downloadMcpConfig
+> Task :forge-1.20.1:extractSrg UP-TO-DATE
+> Task :forge-1.20.1:createMcpToSrg UP-TO-DATE
+> Task :forge-1.20.1:reobfJar
+> Task :forge-qa-harness:compileJava UP-TO-DATE
+> Task :forge-qa-harness:processResources UP-TO-DATE
+> Task :forge-qa-harness:classes UP-TO-DATE
+> Task :forge-qa-harness:jar
+> Task :forge-qa-harness:downloadMcpConfig
+> Task :forge-qa-harness:extractSrg UP-TO-DATE
+> Task :forge-qa-harness:createMcpToSrg UP-TO-DATE
+> Task :forge-qa-harness:reobfJar
+> Task :forge-qa-harness:jarJar SKIPPED
+> Task :forge-qa-harness:reobfJarJar SKIPPED
+> Task :forge-qa-harness:assemble
+> Task :forge-qa-harness:compileTestJava NO-SOURCE
+> Task :forge-qa-harness:processTestResources NO-SOURCE
+> Task :forge-qa-harness:testClasses UP-TO-DATE
+> Task :forge-qa-harness:test NO-SOURCE
+> Task :forge-qa-harness:check UP-TO-DATE
+> Task :forge-qa-harness:build
+
+[Incubating] Problems report is available at: file:///F:/vibecode%E4%BA%8B%E6%83%85/MC%E6%A8%A1%E7%BB%84/Chunk%20Porter-wt/t18/build/reports/problems/problems-report.html
+
+Deprecated Gradle features were used in this build, making it incompatible with Gradle 9.0.
+
+You can use '--warning-mode all' to show the individual deprecation warnings and determine if they come from your own scripts or plugins.
+
+For more on this, please refer to https://docs.gradle.org/8.14.3/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
+
+BUILD SUCCESSFUL in 26s
+15 actionable tasks: 6 executed, 9 up-to-date

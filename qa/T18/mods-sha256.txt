@@ -1,0 +1,366 @@
+9e7244ff134b8059fb481280505ba9d200c6d1b6e21984a3963e5dfc5794ee00  CobbleForDays-1.8.0.jar
+b25fff32b50b08fac1c00827d564e316f933700c44760454002e656296b48b42  EdivadLib-1.20.1-2.0.1.jar
+408ac230f5aedfedf8c06875ee8e8d92df50b476340fd8d8bb1eae24c169d419  ExtraDisks-1.20.1-3.0.3.jar
+ed7b2b0fedd7c2c2c060af4a870ba73d34e586b7bde213501b2c86f7c947b672  ExtraStorage-1.20.1-4.0.7.jar
+8bceaa2c6c263a6019fa0a45145c15a28056fd2466dcf27a9805f6233557f53c  IBEEditor-1.20-2.2.8-forge.jar
+e388222c25c87c250a8dcdc109df7497f11b54673c770558e9682fd5d430c125  SFM-Factory-Studio-1.20.1-1.0.jar
+62f0229c45d5bafd9747d129f159818e513df411840744b1beb15e0c68f3b0ca  [FTB 任务] ftb-quests-forge-2001.4.18.jar
+b1f0480c4a12a56da14e90a918030ba5c25bdc276a3a9b9cfe7f2a000545e191  [FTB 区块] ftb-chunks-forge-2001.3.8.jar
+b1cb4d82ea9f137a87e12a7aaf3329619294b56f7d70337dfd557a76e10b6e07  [FTB 团队] ftb-teams-forge-2001.3.2.jar
+2c767c5441672123b19794e17c2fd8ff5254b2d228da8649702eab972cfc3978  [FTB]certain_questing_additions-forge-1.1.7+mc1.20.1.jar
+f09335944fff8ca3ef37a40e0b125ffb6707759ede258c73f9ce9bac61bfbf96  [FTB]ftb-library-forge-2001.2.12.jar
+16a8eb9de88d5c33d29cb076cc39dfb337b2c54348e1ef1efe9dd60cf85e5f72  [FTB]ftb-xmod-compat-forge-2.1.3.jar
+9fd97d805979477f97dff63e9b35aff34482dd79fca125509c3ba576dad327d5  [FTB区块兼容]ftbxaerocompat-forge-1.1.3.jar
+faf39cd0326e5127004be0b0c96ba7d52fa40cf9c7f85854bd47e3ebfc402f4c  [JADE]JadeAddons-1.20.1-Forge-5.5.1.jar
+be72469a7df2db26fcdfb132e7cd8e12edec4aaa020d320a7c872209dd77a4bf  [JEI]AdvancedLootInfo-forge-1.20.1-2.1.0.jar
+d0b156d6c00138add5e2000b5e805f830d50a67467b8cf27b29b92ee1f2ff24d  [JEI物品管理器] jei-1.20.1-forge-15.49.0.191.jar
+f1d107edca8d00ad9bd5197eb3754dc3a060767e53ad2c60f212e91f18360185  [Let's Do沉浸农艺]letsdo-farm_and_charm-forge-1.0.14.jar
+58dacc74b4703fc8f9508376964f82d2cf0a654c4f00e954426e25175f2775f3  [Let's Do结构]letsdo-addon-structures-1.7.2.jar
+60aa6a94e0c021c989bbea978ea6a233ac2e23e364f15825a8beb7b5ab0b94cf  [MENU]fancymenu_forge_3.9.12_MC_1.20.1.jar
+e78686b92c3761ec26eb9d3c53efdd3d6ca77981cbd3723995e1163b7103ae0b  [MENU]konkrete_forge_1.8.0_MC_1.20-1.20.1.jar
+933e2a7e79c4594f965f7f7d00b1f28a98ec2a180ad8f9f90310a266fe5cf5d8  [MENU]melody_forge_1.0.3_MC_1.20.1-1.20.4.jar
+7674d829d5a38d91ca68061e087fded92e976e3e461edcf75117e37a257e8f10  [Macaw 的窗户] mcw-mcwwindows-2.4.2-mc1.20.1forge.jar
+10deb617769e9674a767a3991af4c46afd081b5de42cee326f71ef2700a14313  [Macaw的栅栏与墙] mcw-mcwfences-1.2.1-mc1.20.1forge.jar
+c952bf7b9eec89071d05da79f73459565847c65187b2f342fa0933c46605bfea  [Macaw的楼梯]mcw-mcwstairs-1.0.2-mc1.20.1forge.jar
+af6bd5436b8ed88681a9e85973abf99ba9a640b4d2e71da962aa73779ecf7114  [RS 无限范围增幅卡] RSInfinityBooster-1.20.1-1.0+41.jar
+b9d242a291bd74f77938743c574edfd4ed312f4dc42ab6f151523df134c9347e  [RS优化]MCT-RS-Mixin-1.20.1-1.1.0-b451-release.jar
+39e4312a999aa686f3c91095dce424538708764be6d108634cf658647620f826  [RS多态合成]refinedpolymorph-0.1.1-1.20.1.jar
+269f4a7a4cda8810e20783e6b66d47ad4a5e1f62fb693bb8835376171180f1ee  [RTP传送lsp]Luo_ye_ya's Teleport-1.0.2-forge-1.20.1.jar
+fe19e3d20172e25612e5785f6ca193f7b589f27b903edda821ab4dced73c517c  [SDM]sdm_economy-forge-1.20.1-1.7.2.jar
+77c46330599f61aba87999ff4cdbebd12d3ebe62e5cb5134a64ba8b303224af8  [SDM]sdm_ui_lib-forge-1.20.1-1.8.3.jar
+cd6fe7ffe4f1a02765eb0110c14c13601df841042f05ba4b33977de15e7a7393  [SDM]sdmcore-forge-2001.4.0.jar
+8b3865f634e6b55bcb442dbde3eb4aa9191dc3d5b07d06124d39ea9ce74ab38b  [SDM商店修复版]sdmshoprework-forge-1.20.1-6.11-pre-max1024-fixed-ft-editor1.jar
+e455db7e45dc4975331425d9443d425a570926f035c10c5d70e5e4071596b1ec  [UI美化]easegui-forge-0.3.2+1.20.1.jar
+747e2f3c203f8c294887fe400184ad48c02df008e1d69ad7f7d01809853a7ba2  [Xaero的世界地图] xaeroworldmap-forge-1.20.1-1.45.0.jar
+8143f332ed20a61a518692b42c793e021b6bd2d0d9d61cf3938fb9cfa07eb59c  [Xaero的小地图] xaerominimap-forge-1.20.1-26.4.2.jar
+c1672330605a691b8a91b3a4d252f2d3a280f252874f1fc5fdd7cad07d13b719  [kubejs]lootjs-forge-1.20.1-2.13.1.jar
+2f664f23ed031f6cfacce01b0461c450e2248435936cb6b7e2e0463c6ec56343  [一键背包整理Next] InventoryProfilesNext-forge-1.20-1.10.20.jar
+026d8b38ea93edccd647f60568193e79801a377b7bd4e916dcfc0d5482b767fc  [万用皮肤补丁] CustomSkinLoader_Universal-15.0.1.jar
+e1363f76a43f219e3f05f28eb26cd12df3aec9a16ab66b52f2e847a5c47113c0  [三格门]DramaticDoors-Forge-1.20.1-3.3.4.jar
+42b6d9fb1254161f45c10875f3088980f60361760f0b5abe9707acc14d5cb629  [下单了] ordertocook-1.3.6-forge1.20.1.jar
+88cb2b1b43658cf867f5f4c3b5c5b10469b3a784dfe69046cfd1ed16efaef6bb  [不昂贵]AnvilNeverTooExpensive-1.20.1-1.1.jar
+b2f1b63c53e3968c7aa158e0d0a34aa24a2ed754af9dd34906e80e00b4c385c7  [丰饶食记]bountifulfares-1.20.1-forge-1.3.0-1.20.1-all.jar
+d2a752e26cd252e9e9d5a0c5052c5d590dfe20ea8a2eb386f5db73cc60971501  [乐事扩展]collectorsreap-1.20.1-1.5.5.jar
+35f27982242a3ea58c526204a28704ddf355d19bb2e9b0ff10f9585c255a4f16  [优化-模型修复]modelfix-1.15.jar
+d8c7b892ce254dfd4b8722e5b45a5e688423970a5f5cefee96b7303ff44ceec6  [优化-语言重载]languagereload-forge-1.20.1-1.0.1-all.jar
+3da53cdf856757d9ec7df0be86bc23b2c7d67a019b490f8f64317d4d9b77cac8  [优化MOD]BadOptimizations-2.4.1-1.20.1.jar
+b84db403ae5ecfee0886ed00ecff221bfe01de2f39dad47b8d470516abdaac15  [优化MOD]dimensionalsycnfixes-1.20.1-0.0.1.jar
+b7eb9908e2dbc93f04b76feaa67e9aa333eee612751f91bb27167b73014e80ab  [优化MOD]fastjei-2.0-all.jar
+bdcca0d5ca4c4e7be4450c05bb81e07b89d0fad5ae2fec488fede1abb99b5247  [优化MOD]fastsounds-0.5.jar
+2ea2cff2d76e39cf6d08904caec0a5a2cba9deb7e603c84707d091f270d03418  [优化MOD]jasione-1.0.8+1.20.1-forge.jar
+3da53cdf856757d9ec7df0be86bc23b2c7d67a019b490f8f64317d4d9b77cac8  [优化]BadOptimizations-2.4.1-1.20.1.jar
+b91ca5cd028b1c919e28851b984edd61874d44ad8038cdeee87315d2656cb292  [优化]CullLessLeaves-Reforged-1.20.1-1.0.5.jar
+5e05cb3ce05785a0061a41b7a83443074a6c26dd7d9db75c453fa2487481d54e  [优化]FastSuite-1.20.1-5.1.2.jar
+82db19cc65b5c11a444498fb4b8cbcb0393c043e794cb5bf368631a0af765035  [优化]ImmediatelyFast-Forge-1.5.5+1.20.4.jar
+57b588bbc82fd6aa1e26b6fa680439e3c62315379293e0c6a86b5e6efebeba4b  [优化]Kerria-1.3.2+1.20.1-forge.jar
+d171fdddd8dad64cba4c8c67cd2a0bdfc2697ff35e11f9fb666b7464e1e9468b  [优化]async-locator-forge-1.20-1.3.0.jar
+6ebabdcaf4d466ff229f50f0b5715ebc3e9229e72dae2064c4fe8f1fb62d860b  [优化]chloride-FORGE-mc1.20.1-v1.8.1.jar
+da6cffea14d931d60226233428a01b9532367a8080176247e27c1f0d781ddf51  [优化]createbetterfps-1.20.1-1.1.3.jar
+eed3d1325f2acc2fd4e69bb495e5ccb91d962126ac5330f0582ebc2a3daf47fb  [优化]embeddium-0.3.31+mc1.20.1.jar
+1648db58fb7594938d64b439d47ec8ca0de0f4137c0cd39cbd3e44bb3c58353c  [优化]gnetum-2.5.0+1.20.1-forge.jar
+a90a3009e502ba4f235e5bd9a7493c2307e4060f0ee21fd02e62f9893912321c  [传奇怪物] legendarymonsters-2.2.3 MC 1.20.1.jar
+fd6fe3c645328ea7be5bc6723d02c881e34650e0cbd4527ba59e42fa4cbe3c80  [传送石碑／指路石] waystones-forge-1.20.1-14.1.21.jar
+46c7e1276bc77a0843267a6aeee381af61f16bedc7949447fff49eeb7aeb7917  [修订]amendments-1.20-2.2.6.jar
+e7af06fe1c2104ad4c0d8bd2c35388cdf1f9e12e637515c9c24915c656731d30  [储物抽屉] StorageDrawers-forge-1.20.1-12.14.3.jar
+413fd1cd450cb1b3682651e505db0978fd688cc718a02d306ef5cbc93bc01eec  [光影]mekalus-mc1.20.1-1.8.0.1.jar
+204d87a783fd7a2cdc536fc128e6ffb25de9495926f4adc0a9af47534d179e6f  [全键无冲] NonConflictKeys-Forge-1.19.X-1.20-1.0.0.jar
+22281202af53f764ae87de4c86ca3aa2b19f73b18b7d4d255dd0a5705b4d7be3  [农场物语-JEI商店]sdmshop-jei-2.3.0.jar
+f7c49ea96dd2806fd7e0ffe0ceccab05fe5f12e969ee5b981094008a1800a4f7  [农场物语-JEI成就显示]advancement_jei_compat-1.0.1.jar
+0a042d91d4b2ef3a67d8b7afa6dc0395dd71f28ddfb5b0c03004a198dc7f4b53  [农场物语-Xaero付费传送]xaero-sdm-teleport-forge-1.20.1-1.1.0.jar
+7f7b9fbc502d378ae844982c317f9a86001a209b55fd4f18bec8649eaec8d39e  [农场物语-世界扩展]world-modes-2.0.9.jar
+900e3d13858f75941f8a846f1af4251082064e3f4460a6b72159ebb145aca9c8  [农场物语-传送带模型展示]create_block_display-1.0.0.jar
+bcb7694eaf0f64aaafd223528ac66c2ef7f7c517ef8228b687033a12128f9348  [农场物语-全景预览]town-1.0.1.jar
+0373ff7a306faf26410a0c8d6373b0843059af788f835b72606e414660e6b2a4  [农场物语-创造栏整合]farming-tales-creative-tabs-forge-1.20.1-1.2.1.jar
+11ca64c51869c0459a38be1dd1c039a09febc57e3c9d202ac3f59de414000b46  [农场物语-地契]building-blueprints-1.0.10.jar
+fbc7a251dd5907471a5b9e94055ba8fd5d804ec8500745a610836beee96366b4  [农场物语-地形兼容]tectonic_terrain_patch-1.2.10.jar
+e0e57f093b2c1195b3791183c42e332390f6a370e89b266e6dfe7aab35eed439  [农场物语-天数统计]day-counter-forge-1.20.1-1.0.0.jar
+44d721a5c0fd8927b66a627a6bebda185de7ebc81cf8ba9bacb9d6d42668e8e7  [农场物语-头衔重载兼容]titles_reload_compat-1.0.0.jar
+5b42441c392c7a4efd27315c49c2a5724a71f6231ae2c781cdf818fa25f8d848  [农场物语-女仆餐厅扩展]maid_kitchen_expansion-1.0.5.jar
+060b29059bd8a3429cb64cec8a6c7fc48817ca5effe93d9cf700937b9f6b96ca  [农场物语-女仆饭店]maid_ordertocook-1.0.0.jar
+b965c6703d9357723f5b714df5371b442e48111e4f3e53c4e92d3ebec53e7cad  [农场物语-容器槽位禁用]container_slot_lock-1.0.0.jar
+f120ffefb098b7f060b93656827fcf0302940dbc48d2c952ebe2e6daf360a076  [农场物语-寻觅之书]structure_seeker-1.0.2.jar
+91ac9bf775f41a4b7f8221759437f5c1e2cd8412e6f9dd962ccf97b0464bc79e  [农场物语-广告]server_links-1.0.14.jar
+1a18e48411e702ed5b10c3ac37c32342ac440ad5f6104a6d2363be9c44c1231f  [农场物语-指令名称提示]locate-names-1.0.5.jar
+2fd39c14aa40aa664d976b6e7e06628405c4ea5b6fb2d1f44ff71b3477c86877  [农场物语-整合包优化]pack_optimizer-1.3.4.jar
+1869f16fbc975d44affc4e3e2ab18e77e5cd5b20dd2c710bef79afba6a8d8680  [农场物语-更好的F1]better_f1-1.0.0.jar
+29edcfca5ce7cb09b01cc9deb3ef7e1884cb57a101cfd35b16effd093a05c0d6  [农场物语-机器提示]machine_hints-1.1.13.jar
+93319b980dbf7a8270f5c8beba4b3eaa0f70f17246e1846822622b4b9da56ff8  [农场物语-机械动力扩展]farm_and_charm_automation-1.0.2.jar
+eba0ae3c6d25e1380faae170d3073c2eaf2d95fbdd75a298fa5c053ce3772e4b  [农场物语-机械连锁扩展]create_basket_wrench_compat-1.0.6.jar
+3d675e2ad82c3e90dc6016b74eec7ad66d3a3c657945642d2ab94ebc71cbed7f  [农场物语-机械酒馆]tavern_create_belt_compat-1.2.9.jar
+39fb1b7cc4b7686b82ad26bc50e237341d296bdeb83a7fb54b2bf6165f2962b6  [农场物语-村民交易]sdm_villager_trades-3.3.6.jar
+467150a818d69072bb87dfa02a9f78531dfe782d917aa9cc92feece41b492c27  [农场物语-杯垫兼容]coaster-compat-1.0.0.jar
+9e44f9be24ab4d4858e90f45d032331e74a9f847024f78f4a72eb2d247f1f183  [农场物语-核心]core-1.0.9.jar
+d840055ad34484b46287ac13c74aa93bcea36a4e47dd4008133bbb6c636e28b5  [农场物语-框架]framework-1.0.2.jar
+d7ca7e8356994ee19a183da730aa8d10cae4be40eef3204a2071555e16f4c37f  [农场物语-死亡提示]elbow-death-messages-1.1.2.jar
+3f364d4614d3aa45efc0442a04c2176cf815331743c279ade50b2d0163620fdd  [农场物语-沙滩配方书]palmbar-recipebook-1.0.0.jar
+729c7d92724f906afbe5b3b13df557bf48ee48a13c177a1f09716da65f404e3f  [农场物语-油漆兼容]Paintable-Compat-1.10.2.jar
+6a422351f41dbceb39f3799989df14fc2968c9c9d553dca8841846b8d21dc3a3  [农场物语-玩偶扩展]doll-1.20.1-1.2.27-forge.jar
+2eb9b26db2a815fbfedbec9ea08af666f400c18c4063914c758af9e6f4ef0f25  [农场物语-玻璃兼容]farmingtales-blockpack-glass-1.0.0-forge-1.20.1.jar
+a413f490278128965d9737c5c8585a32da13bb4219436da42446759f6deede93  [农场物语-生物蛋]mob_eggs-1.0.4.jar
+7d3bd4a1fc8e0a6d4780cdf101d3c553c92dc46c8ebf84b797c974d6cc71491b  [农场物语-界面动画]ui-animations-1.0.3.jar
+e594146b86885f8a5fcc3e9a2126e2842fa0e2f2d2db8f87cc3b8c9cd2ec8f5b  [农场物语-界面动画兼容]easegui_fancymenu_compat-1.0.0.jar
+54f05ca82edb625181a107d041d25b0876ab10d4340441fab8a0ea345ee745a2  [农场物语-离线登录]playerbanlogin-1.0.5.jar
+d29e7e5b8cb4e09d052fb676dc8cb140f7efa84e12e9b4b9c8b330bd2aed44e5  [农场物语-精妙出货箱兼容]selling_bin_stack_upgrade_compat-2.1.6.jar
+75e042de448075fda011ea1bec2d8014847481ded12003307f8ce8146aee03ed  [农场物语-背包查询]player-inventory-1.0.0.jar
+0f8bdfb85284dbd5a10b4f0ec8a2c60d3ae68e941c4a2d9995d37826de30f0ad  [农场物语-酒柜兼容]farmingtales-cabinet-compat-forge-1.20.1-2.0.0.jar
+1aa8522e8d15109d81bf669dccfbaeb4826dc10b99d6fb0c662fc77747bf4b0a  [农场物语-青青草甸兼容]meadow-compat-1.0.1.jar
+407915fe1b582ff6de00d864b61e820cd30841d229c819180117ac21efcbd4d0  [农场物语-飞车收割机]automobility-harvester-replant-1.0.0.jar
+4053856892f2a1399f583c6064759158c6462992a2ea9097cac23afbd9b1e77a  [农场物语-食物提示兼容]food_tooltip_compat-1.1.3.jar
+8dc5b9c4111bf1fab39cba387711fe0c6819548dccc30bff2985470ad5d4a508  [农场物语-餐厅椅子变种]ordertocook-chair-compat-1.1.3.jar
+9ee643bc077de55c2a489823d0964cc1555483ef8467b38bb98dd2967ae74a3a  [农场物语-饰品扩展]accents_curios_compat-1.3.0.jar
+3bc83e3fe674c91fb8035bb2b54be7464f2acd16a98a27f8b4dec6bd368b9642  [农场物语-馥郁烘焙扩展]bakery_addon-1.2.3.jar
+13970ded2f12d380482f27cd818c990285cfd6701f23c5246bafeb52d3aff589  [农场物语-魔法木桶]magic_barrel-1.0.17-kubejs.jar
+34f03eb671ea1ca579b00c98e4541404cb96d1a292014aed9cc5eb45ad8afbce  [农夫乐事] FarmersDelight-1.20.1-1.3.4.jar
+dea07076bf8c44a2618e5e2fe80ea0467c7f1d7421b1451991bb10e233aff656  [准星摇晃] CrosshairBobbing-1.10.jar
+421074f4dbb3fd8a5446c03378be70f14bd95feb56b8de7f992b89a5851a8c6d  [别样家具] another_furniture-forge-1.20.1-3.0.4.jar
+8e9118d63219088869cae3ed349e0b0bb147c9a3feeee6a44db734dc0b825d17  [前置]AdvancedCoreInfo-forge-1.20.1-1.1.0.jar
+7980d4a0beed1dcd2c283cf65f3c93f6b0085833f3ac490014979c95f1dfaf67  [前置]Bookshelf-Forge-1.20.1-20.2.15.jar
+6879c214e0793278e14105b70d085ba218551c39daa78c846273030278bef350  [前置]Corgilib-Forge-1.20.1-4.0.3.5.jar
+3565ddea132785a044ddfca670610a870c976e52d47a957d0a5f1db78563d046  [前置]CreativeCore_FORGE_v2.12.39_mc1.20.1.jar
+31758906eda7d2a254e26a5d46315131fb81e46db55ee41910c29453bd60dd38  [前置]NightConfigFixes-v8.0.0-1.20.1-Forge.jar
+1cdf906cfbcbb5e5be2ef1bb721f79a24b01bd2ac559c8cdbfb7693f62421571  [前置]Placebo-1.20.1-8.6.3.jar
+f3077a9f817629b8e8929c1951042d1a1adc62d30b72adebd54d2b074a4faf4f  [前置]PuzzlesLib-v8.1.33-1.20.1-Forge.jar
+c109016f46ca9bdae69976bf080bbf2e8e5968cb66c0a78845f8ca6af5dbbeb1  [前置]TerraBlender-forge-1.20.1-3.0.1.10.jar
+cd1786902a79434f8fd762d741019d9c8a79725fef7e30a89c153c934e1e6a9e  [前置]Zeta-1.0-31.jar
+218b471d0b8a1f6cda14cfc1beb9eeb0df54304500acc6c5613d9b88ec65d9af  [前置]architectury-9.2.14-forge.jar
+ad11d968770bb1ce73377626b6f1dcd4ae6f8be1ef6f37cee9b872b8176aebd3  [前置]balm-forge-1.20.1-7.3.44.jar
+ab6782901ffb7b08b86325897fb3a2194e0fb1a346af316d74707101c36afb9f  [前置]blueprint-1.20.1-7.1.5.jar
+93771b365320a08d0516633afb210f36f5aa20c0906dc4f1ead394250f660736  [前置]cobweb-forge-1.20.1-1.0.1.jar
+179ca1a9928920a5d89d73d308e0e78f59083e4e44d869d5cf23a9087fd52c3d  [前置]configuration-forge-1.20.1-3.1.0.jar
+b7c2369a09f80a8eeb119bd79a6cd9da6a1c656ad67a56afab446b413d2ed1a8  [前置]fragmentum-5.0.0+1.20.1-forge.jar
+c04abba4fd354dd8c0e8a732f1f05f4dca893d2e1d962b2ab128bbd411478747  [前置]geckolib-forge-1.20.1-4.8.4.jar
+6a66c6a68ec09f8717cdbf06883394f0ee24d7cd826b7134a0f81839e8e720ae  [前置]kotlinforforge-4.12.0-all.jar
+cb96fa15eddc74c243677f7f5b6e3ecaa87bb33f4854ae0353646f304058add6  [前置]libIPN-forge-1.20-4.0.2.jar
+d2fdaf7e9bc53fde7da4a86ab17018a3ed6c16fc2d46de5054e5a83e2bef7871  [前置]lionfishapi-3.0.jar
+007c05ae799417ca7aa26669c5d97be9dface5b6fc27aca4ca8031cafe4ddd6e  [前置]moonlight-1.20-2.16.34-forge.jar
+7d0adb0ea959c3429d49abf4ece977eb6f26c517c89c036e501dbec8e5c2c4c2  [前置]mru-1.0.33+1.20.1-forge.jar
+90d9965cb9efdbda29fdc5610be3914cf7008bf5c392ff34f7ab25f96a852691  [前置]player-animation-lib-forge-1.0.2-rc1+1.20.jar
+c404b9e5cf8595427a72d4ca6ee5730289168762b463f169be3ae5dfe3727ded  [前置]resourcefulconfig-forge-1.20.1-2.1.3.jar
+b13afb95231d88e1caea5a045967e0fc291b29020b0d26ad39e6f9e9a551fee8  [前置]resourcefullib-forge-1.20.1-2.1.29.jar
+dff5325abb58c0c8526dffb80e764188bde045fd02ca6ed5e2bb76f0897d46f4  [动态光源]sodiumdynamiclights-forge-1.0.10-1.20.1.jar
+7b24b07421c44f586e12a0faf45e24f4824d54dd27b058394592711a4d8526ab  [动态环绕]DynamicSurroundings-Forge-1.20.1-0.3.3-forge.2.jar
+45a678beaa5789ee94fdcde9f9043d7e3049f7c1e7e92f4d65baaa8052c0af0a  [卢基府邸]lukis-woodland-mansions-v.1.0.jar
+5b1823dc85900969714a171fbea34a2128b91059cbff30f953ae102cf3b0e7eb  [卢基要塞]lukis-strongholds-v1.0.jar
+f5ef2dda5b6708f3582cb53cf27a351fcd4b97b5dba2e4af1edb7bf8773945bf  [变焦]CinematicZoom-1.3.2-Forge-1.20.1.jar
+389559a7e5d7fcb83043d9e72618c585516fdf15f1fa1f9b0dabfc935c7af039  [古物]sullysmod-3.2.1-beta-all.jar
+6c42ce3a95f7d48eec28693d4725a1ef8584f1955f90e4f03b15622bd53bc598  [可拖动列表／可拖动资源包] draggable_lists-mc1.20-1.0.1-rev.824b2f3.jar
+915f226fa14ce274879487dd14f38af5c57e1a9ada85099501134c4c8a03897a  [可视化工作台] VisualWorkbench-v8.0.1-1.20.1-Forge.jar
+009958985786081dad4007f8b4a5899b7aa82951b194d81ec48076d68950a4e8  [可视性能侦测] observable-4.4.2.jar
+4276304e30f6bacd4fa6f91b38333cef295c0c925ec780b0f342c69e1ff8ca10  [可连接链装饰]connectiblechains-forge-1.20.1-2.2.5.jar
+e416a69d7b681a6fc4fbc630f3d11ac616f3556a7ff216785d41e94e4752bfea  [吃不停] AlwaysEat-5.2.jar
+417ba4fb7221e451171785ccdec10b3a97fadde32fb5a4cc31c214df50c3f4d4  [回响箱子] EchoChest-v8.0.0-1.20.1-Forge.jar
+279e8bd2b54ad1649247fac01672f521a44fd7129c5e541bbffef7d532ec52fe  [地形]StreamsReflowing-1.20.1-forge-2.14.1.jar
+1e8a9f1c929ccea1adda609233dad8b52f0d44d73b5c73254bed92a8b0d0f992  [地形]tectonic-forge-1.20.1-2.4.1.jar
+5cd376424034f824c06361a31d4941fc1c9e2135613efbd2e69e69457cfc4e3b  [地牢建筑统合] idas_forge-1.13.0+1.20.1.jar
+3cf74cfe999f210f614a32d052d25736c57f805d2ff6d1c8328d04cb40934614  [地牢建筑统合]integrated_api-forge-1.20.1-1.8.2.jar
+89c666a30663ff0a8cd0440c43f4439cb9f65ec322bef28ef90eee8f4344c519  [地牢建筑统合]integrated_cataclysm_forge-1.0.5+1.20.1.jar
+2e3b631cd9773996c7eaefe3c1cd086045b9b9a193a8e4ab29cc8e64d937e5bd  [均衡饮食] diet-forge-2.1.1+1.20.1.jar
+7f038937dffeebc3885d347c47622d504a562da0bcce7873c50f2753db0a3746  [垃圾槽] trashslot-forge-1.20.1-15.1.5.jar
+0a3bdd01569405d627442dd77bf7cc551305e6649505f4ddae6310d99d2024de  [堆肥]compost-forge-1.20.1-3.0.2.jar
+b318072e658a320e7c8c45366257695d8fa6ef9c78bdc1ffed62d77f47a17f8f  [壁纸]Wallpapers-forge-1.20.1-1.8.0-1.20.1.jar
+2fa22c59f967e963c97e7d4374a8713247402fa6c87654b3057a1c248217c7fd  [声音]Sounds-2.2.1+1.20.1+forge.jar
+cbe63a0a1cb6ae8dbc0e29bb96d149a137cd4e714b295fa49d230994091d157f  [多态合成] polymorph-forge-0.49.10+1.20.1.jar
+984121f6ca2a174a38075ea6d7f9f33007c9b4df0d224bd7ee95f02ac8900338  [头衔] Titles-1.20.1-3.8.4.jar
+c90b96f049d92825c4a103721988c80d72e5ad380d17be46a0f53e114874c478  [夸克] Quark-4.0-462.jar
+f1e4dc786866b6e4f2a48142f2acf63bb9bee54ac2f31621ad5d8f18ab54c7b0  [奇异饰品] artifacts-forge-9.5.19.jar
+01200ee5889e6bcc3c5fa8f32b7b49a4bd58e653699eeb655c6f2dd314e3ce51  [奖励箱]lootr-forge-1.20-0.7.35.94.jar
+280ffe423e4acf7e2d728575576fe406113d7d63a7f29cfda28091f5ad1db863  [女仆摇曲柄] MaidUseHandCrank_1.6.1-forge_47.4.10-1.20.1.jar
+8cb303267e708e1f4dc1b0bfd92731502c7040deef5bbca47a626a57a957006a  [女仆踩葡萄]fox_trot_brew-1.1.0-mc1.20.1-forge.jar
+5350f184be9cac9d374546e9480d49d2bcf02f39bfa5d7bf6ee65fff329ed38a  [女仆餐厅]maid_restaurant-0.2.9.jar
+2eb9e7820f75d9e766b9eb176fc95a0b943f9a688b0158ac85ed1ff9d88613ac  [姿势]personality-1.20.1-4.1.0.jar
+d9717f9a57562784b704764c2b040f14db68f12ef3fa17f66e4a02346f37dddd  [存档置顶] cherishedworlds-forge-6.1.7+1.20.1.jar
+e42a8b513da08a910c133caeafad9fc2fcc22fdaaa2eb3e2516e9112a5a0db61  [季节]GlitchCore-forge-1.20.1-0.0.1.1.jar
+f97ae3daff492a97fe0635c1dee7a22bb5c38b8de75ed8b9df51a2527f6cd256  [季节]seasonhud-forge-1.20.1-2.0.10.jar
+a6bf54761d6572c5868eec9320d642c263a6490d045fcff437f00d7cf87c2c8f  [实体模型特性] entity_model_features-3.3.9-1.20.1-forge.jar
+5d5dc228dc18422fd8a81cff63e654abb07ca4507b317db114b220aa3fc67d3b  [实体渲染机制优化] entityculling-forge-1.11.2-mc1.20.1.jar
+de36ff8d3dcb75688d04a3c3ac5a338f654372589deb42533a81921ad55dd49f  [实体纹理特性] entity_texture_features-7.2.4-1.20.1-forge.jar
+beee36b4cc00ad66f8b46694c5f2ff597960768ddd2d8fc993a0f27345baa21c  [实验性警告]YeetusExperimentus-Forge-2.3.0-build.4+mc1.20.1.jar
+4bb5a05d7f9caa9e689e43c4b4b65540b67afe53bb7c9e810465f63da4744685  [客户端优化]alltheleaks-1.1.3+1.20.1-forge.jar
+ee3ecace8b723cc41996e074be42c578f68f9d73d37c8bc393b243aa28194735  [客户端类-移除复述功能绑定]rebind_narrator-1.20.1-forge-2025.12.23.jar
+814f0e6490e8b380dc36989a0e4953d72e9c4afddb116983f86baca509d85e6b  [家具]letsdo-furniture-forge-1.0.4.jar
+03ae31ac7f33a8c396560bf00188ec3fe78febf77d6930dd814cf18a14a29477  [对角栅栏]DiagonalFences-v8.1.5-1.20.1-Forge.jar
+c3eaab40ed861a4f941288f5b6464ad9b25402f28a6428e5288380d51884b01c  [封尘装饰]DustyDecorations-1.13-native.1.jar
+43ccfd91c1a24d1b3c9d3ccf2dd6a86e9f0c2ba442b111a2238fbff3cf88af11  [属性修复] AttributeFix-Forge-1.20.1-21.0.5.jar
+e944656f2671b87d52af9756c48bcfb5b90956bef1a40bf1b5fcae731a367518  [崩溃优化] notenoughcrashes-4.4.9+1.20.1-forge.jar
+af31d070cc349443a37242df965d40febcc444ba86b2262b3077a61060c88e68  [崩溃修复]crash-fixes-1.0.0-forge-1.20.1.jar
+d58c2102a9d3c2d6cb24b2ea4ef65c429d405d806dfa9f032da75f55fa8d4f8c  [崩溃预览提示]more_context_please-0.1.jar
+05f7b5d52f6b8f0fd7f8b4822fa07a192d1394d83a264309c9d221d6d4fd21c5  [帕秋莉手册] Patchouli-1.20.1-85-FORGE.jar
+c6d75a2acd9b269524da4de35a1681535069f885e7a910b013962db3f7842709  [平滑转移] smoothswapping-0.9.3.2-1.20.1-forge.jar
+c9388e329892c3c586954b341dab98d229b0afc84b10425f2f89fc1b98437999  [幻想乡乐事 -- 妖怪们的飨宴] youkaisfeasts-0.5.0.jar
+f8a3c47ee0b234e5e09d1c7eaebe7c9aeace19f278b47f5dc3e49ed0d40fb616  [底片] exposure-forge-1.20.1-1.9.21.jar
+b55ca6f0e734bad848adb06949675136f1d05cb4fb3efdde084c9842c40e1eec  [建筑手杖] constructionwand-1.20.1-2.11.jar
+9eb411d1021ce6cb6f651d8f0ebe3f531f577634501ef45782580bafc3d56b02  [异步日志] asynclogger-2.2.2+1.20.1-forge.jar
+e20a4693ff734e5c61dc3fcc32e77c6b850722f2e208728e8643e279d6085b30  [战斗翻滚] combatroll-forge-1.3.3+1.20.1.jar
+6a7b6dad32da481891cde235ea8abd343733ccc5545b145de7bfa0670ae31d10  [技能]puffish_attributes-0.8.2-1.20-forge.jar
+7989a0bc5a0297b9845b47f3f85951f97fce0eceb73614d7cf879e6208c7f62b  [技能]puffish_skills-0.19.0-1.20-forge.jar
+b343d2068413d895deb45417f56d2c823fe07b173879c1b03575eebfc189011d  [拾取提示] PickUpNotifier-v8.0.0-1.20.1-Forge.jar
+cb7ffdee94b25b6a2fe7e59bbf98d06d800b675f9ba61ae35789640e22062e43  [挤奶冷却]milky_way-1.20.1-2.0.0.jar
+ac8b26da3c4ec73988c0b83ac3e77ab9a116f3f88066b4d174dc6563ffd335bd  [提示框]obscure_tooltips-forge-1.20.1-3.10.1.jar
+d7470921fc5ff988788d43409083f62478aecc91f4b81d7e6b63c80c933d4613  [搬运] carryon-forge-1.20.1-2.1.2.7.jar
+346ca7444eabcfbc69ede243dcfe173c2008c64d5800565ce4fd8a4c160a5f39  [摇曳露营] camping-forge-1.20.1-2.0.0.jar
+98bc8708c95f2b7a3aeb632cd36bacb1b87b72e7c1c1286c11124266672470ac  [放置专家] ProPlacer-v8.0.3-1.20.1-Forge.jar
+56d3f0dad434982895963f3eaa8b65f1c21c7f1b1ef8ed8ab1b42458a01464d6  [放置乐事]displaydelight-1.7.0.jar
+02274ed4feb091c1f6182571bb8430e78c53dd6369c8031e01ab956426128d67  [效果描述]EffectDescriptions-v8.0.2-1.20.1-Forge.jar
+d4cda714e52d4fc5cd6b4f7b2f10a44df99ea7585097f59f6ce345c4e61cf26f  [救救我的答辩网络] smsn-forge-1.4.3-1.20.1.jar
+12f96ecb8e61e0b3d3f0ca5701f479904904501dd251aa7bb60205afdf6bc2ce  [数据包修复]packetfixer-3.3.2-1.18-1.20.4-merged.jar
+cd4eff5211e53f04314b67ef5b4952abe1d1e1cc247a68f8c3dd542b3947cd43  [数据包错误修复]worldfixer-forge-1.0.0+1.20.1.jar
+cdaecf7f52c000edf99a2d307b6c85946659744210181ff920584385b0c6123a  [文字动画API]emberstextapi-forge-1.20.1-3.0.4-all.jar
+2c9585c2433958fd173f9a658e08dfc0dbbe5322fdeee3b8e0510222a159ecf1  [方块小镇] yuushya-1.20.1-forge-2.3.0.jar
+fd77df51be045e86ed2d41744a5cfcfe520f057f6de8b4b44917d0434d20ea27  [方块建模] yuushya_modelling-1.20.1-2.4.1.jar
+c790e8671625b05ec0aa19272e0ea74ea95619f953e3c6f39a6736af0d386804  [时装盔甲重置版] cosmeticarmorreworked-1.20.1-v1a.jar
+ba9c1414e57c74683aef6ebf41efce5c812302fe76b5d9f110666d90a44bfaa1  [时间不重置]keep_time_days-forge-1.20.1-1.0.0.jar
+42b26d951d6abbf88ad65c53ed07951cde92ec53e13630719cab15806ce91f0c  [星露谷钓鱼]stardew_fishing-3.7-1.20.1.jar
+750330a8c900f8e25536224513e9483548aac1f4b4fb66ca876b5d4aa18715bd  [更多F3菜单]dashboard-universal-1.20.1-4.0.0.jar
+66f1f6d61102dd03a4afafe4c9f1d39be9e55dabc8d0821cb46acca1328b525d  [更多动画] notenoughanimations-forge-1.12.6-mc1.20.1.jar
+68c33189d70e82fa9a1720cc43aa866dbfec1be0ac5b3b0ce7d7c334f52b1fe3  [更好的天数]betterdays-1.20.1-3.3.4.5-FORGE.jar
+f6d338addc59565f09fba5de9bf4bda316984aa94e41e13bb971e23d4a274658  [更好的经验修补] BetterThanMending-1.7.2.jar
+b5c63cbd6012f00c10c43336c58cf3efa568b8da16b1b762d4424ad8ba004cd1  [更好的聊天]butterchat-1.1.jar
+7e08a2b26c908b18cfe924971946b88c81423cd0241e732d7b91881c47d662f7  [更好的进度] BetterAdvancements-NeoForge-1.20.1-0.6.0.73.jar
+1ceeee3a30fb0bd9c72db47e22f25ee8f7d76e197f7d7b5766e36a90a37dd02a  [服装]selfexpression-2.22a-native.1.jar
+b5c5e44202ec9387b46bf44c7b915f33bdfe4810387db9c65679a44d9e4c1260  [木制品]woodworks-1.20.1-3.0.2.jar
+c198b44c78fa8179b75ce2726260031482d38938edbc1fd83582c950f31ea36f  [木制鞘翅] wooden_elytra-1.20.1-2.0.1.jar
+3bf63a4ed7cb9a75727da2301fe0642ce74c9e0384cdb79e9b3570d3ab320aaa  [末影龙]tru.e-ending-v1.1.0c.jar
+fd5c5189fac26cf672c40361ed792095287ac6edc4617e92b73c38569eb53e9d  [机械动力-平行管道]cmparallelpipes-forge-2.0.3.jar
+6fbb910c367dbce8e4fc7e5bf64b6edd4de980906ed00af8e47e4af843c0d9b0  [机械动力] create-1.20.1-6.0.8.jar
+d610af27e40295ee0b47c553d4f05f21533de51ca4ddc8db11ce8713647b8992  [机械动力优化]colorwheel-forge-1.3.0+mc1.20.1.jar
+76627459611ec3167001ed2e5111c2606cd63712b3cfe777fbb2b7dee36dee12  [机械动力优化]stellarcreateoptimization-forge-1.20.1-1.1.0.jar
+9bf3ae15d86ec95d128542caf10e4b5498e49ca02f725b9302d6daecd5eae1db  [机械动力扩展]createaddition-1.20.1-1.3.3.jar
+133492121aaf465c3ac965ecbf22586f6f6056a7ff066a54f74b68bff9b5bff4  [机械动力：中央厨房] create_central_kitchen-1.20.1-for-create-6.0.8-1.5.1.jar
+5f584f118f2bda3dfeed8b8fc9198ea143c6988e2f6f04eb63f42c0da8b50e63  [机械动力：创意传动] create_connected-1.2.3-mc1.20.1-all.jar
+18f8a2cce6f3617b04a73041509bc600482bbb4c225b51a245b4fbd8f4137c45  [机械动力：懒惰刻] CreateLazyTick-2.6.25-6.0.x-forge-1.20.1.jar
+d6c225571852e98532c7629491b52745ff30e9604580c664dac7590d51a71357  [机械动力：更快的蓝图加农炮] CreateFastSchematicCannon-1.4.1-6.0.x-forge-1.20.1.jar
+808e87b98ea9d42a43096a113a7fa1a89c65bee95608855c6cfe2914d6f1f642  [机械动力：柴油动力] createdieselgenerators-1.20.1-1.3.12.jar
+0e98b72472ff78464f6e69025bb47f942e7f66a976382fbb87ceff765a8b00cf  [机械动力：汽鸣铁道] Steam_Rails-1.7.3+forge-mc1.20.1.jar
+c910256a0b14a9dd0eb0395201730d12fdd5cb793b5bc3f3ecc58566485f26af  [杂乱]cluttered-[Forge]-3.0.3-1.20.1.jar
+58182dc8d306afd944e708e0480d939a9adc3fcdab75c0bebd122a32c63d3851  [村庄]lukis-grand-capitals-1.1.3.jar
+0bc8427ec9cfad80fcaf72b2e3954a85c5d8a382af35f13978f7a90edfb3647e  [枪械]Bren-1.20.1-1.0.2.jar
+ce48db06bfb5830c147969793771a8f8b5a5774b182543b906bc439efd4e9469  [树叶快速腐烂] FastLeafDecay-32.jar
+2f73f343e054dbdb533d06487ac828f062f17b82dfec32e47e9233ecc9b88ef9  [森罗厨房：国味] kaleidoscope_chinesefood-1.1.13-1.20.1-all.jar
+8f13c33b0982e6d61344888b663e3ff7c949c0b7af3bc63af9257220f23a0d38  [森罗物语：烧烤]kaleidoscope_grilling-1.1.1-forge1.20.1.jar
+5150421f584fa68590f1205d1037615b7cda54fa0c2dda3df1e9aa6d3902e605  [森罗物语：烹饪] kaleidoscopecookery-1.5.1-forge+mc1.20.1.jar
+e17726edcccf6b77ac7c76bed44439c4307574ff0a53a5afd699073fbef5e5cd  [森罗物语：玩偶] kaleidoscopedoll-1.4.1-forge+mc1.20.1.jar
+eea7862d767b5457f5cf17446053e58a68c883f96b1e13d7304bd5e7ef2cd803  [森罗酒馆]kaleidoscopetavern-1.2.0-forge+mc1.20.1.jar
+a957e8597acdad00a988d6b3b31f030932f0493e861375cc45253daa850eac4e  [森罗酒馆：世界名酒]kaleidoscope_world_liquor-1.1.6-forge+mc1.20.1-all.jar
+7d42da2380b1e3923cfcfec744f51da392cf058f81d6d1f6acab7b71233a1a94  [模组菜单]Better_Modlist-20.1.1-all.jar
+895374c9b963ca37f3d7988470e380ec2220cc4049df0a4773e64a2a21fb48ba  [武器]armamentarium-1.3.3-native.2.jar
+b4ab597742b72294d864e1c51257f797d5a18654838fe58a6448058aea7cd209  [武器]rajswordmod-1.0-1.20.1.jar
+bf330d4204723f824e6adddce95e02bed13270095dd6f0e28dbea39da5bfdf9e  [沉浸式奏乐] immersive_melodies-0.8.0+1.20.1-forge.jar
+7e00754f893d910f301134e0cada37dde0be36c8df15ebf98a5b6512fa664077  [沉浸式飞机] immersive_aircraft-1.5.0+1.20.1-forge.jar
+875662b04144b6cdf617e7386e6c1b6f8d21bd7d2a7e51f88fcde312c47202e1  [沉浸式飞机]man_of_many_planes-0.2.1+1.20.1-forge.jar
+cd31dab1eb6d88e70697ee0342ebb79f22d9b9f0cb09d4a0b1562ed809178aef  [沙滩派对] letsdo-beachparty-forge-2.0.3.jar
+6a1eb2241ce48f521ea8e45f11a356196a8059d0ebc75492a8c0dd19f7f647e9  [潮汐] tide-forge-1.20.1-2.1.jar
+7c8984a2dc11c29147d0677958e9146a18578068bc00fbfcb1cddbaa60557682  [火炬大师] torchmaster-20.1.9.jar
+eba275ba9bb0cb5b542913c3138c6eeff6a752898266d63d125d185f26ac99ed  [火花] spark-1.10.53-forge.jar
+c29dcf940168208517b72f2d9965828b106a6b94cbea55d5001558c69a27b362  [灾变]L_Enders_Cataclysm-3.31.jar
+6c384737ebc26a0efb50a0688e4ff38f59bce9db30c4b61dcbb1118095b34688  [烛火晚宴] letsdo-candlelight-forge-2.0.5.jar
+24ce479b50b8e18b72c4e68c71abec51c3b4afd1dc9d52046e7cba2b637f3bdb  [烹饪锅] CrockPot-1.20.1-1.1.1-release.jar
+8cf03776a4a876810a2af9c9f18f73eb5a20f041b0791b6c8b8150b5441b83c1  [煨茶酝露] letsdo-herbalbrews-forge-1.0.12.jar
+01d9a2d1e26fffff78eb47f3e4837189e7567dde849810b1bf6d278520c1e971  [物品栏HUD+] inventoryhud.forge.1.20.1-3.4.26.jar
+99417b1342ba51ccb9611b17ab01fc1299971aa34e8f9d2a8b3c63df5713eb49  [物品过滤器] item-filters-forge-2001.1.0-build.59.jar
+fed2211429301bf043864183cab9ab8e92d4cc4dbb9e488ce6c75217c54584a6  [犀牛] rhino-forge-2001.2.3-build.10.jar
+a632c77975e5aedff6322b0072f8b0db3f5d4bf914df6bdcc87d1aea4d5f55f4  [玉 🔍] Jade-1.20.1-Forge-11.13.3.jar
+05cc491174dcbd3146428cf8b384a1bedae3cb73ebc04c6d0716b12e8cf62390  [玩偶]plushie_buddies-1.0.1-1.20.1.jar
+e6e0a9cab81403f923ab69cd026429f1668251030ba6be4a6ba13fc9eb2ee1d3  [玩偶日常]poppet-0.9.0a-forge1.20.1.jar
+49fea599522316ef7abd8897e8bcad3ed742d935f0a53726eba1f00c9ca8fe4c  [现代化 UI] ModernUI-Forge-1.20.1-3.12.0.1-universal.jar
+954ff22f601be8de3978a0d7636a138dc93801c6ac55cfd71ef1cd2895de8e5f  [现代化修复] modernfix-forge-5.27.83+mc1.20.1.jar
+8cd18f3c029fddfeec28314ab9bb4845ff9061131e9f1dce149778e5ee731d23  [生机遍布] spawn-4.0.8-1.20.1.jar
+629d6744c8d856c51c74c66eba4c252c6d62d392dbaf5b24ea690cd8f081e679  [生活调味料：胡萝卜版] solcarrot-1.20.1-1.15.1.jar
+2b52b0b22a92aef9f6401def0dfad21d803962964bbbd3f0161e30a14077dd6d  [生物图鉴]fieldguide-forge-1.20.1-1.17.0.jar
+c2c52bb32819dc8723f11c34099023fb08ab4f48d21d26eeadf671893465bf66  [生物控制]incontrol-1.20-9.5.0.jar
+c8ae46cac66ab2a054cac6f9353512855c2cebaf5eb2eacc38503a50f05c56ea  [盛节精酿] letsdo-brewery-forge-2.0.6.jar
+e60c82aecc4194606491d29a7b4df3a390394cd434c626b5f7fe96a3616af131  [砂轮增强]ImprovedGrindstone-FORGE-1.20.1-v3.1.jar
+01e6b9b3020a045fffd7113ba35fdad8d5411079c1b3a8a8944ff0755a275952  [秋原] autumnity-1.20.1-5.0.2.jar
+cb0301d2fd82b48eacbd65e841bedd2fd1523997f9e1b2ca7d54bab201634a56  [穿草]CutThrough-v8.0.2-1.20.1-Forge.jar
+01d6c7c923e3a086bab6fc6b5d9d03ace06aa2b2fa696eea85ed6981cf72e300  [第一人称动画]punchy-2.8c-forge-1.20.1.jar
+a08b641e6cc1d4867e0878826ac4fb9e55b45907d0fa3429172ecad8cd678ce9  [简易铁砧] EasyAnvils-v8.0.2-1.20.1-Forge.jar
+235a2b0be24bc83a89253e0ee4fc973abfc7cc7caed0fdd698dd139ba91ec367  [简易附魔台] EasyMagic-v8.0.1-1.20.1-Forge.jar
+cdd474c07d2bcc527299026dc4d4f06bd73b2ab05eedd8e0551c7c7b30759856  [精妙核心] sophisticatedcore-1.20.1-1.5.0.2316.jar
+76ac72c62c6b1999b0df3aa98a37e0a7d04be222efa2f5fc0df37857251ab155  [精妙背包] sophisticatedbackpacks-1.20.1-3.26.1.2132.jar
+1da3c7c524bfb656bb370757af55f08f1678e8e1cb934e1c4c04aa773ed64a79  [精巧手艺] handcrafted-forge-1.20.1-3.0.6.jar
+d8ae3926c2121336efcd6956c43d91f21ce405b77ac7c7201c559d4c19f380d2  [精致存储] refinedstorage-1.12.4.jar
+fd6c6822552cca0f6f14e21d0e8d374124ed03e98c5715a589d3824f04341fbb  [精致存储附属] refinedstorageaddons-0.10.0.jar
+dbf2c11fa5ae9c274c114e14435f015584a8545b77f8d7af739164f66d3601ab  [精致存储：请求者] rsrequestify-1.20.1-2.3.3.jar
+9c01eb5d499c627278f139c74f93071b9f5580eb7463d90c345b10dd96639305  [纸鸢庄园] Paper_Kite_Manor-1.0.2-bugfix.jar
+1d1cfcf386f182b1d0bdbe4bd4fc57b96234e8c7468e95e1575ad4dd6433243a  [经验机制改革] Clumps-forge-1.20.1-12.0.0.4.jar
+43f4b4b88bb9caa1114928a93e787335e56171b5233a545bf2f4da1ce9fe943b  [结构]Structory_1.20.x_v1.3.5.jar
+00b17374a048e6b0b08b8127e2bc5af82598ae5e44ee7c9ff4fb5353d5a7e1e4  [结构]structurify-forge-2.0.38+mc1.20.1.jar
+7f107dc517bbc9f859f311624c90897dfd8ea493d10bf12a7b7e57a9aa8d77a7  [绘画之乐] xercapaint-1.20.1-2.0.0.jar
+d55f72b24c4d5f3236b3754c1c9209757a4740771bc95a40406ad90022263488  [绽芳自然] letsdo-bloomingnature-forge-1.0.12.jar
+427a583d592b8b4248a66d327b4597b0837ebd0ebf99630ec64576b92625a593  [网络优化]zstdnet-1.20.1-forge-1.4.2-m2.5.jar
+4f999bf6524f7da0dc37bc7cc4ba7eff48ed810a0f88b0ddf677c44c07ff878a  [网络音乐机] netmusic-1.5.2-forge+mc1.20.1.jar
+d14eca2341539a9186599e335c72315a4210f90f8e2d8007200c1da70b27bf15  [美化！] beautify-2.0.2.jar
+e1bb7f07b14c28ef216e391eb19b11520ebff30570bef4e53f90bb3fdbdea86f  [群系间谍] biomespy-1.3.3-all.jar
+1cfed5826ca81787618dde3d8e52fdf06068a76712d45327ec36046229f955e7  [聊天头像] chat_heads-0.15.7-forge-1.20.jar
+29be6713ef2556dd52a5d32e8d00c3563faa1b581995d660e332fa2c24e8a10b  [胡萝卜版-隐藏黑名单提示]solcarrot-quiet-blacklist-1.0.0-forge-1.20.1.jar
+447dd543e178a9454ccf3bf0d9d7bd7957b1af6da9d74f2cd3d9b5fbe8548e98  [脚步声Forge版] PresenceFootsteps-1.20.1-1.9.1-beta.1.jar
+dd59193804b778cf8d42284695b325d945150e4a973fb04e961fcd8b0c807b89  [自定义局域网联机] lanserverproperties-1.11.1-forge.jar
+2cb0ec1143818a4827fb3b8a1d5fc7be627a0b72632c8a19cb0a5a363ecbfe5b  [自然主义] naturalist-5.0pre5+forge-1.20.1.jar
+07818dd985b100ae71b98c755961c135b07c3a08faf5d95afc87fab71a3b9e86  [自然之灵] natures_spirit-2.2.5-1.20.1.jar
+bc3601e9e050802569647de843fe9d3160934c5f31412cba62ca2ea8c1485197  [自然罗盘／生物群系指南针] NaturesCompass-1.20.1-1.12.0-forge.jar
+8d7778cb5d181e981cb6d7c1015e3597cd5a88a18b2924386a6f8790abb239b4  [自由视角]freecam-forge-1.2.1+1.20.jar
+9dfc7f7c653b432c1f65bb6ddf05088d9f063ab7351b39e9a065df363a5c524a  [苦力怕破坏]creeperrebalance-1.0.0.jar
+e12419e43e3babc810af289403c5cd96bd7f09809b389acc6bb2f122b4b2a426  [苹果皮] appleskin-forge-mc1.20.1-2.5.1.jar
+5d7e11f6e2218562ce75d60788fdcfc9ccf59e4532757c18bf37759d5fc739ee  [葡园酒香] letsdo-vinery-forge-1.4.41.jar
+43304f93366c8581b51c8d5198ebb2b1b726787c3aff5d280a4ef8971bdd0ea7  [血条]OverflowingBars-v8.0.1-1.20.1-Forge.jar
+f489927f9ec8c2ba18163221a3af96dfc62eb52745719036409a26e5fee9a31a  [血量动画]AnimatedHearts-2.0.0.jar
+c08824fa4ca6d97015e6f104ae77d2de15f98454f779f190fbbeec7ac44d3eca  [装饰]Paintable-forge-1.20.1-1.9.0-1.20.1.jar
+61cbfe2596b5268c93f360382593fb7c37dcfcc81e784f74bd90c8830d8998a6  [装饰]bf_blockpack-forge-1.20.1-1.1.2.jar
+1a58e9bddfac6f1a4227af0ce2478f893905e8e81db92ca21304f272943810d6  [装饰]hearth_and_home-forge-1.20.1-2.0.3.jar
+bc71bd840f5098e82229f938a0862f80c7a91df7ef031c845bdfcb0a5f77523a  [装饰]redeco-1.14.1-forge-1.20.1.jar
+49879cacfdc0dcc3ee758abf801b069a619bf9cab106946298744dc9c4169b8e  [装饰]whimsy_deco-1.2.jar
+f441fd9465f50b6f02c9ff1134d510c36062439a08fdc2a29598a235bb556e11  [观赏植物] more_orn_plants-forge-1.20.1-1.3.3-Zhongqiu.jar
+4f2682150c09eecf3e8048bd692c053312de302267cfc32a7002729055938aa2  [视频播放器]What Can I See-1.0.21-windows.jar
+bd7f168ec56f14a25d36d9d0dc4d281e88f77b1ba678907b5c570e5c051a5ca4  [试验假人] dummmmmmy-1.20-2.0.12-forge.jar
+5487720c4bdde276e6cc7c0f92891dce59bf262a3048c1cd35bd581a333c4fbf  [资源包无兼容提示]no_resource_pack_warnings_forge-1.20.1-1.0.0.jar
+34ee6eab2783b0b3a53450a6700c215e21dc653357862b24be7888e95554ef56  [超级工厂管理] Super Factory Manager (SFM)-MC1.20.1-4.34.0.jar
+b26103fb6dda529c89990966fde9af6bba8a7f96c5366f5851f2ae0049864f05  [越肩视角重制] ShoulderSurfing-Forge-1.20.1-5.0.11.jar
+8f1df33bc3febfc9e614f3409ef834b7dccc0877e1adadc8659b421def891931  [跨栏]jumpoverfences-forge-1.20.1-1.3.1.jar
+8c341567e57aa3c006f9fa85c7a5e3bc36a53b1cca4e3538c3db705eeeea1bbc  [车万女仆] touhoulittlemaid-1.5.3-forge+mc1.20.1.jar
+2ce37ef841dfaf43aa93356c7e156368de1cdab934c8c76c4ebf782ffff9e50c  [车万女仆胡萝卜]solmaid-1.0.1.jar
+e2818ae64e4dfc0ed39b64f7449d3271322a0f5b54732ec7bece144df7a0de06  [输入法冲突修复] IMBlocker-5.6.1-forge+1.17-1.20.4.jar
+a787968a3f67ee7c6ef67fcebaa2010b3a4ea1032ebc39e01a9cf74d1a270b38  [边划边看] Boat-Item-View-Forge-1.20.1-0.0.5.jar
+e4967aee7b6ee899d7861bef4826d743c36195a4974522f32b07e91f214ad93b  [进度追踪器概览] advancements_tracker_1.20.1-6.1.0.jar
+5bee4efa6b033389c57fddc59a0ea31ba63fdb9140a5d239dbdfc7d40f1988f4  [连接纹理]constancy-0.1.6+1.20.1.forge.jar
+0da61bb0a3a2c20828a80b8a7fe28f705c444d0fefcfec4f9527d4dd0f13f4c2  [连接纹理修复]blueprintfix-forge-1.0.0-1.20.1.jar
+d377128eff666eda5d1175eec5fcecfbf8057edcc795e73234d0fd9085abc723  [连锁]createultimine-1.20.1-forge-1.3.0.jar
+317c94a8ad011907932b7f0eec875b1b0233bc9164e8920c702186570da74d69  [连锁破坏] ftb-ultimine-forge-2001.1.7.jar
+121d630ba4338c0fe1733806e0971131043ed7bae6f7f5250791b3a70c99aa5a  [通用拼音搜索] jecharacters-1.20.1-forge-4.6.11.jar
+05dceddd57825f911135c929504ef320b75953d05e7dc918dba58a0574e5315f  [配置界面]configured-forge-1.20.1-2.2.3.jar
+9c2c9396a49e796d88497758caa4637d2bcbb433c318e2dd9cebcffbaf0f6c54  [铁氧体磁芯] ferritecore-6.0.1-forge.jar
+6132fc23a2fe1da0ca57439b35526ee9a1a8d898397ff8e61b2d08fb951cdf6a  [锦致装饰] supplementaries-1.20-3.1.43-forge.jar
+93e22303138cb1877890c9bde61842d0d28ccfe1679e75037f72dbb0d7a34c59  [门下土径]pathundergates-1.20.1-1.0.2-release.jar
+909d1941d4ef6e4b7336738ee31380d6e1117c3c22feb70b64fed47f1cba2b07  [附魔描述] EnchantmentDescriptions-Forge-1.20.1-17.1.21.jar
+5bf73a759ba9f909321485b60f11e5340c6d522e27d48cabc606696111d37e0d  [附魔效用]NekosEnchantedBooks-1.19.3-2.0.3.jar
+2563fb5ed1c4737c2adbc379ab4782dee89cc80a25ca938d3294a6fe0b13f6a4  [附魔灌注台]EnchantingInfuser-v8.0.3-1.20.1-Forge.jar
+e96a241cc2b991d158bedb6e9239ce77656a9858c76345c7dc7b6eadeaa6ddcf  [青青草甸] letsdo-meadow-forge-1.3.25.jar
+650c35858d335d45adea5445ffaed25ccd433f5cbfe4936ac2694b250177b674  [静谧四季／季节] SereneSeasons-forge-1.20.1-9.1.0.3.jar
+f96c26e7ac9e2dade0aa04f71b9f8708a2b7af92b9cc691103ae32c62764e6ab  [鞘翅插槽] elytraslot-forge-6.4.4+1.20.1.jar
+37495445e79df8b30a3a038a0051f3c8aa8447f91a9d0aa0d20baef69dda9368  [鞘翅插槽]caelus-forge-3.2.0+1.20.1.jar
+996a3c9b53e6c0e0850fb9e78d3546d2c37a1b789ddaf529b17e4fe62ab23141  [预生成区块] Chunky-1.3.146.jar
+7c2f03be44170898ba1013c5eb1e9ad1d199efa2d6877bfd396be0c3736fae59  [风铃]Chimes-v2.1.1-1.20.1-Forge.jar
+a6fe61839ae34fb03e25dc21f3849b5931f51d2e03d4b7f8878a8a82118411c7  [飞车]moremobility-0.1.2.jar
+9f6f77d3589b314f953568ac8032ac867441adf96a5d573225d586c4c40f579b  [飞车奇匠-四座车架]riautomobility-1.0.4.jar
+4ea3933ee2a9ffed5b739bbbf8a8c974737fd59cb6517c61c54b3eae9465ff54  [飞车奇匠] automobility-0.4.2+1.20.1-forge.jar
+24ed4df6ae068063f7b67c8bc76c6797d7c32d77f9ca7b0a5f1461b739b530ac  [食刻生动]drink_anim-1.8.115.jar
+2005bf538fed6fa39c489ce4d26b69c931155dac6bc9d8eda666a6994d4abd92  [食物效果显示Forge版] foodeffecttooltips+forge-1.20.1-1.6.0.jar
+d821eb86cae2dd2e83d3f7045fb2c2ae74ad53160796b7f5cd907587590fd08c  [饮酒作乐]BrewinAndChewin-1.20.1-3.2.1-hotfix3.jar
+073057c56f166e2dc3c8b955f93752b6c14d81380ba96f5471a827f77de2803a  [饰品]accents-forge-1.20.1-1.1.1.jar
+1e817919a35b37cf30524aaec73f0ca5130452f23f168f844854df282eb8e51f  [饰品]curios-forge-5.14.1+1.20.1.jar
+d8544d1c3ae280708f75a270d3ba5d9bfc8122c7c080304f0d1d4d1e64ed822a  [饱腹代偿修复]weaken_satiated_shield-1.0.1-forge+mc1.20.1.jar
+feb70544c3b8409122c26b9a80d86691c8e36508b95e24fe7bd89e3a973a947e  [馥郁烘焙] letsdo-bakery-forge-2.0.6.jar
+6a83acd902d354535d0aba43a77aefcb80e3ec9fb27d6d0de035c44a77ec1fe1  [马车]astikorcarts-1.20.1-1.1.8.jar
+f60dcfcf5179ab6e3fdccfb98cbab001dd461086c73aa6ba07490bbf03dade3b  [高度修复]farmingtales-heightmap-repair-forge-1.20.1-1.0.0.jar
+1fd211be85e00b8aadd5ac07f99d5e3d7b70e1d1fe411ac49a268ee89526d8dc  [鸡窝]incubation-1.20.1-4.0.4.jar
+11ff8f15b4cb0056615f770da73e293ecd72a99a6ae3bbb67d7f0dba4e030488  [黏土制品]clayworks-1.20.1-3.0.4.jar
+6c27d16aa715ac6613a55fc463739e2c7b78279e4e4c4cede299e4a2d4a70f08  [鼠标手势] MouseTweaks-forge-mc1.20.1-2.25.1.jar
+1e895e85cf5b1e1905ef3178ec155c8badfe22a1577b92c09143a5aa1f4ce0f2  cloth-config-11.1.136-forge.jar
+f70e2a8f1170fe87d212588ccf5a96d2a2aa21d6c01f5d584c53b226203bc57e  createendertransmission-2.1.1-1.20.1.jar
+f371ed9558064d299896c3ca3464ac863243c3c60e71fb8ec0e3eb1744e9a871  createoreexcavation-1.20-1.6.6.jar
+fc75a82253e39b0c3fb3488ae8b69d6a494952b8cb1e4256f73bc6cb9cde905e  farmingtales_tweaks-2.0.0.jar
+d2d296f51238b41a625227fba01269b77c13dad5b79859995cd28ba626075914  hotai-1.0.jar
+3de6b7267d3aab981848ed54d3afe7edf20532fa4060631fd6fffcd99ac5f3d5  kubejs-forge-2001.6.5-build.16.jar
+89ef426761bc68b2f449c93fe75c0532317e53561758d7a002e4cb0450b9be27  kubejsadditions-forge-4.3.4.jar
+d08b99df112cfffb46e289635c79d4ac8397223320abd6469b47e202e23fa28c  letsdo-API-forge-1.2.15-forge.jar
+14e8c5254e503fa173c0ad119cc4942cdf835e26d7b7da68b29570c065f98b43  obscure_api-18-farmingtales.3.jar
+989a0c19a4826f2b6293124a4c3bb8da175ba3392e7b3252e448e1dc25514f85  sophisticatedbackpackscreateintegration-1.20.1-0.1.12.187.jar
+9b6dfd963c07b8bd83770e58c63f3a7c5ca1367a5bd424b38bc2399e5bbfca3f  universalgrid-1.20.1-1.1.jar

@@ -1,0 +1,40 @@
+INFO L4 wait-world 30000 :: waiting for joining a world
+PASS L4 wait-world 30000 :: world joined: minecraft:overworld
+INFO L5 wait 100 :: waiting 100 tick(s)
+INFO L6 log source world loaded from isolated FarmingTales test1 copy :: source world loaded from isolated FarmingTales test1 copy
+PASS L7 screenshot t18-source-initial :: screenshot t18-source-initial.png
+PASS L8 cmd chunkporter cache info :: client command handled: chunkporter cache info
+INFO L9 wait 30 :: waiting 30 tick(s)
+INFO L10 log export true radius 8 around the existing player chunk (52,48) :: export true radius 8 around the existing player chunk (52,48)
+PASS L11 cmd chunkporter export --radius 8 --name farmtales-source.cport :: client command handled: chunkporter export --radius 8 --name farmtales-source.cport
+PASS L12 assert-file chunkporter/exports/farmtales-source.cport 12000 :: exists: F:\t18-farmtales\chunkporter\exports\farmtales-source.cport
+INFO L13 wait 60 :: waiting 60 tick(s)
+PASS L14 screenshot t18-source-exported :: screenshot t18-source-exported.png
+INFO L15 log import into a fresh world, keeping source coordinates :: import into a fresh world, keeping source coordinates
+PASS L16 cmd chunkporter import farmtales-source.cport --name qa-farmtales-import :: client command handled: chunkporter import farmtales-source.cport --name qa-farmtales-import
+INFO L17 wait-singleplayer 30000 :: waiting for the imported singleplayer world
+PASS L17 wait-singleplayer 30000 :: integrated server world loaded: minecraft:overworld
+INFO L18 wait 200 :: waiting 200 tick(s)
+INFO L19 log align to the source position so the re-export uses the same center chunk :: align to the source position so the re-export uses the same center chunk
+PASS L20 send tp @s 847.5975 143 781.9149 168.739 8.553 :: server command sent: tp @s 847.5975 143 781.9149 168.739 8.553
+INFO L21 wait 200 :: waiting 200 tick(s)
+PASS L22 screenshot t18-imported-initial :: screenshot t18-imported-initial.png
+INFO L23 log walk to the Create machine cluster in the imported world and open a creative crate :: walk to the Create machine cluster in the imported world and open a creative crate
+PASS L24 send tp @s 861.5 144.5 764.5 180 0 :: server command sent: tp @s 861.5 144.5 764.5 180 0
+INFO L25 wait 40 :: waiting 40 tick(s)
+PASS L26 screenshot t18-imported-create-base :: screenshot t18-imported-create-base.png
+FAIL L27 use 861 143 762 :: block use not accepted at BlockPos{x=861, y=143, z=762}
+INFO L28 wait 40 :: waiting 40 tick(s)
+PASS L29 screenshot t18-imported-create-crate-open :: screenshot t18-imported-create-crate-open.png
+INFO L30 log return to the source position for the re-export :: return to the source position for the re-export
+PASS L31 send tp @s 847.5975 143 781.9149 168.739 8.553 :: server command sent: tp @s 847.5975 143 781.9149 168.739 8.553
+INFO L32 wait 200 :: waiting 200 tick(s)
+INFO L33 log re-export imported radius 8 for semantic NBT diff :: re-export imported radius 8 for semantic NBT diff
+PASS L34 cmd chunkporter export --radius 8 --name farmtales-target.cport :: client command handled: chunkporter export --radius 8 --name farmtales-target.cport
+PASS L35 assert-file chunkporter/exports/farmtales-target.cport 12000 :: exists: F:\t18-farmtales\chunkporter\exports\farmtales-target.cport
+INFO L36 wait 100 :: waiting 100 tick(s)
+PASS L37 screenshot t18-imported-reexported :: screenshot t18-imported-reexported.png
+INFO L38 log no maid entity or Storage Drawers block entity exists anywhere in the source save (offline NBT scan) :: no maid entity or Storage Drawers block entity exists anywhere in the source save (offline NBT scan)
+INFO L39 stop :: stopping the client
+SUMMARY passed=17 failed=1 info=20
+HARNESS-FAIL
