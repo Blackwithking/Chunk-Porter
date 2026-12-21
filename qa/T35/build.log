@@ -1,0 +1,284 @@
+# legacy-1.7.10 setupCIWorkspace build (JDK 8: C:/Tools/jdk8/jdk8u514-b01, Gradle wrapper 4.9, anatawa12 ForgeGradle 1.2-1.1.1)
+# exit=1 elapsed=210s
+
+To honour the JVM settings for this build a new JVM will be forked. Please consider using the daemon: https://docs.gradle.org/4.9/userguide/gradle_daemon.html.
+Daemon will be stopped at the end of the build stopping after processing
+Download https://repo.maven.apache.org/maven2/com/anatawa12/forge/ForgeGradle/1.2-1.1.1/ForgeGradle-1.2-1.1.1.pom
+Download https://repo.maven.apache.org/maven2/com/opencsv/opencsv/5.7.1/opencsv-5.7.1.pom
+Download https://repo.maven.apache.org/maven2/com/anatawa12/forge/SpecialSource/1.11.1/SpecialSource-1.11.1.pom
+Download https://repo.maven.apache.org/maven2/com/github/abrarsyed/jastyle/jAstyle/1.2/jAstyle-1.2.pom
+Download https://repo.maven.apache.org/maven2/com/cloudbees/diff4j/1.3/diff4j-1.3.pom
+Download https://repo.maven.apache.org/maven2/com/cloudbees/cloudbees-oss-parent/4/cloudbees-oss-parent-4.pom
+Download https://repo.maven.apache.org/maven2/org/eclipse/jdt/org.eclipse.jdt.core/3.26.0/org.eclipse.jdt.core-3.26.0.pom
+Download https://repo.maven.apache.org/maven2/org/eclipse/platform/org.eclipse.core.expressions/3.7.100/org.eclipse.core.expressions-3.7.100.pom
+Download https://repo.maven.apache.org/maven2/org/eclipse/platform/org.eclipse.core.contenttype/3.7.1000/org.eclipse.core.contenttype-3.7.1000.pom
+Download https://repo.maven.apache.org/maven2/org/eclipse/platform/org.eclipse.core.filesystem/1.7.700/org.eclipse.core.filesystem-1.7.700.pom
+Download https://repo.maven.apache.org/maven2/org/eclipse/platform/org.eclipse.core.jobs/3.11.0/org.eclipse.core.jobs-3.11.0.pom
+Download https://repo.maven.apache.org/maven2/org/eclipse/platform/org.eclipse.core.resources/3.14.0/org.eclipse.core.resources-3.14.0.pom
+Download https://repo.maven.apache.org/maven2/org/eclipse/platform/org.eclipse.equinox.app/1.5.100/org.eclipse.equinox.app-1.5.100.pom
+Download https://repo.maven.apache.org/maven2/org/eclipse/platform/org.eclipse.core.runtime/3.22.0/org.eclipse.core.runtime-3.22.0.pom
+Download https://repo.maven.apache.org/maven2/org/eclipse/platform/org.eclipse.core.commands/3.9.800/org.eclipse.core.commands-3.9.800.pom
+Download https://repo.maven.apache.org/maven2/org/eclipse/platform/org.eclipse.equinox.common/3.14.100/org.eclipse.equinox.common-3.14.100.pom
+Download https://repo.maven.apache.org/maven2/org/eclipse/platform/org.eclipse.equinox.preferences/3.9.100/org.eclipse.equinox.preferences-3.9.100.pom
+Download https://repo.maven.apache.org/maven2/org/eclipse/platform/org.eclipse.equinox.registry/3.10.200/org.eclipse.equinox.registry-3.10.200.pom
+Download https://repo.maven.apache.org/maven2/org/eclipse/platform/org.eclipse.text/3.11.0/org.eclipse.text-3.11.0.pom
+Download https://repo.maven.apache.org/maven2/org/eclipse/platform/org.eclipse.osgi/3.18.400/org.eclipse.osgi-3.18.400.pom
+Download https://repo.maven.apache.org/maven2/org/osgi/org.osgi.service.prefs/1.1.2/org.osgi.service.prefs-1.1.2.pom
+Download https://repo.maven.apache.org/maven2/org/osgi/osgi.annotation/8.1.0/osgi.annotation-8.1.0.pom
+Download https://maven.minecraftforge.net/de/oceanlabs/mcp/RetroGuard/3.6.6/RetroGuard-3.6.6.pom
+Download https://repo.maven.apache.org/maven2/org/apache/httpcomponents/httpmime/4.5.14/httpmime-4.5.14.pom
+Download https://maven.minecraftforge.net/net/minecraftforge/Srg2Source/4.2.7/Srg2Source-4.2.7.pom
+Download https://maven.minecraftforge.net/de/oceanlabs/mcp/mcinjector/3.2-SNAPSHOT/maven-metadata.xml
+Download https://maven.minecraftforge.net/de/oceanlabs/mcp/mcinjector/3.2-SNAPSHOT/mcinjector-3.2-20150605.000822-18.pom
+Download https://repo.maven.apache.org/maven2/commons-beanutils/commons-beanutils/1.9.4/commons-beanutils-1.9.4.pom
+Download https://repo.maven.apache.org/maven2/org/apache/commons/commons-text/1.10.0/commons-text-1.10.0.pom
+Download https://repo.maven.apache.org/maven2/org/apache/commons/commons-collections4/4.4/commons-collections4-4.4.pom
+Download https://repo.maven.apache.org/maven2/org/ow2/asm/asm-commons/9.4/asm-commons-9.4.pom
+Download https://repo.maven.apache.org/maven2/org/ow2/asm/asm-debug-all/4.1/asm-debug-all-4.1.pom
+Download https://repo.maven.apache.org/maven2/org/ow2/asm/asm-parent/4.1/asm-parent-4.1.pom
+Download https://repo.maven.apache.org/maven2/de/siegmar/fastcsv/1.0.2/fastcsv-1.0.2.pom
+Download https://repo.maven.apache.org/maven2/commons-collections/commons-collections/3.2.2/commons-collections-3.2.2.pom
+Download https://repo.maven.apache.org/maven2/com/opencsv/opencsv/5.7.1/opencsv-5.7.1.jar
+Download https://repo.maven.apache.org/maven2/com/cloudbees/diff4j/1.3/diff4j-1.3.jar
+Download https://repo.maven.apache.org/maven2/com/anatawa12/forge/SpecialSource/1.11.1/SpecialSource-1.11.1.jar
+Download https://repo.maven.apache.org/maven2/org/ow2/asm/asm-commons/9.4/asm-commons-9.4.jar
+Download https://repo.maven.apache.org/maven2/com/anatawa12/forge/ForgeGradle/1.2-1.1.1/ForgeGradle-1.2-1.1.1.jar
+Download https://repo.maven.apache.org/maven2/org/eclipse/jdt/org.eclipse.jdt.core/3.26.0/org.eclipse.jdt.core-3.26.0.jar
+Download https://maven.minecraftforge.net/net/minecraftforge/Srg2Source/4.2.7/Srg2Source-4.2.7.jar
+Download https://repo.maven.apache.org/maven2/org/eclipse/platform/org.eclipse.text/3.11.0/org.eclipse.text-3.11.0.jar
+Download https://repo.maven.apache.org/maven2/org/eclipse/platform/org.eclipse.core.commands/3.9.800/org.eclipse.core.commands-3.9.800.jar
+Download https://repo.maven.apache.org/maven2/org/apache/httpcomponents/httpmime/4.5.14/httpmime-4.5.14.jar
+Download https://repo.maven.apache.org/maven2/org/eclipse/platform/org.eclipse.core.resources/3.14.0/org.eclipse.core.resources-3.14.0.jar
+Download https://maven.minecraftforge.net/de/oceanlabs/mcp/RetroGuard/3.6.6/RetroGuard-3.6.6.jar
+Download https://maven.minecraftforge.net/de/oceanlabs/mcp/mcinjector/3.2-SNAPSHOT/mcinjector-3.2-20150605.000822-18.jar
+Download https://repo.maven.apache.org/maven2/org/eclipse/platform/org.eclipse.core.expressions/3.7.100/org.eclipse.core.expressions-3.7.100.jar
+Download https://repo.maven.apache.org/maven2/org/eclipse/platform/org.eclipse.core.runtime/3.22.0/org.eclipse.core.runtime-3.22.0.jar
+Download https://repo.maven.apache.org/maven2/org/eclipse/platform/org.eclipse.core.contenttype/3.7.1000/org.eclipse.core.contenttype-3.7.1000.jar
+Download https://repo.maven.apache.org/maven2/org/eclipse/platform/org.eclipse.core.jobs/3.11.0/org.eclipse.core.jobs-3.11.0.jar
+Download https://repo.maven.apache.org/maven2/org/eclipse/platform/org.eclipse.equinox.app/1.5.100/org.eclipse.equinox.app-1.5.100.jar
+Download https://repo.maven.apache.org/maven2/org/eclipse/platform/org.eclipse.equinox.preferences/3.9.100/org.eclipse.equinox.preferences-3.9.100.jar
+Download https://repo.maven.apache.org/maven2/org/eclipse/platform/org.eclipse.core.filesystem/1.7.700/org.eclipse.core.filesystem-1.7.700.jar
+Download https://repo.maven.apache.org/maven2/org/eclipse/platform/org.eclipse.equinox.registry/3.10.200/org.eclipse.equinox.registry-3.10.200.jar
+Download https://repo.maven.apache.org/maven2/org/eclipse/platform/org.eclipse.equinox.common/3.14.100/org.eclipse.equinox.common-3.14.100.jar
+Download https://repo.maven.apache.org/maven2/org/eclipse/platform/org.eclipse.osgi/3.18.400/org.eclipse.osgi-3.18.400.jar
+Download https://repo.maven.apache.org/maven2/org/osgi/osgi.annotation/8.1.0/osgi.annotation-8.1.0.jar
+Download https://repo.maven.apache.org/maven2/org/osgi/org.osgi.service.prefs/1.1.2/org.osgi.service.prefs-1.1.2.jar
+Download https://repo.maven.apache.org/maven2/org/apache/commons/commons-text/1.10.0/commons-text-1.10.0.jar
+Download https://repo.maven.apache.org/maven2/commons-beanutils/commons-beanutils/1.9.4/commons-beanutils-1.9.4.jar
+Download https://repo.maven.apache.org/maven2/org/apache/commons/commons-collections4/4.4/commons-collections4-4.4.jar
+Download https://repo.maven.apache.org/maven2/de/siegmar/fastcsv/1.0.2/fastcsv-1.0.2.jar
+Download https://repo.maven.apache.org/maven2/commons-collections/commons-collections/3.2.2/commons-collections-3.2.2.jar
+Download https://repo.maven.apache.org/maven2/org/ow2/asm/asm-debug-all/4.1/asm-debug-all-4.1.jar
+Download https://repo.maven.apache.org/maven2/com/github/abrarsyed/jastyle/jAstyle/1.2/jAstyle-1.2.jar
+
+> Configure project :
+#################################################
+         ForgeGradle 1.2-1.1.1-c3bdf03        
+   https://github.com/anatawa12/ForgeGradle-1.2  
+#################################################
+               Powered by MCP snapshot_20140925               
+             http://modcoderpack.com             
+         by: Searge, ProfMobius, Fesh0r,         
+         R4wk, ZeuX, IngisKahn, bspkrs           
+#################################################
+
+The minecraft forge's official maven repository has been moved to
+https://maven.minecraftforge.net/. Currently redirection from previous location
+previous location to new location is alive but we don't know
+when it will stop so I especially recommend to change repository url.
+
+> Task :getVersionJsonIndex
+> Task :getVersionJson
+> Task :downloadClient
+> Task :downloadServer
+Download https://maven.minecraftforge.net/net/minecraftforge/forge/1.7.10-10.13.4.1614-1.7.10/forge-1.7.10-10.13.4.1614-1.7.10-userdev.jar
+> Task :extractUserDev
+Download https://repo.maven.apache.org/maven2/com/anatawa12/forge/separated/1.2-1.1.1/separated-1.2-1.1.1.pom
+Download https://repo.maven.apache.org/maven2/com/google/guava/guava/23.0/guava-23.0.pom
+Download https://repo.maven.apache.org/maven2/com/google/guava/guava-parent/23.0/guava-parent-23.0.pom
+Download https://repo.maven.apache.org/maven2/org/codehaus/mojo/animal-sniffer-annotations/1.14/animal-sniffer-annotations-1.14.pom
+Download https://repo.maven.apache.org/maven2/com/google/errorprone/error_prone_annotations/2.0.18/error_prone_annotations-2.0.18.pom
+Download https://repo.maven.apache.org/maven2/com/google/j2objc/j2objc-annotations/1.1/j2objc-annotations-1.1.pom
+Download https://repo.maven.apache.org/maven2/org/codehaus/mojo/animal-sniffer-parent/1.14/animal-sniffer-parent-1.14.pom
+Download https://repo.maven.apache.org/maven2/com/google/code/findbugs/jsr305/1.3.9/jsr305-1.3.9.pom
+Download https://repo.maven.apache.org/maven2/com/google/errorprone/error_prone_parent/2.0.18/error_prone_parent-2.0.18.pom
+Download https://repo.maven.apache.org/maven2/org/codehaus/mojo/mojo-parent/34/mojo-parent-34.pom
+Download https://repo.maven.apache.org/maven2/org/codehaus/codehaus-parent/4/codehaus-parent-4.pom
+Download https://repo.maven.apache.org/maven2/com/google/j2objc/j2objc-annotations/1.1/j2objc-annotations-1.1.jar
+Download https://repo.maven.apache.org/maven2/com/google/guava/guava/23.0/guava-23.0.jar
+Download https://repo.maven.apache.org/maven2/org/codehaus/mojo/animal-sniffer-annotations/1.14/animal-sniffer-annotations-1.14.jar
+Download https://repo.maven.apache.org/maven2/com/google/code/findbugs/jsr305/1.3.9/jsr305-1.3.9.jar
+Download https://repo.maven.apache.org/maven2/com/google/errorprone/error_prone_annotations/2.0.18/error_prone_annotations-2.0.18.jar
+Download https://repo.maven.apache.org/maven2/com/anatawa12/forge/separated/1.2-1.1.1/separated-1.2-1.1.1.jar
+> Task :mergeJars
+> Task :applyBinPatches
+> Task :downloadMcpTools
+Download https://maven.minecraftforge.net/de/oceanlabs/mcp/mcp_snapshot/20140925-1.7.10/mcp_snapshot-20140925-1.7.10.zip
+> Task :extractMcpData
+> Task :genSrgs
+
+> Task :deobfBinJar
+Applying SpecialSource...
+Applying Exceptor...
+Stripping synthetics...
+
+> Task :setupCIWorkspace
+> Task :compileApiJava NO-SOURCE
+> Task :processApiResources NO-SOURCE
+> Task :apiClasses UP-TO-DATE
+> Task :sourceMainJava
+Download https://repo.maven.apache.org/maven2/java3d/vecmath/1.3.1/vecmath-1.3.1.pom
+Download https://libraries.minecraft.net/com/mojang/realms/1.3.5/realms-1.3.5.pom
+Download https://repo.maven.apache.org/maven2/com/google/guava/guava/17.0/guava-17.0.pom
+Download https://repo.maven.apache.org/maven2/org/apache/commons/commons-lang3/3.3.2/commons-lang3-3.3.2.pom
+Download https://repo.maven.apache.org/maven2/io/netty/netty-all/4.0.10.Final/netty-all-4.0.10.Final.pom
+Download https://repo.maven.apache.org/maven2/commons-codec/commons-codec/1.9/commons-codec-1.9.pom
+Download https://repo.maven.apache.org/maven2/commons-io/commons-io/2.4/commons-io-2.4.pom
+Download https://repo.maven.apache.org/maven2/io/netty/netty-parent/4.0.10.Final/netty-parent-4.0.10.Final.pom
+Download https://repo.maven.apache.org/maven2/org/apache/commons/commons-parent/32/commons-parent-32.pom
+Download https://repo.maven.apache.org/maven2/com/google/guava/guava-parent/17.0/guava-parent-17.0.pom
+Download https://repo.maven.apache.org/maven2/org/apache/commons/commons-parent/25/commons-parent-25.pom
+Download https://repo.maven.apache.org/maven2/org/lwjgl/lwjgl/lwjgl_util/2.9.1/lwjgl_util-2.9.1.pom
+Download https://libraries.minecraft.net/com/mojang/authlib/1.5.16/authlib-1.5.16.pom
+Download https://libraries.minecraft.net/tv/twitch/twitch/5.16/twitch-5.16.pom
+Download https://libraries.minecraft.net/tv/twitch/twitch-external-platform/4.5/twitch-external-platform-4.5.pom
+Download https://libraries.minecraft.net/tv/twitch/twitch-platform/5.16/twitch-platform-5.16.pom
+Download https://maven.minecraftforge.net/org/scala-lang/scala-swing_2.11/1.0.1/scala-swing_2.11-1.0.1.jar
+Download https://libraries.minecraft.net/com/mojang/realms/1.3.5/realms-1.3.5.jar
+Download https://maven.minecraftforge.net/org/scala-lang/scala-parser-combinators_2.11/1.0.1/scala-parser-combinators_2.11-1.0.1.jar
+Download https://maven.minecraftforge.net/org/scala-lang/scala-xml_2.11/1.0.2/scala-xml_2.11-1.0.2.jar
+Download https://repo.maven.apache.org/maven2/java3d/vecmath/1.3.1/vecmath-1.3.1.jar
+Download https://repo.maven.apache.org/maven2/io/netty/netty-all/4.0.10.Final/netty-all-4.0.10.Final.jar
+Download https://repo.maven.apache.org/maven2/com/google/guava/guava/17.0/guava-17.0.jar
+Download https://libraries.minecraft.net/com/mojang/authlib/1.5.16/authlib-1.5.16.jar
+Download https://repo.maven.apache.org/maven2/org/apache/commons/commons-lang3/3.3.2/commons-lang3-3.3.2.jar
+Download https://repo.maven.apache.org/maven2/commons-io/commons-io/2.4/commons-io-2.4.jar
+Download https://repo.maven.apache.org/maven2/commons-codec/commons-codec/1.9/commons-codec-1.9.jar
+Download https://repo.maven.apache.org/maven2/org/lwjgl/lwjgl/lwjgl_util/2.9.1/lwjgl_util-2.9.1.jar
+Download https://libraries.minecraft.net/tv/twitch/twitch/5.16/twitch-5.16.jar
+Download https://libraries.minecraft.net/tv/twitch/twitch-platform/5.16/twitch-platform-5.16-natives-windows-64.jar
+Download https://libraries.minecraft.net/tv/twitch/twitch-platform/5.16/twitch-platform-5.16-natives-windows-32.jar
+Download https://libraries.minecraft.net/tv/twitch/twitch-external-platform/4.5/twitch-external-platform-4.5-natives-windows-64.jar
+Download https://libraries.minecraft.net/tv/twitch/twitch-platform/5.16/twitch-platform-5.16-natives-osx.jar
+Download https://libraries.minecraft.net/tv/twitch/twitch-external-platform/4.5/twitch-external-platform-4.5-natives-windows-32.jar
+
+> Task :compileJava
+
+> Task :compileJava FAILED
+13 actionable tasks: 13 executed
+
+STDERR:
+F:\vibecode事情\MC模组\Chunk Porter-wt\t35\legacy-1.7.10\build\sources\java\com\chunkporter\legacy7\RegistrySnapshotAdapter.java:14: 错误: 程序包net.minecraftforge.fml.common.registry不存在
+import net.minecraftforge.fml.common.registry.GameData;
+                                             ^
+F:\vibecode事情\MC模组\Chunk Porter-wt\t35\legacy-1.7.10\build\sources\java\com\chunkporter\legacy7\RegistrySnapshotAdapter.java:49: 错误: 程序包net.minecraftforge.fml.common.registry不存在
+        final net.minecraftforge.fml.common.registry.FMLControlledNamespacedRegistry<Block> blocks =
+                                                    ^
+F:\vibecode事情\MC模组\Chunk Porter-wt\t35\legacy-1.7.10\build\sources\java\com\chunkporter\legacy7\RegistrySnapshotAdapter.java:50: 错误: 找不到符号
+                GameData.getBlockRegistry();
+                ^
+  符号:   变量 GameData
+  位置: 类 RegistrySnapshotAdapter
+F:\vibecode事情\MC模组\Chunk Porter-wt\t35\legacy-1.7.10\build\sources\java\com\chunkporter\legacy7\RegistrySnapshotAdapter.java:70: 错误: 程序包net.minecraftforge.fml.common.registry不存在
+        final net.minecraftforge.fml.common.registry.FMLControlledNamespacedRegistry<Item> items =
+                                                    ^
+F:\vibecode事情\MC模组\Chunk Porter-wt\t35\legacy-1.7.10\build\sources\java\com\chunkporter\legacy7\RegistrySnapshotAdapter.java:71: 错误: 找不到符号
+                GameData.getItemRegistry();
+                ^
+  符号:   变量 GameData
+  位置: 类 RegistrySnapshotAdapter
+F:\vibecode事情\MC模组\Chunk Porter-wt\t35\legacy-1.7.10\build\sources\java\com\chunkporter\legacy7\RegistrySnapshotAdapter.java:87: 错误: biomeList 在 BiomeGenBase 中是 private 访问控制
+                if (biomeId < 0 || biomeId >= BiomeGenBase.biomeList.length) {
+                                                          ^
+F:\vibecode事情\MC模组\Chunk Porter-wt\t35\legacy-1.7.10\build\sources\java\com\chunkporter\legacy7\RegistrySnapshotAdapter.java:90: 错误: biomeList 在 BiomeGenBase 中是 private 访问控制
+                BiomeGenBase biome = BiomeGenBase.biomeList[biomeId];
+                                                 ^
+F:\vibecode事情\MC模组\Chunk Porter-wt\t35\legacy-1.7.10\build\sources\java\com\chunkporter\legacy7\RegistrySnapshotAdapter.java:105: 错误: 程序包net.minecraftforge.fml.common.registry不存在
+        final net.minecraftforge.fml.common.registry.FMLControlledNamespacedRegistry<Block> blocks =
+                                                    ^
+F:\vibecode事情\MC模组\Chunk Porter-wt\t35\legacy-1.7.10\build\sources\java\com\chunkporter\legacy7\RegistrySnapshotAdapter.java:106: 错误: 找不到符号
+                GameData.getBlockRegistry();
+                ^
+  符号:   变量 GameData
+  位置: 类 RegistrySnapshotAdapter
+F:\vibecode事情\MC模组\Chunk Porter-wt\t35\legacy-1.7.10\build\sources\java\com\chunkporter\legacy7\RegistrySnapshotAdapter.java:121: 错误: 程序包net.minecraftforge.fml.common.registry不存在
+        final net.minecraftforge.fml.common.registry.FMLControlledNamespacedRegistry<Item> items =
+                                                    ^
+F:\vibecode事情\MC模组\Chunk Porter-wt\t35\legacy-1.7.10\build\sources\java\com\chunkporter\legacy7\RegistrySnapshotAdapter.java:122: 错误: 找不到符号
+                GameData.getItemRegistry();
+                ^
+  符号:   变量 GameData
+  位置: 类 RegistrySnapshotAdapter
+F:\vibecode事情\MC模组\Chunk Porter-wt\t35\legacy-1.7.10\build\sources\java\com\chunkporter\legacy7\RegistrySnapshotAdapter.java:137: 错误: biomeList 在 BiomeGenBase 中是 private 访问控制
+                for (int i = 0; i < BiomeGenBase.biomeList.length; i++) {
+                                                ^
+F:\vibecode事情\MC模组\Chunk Porter-wt\t35\legacy-1.7.10\build\sources\java\com\chunkporter\legacy7\RegistrySnapshotAdapter.java:138: 错误: biomeList 在 BiomeGenBase 中是 private 访问控制
+                    BiomeGenBase biome = BiomeGenBase.biomeList[i];
+                                                     ^
+13 个错误
+
+FAILURE: Build failed with an exception.
+
+* What went wrong:
+Execution failed for task ':compileJava'.
+> Compilation failed; see the compiler error output for details.
+
+* Try:
+Run with --stacktrace option to get the stack trace. Run with --info or --debug option to get more log output. Run with --scan to get full insights.
+
+* Get more help at https://help.gradle.org
+
+BUILD FAILED in 3m 29s
+
+
+# ===== second run (API names fixed against deobfed.jar javap) exit=0 elapsed=10s
+
+To honour the JVM settings for this build a new JVM will be forked. Please consider using the daemon: https://docs.gradle.org/4.9/userguide/gradle_daemon.html.
+Daemon will be stopped at the end of the build stopping after processing
+
+> Configure project :
+#################################################
+         ForgeGradle 1.2-1.1.1-c3bdf03        
+   https://github.com/anatawa12/ForgeGradle-1.2  
+#################################################
+               Powered by MCP snapshot_20140925               
+             http://modcoderpack.com             
+         by: Searge, ProfMobius, Fesh0r,         
+         R4wk, ZeuX, IngisKahn, bspkrs           
+#################################################
+
+The minecraft forge's official maven repository has been moved to
+https://maven.minecraftforge.net/. Currently redirection from previous location
+previous location to new location is alive but we don't know
+when it will stop so I especially recommend to change repository url.
+
+> Task :getVersionJsonIndex UP-TO-DATE
+> Task :getVersionJson UP-TO-DATE
+> Task :downloadClient UP-TO-DATE
+> Task :downloadServer UP-TO-DATE
+> Task :extractUserDev UP-TO-DATE
+> Task :mergeJars SKIPPED
+> Task :applyBinPatches UP-TO-DATE
+> Task :downloadMcpTools UP-TO-DATE
+> Task :extractMcpData UP-TO-DATE
+> Task :genSrgs UP-TO-DATE
+> Task :deobfBinJar SKIPPED
+> Task :compileApiJava NO-SOURCE
+> Task :processApiResources NO-SOURCE
+> Task :apiClasses UP-TO-DATE
+> Task :sourceMainJava
+> Task :compileJava
+> Task :processResources
+> Task :classes
+> Task :jar
+> Task :compileTestJava NO-SOURCE
+> Task :processTestResources NO-SOURCE
+> Task :testClasses UP-TO-DATE
+> Task :test NO-SOURCE
+> Task :reobf
+> Task :assemble
+> Task :check UP-TO-DATE
+> Task :build
+
+BUILD SUCCESSFUL in 9s
+14 actionable tasks: 5 executed, 9 up-to-date

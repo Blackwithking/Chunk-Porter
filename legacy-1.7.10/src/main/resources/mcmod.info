@@ -1,0 +1,16 @@
+[
+{
+  "modid": "chunkporter",
+  "name": "Chunk Porter",
+  "description": "Export a chunk range to a .cport file and port it into a new world. (1.7.10 legacy numeric-id target.)",
+  "version": "${version}",
+  "mcversion": "${mcversion}",
+  "url": "",
+  "updateUrl": "",
+  "authorList": ["chunk-porter"],
+  "credits": "",
+  "logoFile": "",
+  "screenshots": [],
+  "dependencies": []
+}
+]

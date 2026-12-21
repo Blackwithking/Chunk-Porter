@@ -611,3 +611,83 @@ targets verified — `qa/T29/build.log`), `:core:test` green (402 tests —
 Live in-game regression is deferred to the T37/T17 harness (the MCP launcher
 cannot run 1.14.4 here); see `qa/T29/DEFERRED-STATUS.md`.
 
+## 13. 1.7.10 target (`legacy-1.7.10`, T35) — the pre-IBlockState era
+
+1.7.10 is the oldest supported band: numeric block ids with no state system at
+all, the pre-DataVersion `Level` chunk layout, un-namespaced short tile-entity
+ids (`Chest`, `Trap`, `Furnace`, ...) and ForgeGradle 1.2-era tooling. Every
+layout fact was verified against the real vanilla 1.7.10 client jar
+(SHA-1 `e80d9b3bf5085002218d4be59e668bac718abbc6`, official Mojang object
+store) and is documented in `docs/era-1.7.10.md`; the conversion engine is
+`Legacy7SectionCodec` (core, pure Java 8) reusing the T33 machinery
+(`LegacyNumericCodec.buildLegacySection`, `biomeSection`, `LegacyItemCodec`).
+T36 owns the capture/import glue on top (S21PacketChunkData wire, region
+write-back, world creation).
+
+### 13.1 Standalone build (ForgeGradle 1.2 era)
+
+Same isolation scheme as §10.1: `legacy-1.7.10/` is a self-contained Gradle
+build (wrapper Gradle 4.9 via the Tencent mirror, JDK 8 toolchain at
+`C:/Tools/jdk8/jdk8u514-b01`, `core` injected as the pre-built Java 8 jar,
+`releaseJar` copies the artifact to `releases/`). The main repo's
+`settings.gradle` does not include it.
+
+Toolchain selection (probes in `qa/T35/original-toolchain-probes.txt`):
+
+- The ORIGINAL `net.minecraftforge.gradle:ForgeGradle:1.2-SNAPSHOT` is still
+  hosted on `maven.minecraftforge.net`, but it downloads Minecraft from
+  `s3.amazonaws.com/Minecraft.Download` (dead — DNS no longer resolves) and
+  MCP mappings from `mcpbot.bspk.rs` (dead — DNS no longer resolves). Recorded
+  as the would-be blocker; not used.
+- The build uses the maintained anatawa12 fork
+  `com.anatawa12.forge:ForgeGradle:1.2-1.1.1` (Maven Central). Verified by
+  decompiling the plugin jar: its s3 constants are dead code (no referencing
+  classes), the version JSON resolves through the live piston-meta manifest and
+  MCP mappings through `maven.minecraftforge.net/de/oceanlabs/mcp`
+  (`snapshot_20140925`, the newest hosted 1.7.10 snapshot).
+- Result: `legacy-1.7.10` `setupCIWorkspace build releaseJar` → `BUILD
+  SUCCESSFUL` (`qa/T35/build.log`), producing the reobfuscated
+  `chunkporter-1.7.10-forge-1.0.0-alpha.1.jar` (155 bundled core classes, Java 8
+  bytecode, `mcmod.info` version-expanded).
+- **JDK 7 is not installed on this machine** (only the T28 JDK 8 toolchain and
+  JRE 8). It is not required for this mod: the glue compiles with Java 8 sources
+  and the 1.7.10 Forge runtime runs on Java 8. Compiled-era honesty is recorded
+  here rather than installing around it.
+
+### 13.2 Registry glue and hook contract
+
+- `RegistrySnapshotAdapter` (legacy-1.7.10) builds the era tables from the live
+  FML registries. API names verified by `javap` against the FG-generated
+  deobf jar (`build/tmp/deobfBinJar/deobfed.jar`), not from memory:
+  `cpw.mods.fml.common.registry.GameData.getBlockRegistry()/getItemRegistry()`
+  (1.7.10 FML is `cpw.mods.fml`, not `net.minecraftforge.fml`),
+  `FMLControlledNamespacedRegistry#getObjectById/getObject` and the inherited
+  `RegistryNamespaced#getNameForObject/getIDForObject`, and
+  `BiomeGenBase.getBiomeGenArray()` (`biomeList` itself is private in MCP).
+- 1.7.10 has **no IBlockState** — there is no T33-style state expansion. The
+  reversible contract is the core `cport_legacy_meta` marker: the glue resolver
+  emits `{Name, cport_legacy_meta}` with the raw 4-bit metadata, and the codec
+  keeps `(Name, Properties, marker)` as the palette identity, so the round trip
+  is exact with no per-block metadata table. Bare 1.7.10 registry names
+  (`stone`, mod entries as `modid.name`) are normalized to
+  `minecraft:<name>` on export.
+- **Chunk baseline hook for T36**: `S21PacketChunkData` (plan-sourced; the
+  packet payload carries no heightmap and carries the Add/extended-id nibble
+  arrays on the wire; tile entities ride separately). 1.7.10 Forge has no Mixin
+  support — same coremod/ASM seam as 1.12.2 (§10.2). T36 deliverable; the jar
+  already carries `launchwrapper`/`asm-debug-all` as compile-time dependencies
+  for it.
+
+### 13.3 Verification status
+
+- `:core:test` (JDK 17, `--release 8` bytecode): 460 tests, 0 failures —
+  including 15 in `Legacy7SectionCodecTest` (same-era round trip incl.
+  Add-carrying modded sections and the `cport_legacy_meta` contract, verbatim
+  Biomes/HeightMap retention, short tile-entity ids, era error contract, and
+  the golden binary fixture `legacy-1.7.10.nbt`).
+- `qa/T35/` carries the evidence: `roundtrip-1.7.10.txt`, `roundtrip-PASS`,
+  `nbt-diff.txt` (all produced by `qa/T35/LegacyFixtureTool35.java` **compiled
+  and executed under the JDK 8 toolchain** — Java 8 runtime proof),
+  `build.log` (standalone FG 1.2 build), `build-core-test.log`,
+  `original-toolchain-probes.txt`, and `DEFERRED-STATUS.md`.
+

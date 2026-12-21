@@ -28,7 +28,12 @@ dist/
 
 # Standalone legacy build artifacts
 qa/T33/tool-classes8/
+qa/T35/classes/
+qa/T35/work/
 releases/
 legacy-1.12.2/.gradle/
 legacy-1.12.2/build/
 legacy-1.12.2/run/
+legacy-1.7.10/.gradle/
+legacy-1.7.10/build/
+legacy-1.7.10/run/
