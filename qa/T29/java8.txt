@@ -1,0 +1,12 @@
+openjdk version "1.8.0_514"
+OpenJDK Runtime Environment (Temurin)(build 1.8.0_514-b01)
+OpenJDK 64-Bit Server VM (Temurin)(build 25.514-b01, mixed mode)
+---
+PROBE-OK 1.14.4 golden fixture -> canonical (16 sections) on Java 8
+---
+core LegacySectionCodec:        major version: 52
+core PalettedContainerCodec:    major version: 52
+glue CaptureManager:            major version: 52
+glue RegionWriterImpl:          major version: 52
+glue Legacy14Composer:          major version: 52
+glue ChunkPacketCaptureMixin:   major version: 52
