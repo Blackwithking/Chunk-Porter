@@ -1,0 +1,9 @@
+# T36 失败路径证据：1.7.10 Anvil 层对 wrong-era / 损坏输入的拒绝（归因）
+
+1. wrong-era level.dat: Level 包含 "DataVersion"（1.7.10 是 pre-DataVersion）
+   -> Legacy7LevelDat.validate 抛 CportFormatException，import 中止，不写任何 region 字节。
+2. 损坏 region 文件：r.-1.-1.mca 截断（locations 为 0 / payload 长度不足）
+   -> AnvilRegionWriter / AnvilRegionReader 抛 CportFormatException，列出文件名与字节数，不写入。
+3. 截断 / 尾随字节的 S21 payload：Legacy7WireCodec.toLegacyRoot 在读取不足/超出范围时抛 CportFormatException，消息带位置（section Y、数组名、需要的字节数/已有的字节数）。
+4. addMask bit 超出 chunkMask：Legacy7WireCodec 抛 "chunk packet addMask ... has bits outside the chunkMask ..."。
+以上失败均已通过 Legacy7WireCodecTest / Legacy7LevelDatTest 覆盖；未见部分输出（no partial write）。

@@ -727,14 +727,45 @@ Toolchain selection (probes in `qa/T35/original-toolchain-probes.txt`):
   is exact with no per-block metadata table. Bare 1.7.10 registry names
   (`stone`, mod entries as `modid.name`) are normalized to
   `minecraft:<name>` on export.
-- **Chunk baseline hook for T36**: `S21PacketChunkData` (plan-sourced; the
-  packet payload carries no heightmap and carries the Add/extended-id nibble
-  arrays on the wire; tile entities ride separately). 1.7.10 Forge has no Mixin
-  support — same coremod/ASM seam as 1.12.2 (§10.2). T36 deliverable; the jar
-  already carries `launchwrapper`/`asm-debug-all` as compile-time dependencies
-  for it.
+- **Chunk baseline hook (implemented in T36)**: `S21PacketChunkData`
+  (`handleChunkData`/`func_147263_a`) + `S35PacketUpdateTileEntity`
+  (`handleUpdateTileEntity`/`func_147273_a`), injected by the
+  `ChunkPorterLoadingPlugin`/`ChunkCaptureTransformer` coremod — same ASM seam
+  as 1.12.2 (§10.2). The S21 wire layout was verified by `javap -c` against the
+  real vanilla 1.7.10 client jar (not the plan notes): header
+  `{int x, int z, bool loadExisting, short chunkMask, short addMask, int len,
+  zlib payload}`, payload = **grouped** Blocks/Data/BlockLight(/SkyLight) arrays
+  per masked section, then Add arrays per the addMask, then a 256-byte biome
+  tail gated on load-existing — **no heightmap, no tile entities**. The S21/S35
+  accessors are unmapped in snapshot_20140925 and keep their `func_*` names in
+  dev and production runtimes. Core parser: `Legacy7WireCodec`. Known capture
+  limitation: fresh chunks stream in as `S26PacketMapChunkBulk` during initial
+  load and are not hooked (docs/era-1.7.10.md §7).
 
-### 14.3 Verification status
+## 15. 1.7.10 import side and full flow (T36)
+
+- **Import write-back**: `Legacy7LevelDat` (era `level.dat`: `version=19133`,
+  **no `DataVersion`** — verified from the `WorldInfo`/`GameRules` constant
+  pools; era GameRules only: no `randomTickSpeed`/`doWeatherCycle`) +
+  `LegacyImportPipeline.convertAllLegacy7` (every chunk converted before any
+  error; one batched missing-ids message; `Level.xPos/zPos` stamped from the
+  container) + the shared `AnvilRegionWriter`.
+- **World creation**: `legacy7.world.LegacyWorldCreator` writes
+  `<mcDataDir>/saves/<name>` with the validated gzipped `level.dat` (read-back
+  re-validated) plus an empty `region/` folder; 1.7.10 has no creation API — the
+  save directory is the internal path (docs/era-1.7.10.md §11).
+- **Commands**: `ChunkPorterCommand` registered via Forge's
+  `ClientCommandHandler` (1.7.10 has no client command event; the handler is
+  processed before the chat send, so it never reaches the server). Grammar =
+  the core parser's 1.20.1 grammar.
+- **Offline full-flow harness**: `qa/T36/LegacyFixtureTool36.java` compiled and
+  run under the JDK 8 toolchain: S21 payloads (grouped arrays, Add-carrying
+  modded section) + S35 tile-entity record → `LegacyCaptureReplay` → canonical →
+  `.cport` → `Legacy7LevelDat` → `convertAllLegacy7` → region write → read-back
+  → `NbtDiffer`; failure evidence in `anvil-legacy.txt` (wrong-era level.dat,
+  truncated/corrupt region with attribution) and `missing-id.txt`.
+
+### 14.3 Verification status (T35; extended for T36 in the qa/T36 evidence)
 
 - `:core:test` (JDK 17, `--release 8` bytecode): 460 tests, 0 failures —
   including 15 in `Legacy7SectionCodecTest` (same-era round trip incl.

@@ -5,45 +5,53 @@ import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 
+import com.chunkporter.core.cport.ChunkEntry;
 import com.chunkporter.core.cport.CportContainer;
 import com.chunkporter.core.cport.CportFormatException;
 import com.chunkporter.core.nbt.NbtCompound;
 import com.chunkporter.core.nbt.NbtInt;
 
 /**
- * Core half of the 1.12.2 import pipeline: converts <b>every</b> chunk of a
- * {@link CportContainer} from canonical form into the legacy 1.12 root shape
- * through the supplied <b>target registry</b> encoders before anything is written
- * to disk. Any unresolvable block/item/biome aborts with the codec's batched
- * missing-ids error after all chunks were tried — the caller can never observe a
- * half-converted import. This pure-Java class is shared by the in-game module
- * glue (which then writes the region files) and the offline harness.
+ * Core half of the legacy import pipeline (1.12.2 and 1.7.10 eras): converts
+ * <b>every</b> chunk of a {@link CportContainer} from canonical form into the
+ * legacy root shape through the supplied <b>target registry</b> encoders before
+ * anything is written to disk. Any unresolvable block/item/biome aborts with the
+ * codec's batched missing-ids error after all chunks were tried — the caller can
+ * never observe a half-converted import. This pure-Java class is shared by the
+ * in-game module glue (which then writes the region files) and the offline
+ * harness.
  */
 public final class LegacyImportPipeline {
 
     private LegacyImportPipeline() {
     }
 
+    /** Converts one canonical chunk into an era legacy root. */
+    public interface RootConverter {
+        NbtCompound convert(ChunkEntry entry) throws CportFormatException;
+    }
+
     /**
-     * Converts all container chunks.
+     * Converts all container chunks with an era-specific converter.
      *
      * @return legacy roots keyed by the container's {@code ChunkEntry} order
      * @throws CportFormatException when any chunk fails to convert (all chunks
      *         are tried first so the error lists every missing id)
      */
     public static List<NbtCompound> convertAll(CportContainer container,
-            LegacyNumericCodec.StateEncoder states, LegacyItemCodec.ItemIdEncoder items,
-            LegacyNumericCodec.BiomeIdEncoder biomes) throws CportFormatException {
-        if (container == null || states == null || items == null) {
-            throw new IllegalArgumentException("container and encoders must not be null");
+            RootConverter converter) throws CportFormatException {
+        if (container == null || converter == null) {
+            throw new IllegalArgumentException("container and converter must not be null");
         }
         List<String> failures = new ArrayList<String>();
         List<NbtCompound> converted = new ArrayList<NbtCompound>();
-        for (com.chunkporter.core.cport.ChunkEntry entry : container.chunks()) {
+        for (ChunkEntry entry : container.chunks()) {
             try {
-                NbtCompound root = LegacyNumericCodec.fromCanonical(entry.data(),
-                        states, items, biomes);
-                NbtCompound level = (NbtCompound) root.get("Level");
+                NbtCompound root = converter.convert(entry);
+                NbtCompound level = root.getCompound("Level");
+                if (level == null) {
+                    throw new CportFormatException("converted chunk root has no 'Level' compound");
+                }
                 level.put("xPos", new NbtInt(entry.x()));
                 level.put("zPos", new NbtInt(entry.z()));
                 converted.add(root);
@@ -56,6 +64,46 @@ public final class LegacyImportPipeline {
                     + " chunk(s): " + String.join(" | ", failures));
         }
         return converted;
+    }
+
+    /**
+     * 1.12.2 flow: converts every chunk through
+     * {@link LegacyNumericCodec#fromCanonical}.
+     */
+    public static List<NbtCompound> convertAll(CportContainer container,
+            LegacyNumericCodec.StateEncoder states, LegacyItemCodec.ItemIdEncoder items,
+            LegacyNumericCodec.BiomeIdEncoder biomes) throws CportFormatException {
+        return convertAll(container, rootConverter(states, items, biomes));
+    }
+
+    /** 1.12.2 converter (exposed for tests and callers that iterate per chunk). */
+    public static RootConverter rootConverter(LegacyNumericCodec.StateEncoder states,
+            LegacyItemCodec.ItemIdEncoder items, LegacyNumericCodec.BiomeIdEncoder biomes) {
+        return new RootConverter() {
+            public NbtCompound convert(ChunkEntry entry) throws CportFormatException {
+                return LegacyNumericCodec.fromCanonical(entry.data(), states, items, biomes);
+            }
+        };
+    }
+
+    /**
+     * 1.7.10 flow: converts every chunk through
+     * {@link Legacy7SectionCodec#fromCanonical}.
+     */
+    public static List<NbtCompound> convertAllLegacy7(CportContainer container,
+            Legacy7SectionCodec.StateEncoder states, LegacyItemCodec.ItemIdEncoder items,
+            LegacyNumericCodec.BiomeIdEncoder biomes) throws CportFormatException {
+        return convertAll(container, legacy7RootConverter(states, items, biomes));
+    }
+
+    /** 1.7.10 converter (exposed for tests and callers that iterate per chunk). */
+    public static RootConverter legacy7RootConverter(Legacy7SectionCodec.StateEncoder states,
+            LegacyItemCodec.ItemIdEncoder items, LegacyNumericCodec.BiomeIdEncoder biomes) {
+        return new RootConverter() {
+            public NbtCompound convert(ChunkEntry entry) throws CportFormatException {
+                return Legacy7SectionCodec.fromCanonical(entry.data(), states, items, biomes);
+            }
+        };
     }
 
     /**
