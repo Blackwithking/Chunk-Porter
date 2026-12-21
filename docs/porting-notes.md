@@ -778,9 +778,9 @@ Toolchain selection (probes in `qa/T35/original-toolchain-probes.txt`):
   `build.log` (standalone FG 1.2 build), `build-core-test.log`,
   `original-toolchain-probes.txt`, and `DEFERRED-STATUS.md`.
 
-## 15. 1.16.5 targets (`forge-1.16.5`, `fabric-1.16.5`, T31)
+## 16. 1.16.5 targets (`forge-1.16.5`, `fabric-1.16.5`, T31)
 
-### 15.1 Forge naming reality (MCP class names + official member names)
+### 16.1 Forge naming reality (MCP class names + official member names)
 
 ForgeGradle 6 with `mappings channel: 'official'` on the 1.14–1.16 band does
 NOT produce full Mojang class names (that is what Loom's
@@ -812,7 +812,7 @@ IDENTITY class lines (MCP class name = SRG class name) plus the member rows with
 source-side descriptors — the 1.14.4 layout works verbatim because the hooked
 members did not change between 1.14.4 and 1.16.5.
 
-### 15.2 Forge API drift fixed in the 1.16.5 glue
+### 16.2 Forge API drift fixed in the 1.16.5 glue
 
 - `SMultiBlockChangePacket` was rewritten in 1.16.2: no `UpdateData` inner
   class, no `getUpdates()`; use `runUpdates(BiConsumer<BlockPos, BlockState>)`.
@@ -836,7 +836,7 @@ members did not change between 1.14.4 and 1.16.5.
 - Dimension identity is `World#dimension()` (`RegistryKey<World>`, exists in
   1.16 already); `dimensionType()` returns `net.minecraft.world.DimensionType`.
 
-### 15.3 Capture-side section window
+### 16.3 Capture-side section window
 
 Every 1.16.5 dimension is 256 blocks tall: 16 sections, lowest Y 0 — there is no
 negative section Y anywhere in the band. `ExportPipeline` therefore pins the
@@ -846,7 +846,7 @@ would make `ChunkSectionCodec.readAll` demand 24 sections from a 16-section
 payload. (Committed `forge-1.14.4` still uses `DimensionWindow.of()` — a
 T29 follow-up, see `qa/T31/DEFERRED-STATUS.md`.)
 
-### 15.4 Chunk data (1.16 target direction)
+### 16.4 Chunk data (1.16 target direction)
 
 - Export (server): `ChunkSerializer.write` produces `{DataVersion=2586,
   Level:{...}}`; `core.anvil.LegacySectionCodec` already understands the
@@ -860,7 +860,7 @@ T29 follow-up, see `qa/T31/DEFERRED-STATUS.md`.)
 - `RegionFile` ctor changed to `(File regionFile, File cacheDir, boolean
   sync)`; `doesChunkExist`/`getChunkDataInputStream` keep their names.
 
-### 15.5 Fabric target
+### 16.5 Fabric target
 
 Loom 1.10.5 works fine for 1.16.5 (the plan's "old Loom" note is not a
 constraint): `minecraft com.mojang:minecraft:1.16.5` +
@@ -873,7 +873,7 @@ Loom generates `chunkporter-refmap.json` (intermediary targets) inside the
 jar automatically; command executors are stubs, mirroring the committed
 `fabric-1.20.1` module (the export pipeline is T10, not T31 scope).
 
-### 15.6 Verification status
+### 16.6 Verification status
 
 `:forge-1.16.5:build` green (29 tests, jar + reobf + refmap with all 9 SRG
 targets javap-verified against `forge-1.16.5-36.2.42-srg.jar`, core bundled
@@ -883,3 +883,106 @@ as Java 8 bytecode — `qa/T31/verdict-PASS-forge`),
 in-game regression is deferred with the T37/T17 batch; see
 `qa/T31/DEFERRED-STATUS.md`.
 
+## 17. 1.17.1 targets (`forge-1.17.1`, `fabric-1.17.1`, T32)
+
+The last legacy-band target: Minecraft 1.17.1, Forge 37.1.1 (the band's last
+build), Fabric API 0.46.1+1.17 (the band's last Fabric API build — the line is
+published as `+1.17`, not `+1.17.1`). The glue ships as Java 16 bytecode
+(`options.release = 16`: the band runs on a Java 16 runtime) while core stays
+Java 8; both build on the shared wrapper with the daemon JVM toolchain, and
+ForgeGradle's MCP pipeline requests a real **JDK 16** toolchain
+(`mcp_config` `java_target: 16`) — `.toolchain-t32/jdk-16.0.2` (Oracle OpenJDK
+16.0.2 GA, untracked) is registered in `gradle.properties`
+`org.gradle.java.installations.paths` next to the T28 JDK 8 path. Forge
+production runtime is SRG-named with the **new 1.17+ scheme**
+(`m_XXXXX_`/`f_XXXXX_`), so the module has its own
+`mixin-mappings.tsrg`; the runtime Mixin is 0.8.4 (Forge 37.1.1 POM) whose
+`CompatibilityLevel` enum supports JAVA_16, and the full crosswalk evidence is
+`qa/T32/srg-notes.txt`.
+
+### 17.1 Drift vs 1.16.5 (all verified by javap/client.txt — see `qa/T32/srg-notes.txt`)
+
+- **Official names already use the 1.17+ scheme.** The package/protocol
+  restructure happened at 1.17, so 1.17.1 official names match the 1.18.2 glue
+  for most classes (`ClientPacketListener`, `Level`, `CompoundTag`,
+  `ClientLevel`, `CompoundContainer`) — the 1.17 glue is therefore a hybrid:
+  the 1.18.2 module's capture/entity/network shape with the legacy-band data
+  layer of T29/T30.
+- **No chunk-with-light split yet.** `ClientboundLevelChunkWithLightPacket`
+  and `ClientboundLevelChunkPacketData` do not exist (both are 1.18 renames);
+  the column arrives in one `ClientboundLevelChunkPacket` with public
+  `getReadBuffer()` (FriendlyByteBuf), `getHeightmaps()`,
+  `getBlockEntitiesTags()` (a plain `List<CompoundTag>`, like 1.15) and
+  `getBiomes()`. The 1.18 `LevelChunkPacketDataAccessor` is therefore dropped:
+  no accessor is needed and the tsrg has no chunk-packet field entries.
+- **Block-entity packets carry an int, not a registry object.**
+  `ClientboundBlockEntityDataPacket.getType()` returns `int` (the 1.18
+  `BlockEntityType` payload arrives later); the capture records the int like
+  1.15 does and relies on the update tag's own `id` string.
+- **Section window** is the fixed 16 sections Y 0..15 (datapack height
+  extension is 1.18), and `LevelHeightAccessor.getMinSection()` /
+  `getSectionsCount()` already exist — `ExportPipeline` uses them like 1.18.
+- **Chunk NBT** is still the `{DataVersion, Level:{...}}` legacy root
+  (`Level` wrapper flattened only in 1.18) with `Level.Biomes` int[1024]
+  per-4×4×4-cell ids (unchanged since 1.15; the per-save dynamic registry only
+  arrives in 1.18, so ids are builtin-registry order) and non-straddling
+  `BlockStates` (v >= 2529) — the canonical layout already matches, so the
+  import composer passes section data through verbatim (no straddling re-pack,
+  unlike 1.14/1.15) and vanilla's singleton paletted container writes no data
+  stream. `DataVersion` = 2730.
+- **Entities live outside the chunk** (the 1.17 change): chunk NBT has no
+  `Level.Entities` and the import writes the same `{DataVersion, Position,
+  Entities}` entities-region entries as 1.18.
+- **RegionFile ctors**: `(File, File, boolean)` and
+  `(Path, Path, RegionFileVersion, boolean)`; the 1.18
+  `(Path, Path, boolean)` form does not exist yet.
+- **Forge APIs**: the whole network stack lives in
+  `net.minecraftforge.fmllegacy.network` (`NetworkEvent`, `NetworkRegistry`,
+  `simple.SimpleChannel`, `NetworkDirection`, `PacketDistributor` — the
+  `net.minecraftforge.network` package is a 1.18 rename). Screen events are
+  still `GuiScreenEvent.InitGuiEvent` (`getGui()`, `getWidgetList()`,
+  `addWidget`/`removeWidget`); `ScreenEvent.InitScreenEvent` is 1.18.
+  **No `RegisterClientCommandsEvent`** (the client command dispatcher event
+  only exists from 1.18 on, verified against the mapped 37.1.1 jar) — the
+  client command layer intercepts `ClientChatEvent` like 1.14.4, which works
+  because 1.17 chat still routes every line through
+  `Screen#sendMessage` -> `ForgeEventFactory#onClientSendMessage` (verified by
+  disassembling `Screen.sendMessage`), unlike the 1.19+ chat/command split.
+- **No `com.mojang.logging.LogUtils`** yet (1.18): the glue logs through
+  `org.apache.logging.log4j.LogManager`. `net.minecraft.resources.RegistryOps`
+  is `RegistryReadOps` in 1.17.
+- **No `WorldStem`** (1.18): world creation is `WorldPreset` (client-side,
+  `NORMAL` public, `FLAT` private in 1.17) + `PrimaryLevelData` +
+  `LevelStorageAccess#saveDataTag` + `Minecraft#loadLevel`;
+  `LevelStorageAccess` has no `close()` and no `getDimensionPath()`, and the
+  dimension folder comes from
+  `DimensionType.getStorageFolder(ResourceKey, File)`. There is no void preset
+  (it arrives in 1.18), so `THE_VOID` falls back to an empty-layer superflat
+  with the void biome (same documented fallback as 1.14/1.15).
+- **Fabric API 0.46.x** keeps the event/network surfaces the 1.18 glue uses
+  (client commands v1, networking v1, screen v1) — the fabric module only
+  needed the packet-shape and logging drift above; Loom 1.10.5 remaps the mod
+  to intermediary exactly like every other band.
+
+### 17.2 Environment note for future bring-ups
+
+BMCLAPI intermittently serves its anti-bot HTML page (200 + `<script>`) to
+Java HTTP clients for Forge-maven paths, which ForgeGradle then caches as a
+corrupt archive ("zip END header not found"); the page itself is saved as the
+artifact. Reseeding the cache file with the sha1-verified real zip fixes a
+single run but FG re-downloads the alias artifacts on the next run. The stable
+fix is `-PchinaMirrors=false` for 1.17.1 builds (the real Forge maven and
+piston are reachable here), recorded in `qa/T32/srg-notes.txt`.
+
+### 17.3 Verification status
+
+`:forge-1.17.1:build` green (30 tests; jar + reobf + refmap with all 11 SRG
+targets crosswalk-verified — `qa/T32/forge-build.log`, `qa/T32/srg-notes.txt`),
+`:fabric-1.17.1:build` green (remap to intermediary verified from the built
+jar — `qa/T32/fabric-build.log`). Glue + bundled core ship as major-60 /
+major-52 bytecode (verified from the built jars). The plan's QA failure path
+(a record / pattern-matching `instanceof` rejected under a Java 8/11 release
+target, compiled fine at `--release 16`) is captured in `qa/T32/java16.txt`.
+Live in-game regression is deferred to the T37/T17 harness (same constraint as
+the other legacy bands); see `qa/T32/DEFERRED-STATUS.md` — no live PASS is
+claimed anywhere.

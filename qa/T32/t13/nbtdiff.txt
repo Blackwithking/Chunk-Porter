@@ -1,0 +1,9 @@
+Chunk Porter T13 offline round trip (1.17.1 target)
+source: synthetic canonical chunks (no recording cache on this machine)
+interchange file: F:\vibecode事情\MC模组\Chunk Porter-wt\t32\qa\T32\t13\import-sample.cport (545 bytes)
+
+chunk (0,0): 16 sections, 0 block entities, Heightmaps present=true -> OK
+chunk (1,0): 16 sections, 0 block entities, Heightmaps present=true -> OK
+chunk (0,1): 16 sections, 0 block entities, Heightmaps present=true -> OK
+
+RESULT: PASS - 0 differences

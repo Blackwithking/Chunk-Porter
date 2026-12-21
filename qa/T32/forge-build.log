@@ -1,0 +1,180 @@
+To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/8.14.3/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
+Daemon JVM discovery is an incubating feature.
+Daemon will be stopped at the end of the build 
+
+> Configure project :fabric-1.17.1
+Fabric Loom: 1.10.5
+
+> Configure project :fabric-1.18.2
+Fabric Loom: 1.10.5
+
+> Configure project :fabric-1.19.2
+Fabric Loom: 1.10.5
+
+> Configure project :fabric-1.20.1
+Fabric Loom: 1.10.5
+
+> Configure project :fabric-1.20.2
+Fabric Loom: 1.10.5
+
+> Configure project :fabric-1.20.4
+Fabric Loom: 1.10.5
+
+> Configure project :fabric-1.20.6
+Fabric Loom: 1.10.5
+
+> Configure project :fabric-1.21.1
+Fabric Loom: 1.10.5
+
+> Configure project :forge-1.14.4
+Java: 21.0.3, JVM: 21.0.3+7-LTS-152 (Oracle Corporation), Arch: amd64
+Neither the 'eclipse' nor the 'idea' plugins were found, but IDE resource copy has been enabled.
+
+> Configure project :forge-1.15.2
+Java: 21.0.3, JVM: 21.0.3+7-LTS-152 (Oracle Corporation), Arch: amd64
+Neither the 'eclipse' nor the 'idea' plugins were found, but IDE resource copy has been enabled.
+
+> Configure project :forge-1.17.1
+Java: 21.0.3, JVM: 21.0.3+7-LTS-152 (Oracle Corporation), Arch: amd64
+Neither the 'eclipse' nor the 'idea' plugins were found, but IDE resource copy has been enabled.
+
+> Configure project :forge-1.18.2
+Java: 21.0.3, JVM: 21.0.3+7-LTS-152 (Oracle Corporation), Arch: amd64
+Neither the 'eclipse' nor the 'idea' plugins were found, but IDE resource copy has been enabled.
+
+> Configure project :forge-1.19.2
+Java: 21.0.3, JVM: 21.0.3+7-LTS-152 (Oracle Corporation), Arch: amd64
+Neither the 'eclipse' nor the 'idea' plugins were found, but IDE resource copy has been enabled.
+
+> Configure project :forge-1.20.1
+Java: 21.0.3, JVM: 21.0.3+7-LTS-152 (Oracle Corporation), Arch: amd64
+Neither the 'eclipse' nor the 'idea' plugins were found, but IDE resource copy has been enabled.
+
+> Configure project :forge-1.20.2
+Java: 21.0.3, JVM: 21.0.3+7-LTS-152 (Oracle Corporation), Arch: amd64
+Neither the 'eclipse' nor the 'idea' plugins were found, but IDE resource copy has been enabled.
+
+> Configure project :forge-1.20.4
+Java: 21.0.3, JVM: 21.0.3+7-LTS-152 (Oracle Corporation), Arch: amd64
+Neither the 'eclipse' nor the 'idea' plugins were found, but IDE resource copy has been enabled.
+
+> Configure project :forge-1.20.6
+Java: 21.0.3, JVM: 21.0.3+7-LTS-152 (Oracle Corporation), Arch: amd64
+Neither the 'eclipse' nor the 'idea' plugins were found, but IDE resource copy has been enabled.
+
+> Configure project :forge-1.21.1
+Java: 21.0.3, JVM: 21.0.3+7-LTS-152 (Oracle Corporation), Arch: amd64
+Neither the 'eclipse' nor the 'idea' plugins were found, but IDE resource copy has been enabled.
+
+> Configure project :neoforge-1.20.4
+Java: 21.0.3, JVM: 21.0.3+7-LTS-152 (Oracle Corporation), Arch: amd64
+
+> Configure project :neoforge-1.20.6
+Java: 21.0.3, JVM: 21.0.3+7-LTS-152 (Oracle Corporation), Arch: amd64
+
+> Configure project :neoforge-1.21.1
+Java: 21.0.3, JVM: 21.0.3+7-LTS-152 (Oracle Corporation), Arch: amd64
+
+> Task :core:compileJava UP-TO-DATE
+> Task :core:processResources NO-SOURCE
+> Task :core:classes UP-TO-DATE
+> Task :forge-1.17.1:compileJava UP-TO-DATE
+> Task :forge-1.17.1:processResources UP-TO-DATE
+> Task :forge-1.17.1:classes UP-TO-DATE
+> Task :forge-1.17.1:jar
+> Task :forge-1.17.1:downloadMcpConfig
+> Task :forge-1.17.1:extractSrg UP-TO-DATE
+> Task :forge-1.17.1:createMcpToSrg UP-TO-DATE
+> Task :forge-1.17.1:reobfJar
+> Task :forge-1.17.1:jarJar SKIPPED
+> Task :forge-1.17.1:reobfJarJar SKIPPED
+> Task :forge-1.17.1:assemble
+> Task :core:jar UP-TO-DATE
+> Task :forge-1.17.1:compileTestJava
+> Task :forge-1.17.1:processTestResources NO-SOURCE
+> Task :forge-1.17.1:testClasses
+
+> Task :forge-1.17.1:test
+
+IntoCurrentOfflineProofTest > aFailingBackupAbortsBeforeAnyRegionFileIsTouched() PASSED
+
+IntoCurrentOfflineProofTest > atPlacesTheImportedRangeMinCornerAtTheBlockPosition() PASSED
+
+IntoCurrentOfflineProofTest > backupThenRewriteThenRollbackRestoresTheSaveByteForByte() PASSED
+
+RegionWriterIntegrationTest > offlineRoundTripMatchesCanonical() PASSED
+
+RegionWriterIntegrationTest > toOriginTranslatesChunksBlockEntitiesEntitiesAndTicks() PASSED
+
+RegionWriterIntegrationTest > entitiesGoIntoTheEntitiesRegionNotIntoTheChunk() PASSED
+
+RegionWriterIntegrationTest > entityMergeKeepsExistingAndSkipsDuplicateUuids() PASSED
+
+RegionWriterIntegrationTest > missingBiomeFailsWithNamesAndWritesNothing() PASSED
+
+RegionWriterIntegrationTest > multiBiomeColumnArrivesPerCellNotPerColumn() PASSED
+
+RegionWriterIntegrationTest > atFlagMovesTheRangeCentreToTheGivenColumn() PASSED
+
+RegionWriterIntegrationTest > spawnSitsOnTopOfTheHighestBlockAboveTheRangeCentre() PASSED
+
+ConfigValidationTest > unknownGeneratorFallsBackToFlatWithWarning() PASSED
+
+ConfigValidationTest > zeroFrameSizeFallsBackToDefaultWithWarning() PASSED
+
+ConfigValidationTest > nullCacheDirectoryFallsBackToDefaultWithWarning() PASSED
+
+ConfigValidationTest > legalWindowPassesThrough() PASSED
+
+ConfigValidationTest > missingFrameSizeFallsBackToDefaultWithWarning() PASSED
+
+ConfigValidationTest > blankGeneratorFallsBackToFlatWithWarning() PASSED
+
+ConfigValidationTest > legalFrameSizesPassThroughUnchanged() PASSED
+
+ConfigValidationTest > everyLegalGeneratorPassesThroughUnchanged() PASSED
+
+ConfigValidationTest > blankCacheDirectoryFallsBackToDefaultWithWarning() PASSED
+
+ConfigValidationTest > validCacheDirectoryPassesThroughTrimmed() PASSED
+
+ConfigValidationTest > missingThresholdFallsBackToOneGibWithWarning() PASSED
+
+ConfigValidationTest > negativeThresholdFallsBackToOneGibWithWarning() PASSED
+
+ConfigValidationTest > invalidValuesAreSummarizedIntoTheQaReport() PASSED
+
+ConfigValidationTest > zeroWindowFallsBackToEightWithWarning() PASSED
+
+ConfigValidationTest > oversizedWindowFallsBackToEightWithWarning() PASSED
+
+ConfigValidationTest > oversizedFrameIsClampedToTheWireCeilingWithWarning() PASSED
+
+ConfigValidationTest > thresholdEdgeValuesPassThrough() PASSED
+
+LangParityTest > zhTranslationsArePresentForTheGuiKeys() PASSED
+
+LangParityTest > bothFilesCarryTheIdenticalKeySet() STANDARD_OUT
+    [lang-parity] T19 lang parity report
+    [lang-parity] en_us.json keys: 84
+    [lang-parity] zh_cn.json keys: 84
+    [lang-parity] missing in zh_cn: (none)
+    [lang-parity] missing in en_us: (none)
+    [lang-parity] verdict: PARITY OK (84 identical keys, placeholders match)
+
+LangParityTest > bothFilesCarryTheIdenticalKeySet() PASSED
+
+> Task :forge-1.17.1:check
+> Task :forge-1.17.1:build
+
+[Incubating] Problems report is available at: file:///F:/vibecode%E4%BA%8B%E6%83%85/MC%E6%A8%A1%E7%BB%84/Chunk%20Porter-wt/t32/build/reports/problems/problems-report.html
+
+Deprecated Gradle features were used in this build, making it incompatible with Gradle 9.0.
+
+You can use '--warning-mode all' to show the individual deprecation warnings and determine if they come from your own scripts or plugins.
+
+For more on this, please refer to https://docs.gradle.org/8.14.3/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
+
+BUILD SUCCESSFUL in 41s
+11 actionable tasks: 5 executed, 6 up-to-date
+EXIT:0

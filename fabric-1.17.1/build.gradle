@@ -1,0 +1,88 @@
+plugins {
+    id 'fabric-loom' version '1.10.5'
+}
+
+version = mod_version
+group = mod_group_id
+
+base {
+    archivesName = mod_id
+}
+
+// Minecraft 1.17.1 runs on a Java 16 runtime; the Fabric glue ships as Java 16
+// bytecode (--release 16, below) while core stays Java 8 — both load on the
+// 16 runtime. The module compiles with the JDK 17 toolchain.
+java.toolchain.languageVersion = JavaLanguageVersion.of(17)
+
+repositories {
+    // Loom adds the Fabric Maven itself, but declaring it keeps dependency
+    // resolution explicit (and overrides any mirror that lacks Fabric API).
+    maven {
+        name = 'Fabric'
+        url = 'https://maven.fabricmc.net/'
+    }
+}
+
+dependencies {
+    // Minecraft 1.17.1 with Mojang's official names. Loom remaps the mod to the
+    // intermediary runtime names when it builds the production jar, exactly like
+    // ForgeGradle reobfuscates to SRG.
+    minecraft "com.mojang:minecraft:1.17.1"
+    mappings loom.officialMojangMappings()
+
+    modImplementation "net.fabricmc:fabric-loader:0.16.14"
+    // Fabric API is the ecosystem's standard library (documented exemption):
+    // command registration, lifecycle/interaction events and the networking seam
+    // all live there. It is a required dependency in fabric.mod.json.
+    // 0.46.1+1.17 is the last Fabric API build for the 1.17 band (verified from
+    // the Fabric maven metadata; the line is published as `+1.17`, not `+1.17.1`).
+    modImplementation "net.fabricmc.fabric-api:fabric-api:0.46.1+1.17"
+
+    // Platform-independent core logic.
+    implementation project(':core')
+}
+
+loom {
+    // The mod is client-only (fabric.mod.json environment=client), so only a
+    // client run configuration is generated.
+    runs {
+        client {
+            client()
+        }
+    }
+}
+
+// Expand the same mod properties the Forge module expands, so both loaders
+// describe the artifact identically.
+tasks.named('processResources', ProcessResources).configure {
+    // Same reason as the Forge module: the bilingual description carries CJK.
+    filteringCharset = 'UTF-8'
+    var replaceProperties = [
+            mod_id         : mod_id,
+            mod_name       : mod_name,
+            mod_license    : mod_license,
+            mod_version    : mod_version,
+            mod_authors    : mod_authors,
+            mod_description: mod_description,
+    ]
+    inputs.properties replaceProperties
+
+    filesMatching(['fabric.mod.json']) {
+        expand replaceProperties
+    }
+}
+
+// 1.17.1 runs on a Java 16 runtime: the glue must also ship as Java 16 bytecode
+// (core already targets release 8 on its own). Tests keep 17.
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+    if (name == 'compileJava') {
+        options.release = 16
+    }
+}
+
+tasks.named('jar', Jar).configure {
+    // The core module is plain Java with no Minecraft dependency, so its compiled
+    // classes ship inside the mod jar and the mod stays a single drop-in artifact.
+    from(project(':core').sourceSets.main.output)
+}
