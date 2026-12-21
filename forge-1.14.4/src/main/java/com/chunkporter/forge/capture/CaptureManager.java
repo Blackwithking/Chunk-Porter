@@ -115,6 +115,7 @@ public final class CaptureManager {
     };
 
     private final AtomicLong sequence = new AtomicLong();
+    private final Object deltaLock = new Object();
     private final ConcurrentHashMap<String, AtomicLong> generations = new ConcurrentHashMap<String, AtomicLong>();
     private final Set<String> reportedFailures = ConcurrentHashMap.newKeySet();
 
@@ -138,11 +139,12 @@ public final class CaptureManager {
             // away would orphan the deltas that follow for already-recorded chunks.
             if (sink == null) {
                 announced = false;
+                // Only reset for a fresh session: a live sink keeps per-chunk delta sequences.
+                sequence.set(0L);
             }
             snapshotLevel = null;
             snapshot = null;
             generations.clear();
-            sequence.set(0L);
         }
         LOGGER.info("[chunkporter] chunk capture armed");
     }
@@ -238,8 +240,8 @@ public final class CaptureManager {
                 }
                 NbtCompound payload = new NbtCompound();
                 payload.put("Updates", updates);
-                target.onDelta(source, first[0] >> 4, first[1] >> 4,
-                        new ChunkDelta(sequence.incrementAndGet(), DeltaKind.SECTION_BLOCKS_UPDATE, payload));
+                deliverDelta(target, source, first[0] >> 4, first[1] >> 4,
+                        DeltaKind.SECTION_BLOCKS_UPDATE, payload);
             }
         });
     }
@@ -258,9 +260,8 @@ public final class CaptureManager {
                     return;
                 }
                 BlockPos pos = packet.getPos();
-                target.onDelta(source, pos.getX() >> 4, pos.getZ() >> 4,
-                        new ChunkDelta(sequence.incrementAndGet(), DeltaKind.BLOCK_UPDATE,
-                                positionPayload(pos, packet.getBlockState())));
+                deliverDelta(target, source, pos.getX() >> 4, pos.getZ() >> 4,
+                        DeltaKind.BLOCK_UPDATE, positionPayload(pos, packet.getBlockState()));
             }
         });
     }
@@ -288,8 +289,8 @@ public final class CaptureManager {
                 payload.put("Z", new NbtInt(pos.getZ()));
                 payload.put("Type", new NbtString(type));
                 payload.put("Data", McNbt.convert(packet.getTag()));
-                target.onDelta(source, pos.getX() >> 4, pos.getZ() >> 4,
-                        new ChunkDelta(sequence.incrementAndGet(), DeltaKind.BLOCK_ENTITY_DATA, payload));
+                deliverDelta(target, source, pos.getX() >> 4, pos.getZ() >> 4,
+                        DeltaKind.BLOCK_ENTITY_DATA, payload);
             }
         });
     }
@@ -597,6 +598,20 @@ public final class CaptureManager {
         }
         announced = true;
         LOGGER.info("[chunkporter] recording chunk packets for {} / {}", source.sourceId(), source.dimensionId());
+    }
+
+    /**
+     * Assigns the next delta sequence and delivers the delta under one lock.
+     * The cache contract requires strictly increasing sequences per chunk; a gap
+     * between assignment and delivery lets two capture threads interleave into an
+     * out-of-order append that the repository then drops (F5).
+     */
+    private void deliverDelta(CaptureSink target, CaptureSource source, int chunkX,
+            int chunkZ, DeltaKind kind, NbtCompound payload) {
+        synchronized (deltaLock) {
+            target.onDelta(source, chunkX, chunkZ,
+                    new ChunkDelta(sequence.incrementAndGet(), kind, payload));
+        }
     }
 
     private void guard(String where, Runnable action) {

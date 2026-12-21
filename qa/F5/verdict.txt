@@ -1,0 +1,44 @@
+F5 verdict - delta sequence race fixed (build gate)
+====================================================
+
+Fix
+---
+Every CaptureManager (27 files: forge x12, fabric x10, neoforge x5) now
+routes all delta deliveries through one helper, deliverDelta(...), which
+assigns the next sequence and calls target.onDelta(...) inside the same
+synchronized(deltaLock) block. Assignment order therefore equals delivery
+order, so the per-chunk strictly-increasing contract cannot be violated by
+thread interleaving. startSession() no longer resets the global sequence
+while a live sink (and its per-chunk lastSequence values) is still alive:
+the reset is now inside the existing "if (sink == null)" branch.
+
+No core contract changed: CapturedChunk.appendDelta and
+DiskCaptureRepository.onDelta are untouched.
+
+Legacy 1.7.10 / 1.12.2
+----------------------
+Deliberately NOT changed: their LegacyCaptureStore.record(...) is a plain
+synchronized append with no monotonicity check (nothing is dropped), and
+LegacyCaptureReplay sorts records by Seq before replaying. Sequence values
+come from a static AtomicInteger and are unique, so out-of-order delivery
+there is harmless. The set of at-risk files is exactly the CaptureManager
+copies listed in the plan's F5 scope.
+
+Verification
+------------
+Full root build on master (all modules, 174 tasks):
+  BUILD SUCCESSFUL in 5m 44s
+This compiles and tests all 27 touched modules plus core/tools/harness.
+Per-module test counts are in each module's build/test-results (e.g.
+forge-1.20.1 29 tests, forge-1.17.1 30 tests, forge-1.16.5 29 tests).
+:core:test on master: BUILD SUCCESSFUL (478 tests).
+
+Live confirmation
+-----------------
+The race is timing-dependent (1 occurrence in F3 run1, none in run2), so a
+single live rerun is not strong evidence; the fix is structural (the
+invariant holds by construction). A live 1.20.1 export/import confirmation
+folds into the T37 regression batch (same deferral pattern as every other
+band's live regression), not claimed here as run.
+
+Failure evidence: qa/F5/sequence-race.txt (pre-fix log excerpt).

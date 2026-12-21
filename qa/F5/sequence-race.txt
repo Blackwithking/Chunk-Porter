@@ -1,0 +1,24 @@
+F5 pre-fix evidence - delta sequence race (failure-path log excerpt)
+=====================================================================
+Source: qa/F3/run1 client log, reproduced in qa/F3/REPORT.md section 5
+and in the T18 farmtales run10 note. One occurrence in run1, none in run2
+(timing-dependent).
+
+[Netty Local Client IO #0/ERROR] [com.chunkporter.forge.capture.CaptureManager]: [chunkporter] cache write failed for delta log of 54,48 in test1%%minecraft:3Aoverworld
+java.lang.IllegalArgumentException: delta sequence 1972 is not greater than the previous sequence 1973
+	at com.chunkporter.core.capture.CapturedChunk.appendDelta(CapturedChunk.java:63)
+	at com.chunkporter.core.cache.DiskCaptureRepository.onDelta(DiskCaptureRepository.java:173)
+	at com.chunkporter.forge.capture.CaptureManager$4.run(CaptureManager.java:268)
+	at net.minecraft.client.multiplayer.ClientPacketListener.handler$bhc000$chunkporter$captureBlockUpdate(ClientPacketListener.java:5076)
+
+Cause
+-----
+CaptureManager called sequence.incrementAndGet() to take a number and then
+called target.onDelta(...) in a separate step. With two capture threads (the
+integrated-server local Netty IO thread and the packet thread of another
+entry point), thread A could take seq 1972 while thread B took 1973, and B
+could reach CapturedChunk.appendDelta first; the strictly-increasing contract
+(CapturedChunk.appendDelta) then rejected 1972 and DiskCaptureRepository
+dropped that one block update from the cache. No .cport file was affected in
+F3 (the event landed after that export finished), but the cache could lose a
+delta under concurrency.
