@@ -1,0 +1,13 @@
+T19 invalid-config fallback evidence
+every line below = one invalid value -> default + warning:
+Chunk Porter: invalid client config value worldGenerator='bogus'; falling back to 'minecraft:flat'
+Chunk Porter: invalid client config value cacheDirectory='  '; falling back to 'chunkporter/cache'
+Chunk Porter: invalid client config value lowDiskThresholdMiB=-5; falling back to 1024
+Chunk Porter: invalid server config value streamWindowFrames=-2; falling back to 8
+Chunk Porter: invalid server config value frameSizeKiB=0; falling back to 32
+worldGenerator 'bogus' -> minecraft:flat (ClientConfig.sanitizeGenerator)
+cacheDirectory '  ' -> chunkporter/cache (ClientConfig.sanitizeCacheDirectory)
+lowDiskThresholdMiB -5 -> 1024 (ClientConfig.sanitizeThresholdMiB)
+streamWindowFrames -2 -> 8 (ServerExportConfig.sanitizeWindow)
+frameSizeKiB 0 -> 32768 bytes (ServerExportConfig.sanitizeFrameBytes)
+no exception was thrown anywhere in this run (fallback, never crash).

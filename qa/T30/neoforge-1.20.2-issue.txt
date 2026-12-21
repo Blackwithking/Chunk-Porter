@@ -1,0 +1,107 @@
+To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/8.14.3/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
+Daemon JVM discovery is an incubating feature.
+Daemon will be stopped at the end of the build 
+
+> Configure project :fabric-1.18.2
+Fabric Loom: 1.10.5
+
+> Configure project :fabric-1.19.2
+Fabric Loom: 1.10.5
+
+> Configure project :fabric-1.20.1
+Fabric Loom: 1.10.5
+
+> Configure project :fabric-1.20.2
+Fabric Loom: 1.10.5
+
+> Configure project :fabric-1.20.4
+Fabric Loom: 1.10.5
+
+> Configure project :fabric-1.20.6
+Fabric Loom: 1.10.5
+
+> Configure project :fabric-1.21.1
+Fabric Loom: 1.10.5
+
+> Configure project :forge-1.14.4
+Java: 21.0.3, JVM: 21.0.3+7-LTS-152 (Oracle Corporation), Arch: amd64
+Neither the 'eclipse' nor the 'idea' plugins were found, but IDE resource copy has been enabled.
+
+> Configure project :forge-1.15.2
+Java: 21.0.3, JVM: 21.0.3+7-LTS-152 (Oracle Corporation), Arch: amd64
+Neither the 'eclipse' nor the 'idea' plugins were found, but IDE resource copy has been enabled.
+
+> Configure project :forge-1.18.2
+Java: 21.0.3, JVM: 21.0.3+7-LTS-152 (Oracle Corporation), Arch: amd64
+Neither the 'eclipse' nor the 'idea' plugins were found, but IDE resource copy has been enabled.
+
+> Configure project :forge-1.19.2
+Java: 21.0.3, JVM: 21.0.3+7-LTS-152 (Oracle Corporation), Arch: amd64
+Neither the 'eclipse' nor the 'idea' plugins were found, but IDE resource copy has been enabled.
+
+> Configure project :forge-1.20.1
+Java: 21.0.3, JVM: 21.0.3+7-LTS-152 (Oracle Corporation), Arch: amd64
+Neither the 'eclipse' nor the 'idea' plugins were found, but IDE resource copy has been enabled.
+
+> Configure project :forge-1.20.2
+Java: 21.0.3, JVM: 21.0.3+7-LTS-152 (Oracle Corporation), Arch: amd64
+Neither the 'eclipse' nor the 'idea' plugins were found, but IDE resource copy has been enabled.
+
+> Configure project :forge-1.20.4
+Java: 21.0.3, JVM: 21.0.3+7-LTS-152 (Oracle Corporation), Arch: amd64
+Neither the 'eclipse' nor the 'idea' plugins were found, but IDE resource copy has been enabled.
+
+> Configure project :forge-1.20.6
+Java: 21.0.3, JVM: 21.0.3+7-LTS-152 (Oracle Corporation), Arch: amd64
+Neither the 'eclipse' nor the 'idea' plugins were found, but IDE resource copy has been enabled.
+
+> Configure project :forge-1.21.1
+Java: 21.0.3, JVM: 21.0.3+7-LTS-152 (Oracle Corporation), Arch: amd64
+Neither the 'eclipse' nor the 'idea' plugins were found, but IDE resource copy has been enabled.
+
+> Configure project :neoforge-1.20.2
+Java: 21.0.3, JVM: 21.0.3+7-LTS-152 (Oracle Corporation), Arch: amd64
+
+> Configure project :neoforge-1.20.4
+Java: 21.0.3, JVM: 21.0.3+7-LTS-152 (Oracle Corporation), Arch: amd64
+
+> Configure project :neoforge-1.20.6
+Java: 21.0.3, JVM: 21.0.3+7-LTS-152 (Oracle Corporation), Arch: amd64
+
+> Configure project :neoforge-1.21.1
+Java: 21.0.3, JVM: 21.0.3+7-LTS-152 (Oracle Corporation), Arch: amd64
+
+> Task :neoforge-1.20.2:createArtifactManifest FAILED
+
+[Incubating] Problems report is available at: file:///F:/vibecode%E4%BA%8B%E6%83%85/MC%E6%A8%A1%E7%BB%84/Chunk%20Porter-wt/t30/build/reports/problems/problems-report.html
+
+FAILURE: Build failed with an exception.
+
+* What went wrong:
+Execution failed for task ':neoforge-1.20.2:createArtifactManifest'.
+> Error while evaluating property 'neoForgeModDevArtifacts' of task ':neoforge-1.20.2:createArtifactManifest'.
+   > Failed to calculate the value of task ':neoforge-1.20.2:createArtifactManifest' property 'neoForgeModDevArtifacts'.
+      > Could not resolve all artifacts for configuration ':neoforge-1.20.2:neoFormRuntimeDependenciesNeoForgeClasses'.
+         > Could not resolve net.neoforged:neoforge:20.2.93.
+           Required by:
+               project :neoforge-1.20.2
+            > Unable to find a variant with the requested capability: coordinates 'net.neoforged:neoforge-moddev-bundle':
+                 - Variant 'compile' provides 'net.neoforged:neoforge:20.2.93'
+                 - Variant 'enforced-platform-compile' provides 'net.neoforged:neoforge-derived-enforced-platform:20.2.93'
+                 - Variant 'enforced-platform-runtime' provides 'net.neoforged:neoforge-derived-enforced-platform:20.2.93'
+                 - Variant 'javadoc' provides 'net.neoforged:neoforge:20.2.93'
+                 - Variant 'platform-compile' provides 'net.neoforged:neoforge-derived-platform:20.2.93'
+                 - Variant 'platform-runtime' provides 'net.neoforged:neoforge-derived-platform:20.2.93'
+                 - Variant 'runtime' provides 'net.neoforged:neoforge:20.2.93'
+                 - Variant 'sources' provides 'net.neoforged:neoforge:20.2.93'
+
+
+* Try:
+> Review the variant matching algorithm at https://docs.gradle.org/8.14.3/userguide/variant_attributes.html#sec:abm_algorithm.
+> Run with --stacktrace option to get the stack trace.
+> Run with --info or --debug option to get more log output.
+> Run with --scan to get full insights.
+> Get more help at https://help.gradle.org.
+
+BUILD FAILED in 1m 20s
+1 actionable task: 1 executed

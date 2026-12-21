@@ -1,0 +1,9 @@
+Chunk Porter T14 backup-abort proof (offline, simulated full disk)
+world: C:\Users\18508\AppData\Local\Temp\junit103558554876505641\world
+backup attempt: C:\Users\18508\AppData\Local\Temp\junit103558554876505641\world\region-backup-20261216-153000
+simulated failure: IOException on the 2nd of 2 copies
+exception: com.chunkporter.core.imports.RegionBackupPlan$BackupException
+message: backup into C:\Users\18508\AppData\Local\Temp\junit103558554876505641\world\region-backup-20261216-153000 failed: simulated full disk while copying C:\Users\18508\AppData\Local\Temp\junit103558554876505641\world\region\r.0.0.mca - import aborted, no region file was touched
+backup directory exists: false
+every pre-import file unchanged: true
+RESULT: PASS - backup failure aborts the import, no region file touched
