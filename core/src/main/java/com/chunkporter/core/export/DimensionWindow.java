@@ -50,6 +50,23 @@ public final class DimensionWindow {
         return OVERWORLD_ID.equals(dimensionId) ? OVERWORLD : STANDARD;
     }
 
+    /**
+     * The window of a live dimension: its lowest section {@code Y} and its
+     * section count (e.g. from the running level's height accessor). Modded
+     * dimensions can use other heights than the vanilla 256/384 layouts, so
+     * exporters derive the window from the live world instead of assuming one.
+     *
+     * @param minSectionY lowest section Y of the dimension
+     * @param sectionCount number of sections in the dimension height
+     * @throws IllegalArgumentException when {@code sectionCount} is not positive
+     */
+    public static DimensionWindow of(int minSectionY, int sectionCount) {
+        if (sectionCount <= 0) {
+            throw new IllegalArgumentException("sectionCount must be positive: " + sectionCount);
+        }
+        return new DimensionWindow(minSectionY, sectionCount);
+    }
+
     /** Lowest section {@code Y} of the dimension (overworld {@code -4}). */
     public int minSectionY() {
         return minSectionY;

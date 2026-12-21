@@ -210,6 +210,14 @@ class ExportPlannerTest {
     }
 
     @Test
+    void liveWindowUsesReportedMinSectionAndCount() {
+        DimensionWindow tall = DimensionWindow.of(-4, 44);
+        assertEquals(-4, tall.minSectionY());
+        assertEquals(44, tall.sectionCount());
+        assertThrows(IllegalArgumentException.class, () -> DimensionWindow.of(0, 0));
+    }
+
+    @Test
     void netherEndAndModdedUseThe256BlockWindow() {
         for (String dim : Arrays.asList("minecraft:the_nether", "minecraft:the_end",
                 "somemod:custom")) {
