@@ -193,9 +193,39 @@ public final class CaptureManager {
                 }
                 int x = packet.getX();
                 int z = packet.getZ();
+                if (!packet.isFullChunk()) {
+                    // A partial chunk-data packet carries only the sections named by
+                    // its mask; recording one as a baseline would replace the full
+                    // capture with a fragment and clear its deltas. Block changes
+                    // still arrive as SECTION_BLOCKS_UPDATE / BLOCK_UPDATE deltas.
+                    return;
+                }
                 net.minecraft.network.PacketBuffer buffer = packet.getReadBuffer();
-                byte[] rawSections = new byte[buffer.readableBytes()];
-                buffer.readBytes(rawSections);
+                byte[] body = new byte[buffer.readableBytes()];
+                buffer.readBytes(body);
+                net.minecraft.world.biome.BiomeContainer biomes = packet.getBiomes();
+                int[] biomeIds = biomes != null ? biomes.writeBiomes() : null;
+                // Prepend the section mask (4-byte big-endian) and append the
+                // packet's biome ids (1024 big-endian ints): 1.15.2 keeps biomes in
+                // a separate BiomeContainer field, so getReadBuffer() alone cannot
+                // supply them, and the server writes only the sections named by the
+                // mask.
+                int mask = packet.getAvailableSections();
+                int biomeBytes = biomeIds != null ? biomeIds.length * 4 : 0;
+                byte[] rawSections = new byte[4 + body.length + biomeBytes];
+                rawSections[0] = (byte) (mask >>> 24);
+                rawSections[1] = (byte) (mask >>> 16);
+                rawSections[2] = (byte) (mask >>> 8);
+                rawSections[3] = (byte) mask;
+                System.arraycopy(body, 0, rawSections, 4, body.length);
+                for (int i = 0; biomeIds != null && i < biomeIds.length; i++) {
+                    int id = biomeIds[i];
+                    int at = 4 + body.length + i * 4;
+                    rawSections[at] = (byte) (id >>> 24);
+                    rawSections[at + 1] = (byte) (id >>> 16);
+                    rawSections[at + 2] = (byte) (id >>> 8);
+                    rawSections[at + 3] = (byte) id;
+                }
                 NbtCompound heightmaps = McNbt.convert(packet.getHeightmaps());
                 final List<NbtCompound> blockEntities = new ArrayList<NbtCompound>();
                 for (net.minecraft.nbt.CompoundNBT tag : packet.getBlockEntitiesTags()) {

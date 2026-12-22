@@ -71,4 +71,38 @@ public final class CanonicalChunkParser {
         return new ChunkCanonicalizer(baseline.snapshot(), minSectionY)
                 .canonicalize(sections, blockEntities, baseline.heightmaps());
     }
+
+    /**
+     * Parses a 1.14.4 / 1.15.2 captured chunk. The section wire format predates
+     * the 20w17a {@code PalettedContainer} rewrite (one block container per
+     * section, a contiguous straddling bit stream, biome ids in a flat tail) and
+     * the capture layer of these versions prepends the packet's section mask;
+     * see {@link LegacyWireChunkCodec}.
+     *
+     * @param minSectionY lowest section Y of the dimension (0 for 1.14/1.15)
+     * @param sectionCount number of sections in the dimension (16 for 1.14/1.15)
+     * @param biomeTail how the biome id tail is laid out
+     */
+    public static NbtCompound toCanonicalLegacy(CapturedChunk chunk, int minSectionY,
+                                                int sectionCount,
+                                                LegacyWireChunkCodec.BiomeTail biomeTail)
+            throws CportFormatException {
+        if (chunk == null) {
+            throw new IllegalArgumentException("chunk must not be null");
+        }
+        if (sectionCount <= 0) {
+            throw new IllegalArgumentException("sectionCount must be positive");
+        }
+        ChunkBaseline baseline = chunk.baseline();
+        List<ChunkSectionCodec> sections = LegacyWireChunkCodec.readAll(
+                baseline.rawSectionBytes(), sectionCount, biomeTail, baseline.snapshot());
+        List<NbtCompound> blockEntities = new ArrayList<NbtCompound>(baseline.blockEntities());
+        // 1.14/1.15 captures emit BLOCK_UPDATE / SECTION_BLOCKS_UPDATE /
+        // BLOCK_ENTITY_DATA deltas only, none of which reads a wire container,
+        // so the delta replayer's container format is irrelevant here.
+        new DeltaReplayer(baseline.x(), baseline.z(), minSectionY, sectionCount, sections,
+                blockEntities, baseline.snapshot()).applyAll(chunk.deltas());
+        return new ChunkCanonicalizer(baseline.snapshot(), minSectionY)
+                .canonicalize(sections, blockEntities, baseline.heightmaps());
+    }
 }

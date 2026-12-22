@@ -13,6 +13,7 @@ import java.util.Map;
 import java.util.Set;
 
 import com.chunkporter.core.anvil.CanonicalChunkParser;
+import com.chunkporter.core.anvil.LegacyWireChunkCodec;
 import com.chunkporter.core.cache.DiskCaptureRepository;
 import com.chunkporter.core.capture.CaptureSource;
 import com.chunkporter.core.capture.CapturedChunk;
@@ -58,8 +59,10 @@ import org.apache.logging.log4j.Logger;
  *       {@link DiskCaptureRepository#load}; absent entries become the missing
  *       list;</li>
  *   <li>parse each recorded chunk with {@link CanonicalChunkParser} using the one
- *       {@link DimensionWindow} for the dimension (overworld 24 sections from
- *       {@code Y=-4}, everything else 16 sections from {@code Y=0});</li>
+ *       {@link DimensionWindow} for the dimension - 1.14.4 has no negative
+ *       section Y, so every dimension is 16 sections from {@code Y=0}, and the
+ *       packet sections use the legacy 1.14 wire format with a trailing
+ *       per-column biome array (see {@link LegacyWireChunkCodec});</li>
  *   <li>for every block entity the preflight knows as <b>synced</b>, write the
  *       captured item stacks into its {@code Items} field; unsynced containers are
  *       left exactly as the server sent them;</li>
@@ -105,7 +108,12 @@ public final class ExportPipeline {
         }
 
         List<ChunkPos> requested = ExportPlanner.chunks(request);
-        DimensionWindow window = DimensionWindow.of(request.dimension());
+        // 1.14.4 has no negative section Y: every dimension (overworld, nether,
+        // end) is 256 blocks tall, i.e. 16 sections from Y 0. The 1.20.1
+        // overworld window (-4/24) that DimensionWindow.of returns for
+        // "minecraft:overworld" would make the parser demand 24 sections from a
+        // 16-section payload.
+        DimensionWindow window = DimensionWindow.STANDARD;
 
         Map<ChunkPos, NbtCompound> chunks = new LinkedHashMap<ChunkPos, NbtCompound>();
         List<ChunkPos> missing = new ArrayList<ChunkPos>();
@@ -117,8 +125,9 @@ public final class ExportPipeline {
                 continue;
             }
             try {
-                chunks.put(pos, CanonicalChunkParser.toCanonical(captured,
-                        window.minSectionY(), window.sectionCount()));
+                chunks.put(pos, CanonicalChunkParser.toCanonicalLegacy(captured,
+                        window.minSectionY(), window.sectionCount(),
+                        LegacyWireChunkCodec.BiomeTail.COLUMN_256));
             } catch (CportFormatException | RuntimeException e) {
                 missing.add(pos);
                 warnings.add("chunk " + pos + " could not be parsed and was skipped: "

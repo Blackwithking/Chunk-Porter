@@ -193,9 +193,28 @@ public final class CaptureManager {
                 }
                 int x = packet.getX();
                 int z = packet.getZ();
+                if (!packet.isFullChunk()) {
+                    // A partial chunk-data packet carries only the sections named by
+                    // its mask; recording one as a baseline would replace the full
+                    // capture with a fragment and clear its deltas. Block changes
+                    // still arrive as SECTION_BLOCKS_UPDATE / BLOCK_UPDATE deltas.
+                    return;
+                }
                 net.minecraft.network.PacketBuffer buffer = packet.getReadBuffer();
-                byte[] rawSections = new byte[buffer.readableBytes()];
-                buffer.readBytes(rawSections);
+                byte[] body = new byte[buffer.readableBytes()];
+                buffer.readBytes(body);
+                // The server writes only the non-empty sections named by the packet's
+                // availableSections mask, so prepend the 4-byte big-endian mask: the
+                // legacy parser needs it to tell which Y each buffered section belongs
+                // to. On full-chunk packets the 1.14.4 buffer already ends with the
+                // 256-int per-column biome tail.
+                int mask = packet.getAvailableSections();
+                byte[] rawSections = new byte[4 + body.length];
+                rawSections[0] = (byte) (mask >>> 24);
+                rawSections[1] = (byte) (mask >>> 16);
+                rawSections[2] = (byte) (mask >>> 8);
+                rawSections[3] = (byte) mask;
+                System.arraycopy(body, 0, rawSections, 4, body.length);
                 NbtCompound heightmaps = McNbt.convert(packet.getHeightmaps());
                 final List<NbtCompound> blockEntities = new ArrayList<NbtCompound>();
                 for (net.minecraft.nbt.CompoundNBT tag : packet.getBlockEntitiesTags()) {

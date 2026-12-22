@@ -106,6 +106,93 @@ public final class PalettedContainerCodec {
                 BLOCK_MAX_CANONICAL_BITS, 1 << BLOCK_MAX_INDIRECT_BITS, "block_states", format);
     }
 
+    /**
+     * Reads the block-state container of one section in the pre-20w17a wire
+     * format (1.14 - 1.16.5, see {@code docs/anvil-parsing.md}): the bit byte is
+     * never 0 (a fully air section still uses the 4-bit linear palette), widths
+     * at or below the indirect maximum keep an on-wire palette, wider ones use
+     * the global palette (bare registry ids), and the packed indices form one
+     * contiguous bit stream that may straddle a {@code long} boundary. The long
+     * count is always framed by a VarInt. There is no per-section biome container
+     * in this format; the caller supplies biome data separately.
+     */
+    public static PalettedContainerCodec readBlocksLegacyStraddling(WireReader reader)
+            throws CportFormatException {
+        String what = "block_states";
+        int wireBits = reader.readUnsignedByte();
+        if (wireBits > 32) {
+            throw new CportFormatException(what + ": bits per entry " + wireBits
+                    + " is out of range");
+        }
+        // Faithful to BlockStateContainer.setBits: any wire width <= 4 is the
+        // 4-bit linear palette; widths above the indirect maximum select the
+        // global palette, whose wire width is kept verbatim.
+        int bits = wireBits <= 4 ? 4 : wireBits;
+        int expectedLongs = (BLOCK_ENTRIES * bits + 63) >>> 6;
+        if (wireBits > BLOCK_MAX_INDIRECT_BITS) {
+            // Direct palette: the wire carries registry ids, not palette indices.
+            int longCount = requireNonNegative(reader.readVarInt(), what + " long count");
+            if (longCount != expectedLongs) {
+                throw new CportFormatException(what + ": data array length " + longCount
+                        + " does not match " + bits + " bits per entry over " + BLOCK_ENTRIES
+                        + " cells (expected " + expectedLongs + ")");
+            }
+            long[] longs = readLongs(reader, longCount);
+            int[] rawIds = unpackStraddling(longs, bits, BLOCK_ENTRIES, null, what);
+            return fromDirect(BLOCK_ENTRIES, BLOCK_MIN_BITS, BLOCK_MAX_INDIRECT_BITS,
+                    BLOCK_MAX_CANONICAL_BITS, 1 << BLOCK_MAX_INDIRECT_BITS, bits, rawIds);
+        }
+        int paletteSize = requireNonNegative(reader.readVarInt(), what + " palette length");
+        if (paletteSize < 1) {
+            throw new CportFormatException(what + ": palette length must be at least 1, found 0");
+        }
+        if (paletteSize > (1 << bits)) {
+            throw new CportFormatException(what + ": palette length " + paletteSize
+                    + " cannot be indexed with " + bits + " bit(s)");
+        }
+        int[] palette = new int[paletteSize];
+        for (int i = 0; i < paletteSize; i++) {
+            palette[i] = requireNonNegative(reader.readVarInt(), what + " palette id " + i);
+        }
+        int longCount = requireNonNegative(reader.readVarInt(), what + " long count");
+        if (longCount != expectedLongs) {
+            throw new CportFormatException(what + ": data array length " + longCount
+                    + " does not match " + bits + " bits per entry over " + BLOCK_ENTRIES
+                    + " cells (expected " + expectedLongs + ")");
+        }
+        long[] longs = readLongs(reader, longCount);
+        int[] indices = unpackStraddling(longs, bits, BLOCK_ENTRIES, palette, what);
+        // dirty = true: the wire packing straddles longs, so the canonical
+        // (non-straddling) data must be re-packed from the decoded indices.
+        return new PalettedContainerCodec(BLOCK_ENTRIES, BLOCK_MIN_BITS, BLOCK_MAX_INDIRECT_BITS,
+                BLOCK_MAX_CANONICAL_BITS, 1 << BLOCK_MAX_INDIRECT_BITS, bits, false, palette,
+                indices, longs, true);
+    }
+
+    /**
+     * A single-valued block container (every cell the same registry id), used for
+     * sections the server omitted from a legacy chunk packet.
+     */
+    public static PalettedContainerCodec singleValuedBlocks(int registryId) {
+        return new PalettedContainerCodec(BLOCK_ENTRIES, BLOCK_MIN_BITS, BLOCK_MAX_INDIRECT_BITS,
+                BLOCK_MAX_CANONICAL_BITS, 1 << BLOCK_MAX_INDIRECT_BITS, 0, false,
+                new int[] {registryId}, new int[BLOCK_ENTRIES], null, false);
+    }
+
+    /**
+     * Builds a biome container from per-cell biome registry ids (the legacy wire
+     * tail form): the palette keeps first-encounter order, exactly like the
+     * direct-palette decode above.
+     */
+    public static PalettedContainerCodec fromBiomeRegistryIds(int[] biomeIds)
+            throws CportFormatException {
+        if (biomeIds == null) {
+            throw new IllegalArgumentException("biomeIds must not be null");
+        }
+        return fromDirect(BIOME_ENTRIES, BIOME_MIN_BITS, BIOME_MAX_INDIRECT_BITS,
+                BIOME_MAX_CANONICAL_BITS, BIOME_ENTRIES, 0, biomeIds);
+    }
+
     /** Reads the biome container of one section (1.20.1..1.21.1 wire). */
     public static PalettedContainerCodec readBiomes(WireReader reader) throws CportFormatException {
         return readBiomes(reader, DataArrayFormat.VARINT_LENGTH);
@@ -243,6 +330,49 @@ public final class PalettedContainerCodec {
         int[] trimmed = java.util.Arrays.copyOf(palette, size);
         return new PalettedContainerCodec(entryCount, minBits, maxIndirectBits,
                 maxCanonicalBits, maxPaletteEntries, bits, true, trimmed, indices, null, true);
+    }
+
+    /**
+     * Unpacks the pre-20w17a contiguous (straddling) bit stream: cell {@code i}
+     * starts at bit {@code i * bits} of the stream and may span two longs. The
+     * array must hold exactly {@code ceil(entryCount * bits / 64)} longs.
+     */
+    public static int[] unpackStraddling(long[] data, int bits, int entryCount, int[] palette,
+                                         String what) throws CportFormatException {
+        if (bits < 1 || bits > 32) {
+            throw new CportFormatException(what + ": bits per entry " + bits + " is out of range");
+        }
+        int expected = (entryCount * bits + 63) >>> 6;
+        if (data.length != expected) {
+            throw new CportFormatException(what + ": data array length " + data.length
+                    + " does not match " + bits + " bits per entry over " + entryCount
+                    + " cells (expected " + expected + ")");
+        }
+        long mask = (1L << bits) - 1L;
+        int[] values = new int[entryCount];
+        for (int i = 0; i < entryCount; i++) {
+            long bit = (long) i * (long) bits;
+            int longIndex = (int) (bit >>> 6);
+            int offset = (int) (bit & 63L);
+            long value = data[longIndex] >>> offset;
+            if (offset + bits > 64) {
+                if (longIndex + 1 >= data.length) {
+                    throw new CportFormatException(what + ": truncated bit stream at cell " + i);
+                }
+                value |= data[longIndex + 1] << (64 - offset);
+            }
+            int entry = (int) (value & mask);
+            if (palette != null && entry >= palette.length) {
+                throw new CportFormatException(what + ": palette index " + entry
+                        + " at cell " + i + " is out of range for a palette of "
+                        + palette.length + " entry/entries");
+            }
+            if (palette == null && entry < 0) {
+                throw new CportFormatException(what + ": negative direct registry id " + entry);
+            }
+            values[i] = entry;
+        }
+        return values;
     }
 
     private static int[] unpack(long[] longs, int bits, int entryCount, int[] palette, String what)

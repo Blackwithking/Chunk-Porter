@@ -1,0 +1,14 @@
+F6 PASS (2026-12-22, on top of e843c37): 1.14.4 / 1.15.2 legacy chunk wire parse fixed.
+- core: PalettedContainerCodec.readBlocksLegacyStraddling + unpackStraddling (pre-20w17a
+  contiguous bit stream, no bits==0 single-value encoding, direct palette at width > 8),
+  singleValuedBlocks / fromBiomeRegistryIds factories, new LegacyWireChunkCodec
+  ([4-byte mask][sections...][biome tail], COLUMN_256 / CELL_1024), CanonicalChunkParser.toCanonicalLegacy.
+- forge-1.14.4 / forge-1.15.2 ExportPipeline: fixed DimensionWindow.STANDARD (0/16) and
+  route through toCanonicalLegacy (COLUMN_256 for 1.14.4, CELL_1024 for 1.15.2).
+- CaptureManager (both): ignore partial (!isFullChunk) SChunkDataPacket as baseline,
+  prepend 4-byte BE availableSections mask; 1.15.2 additionally appends the packet's
+  BiomeContainer ids (writeBiomes(), 1024 BE ints) after the section body.
+- Verdict: :core:test (incl. LegacyWireChunkCodecTest 6/6) + :forge-1.14.4:build +
+  :forge-1.15.2:build = BUILD SUCCESSFUL, exit 0 (qa/F6/build-and-test.log).
+- Live in-game regression for 1.14.4/1.15.2 stays DEFERRED (no launcher on this machine,
+  same policy as docs/compat-matrix.md 3.1).
