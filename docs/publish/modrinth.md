@@ -65,8 +65,11 @@ sends to the client; it never claims otherwise.
 - **1.7.10**: no `IBlockState` system; unexpandable metadata is preserved as
   `cport_legacy_meta` (raw 0–15 value) in the palette entry. Block entities keep
   their original un-namespaced short ids; items use the same legacy compound.
-- **1.14.4 / 1.15.2**: build gate only; live client capture is not verified (a
-  registered defect covers legacy straddling packing + the overworld window).
+- **1.14.4 / 1.15.2**: the legacy capture wire parser is unit-tested (F6:
+  masked sections, straddling packing, biome tail); live client capture is not
+  verified (live regression deferred).
+- **1.16.5 / 1.17.1**: the masked one-container capture wire is unit-tested
+  (F7: separate biome array, 16-section window); live regression deferred.
 - **Other targets**: build/unit gate passes; live in-game regression deferred.
 
 ### Verification status (EN)
@@ -128,7 +131,8 @@ view distance, no 1.13.x.
   NBT；任何无法解析的状态/物品以一条列出全部缺失 id 的错误中止，不静默丢弃。
 - **1.7.10**：无 `IBlockState`；无法展开的元数据以 `cport_legacy_meta`（原始
   0–15 值）保留；方块实体保留原始短 id；物品走同一旧版 NBT 表示。
-- **1.14.4 / 1.15.2**：仅构建门通过，实时捕获未验证（已登记缺陷）。
+- **1.14.4 / 1.15.2**：旧版捕获线格式解析已由单元测试覆盖（F6），实时捕获未验证（回归暂缓）。
+- **1.16.5 / 1.17.1**：掩码单容器捕获线格式已由单元测试覆盖（F7），实时回归暂缓。
 - **其余目标**：构建/单测门通过，游戏内回归暂缓。
 
 ### 验证状态

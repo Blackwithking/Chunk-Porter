@@ -62,8 +62,10 @@ Per-era limits (include the row for this target):
   abort with every missing id named — nothing silently dropped or renamed.
 - 1.7.10: unexpandable metadata preserved as `cport_legacy_meta` (raw 0–15
   value); block entities keep original short ids; same legacy item compound.
-- 1.14.4 / 1.15.2: build gate only; live capture not verified (registered
-  defect: legacy straddling packing + overworld window).
+- 1.14.4 / 1.15.2: legacy capture wire parser unit-tested (F6); live capture
+  not verified (regression deferred).
+- 1.16.5 / 1.17.1: masked one-container capture wire unit-tested (F7); live
+  regression deferred.
 - Other targets: build/unit gate passes; live regression deferred.
 
 Verification status: every target's verdict is in `docs/compat-matrix.md`.
@@ -102,7 +104,8 @@ NBT 客户端仅限已同步部分；实体仅实时且尽力而为、绝不导�
 
 各年代限制（按目标附对应条目）：1.12.2 数字 ID/物品经源/目标注册表转换（无法解析
 时列出全部缺失 id 中止）；1.7.10 未展开元数据以 `cport_legacy_meta` 保留、方块
-实体保留原始短 id；1.14.4/1.15.2 仅构建门通过、实时捕获未验证（已登记缺陷）；
+实体保留原始短 id；1.14.4/1.15.2 旧版捕获解析已由单测覆盖（F6）、实时捕获未验证；
+1.16.5/1.17.1 掩码单容器捕获已由单测覆盖（F7）、实时回归暂缓；
 其余目标构建/单测通过、游戏内回归暂缓。
 
 验证状态：所有目标判定见 `docs/compat-matrix.md`。仅 1.20.1 Forge 有完整游戏内

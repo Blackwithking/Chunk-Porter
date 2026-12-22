@@ -40,12 +40,12 @@
 | 19 | 26.3 | Forge | `forge-26.3` | `chunkporter-1.0.0+26.3-forge.jar` | `chunkporter-26.3-forge-1.0.0.jar` | 无 | 构建 PASS / 回归暂缓 |
 | 20 | 26.3 | NeoForge | `neoforge-26.3` | `chunkporter-1.0.0+26.3-neoforge.jar` | `chunkporter-26.3-neoforge-1.0.0.jar` | NeoForge | 构建 PASS / 回归暂缓 |
 | 21 | 26.3 | Fabric | `fabric-26.3` | `chunkporter-1.0.0+26.3-fabric.jar` | `chunkporter-26.3-fabric-1.0.0.jar` | Fabric API | 构建 PASS / 回归暂缓 |
-| 22 | 1.17.1 | Forge | `forge-1.17.1` | `chunkporter-1.0.0+1.17.1-forge.jar` | `chunkporter-1.17.1-forge-1.0.0.jar` | 无 | 构建 PASS / 回归暂缓 |
-| 23 | 1.17.1 | Fabric | `fabric-1.17.1` | `chunkporter-1.0.0+1.17.1-fabric.jar` | `chunkporter-1.17.1-fabric-1.0.0.jar` | Fabric API | 构建 PASS / 回归暂缓 |
-| 24 | 1.16.5 | Forge | `forge-1.16.5` | `chunkporter-1.0.0+1.16.5-forge.jar` | `chunkporter-1.16.5-forge-1.0.0.jar` | 无 | 构建 PASS / 回归暂缓 |
-| 25 | 1.16.5 | Fabric | `fabric-1.16.5` | `chunkporter-1.0.0+1.16.5-fabric.jar` | `chunkporter-1.16.5-fabric-1.0.0.jar` | Fabric API | 构建 PASS / 回归暂缓 |
-| 26 | 1.15.2 | Forge | `forge-1.15.2` | `chunkporter-1.0.0+1.15.2-forge.jar` | `chunkporter-1.15.2-forge-1.0.0.jar` | 无 | 构建 PASS / 回归暂缓（已知缺口 F6） |
-| 27 | 1.14.4 | Forge | `forge-1.14.4` | `chunkporter-1.0.0+1.14.4-forge.jar` | `chunkporter-1.14.4-forge-1.0.0.jar` | 无 | 构建 PASS / 回归暂缓（已知缺口 F6） |
+| 22 | 1.17.1 | Forge | `forge-1.17.1` | `chunkporter-1.0.0+1.17.1-forge.jar` | `chunkporter-1.17.1-forge-1.0.0.jar` | 无 | 构建 PASS / 回归暂缓；F7 已修复 |
+| 23 | 1.17.1 | Fabric | `fabric-1.17.1` | `chunkporter-1.0.0+1.17.1-fabric.jar` | `chunkporter-1.17.1-fabric-1.0.0.jar` | Fabric API | 构建 PASS / 回归暂缓；F7 已修复 |
+| 24 | 1.16.5 | Forge | `forge-1.16.5` | `chunkporter-1.0.0+1.16.5-forge.jar` | `chunkporter-1.16.5-forge-1.0.0.jar` | 无 | 构建 PASS / 回归暂缓；F7 已修复 |
+| 25 | 1.16.5 | Fabric | `fabric-1.16.5` | `chunkporter-1.0.0+1.16.5-fabric.jar` | `chunkporter-1.16.5-fabric-1.0.0.jar` | Fabric API | 构建 PASS / 回归暂缓；F7 已修复 |
+| 26 | 1.15.2 | Forge | `forge-1.15.2` | `chunkporter-1.0.0+1.15.2-forge.jar` | `chunkporter-1.15.2-forge-1.0.0.jar` | 无 | 构建 PASS / 回归暂缓；F6 已修复 |
+| 27 | 1.14.4 | Forge | `forge-1.14.4` | `chunkporter-1.0.0+1.14.4-forge.jar` | `chunkporter-1.14.4-forge-1.0.0.jar` | 无 | 构建 PASS / 回归暂缓；F6 已修复 |
 | 28 | 1.12.2 | Forge | `legacy-1.12.2` | `chunkporter-1.12.2-forge-1.0.0-alpha.1.jar` | `chunkporter-1.12.2-forge-1.0.0-alpha.1.jar` | 无 | 构建/离线 PASS / 回归暂缓 |
 | 29 | 1.7.10 | Forge | `legacy-1.7.10` | `chunkporter-1.7.10-forge-1.0.0-alpha.1.jar` | `chunkporter-1.7.10-forge-1.0.0-alpha.1.jar` | 无 | 构建/离线 PASS / 回归暂缓 |
 
@@ -60,4 +60,7 @@
 - 标注"回归暂缓"的目标，条目正文必须保留"live regression deferred"说明（正文模板已含），
   不得写成全量实测。
 - 1.12.2 / 1.7.10 条目必须附"数字 ID / 元数据转换边界"说明（正文模板已含）。
-- 上传、打 tag、推送远端均需用户执行/同意。
+- **GitHub Release（v1.0.0，2026-12-22）**：用户指示先在 GitHub 发布（Modrinth / CurseForge
+  暂不发）。Release 资产使用上表"上传文件名"列的规范名，正文见
+  `docs/publish/release-v1.0.0.md`；1.20.1 Forge 为参考实现，其余目标按矩阵标注暂缓。
+- Modrinth / CurseForge 上传与打 tag 仍为用户步骤/同意项（本次 GitHub 发布为用户明确指示）。

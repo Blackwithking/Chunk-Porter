@@ -1,5 +1,4 @@
 name: Release
-
 on:
   push:
     tags:
@@ -27,15 +26,28 @@ jobs:
       - name: Build and test
         run: ./gradlew clean build --no-daemon
 
-      - name: Collect release jar
+      - name: Collect release jars
         run: |
           mkdir -p dist
-          cp forge-1.20.1/build/libs/chunkporter-*.jar dist/
+          for f in */build/libs/chunkporter-*.jar; do
+            b=$(basename "$f")
+            if [[ "$b" == *+* ]]; then
+              core=${b#chunkporter-}
+              ver=${core%%+*}
+              rest=${core#*+}
+              mc=${rest%.jar}
+              cp "$f" "dist/chunkporter-${mc}-${ver}.jar"
+            else
+              cp "$f" "dist/$b"
+            fi
+          done
+          ls -la dist
 
       - name: Create GitHub Release
         uses: softprops/action-gh-release@v2
         with:
+          name: Chunk Porter 1.0.0
+          body_path: docs/publish/release-v1.0.0.md
           files: dist/chunkporter-*.jar
-          generate_release_notes: true
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

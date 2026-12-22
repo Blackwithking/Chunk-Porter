@@ -46,6 +46,14 @@ regression marked deferred (reasons per target). See the
   covered by unit tests (F6/F7), but live client capture for those four
   targets is not verified here — see `docs/compat-matrix.md` §3.3.
 
+## Download
+
+Every target has its own jar on the
+[Releases](https://github.com/Blackwithking/Chunk-Porter/releases) page — pick the
+file for your Minecraft version and loader:
+`chunkporter-<mcver>-<loader>-<modver>.jar` (Fabric targets also need Fabric
+API). The full per-target manifest is in [`docs/publish/targets.md`](docs/publish/targets.md).
+
 ## Two modes, honestly different fidelity
 
 | Capability | Client-only mode (any server, nothing installed server-side) | Server-enhanced mode (`chunkporter` installed on the server, OP level 2) |
@@ -150,10 +158,10 @@ Forge TOML configs are generated on first launch:
 
 ## Per-era limitations
 
-- **1.14.4 / 1.15.2 (Forge):** build gate only. Live client capture is not
-  verified; the known defect (legacy straddling section packing and a fixed
-  16-section world window) is tracked in `docs/compat-matrix.md` §3. Do not
-  rely on live export on these two targets yet.
+- **1.14.4 / 1.15.2 (Forge):** the legacy capture wire parser is covered by
+  unit tests (F6: masked sections, straddling packing, biome tail); live client
+  capture is not verified on these two targets, so live regression stays
+  deferred (see `docs/compat-matrix.md` §3.3).
 - **1.12.2 (Forge, standalone):** numeric block ids and pre-flattening item NBT
   are converted through the live registries of the source and target instance
   (full `IBlockState` expansion on export, re-encoded against the target
@@ -169,8 +177,9 @@ Forge TOML configs are generated on first launch:
   un-namespaced short ids (`Chest`, `Trap`, …); the glue maps them on import
   and batches unknown/modded ids into the missing-ids error. Item NBT uses the
   same `cport_legacy_item` representation. See `docs/era-1.7.10.md`.
-- **1.16.5 – 1.17.1:** build gate only; live regression deferred. 1.16.5 uses
-  the post-20w17a non-straddling section packing and the 16-section window.
+- **1.16.5 – 1.17.1:** the legacy masked capture parser is covered by unit
+  tests (F7: non-straddling 1.16+ section packing, 16-section window, separate
+  biome array); live regression is deferred.
 - **1.20.2 – 1.20.6, 1.21.1, 26.3:** build/unit gate passes (26.3 uses the
   fixed-length section wire format, the 26.1+ `dimensions/` world layout and
   LZ4-capable region reads); live regression deferred. See `docs/era-1.20.2-1.20.6.md`,
@@ -248,6 +257,8 @@ The mod jar is produced at `forge-1.20.1/build/libs/chunkporter-<version>.jar`.
 - [`docs/era-1.12.md`](docs/era-1.12.md), [`docs/era-1.7.10.md`](docs/era-1.7.10.md), [`docs/era-1.14-1.17.md`](docs/era-1.14-1.17.md), [`docs/era-1.20.2-1.20.6.md`](docs/era-1.20.2-1.20.6.md), [`docs/era-1.21.md`](docs/era-1.21.md), [`docs/era-26x.md`](docs/era-26x.md) — per-era format and limit notes
 - [`docs/porting-notes.md`](docs/porting-notes.md) — per-version API drift notes
 - [`docs/publish/targets.md`](docs/publish/targets.md) — release manifest (one entry per target)
+- [`docs/publish/release-v1.0.0.md`](docs/publish/release-v1.0.0.md) — 1.0.0 GitHub release notes (bilingual)
+- [`CHANGELOG.md`](CHANGELOG.md) — change log
 - [`RELEASE_CHECKLIST.md`](RELEASE_CHECKLIST.md) — release procedure
 
 ## 中文说明
@@ -323,8 +334,8 @@ Rift 已死、无生态）。完整判定与暂缓原因见 `docs/compat-matrix.
 
 ### 各年代限制
 
-- **1.14.4 / 1.15.2**：仅构建门通过；实时客户端捕获未验证，且存在已登记缺陷
-  （旧跨块打包 + 固定 16 段窗口），暂勿依赖实时导出（见 `docs/compat-matrix.md` §3）。
+- **1.14.4 / 1.15.2**：旧版捕获线格式解析已由单元测试覆盖（F6：掩码选段 + 跨块
+  打包 + 群系尾部），但实机客户端捕获未验证，实时回归暂缓（见 `docs/compat-matrix.md` §3.3）。
 - **1.12.2**：数字方块 ID 与扁平化前物品 NBT 通过源/目标实例的实时注册表转换
   （导出做完整 `IBlockState` 展开，导入按目标注册表重编码）；物品保留版本化旧
   NBT（`cport_legacy_item`，含 `raw_id`、解析出的 `id`、`Damage`、`Count`、
@@ -334,7 +345,8 @@ Rift 已死、无生态）。完整判定与暂缓原因见 `docs/compat-matrix.
   （原始 0–15 元数据值）保留在调色板条目里，保证往返精确；方块实体保留原始无命名
   空间短 id（`Chest`、`Trap` 等），由加载器胶水在导入时映射，未知/mod 短 id
   归入缺失 id 错误；物品同样走 `cport_legacy_item`（`docs/era-1.7.10.md`）。
-- **1.16.5 – 1.17.1**：仅构建门通过，实时回归暂缓。
+- **1.16.5 – 1.17.1**：旧版掩码捕获解析已由单元测试覆盖（F7：每段单容器 + 独立
+  群系数组 + 16 段窗口），实时回归暂缓。
 - **1.20.2 – 1.20.6 / 1.21.1 / 26.3**：构建/单测门通过，实时回归暂缓（26.3 使用
   固定长度 section 线格式、26.1+ `dimensions/` 世界布局与支持 LZ4 的 region 读取）。
 - 其余通用限制（纯客户端模式的物理上限等）见 `docs/fidelity.md`。
