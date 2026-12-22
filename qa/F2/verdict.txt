@@ -1,0 +1,1 @@
+F2 PASS (2026-12-22, e843c37): core 0 net.minecraft imports + release=8 clean; 0 behavior-changing mixin annotations (all @Inject HEAD cancellable=false, no cancel() calls); handles closed via finally/TWR incl. DiskCaptureRepository.close; main debt = world-creation glue duplicated across 27-29 modules with real drift (AGENTS.md under-scoped it).
