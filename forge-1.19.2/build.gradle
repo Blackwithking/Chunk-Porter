@@ -20,7 +20,7 @@ def loader_range_1192 = '[43,)'
 def mapping_channel_1192 = 'official'
 def mapping_version_1192 = '1.19.2'
 
-version = mod_version
+version = '1.0.0+1.19.2-forge'
 group = mod_group_id
 
 base {

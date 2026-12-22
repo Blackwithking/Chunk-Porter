@@ -1,22 +1,28 @@
-# Modrinth listing copy — Chunk Porter (bilingual)
+# Modrinth listing copy — Chunk Porter (bilingual, multi-version)
 
-Version to publish: `1.0.0+1.20.1-forge`
-Game version: `1.20.1` · Loader: `Forge` · License: `MIT`
-Required dependencies: none (Forge only)
-File to upload: `chunkporter-1.0.0+1.20.1-forge.jar`
+**本文件是模板 + 共用正文**。每个发布目标按 `docs/publish/targets.md` 的条目
+单独创建版本：把下方 `{{MCVER}}` / `{{LOADER}}` / `{{MODVER}}` / `{{JARNAME}}`
+替换为该条目的值（`{{JARNAME}}` 用 targets.md 的"上传文件名"列）。
+
+- License: `MIT`
+- Required dependencies: Fabric 条目 = **Fabric API 必需**；Forge/NeoForge = 无
+- Live regression note: 除 1.20.1 Forge 外，所有目标的游戏内回归为 **deferred**
+  （判定见 `docs/compat-matrix.md`）；条目正文保留下方 "Verification status" 段的
+  对应措辞，不得写成全量实测。
 
 ---
 
 ## Summary (EN)
 
 Export the chunks around you to a single portable `.cport` file and import them
-into a new creative world — blocks, block entities, biomes and entities — on
-any Minecraft 1.20.1 Forge server, or with 100% fidelity when the server also
-runs the mod.
+into a new creative world — blocks, block entities, biomes and entities — on any
+Minecraft **{{MCVER}} {{LOADER}}** server, or with 100% fidelity when the server
+also runs the mod.
 
 ## Description (EN)
 
-Chunk Porter is a client-first chunk transport mod for Minecraft 1.20.1 (Forge).
+Chunk Porter is a client-first chunk transport mod for Minecraft **{{MCVER}}**
+(**{{LOADER}}**, one of Forge / NeoForge / Fabric).
 
 - **Client-only mode** works on any server, including vanilla servers with no
   mods installed. While you play it records the chunk packets the server sends
@@ -49,6 +55,30 @@ The complete per-field entity table and explicit boundaries are in the
 project's `docs/fidelity.md`. Client-only mode cannot keep what the server never
 sends to the client; it never claims otherwise.
 
+### Per-era limits (include the row for this target)
+
+- **1.12.2**: numeric block ids and pre-flattening item NBT convert through the
+  live source/target registries (full `IBlockState` expansion on export,
+  re-encoded against the target registry on import). Items keep a versioned
+  legacy compound; any unresolvable state/item aborts with one error naming
+  every missing id — nothing is silently dropped or renamed.
+- **1.7.10**: no `IBlockState` system; unexpandable metadata is preserved as
+  `cport_legacy_meta` (raw 0–15 value) in the palette entry. Block entities keep
+  their original un-namespaced short ids; items use the same legacy compound.
+- **1.14.4 / 1.15.2**: build gate only; live client capture is not verified (a
+  registered defect covers legacy straddling packing + the overworld window).
+- **Other targets**: build/unit gate passes; live in-game regression deferred.
+
+### Verification status (EN)
+
+Every target is listed in the repository's compatibility matrix with its exact
+verdict (`docs/compat-matrix.md`).
+
+- 1.20.1 Forge: full in-game regression PASS (automated harness, 367-mod pack).
+- All other targets: build and offline unit/export-import proofs PASS; in-game
+  live regression is **deferred** (no per-version launcher in the build
+  environment). No target other than 1.20.1 Forge claims a live pass.
+
 ### Not in this mod
 
 No write-back to servers, no cross-modpack import (a fingerprint warns, Minecraft's
@@ -60,8 +90,8 @@ view distance, no 1.13.x.
 ## 中文简介
 
 **Chunk Porter** 把玩家周围的区块导出为单个可携带的 `.cport` 文件，再一键导入
-到新建的创造世界——方块、方块实体、生物群系与实体，适用于任意 1.20.1 Forge
-服务器；服务端也安装本 mod 时可获得 100% 保真。
+到新建的创造世界——方块、方块实体、生物群系与实体，适用于任意
+**{{MCVER}} {{LOADER}}** 服务器；服务端也安装本 mod 时可获得 100% 保真。
 
 ## 中文详情
 
@@ -91,14 +121,31 @@ view distance, no 1.13.x.
 逐字段实体表与边界声明见仓库 `docs/fidelity.md`；客户端模式不保留服务器从未
 发送的数据，发布页如实声明。
 
+### 各年代限制（按目标附对应条目）
+
+- **1.12.2**：数字方块 ID 与扁平化前物品 NBT 经源/目标实例的实时注册表转换
+  （导出完整 `IBlockState` 展开，导入按目标注册表重编码）；物品保留版本化旧
+  NBT；任何无法解析的状态/物品以一条列出全部缺失 id 的错误中止，不静默丢弃。
+- **1.7.10**：无 `IBlockState`；无法展开的元数据以 `cport_legacy_meta`（原始
+  0–15 值）保留；方块实体保留原始短 id；物品走同一旧版 NBT 表示。
+- **1.14.4 / 1.15.2**：仅构建门通过，实时捕获未验证（已登记缺陷）。
+- **其余目标**：构建/单测门通过，游戏内回归暂缓。
+
+### 验证状态
+
+所有目标在仓库兼容矩阵中逐项列出判定（`docs/compat-matrix.md`）：
+1.20.1 Forge 有完整游戏内回归 PASS（自动 harness + 367 mod 包）；
+其余目标构建与离线测试 PASS，游戏内实时回归**暂缓**（构建环境无对应版本启动器），
+除 1.20.1 Forge 外不声称实时通过。
+
 ### 明确不做
 
 不回写服务器；不做跨整合包导入；不做配置/主菜单 GUI；不绕过服务器视距；
-不支持 1.13.x。
+不支持 1.13.x（Forge 25 烂尾 + Rift 已死 + 无生态）。
 
 ---
 
 ## Links
 
 - Source / issues: repository URL (fill in when publishing)
-- Docs: `README.md`, `docs/commands.md`, `docs/fidelity.md`
+- Docs: `README.md`, `docs/commands.md`, `docs/fidelity.md`, `docs/compat-matrix.md`

@@ -4,10 +4,46 @@ Portable chunk and structure data for Minecraft Java Edition: export the chunks
 around you to a single `.cport` file and import them into a new creative world
 (or an existing save) — for blueprints and architecture design.
 
-**Target of this release:** Minecraft **1.20.1**, Forge **47.3.0+** (Fabric
-1.20.1 glue lives in `fabric-1.20.1/`). MIT licensed.
+**Supported versions:** Minecraft **1.7.10 – 1.21.1 and 26.3** across Forge,
+NeoForge and Fabric, one thin loader module per target. The 1.20.1 Forge target
+is the reference implementation with full in-game regression evidence; all
+other targets pass their build/unit gate and offline proofs, with live in-game
+regression marked deferred (reasons per target). See the
+[compatibility matrix](docs/compat-matrix.md). MIT licensed.
 
 中文说明见下方「中文说明」章节。
+
+## Supported versions and loaders
+
+| Minecraft | Forge | NeoForge | Fabric |
+|---|---|---|---|
+| 1.20.1 | ✅ | — | ✅ |
+| 1.18.2 | ✅ | — | ✅ |
+| 1.19.2 | ✅ | — | ✅ |
+| 1.20.2 | ✅ | ⏸ deferred (mirror metadata unavailable) | ✅ |
+| 1.20.4 | ✅ | ✅ | ✅ |
+| 1.20.6 | ✅ | ✅ | ✅ |
+| 1.21.1 | ✅ | ✅ | ✅ |
+| 26.3 | ✅ | ✅ | ✅ |
+| 1.17.1 | ✅ | — | ✅ |
+| 1.16.5 | ✅ | — | ✅ |
+| 1.15.2 | ✅ | — | — |
+| 1.14.4 | ✅ | — | — |
+| 1.12.2 | ✅ (standalone legacy build) | — | — |
+| 1.7.10 | ✅ (standalone legacy build) | — | — |
+
+- ✅ = build and offline unit/export-import tests pass. **In-game live
+  regression evidence exists only for 1.20.1 Forge**; every other target is
+  marked deferred with per-target reasons in the
+  [compatibility matrix](docs/compat-matrix.md).
+- Other minor versions in the same band (e.g. 1.19.4, 1.21.4, 1.21.11) share
+  the band's chunk format and API surface and can be added on request.
+- **1.13.x is not supported** — see the FAQ below.
+- Fabric targets require **Fabric API** (declared in `fabric.mod.json`); Forge
+  and NeoForge targets have no required runtime dependency.
+- Known open gap: 1.14.4 / 1.15.2 live client capture is not verified and has
+  a registered defect (legacy straddling section packing + overworld window) —
+  see `docs/compat-matrix.md` §3.
 
 ## Two modes, honestly different fidelity
 
@@ -26,13 +62,26 @@ sent it). The full per-field entity table and the explicit boundaries are in
 [`docs/fidelity.md`](docs/fidelity.md). Container preflight rules are in
 [`docs/fidelity.md`](docs/fidelity.md) and `docs/cache.md`.
 
+Fidelity classes (entities, client-only mode):
+
+| Class | Meaning | Examples |
+|---|---|---|
+| ≈ full | every field that decides look/behaviour round-trips | item frames, paintings, armour stands |
+| partial | listed fields kept; the rest becomes a default on import | mobs, sheep/cats/wolves, leashed mobs, dropped items |
+| relationship rebuilt | vehicle + in-range passengers re-linked on import | boats, minecarts |
+| best effort | shared fields + whatever the mod syncs to the client | modded entities |
+| never | not exported at all | players |
+
 ## Install
 
-1. Install Forge 47.3.0+ for Minecraft 1.20.1 (client and, for server-enhanced
-   mode, the server).
-2. Drop `chunkporter-<version>.jar` into the instance's `mods/` folder on the
-   client. For server-enhanced mode, put the **same jar** in the server's
-   `mods/` folder — no extra dependency is required.
+1. Install the loader for your Minecraft version: Forge (all Forge targets),
+   NeoForge (1.20.4+), or Fabric Loader + Fabric API (Fabric targets).
+   The 1.12.2 / 1.7.10 / 1.14.4–1.15.2 targets are Forge only and use separate
+   legacy build chains.
+2. Drop the matching jar (`chunkporter-<mcver>-<loader>-<modver>.jar`) into the
+   instance's `mods/` folder on the client. For server-enhanced mode, put the
+   **same jar** in the server's `mods/` folder — no extra dependency is required
+   (Fabric needs Fabric API on both sides).
 3. Launch the game. The mod is client-side first: it works on any server,
    including vanilla servers with no mods installed.
 
@@ -58,6 +107,9 @@ exported from). Worlds without a source mark keep the vanilla pause menu.
 ## Command reference
 
 Full reference with every flag and error rule: [`docs/commands.md`](docs/commands.md).
+The command grammar is defined once in the shared `core` module and every
+version target implements the same command surface; per-era behaviour is
+described under "Per-era limitations" below.
 
 | Command | What it does |
 |---|---|
@@ -94,6 +146,52 @@ Forge TOML configs are generated on first launch:
   (default 1024; below it a chat warning appears), `preflightStrictDefault`.
 - `config/chunkporter-server.toml` — `maxExportChunks` (default 4096),
   `streamWindowFrames` (default 8), `frameSizeKiB` (default 32).
+
+## Per-era limitations
+
+- **1.14.4 / 1.15.2 (Forge):** build gate only. Live client capture is not
+  verified; the known defect (legacy straddling section packing and a fixed
+  16-section world window) is tracked in `docs/compat-matrix.md` §3. Do not
+  rely on live export on these two targets yet.
+- **1.12.2 (Forge, standalone):** numeric block ids and pre-flattening item NBT
+  are converted through the live registries of the source and target instance
+  (full `IBlockState` expansion on export, re-encoded against the target
+  registry on import). Items keep a versioned legacy compound
+  (`cport_legacy_item` with `raw_id`, resolved `id`, `Damage`, `Count`,
+  `Slot`, `tag`). Any unresolvable block state or item aborts the conversion
+  with one error naming every missing id — nothing is silently dropped or
+  renamed. See `docs/era-1.12.md`.
+- **1.7.10 (Forge, standalone):** no `IBlockState` system exists. When the
+  loader glue cannot expand a metadata meaning into properties, the canonical
+  palette entry carries `cport_legacy_meta` (the raw 0–15 metadata value), so
+  the exact metadata survives a round trip. Block-entity ids stay the original
+  un-namespaced short ids (`Chest`, `Trap`, …); the glue maps them on import
+  and batches unknown/modded ids into the missing-ids error. Item NBT uses the
+  same `cport_legacy_item` representation. See `docs/era-1.7.10.md`.
+- **1.16.5 – 1.17.1:** build gate only; live regression deferred. 1.16.5 uses
+  the post-20w17a non-straddling section packing and the 16-section window.
+- **1.20.2 – 1.20.6, 1.21.1, 26.3:** build/unit gate passes (26.3 uses the
+  fixed-length section wire format, the 26.1+ `dimensions/` world layout and
+  LZ4-capable region reads); live regression deferred. See `docs/era-1.20.2-1.20.6.md`,
+  `docs/era-1.21.md`, `docs/era-26x.md`.
+- **General:** client-only fidelity limits apply to every version (see
+  `docs/fidelity.md`).
+
+## FAQ
+
+**Why is 1.13.x not supported?** Forge 1.13 (Forge 25) was an abandoned rewrite
+with no stable ecosystem, Rift is dead, and there is no maintainable toolchain
+or mod ecosystem to build against. 1.12.2 and 1.14.4 land on either side of that
+gap; 1.13.x is excluded by design.
+
+**Why does the matrix mark most targets "deferred" for live regression?** The
+in-game harness drives a Forge 1.20.1 SRG production runtime; other versions
+could not be launched in the build environment. Their build/unit/offline proofs
+are recorded, and the live runs are batched as deferred work.
+
+**Can I use a target whose live regression is deferred?** Yes, at your own
+risk: the build and offline codecs are exercised, but the in-game capture /
+import path has not been run on that version in this repository.
 
 ## Build from source
 
@@ -145,14 +243,36 @@ The mod jar is produced at `forge-1.20.1/build/libs/chunkporter-<version>.jar`.
 - [`docs/cache.md`](docs/cache.md) — persistent recording cache layout
 - [`docs/transfer.md`](docs/transfer.md) — server → client chunked streaming
 - [`docs/i18n-keys.md`](docs/i18n-keys.md) — localization keys (zh_cn / en_us)
+- [`docs/compat-matrix.md`](docs/compat-matrix.md) — every target × build/offline/live verdict
+- [`docs/era-1.12.md`](docs/era-1.12.md), [`docs/era-1.7.10.md`](docs/era-1.7.10.md), [`docs/era-1.14-1.17.md`](docs/era-1.14-1.17.md), [`docs/era-1.20.2-1.20.6.md`](docs/era-1.20.2-1.20.6.md), [`docs/era-1.21.md`](docs/era-1.21.md), [`docs/era-26x.md`](docs/era-26x.md) — per-era format and limit notes
 - [`docs/porting-notes.md`](docs/porting-notes.md) — per-version API drift notes
+- [`docs/publish/targets.md`](docs/publish/targets.md) — release manifest (one entry per target)
 - [`RELEASE_CHECKLIST.md`](RELEASE_CHECKLIST.md) — release procedure
 
 ## 中文说明
 
 **Chunk Porter** 把玩家周围的区块（含其他 mod 的方块/方块实体/实体）导出为
 单个 `.cport` 文件，再一键导入到本地新建的创造存档（或已有存档），用于建筑
-设计与蓝图。本发布目标：**Minecraft 1.20.1 + Forge 47.3.0+**，MIT 协议。
+设计与蓝图。**支持版本：Minecraft 1.7.10 – 1.21.1 与 26.3**，覆盖 Forge、
+NeoForge、Fabric（每个目标一个薄加载器模块）；1.20.1 Forge 是参考实现（有完整
+游戏内回归证据），其余目标完成构建/单测与离线证明，游戏内回归按目标登记为暂缓
+（原因见[兼容矩阵](docs/compat-matrix.md)）。MIT 协议。
+
+支持矩阵：
+
+| Minecraft | Forge | NeoForge | Fabric |
+|---|---|---|---|
+| 1.20.1 | ✅ | — | ✅ |
+| 1.18.2 / 1.19.2 | ✅ | — | ✅ |
+| 1.20.2 | ✅ | ⏸ 暂缓（镜像缺元数据） | ✅ |
+| 1.20.4 / 1.20.6 / 1.21.1 | ✅ | ✅ | ✅ |
+| 26.3 | ✅ | ✅ | ✅ |
+| 1.17.1 / 1.16.5 | ✅ | — | ✅ |
+| 1.14.4 / 1.15.2 / 1.12.2 / 1.7.10 | ✅（各自年代构建链） | — | — |
+
+Fabric 目标需要 **Fabric API**；Forge/NeoForge 无必需运行时依赖。带内其余小版本
+（1.19.4、1.21.4、1.21.11 等）可按需追加。**不支持 1.13.x**（Forge 25 烂尾、
+Rift 已死、无生态）。完整判定与暂缓原因见 `docs/compat-matrix.md`。
 
 ### 两种模式与保真度
 
@@ -199,6 +319,32 @@ The mod jar is produced at `forge-1.20.1/build/libs/chunkporter-<version>.jar`.
 `minecraft:flat`，可选 `the_void`/`normal`；`cacheDirectory`；`lowDiskThresholdMiB`
 默认 1024；`preflightStrictDefault`）与 `config/chunkporter-server.toml`
 （`maxExportChunks` 默认 4096；`streamWindowFrames` 默认 8；`frameSizeKiB` 默认 32）。
+
+### 各年代限制
+
+- **1.14.4 / 1.15.2**：仅构建门通过；实时客户端捕获未验证，且存在已登记缺陷
+  （旧跨块打包 + 固定 16 段窗口），暂勿依赖实时导出（见 `docs/compat-matrix.md` §3）。
+- **1.12.2**：数字方块 ID 与扁平化前物品 NBT 通过源/目标实例的实时注册表转换
+  （导出做完整 `IBlockState` 展开，导入按目标注册表重编码）；物品保留版本化旧
+  NBT（`cport_legacy_item`，含 `raw_id`、解析出的 `id`、`Damage`、`Count`、
+  `Slot`、`tag`）；任何无法解析的方块状态/物品都会以一条列出全部缺失 id 的错误
+  中止，不静默丢弃或改名（`docs/era-1.12.md`）。
+- **1.7.10**：没有 `IBlockState` 体系；无法展开的元数据以 `cport_legacy_meta`
+  （原始 0–15 元数据值）保留在调色板条目里，保证往返精确；方块实体保留原始无命名
+  空间短 id（`Chest`、`Trap` 等），由加载器胶水在导入时映射，未知/mod 短 id
+  归入缺失 id 错误；物品同样走 `cport_legacy_item`（`docs/era-1.7.10.md`）。
+- **1.16.5 – 1.17.1**：仅构建门通过，实时回归暂缓。
+- **1.20.2 – 1.20.6 / 1.21.1 / 26.3**：构建/单测门通过，实时回归暂缓（26.3 使用
+  固定长度 section 线格式、26.1+ `dimensions/` 世界布局与支持 LZ4 的 region 读取）。
+- 其余通用限制（纯客户端模式的物理上限等）见 `docs/fidelity.md`。
+
+### 安装（多版本）
+
+1. 按版本安装加载器：Forge（全部 Forge 目标）、NeoForge（1.20.4+）、Fabric
+   Loader + Fabric API（Fabric 目标）；1.12.2 / 1.7.10 用各自的独立构建链。
+2. 把对应 jar 放进 `mods/`；服务端增强模式把**同一个 jar** 放进服务端 `mods/`，
+   Forge/NeoForge 无需其他依赖，Fabric 两端都需 Fabric API。
+3. 启动即可；纯客户端模式适用于任意服务器（含原版无 mod 服务器）。
 
 ### 明确不做
 

@@ -1,0 +1,24 @@
+PASS  CommandSpec flag "rect" is mentioned in README
+PASS  CommandSpec flag "at" is mentioned in README
+PASS  CommandSpec flag "name" is mentioned in README
+PASS  CommandSpec flag "radius" is mentioned in README
+PASS  CommandSpec flag "strict" is mentioned in README
+PASS  CommandSpec flag "to-origin" is mentioned in README
+PASS  CommandSpec flag "into-current" is mentioned in README
+PASS  README links compat-matrix
+PASS  README has Supported versions section
+PASS  README has per-era limitations section
+PASS  README FAQ has 1.13.x reason
+PASS  README Chinese section has compat-matrix link
+PASS  README Chinese has era limitations
+PASS  commands.md has no stale T9 stub text
+PASS  commands.md has no stale T19 i18n placeholder
+PASS  docs/compat-matrix.md exists
+PASS  targets.md links compat-matrix
+PASS  manifest has 29 rows  (rows=29)
+PASS  every manifest row has a resolvable build module  (missing: none)
+PASS  built-artifact match count  (29/29)
+PASS  manifest upload names follow convention  (28 rows checked)
+PASS  all fabric.mod.json declare fabric-api dependency  (10 modules)
+
+TOTAL PASS=22 FAIL=0 VERDICT=0 FAIL

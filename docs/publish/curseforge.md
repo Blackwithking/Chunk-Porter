@@ -1,25 +1,29 @@
-# CurseForge listing copy — Chunk Porter (bilingual)
+# CurseForge listing copy — Chunk Porter (bilingual, multi-version)
 
-Version to publish: `1.0.0+1.20.1-forge`
-Game version: `1.20.1` · Loader / category: `Forge` · License: `MIT`
-Relations: none required (Forge only)
-File to upload: `chunkporter-1.0.0+1.20.1-forge.jar`
+**本文件是模板 + 共用正文**。每个发布目标按 `docs/publish/targets.md` 的条目
+单独创建版本：把 `{{MCVER}}` / `{{LOADER}}` / `{{MODVER}}` / `{{JARNAME}}`
+替换为该条目的值（`{{JARNAME}}` 用 targets.md 的"上传文件名"列）。
+
+- License / 协议: `MIT`
+- Relations: Fabric 条目 = **Fabric API 必需**；Forge/NeoForge = 无关系要求
+- Live regression: 除 1.20.1 Forge 外全部目标为 **deferred**（见
+  `docs/compat-matrix.md`）；正文保留下方验证状态措辞。
 
 ---
 
 ## Title
 
-Chunk Porter — Export & Import Chunks (1.20.1 Forge)
+Chunk Porter — Export & Import Chunks ({{MCVER}} {{LOADER}})
 
 ## Summary (EN)
 
 Export the chunks around you to a single `.cport` file and import them into a
-new creative world — on any 1.20.1 Forge server, or at 100% fidelity when the
-server also runs the mod.
+new creative world — on any {{MCVER}} {{LOADER}} server, or at 100% fidelity
+when the server also runs the mod.
 
 ## Description (EN)
 
-Chunk Porter moves chunks between Minecraft 1.20.1 worlds as one portable
+Chunk Porter moves chunks between Minecraft {{MCVER}} worlds as one portable
 `.cport` file, for blueprints and architecture design.
 
 **Client-only mode** works on any server (the server needs no mod). It records
@@ -51,13 +55,29 @@ Fidelity table:
 
 Full field-level table: `docs/fidelity.md` in the repository.
 
+Per-era limits (include the row for this target):
+
+- 1.12.2: numeric block ids and pre-flattening items convert through the live
+  registries; items keep a versioned legacy compound; unresolvable states/items
+  abort with every missing id named — nothing silently dropped or renamed.
+- 1.7.10: unexpandable metadata preserved as `cport_legacy_meta` (raw 0–15
+  value); block entities keep original short ids; same legacy item compound.
+- 1.14.4 / 1.15.2: build gate only; live capture not verified (registered
+  defect: legacy straddling packing + overworld window).
+- Other targets: build/unit gate passes; live regression deferred.
+
+Verification status: every target's verdict is in `docs/compat-matrix.md`.
+Only 1.20.1 Forge has full in-game regression evidence; all other targets pass
+build/offline proofs with live regression deferred — none of them claims a live
+pass.
+
 Not supported: write-back, cross-modpack import, settings GUI, view-distance
 spoofing, 1.13.x.
 
 ## 中文简介
 
-把玩家周围的区块导出为单个 `.cport` 文件并一键导入新建创造世界（1.20.1 Forge）；
-服务器也安装同一 jar 时可达 100% 保真并支持 OP 直读导出与流式传输。
+把玩家周围的区块导出为单个 `.cport` 文件并一键导入新建创造世界（{{MCVER}}
+{{LOADER}}）；服务器也安装同一 jar 时可达 100% 保真并支持 OP 直读导出与流式传输。
 
 ## 中文详情
 
@@ -80,4 +100,13 @@ spoofing, 1.13.x.
 NBT 客户端仅限已同步部分；实体仅实时且尽力而为、绝不导出玩家；服务端模式全部
 100%。逐字段说明见仓库 `docs/fidelity.md`。
 
-**不支持**：回写、跨整合包导入、配置界面、绕过服务器视距、1.13.x。
+各年代限制（按目标附对应条目）：1.12.2 数字 ID/物品经源/目标注册表转换（无法解析
+时列出全部缺失 id 中止）；1.7.10 未展开元数据以 `cport_legacy_meta` 保留、方块
+实体保留原始短 id；1.14.4/1.15.2 仅构建门通过、实时捕获未验证（已登记缺陷）；
+其余目标构建/单测通过、游戏内回归暂缓。
+
+验证状态：所有目标判定见 `docs/compat-matrix.md`。仅 1.20.1 Forge 有完整游戏内
+回归证据；其余目标构建/离线通过、实时回归暂缓，不声称实时通过。
+
+**不支持**：回写、跨整合包导入、配置界面、绕过服务器视距、1.13.x（Forge 25
+烂尾 + Rift 已死 + 无生态）。

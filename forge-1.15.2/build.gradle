@@ -2,7 +2,7 @@ plugins {
     id 'net.minecraftforge.gradle' version '6.0.54'
 }
 
-version = mod_version
+version = '1.0.0+1.15.2-forge'
 group = mod_group_id
 
 base {

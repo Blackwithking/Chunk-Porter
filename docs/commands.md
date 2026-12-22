@@ -21,17 +21,17 @@ and behave exactly like vanilla.
 
 ## Subcommands
 
-| Subcommand | Purpose | Implementation |
-|---|---|---|
-| `export` | Export recorded chunks to a `.cport` file | T10 (stub in T9) |
-| `cache` | Inspect or clear the recording cache | T5 |
-| `info` | Show the header of a `.cport` file | T11 (stub in T9) |
-| `import` | Import a `.cport` file into a world | T13/T14 (stub in T9) |
-| `preflight` | List unsynced containers in a range | T6/T10 (stub in T9) |
+| Subcommand | Purpose |
+|---|---|
+| `export` | Export recorded chunks to a `.cport` file |
+| `cache` | Inspect or clear the recording cache |
+| `info` | Show the header of a `.cport` file |
+| `import` | Import a `.cport` file into a world |
+| `preflight` | List unsynced containers in a range |
 
-T9 delivers the framework itself: parsing, validation, usage errors and
-routing. Each subcommand currently answers with an honest
-"not available yet" line naming the todo that implements it.
+The grammar (subcommands, flags, arities, conflict rules) is enforced by the
+shared `core` parser (`CommandSpec`), which every version target uses; the
+loader modules implement the same command surface.
 
 ## Which commands need an open world
 
@@ -211,9 +211,8 @@ All errors are printed locally, followed by the usage block:
 
 - **No tab completion.** The command accepts a free-form tail; v1 provides
   no suggestions. Documented as a known gap, not an oversight.
-- Usage/error text is English fallback only. Message keys are stable, so
-  zh_cn/en_us localization lands with the i18n work (T19) without parser
-  changes.
+- Usage/error text is localized (zh_cn / en_us); message keys are stable
+  (`docs/i18n-keys.md`).
 - Case sensitive: type `/chunkporter` in lowercase. `/Chunkporter` and
   `/chunkporterx` are not claimed and pass through to the server like any
   other unknown command.

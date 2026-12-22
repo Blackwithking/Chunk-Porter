@@ -15,7 +15,7 @@ evaluationDependsOn(':core')
 def mc_version_1211 = '1.21.1'
 def fabric_api_version_1211 = '0.116.19+1.21.1'
 
-version = mod_version
+version = '1.0.0+1.21.1-fabric'
 group = mod_group_id
 
 base {
