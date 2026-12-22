@@ -10,17 +10,34 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
+      - name: Set up JDK 8 (1.14-1.16 Forge toolchain)
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '8'
+
+      - name: Set up JDK 16 (1.17.1 Forge toolchain)
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '16'
+
       - name: Set up JDK 17
         uses: actions/setup-java@v4
         with:
           distribution: temurin
           java-version: '17'
 
+      - name: Point Gradle at the installed toolchains
+        run: |
+          mkdir -p ~/.gradle
+          printf 'org.gradle.java.installations.paths=%s,%s\n' "$JAVA_HOME_8_X64" "$JAVA_HOME_16_X64" >> ~/.gradle/gradle.properties
+
       - name: Set up Gradle
         uses: gradle/actions/setup-gradle@v4
 
       - name: Build
-        run: ./gradlew build --no-daemon
+        run: ./gradlew build --no-daemon -PchinaMirrors=false
 
       - name: Upload mod jars
         uses: actions/upload-artifact@v4

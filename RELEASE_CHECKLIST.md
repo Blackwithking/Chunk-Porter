@@ -66,10 +66,9 @@ $env:JAVA_HOME='C:\Program Files\Java\jdk-17'; $env:Path="$env:JAVA_HOME\bin;$en
 - [x] `docs/publish/modrinth.md`（双语文案、版本范围 1.20.1、loader=Forge）
 - [x] `docs/publish/curseforge.md`（同上）
 - [x] `CHANGELOG.md` 记录本版本
-- [ ] 打 tag `v1.0.0+1.20.1-forge` 并推送 → `.github/workflows/release.yml` 产出 release 资产
-      ——（用户步骤）需要 push 权限；工作流已就绪，本地同命令构建已通过（`qa/T20/ci-release.log`）
+- [x] 打 tag `v1.0.0` 并推送 → GitHub Release 已发布（2026-12-22，用户指示；见 §8）
 - [ ] **（用户步骤）** 登录 Modrinth / CurseForge 后台上传 `chunkporter-1.0.0+1.20.1-forge.jar`，
-      选择 MC 1.20.1、Forge、MIT，粘贴双语文案
+      选择 MC 1.20.1、Forge、MIT，粘贴双语文案（用户决定：本次先只在 GitHub 发布）
 - [ ] **（用户步骤）** 上传后核对页面：版本号、文件、依赖声明（Forge 无必需依赖）
 - [x] 归档本次构建日志与测试报告到 `qa/T20/`
 
@@ -77,3 +76,19 @@ $env:JAVA_HOME='C:\Program Files\Java\jdk-17'; $env:Path="$env:JAVA_HOME\bin;$en
 
 - [x] 提交信息遵循 conventional commits（`docs: release engineering for P1 milestone`）
 - [x] 未经用户明确同意不 push、不打 tag、不改写历史
+
+## 8. GitHub Release v1.0.0（2026-12-22）
+
+- [x] origin = `https://github.com/Blackwithking/Chunk-Porter.git`，master 已推送
+      （含 26.3 修复、README 标注与 CI 修复）；tag `v1.0.0` → `74c82b0`
+- [x] 全部目标已构建：根 `clean build` 23 个 jar（9 Fabric + 11 Forge + 3 NeoForge）+ 独立构建 5 个
+      （`forge-26.3` / `neoforge-26.3` / `fabric-26.3` 用 JDK 25，`legacy-1.12.2` / `legacy-1.7.10` 用 JDK 8），
+      日志在 `qa/release-1.0.0/`
+- [x] 发布 `v1.0.0` Release：28 个 jar + `SHA256SUMS.txt`（共 29 个资产），正文
+      `docs/publish/release-v1.0.0.md`；资产名用 `docs/publish/targets.md` 的规范名
+- [x] README / Release 说明头部标注：代码由 AI 编写；测试尚未完全完成（2026-12-22，仅 1.20.1 Forge
+      有完整实机回归）
+- [x] 发布过程中发现并修复：`forge-26.3` / `neoforge-26.3` 用 `level.getMinSection()` 编译失败
+      （26.3 已改名 `getMinSectionY()`，提交 `b0710cb`）；`gradle.properties` 的机器专用
+      toolchain 路径会弄坏 CI，改为用户级/CI 注入（`build.yml` / `release.yml` 装 JDK 8/16/17）
+- [ ] Modrinth / CurseForge 上传：本次不发（用户：先在 GitHub 发布）
