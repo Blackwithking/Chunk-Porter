@@ -8,25 +8,28 @@ import com.chunkporter.core.capture.RegistrySnapshot;
 import com.chunkporter.core.cport.CportFormatException;
 
 /**
- * Decoder for the 1.14.4 / 1.15.2 chunk-packet section wire format, the era
- * before the 20w17a {@code PalettedContainer} rewrite.
+ * Decoder for the masked chunk-packet section wire format of 1.14.4 through 1.17.1,
+ * the versions before 1.18 moved the biomes into per-section containers.
  *
  * <p>Differences from the 1.20.1 form that {@link CanonicalChunkParser} decodes
- * (all verified against the mapped 1.14.4 / 1.15.2 jars, see
- * {@code docs/anvil-parsing.md} and {@code qa/F6/}):</p>
+ * (all verified against the mapped jars, see {@code docs/anvil-parsing.md} and
+ * {@code qa/F6/} / {@code qa/F7/}):</p>
  *
  * <ul>
  *   <li>Each section carries only a block-state container - there is no
  *       per-section biome container. Biomes travel as one flat big-endian int
  *       array: 1.14.4 appends 256 per-column ids ({@code z * 16 + x}) to the
- *       section buffer itself, 1.15.2 keeps a separate 1024-entry
- *       {@code BiomeContainer} in the packet whose ids the capture layer
+ *       section buffer itself; 1.15.2, 1.16.5 and 1.17.1 keep a separate
+ *       1024-entry biome container in the packet whose ids the capture layer
  *       appends after the section body.</li>
- *   <li>Packed indices form one contiguous bit stream that may straddle a long
- *       (see {@link PalettedContainerCodec#unpackStraddling}).</li>
+ *   <li>1.14/1.15 pack palette indices as one contiguous bit stream that may
+ *       straddle a long ({@link PalettedContainerCodec#unpackStraddling});
+ *       1.16.5/1.17.1 pack each cell inside one long (the 1.16+ form that
+ *       {@link PalettedContainerCodec#readBlocks} already decodes). No version
+ *       of this era has the {@code bits == 0} single-value encoding.</li>
  *   <li>The server writes only the sections named by the packet's
  *       {@code availableSections} mask (empty sections are skipped), so the
- *       capture layer of these two versions prepends the 4-byte big-endian mask
+ *       capture layer of these versions prepends the 4-byte big-endian mask
  *       to {@code rawSectionBytes}. Sections missing from the wire are air.</li>
  * </ul>
  *
@@ -36,6 +39,14 @@ import com.chunkporter.core.cport.CportFormatException;
  * produced.</p>
  */
 public final class LegacyWireChunkCodec {
+
+    /** How each buffered section's block-state container is framed. */
+    public enum SectionFormat {
+        /** 1.14.4 / 1.15.2: one container per section, straddling contiguous bit stream. */
+        STRADDLING_1_14,
+        /** 1.16.5 / 1.17.1: one container per section, 1.16+ non-straddling VARINT_LENGTH form. */
+        VARINT_1_16
+    }
 
     /** How the chunk's biome ids are laid out behind the section body. */
     public enum BiomeTail {
@@ -72,6 +83,25 @@ public final class LegacyWireChunkCodec {
     public static List<ChunkSectionCodec> readAll(byte[] rawSectionBytes, int sectionCount,
                                                   BiomeTail tail, RegistrySnapshot snapshot)
             throws CportFormatException {
+        return readAll(rawSectionBytes, sectionCount, tail, snapshot,
+                SectionFormat.STRADDLING_1_14);
+    }
+
+    /**
+     * Decodes {@code [4-byte mask][sections...][biome tail]} into one codec per
+     * section, biomes included. Sections whose mask bit is unset become
+     * single-valued air containers.
+     *
+     * @param rawSectionBytes the capture layer's prefixed section bytes
+     * @param sectionCount number of sections in the dimension (16 for 1.14-1.17)
+     * @param tail how the biome id tail is laid out
+     * @param snapshot resolves the numeric ids used inside the bytes
+     * @param format how each buffered section's block-state container is framed
+     */
+    public static List<ChunkSectionCodec> readAll(byte[] rawSectionBytes, int sectionCount,
+                                                  BiomeTail tail, RegistrySnapshot snapshot,
+                                                  SectionFormat format)
+            throws CportFormatException {
         if (rawSectionBytes == null) {
             throw new IllegalArgumentException("rawSectionBytes must not be null");
         }
@@ -79,8 +109,8 @@ public final class LegacyWireChunkCodec {
             throw new IllegalArgumentException("sectionCount must be in 1.." + MAX_LEGACY_SECTIONS
                     + ", found " + sectionCount);
         }
-        if (tail == null || snapshot == null) {
-            throw new IllegalArgumentException("tail and snapshot must not be null");
+        if (tail == null || snapshot == null || format == null) {
+            throw new IllegalArgumentException("tail, snapshot and format must not be null");
         }
         WireReader reader = new WireReader(rawSectionBytes);
         int mask = reader.readInt();
@@ -95,7 +125,10 @@ public final class LegacyWireChunkCodec {
         for (int i = 0; i < sectionCount; i++) {
             if ((mask & (1 << i)) != 0) {
                 blockCounts[i] = reader.readUnsignedShort();
-                blocks[i] = PalettedContainerCodec.readBlocksLegacyStraddling(reader);
+                blocks[i] = format == SectionFormat.STRADDLING_1_14
+                        ? PalettedContainerCodec.readBlocksLegacyStraddling(reader)
+                        : PalettedContainerCodec.readBlocks(reader,
+                                PalettedContainerCodec.DataArrayFormat.VARINT_LENGTH);
             } else {
                 if (airStateId < 0) {
                     airStateId = findAirBlockStateId(snapshot);

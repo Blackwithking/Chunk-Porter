@@ -73,19 +73,31 @@ public final class CanonicalChunkParser {
     }
 
     /**
-     * Parses a 1.14.4 / 1.15.2 captured chunk. The section wire format predates
-     * the 20w17a {@code PalettedContainer} rewrite (one block container per
-     * section, a contiguous straddling bit stream, biome ids in a flat tail) and
-     * the capture layer of these versions prepends the packet's section mask;
-     * see {@link LegacyWireChunkCodec}.
+     * Parses a 1.14.4 - 1.17.1 captured chunk. The section wire format predates
+     * the 1.18 per-section biome containers (one block container per section,
+     * biome ids in a flat tail) and the capture layer of these versions
+     * prepends the packet's section mask; see {@link LegacyWireChunkCodec}.
      *
-     * @param minSectionY lowest section Y of the dimension (0 for 1.14/1.15)
-     * @param sectionCount number of sections in the dimension (16 for 1.14/1.15)
+     * @param minSectionY lowest section Y of the dimension (0 for 1.14-1.17)
+     * @param sectionCount number of sections in the dimension (16 for 1.14-1.17)
      * @param biomeTail how the biome id tail is laid out
      */
     public static NbtCompound toCanonicalLegacy(CapturedChunk chunk, int minSectionY,
                                                 int sectionCount,
                                                 LegacyWireChunkCodec.BiomeTail biomeTail)
+            throws CportFormatException {
+        return toCanonicalLegacy(chunk, minSectionY, sectionCount, biomeTail,
+                LegacyWireChunkCodec.SectionFormat.STRADDLING_1_14);
+    }
+
+    /**
+     * Parses a 1.14.4 - 1.17.1 captured chunk with an explicit section container
+     * format (1.14/1.15 straddling bit stream, 1.16.5/1.17.1 plain 1.16+ form).
+     */
+    public static NbtCompound toCanonicalLegacy(CapturedChunk chunk, int minSectionY,
+                                                int sectionCount,
+                                                LegacyWireChunkCodec.BiomeTail biomeTail,
+                                                LegacyWireChunkCodec.SectionFormat sectionFormat)
             throws CportFormatException {
         if (chunk == null) {
             throw new IllegalArgumentException("chunk must not be null");
@@ -95,11 +107,12 @@ public final class CanonicalChunkParser {
         }
         ChunkBaseline baseline = chunk.baseline();
         List<ChunkSectionCodec> sections = LegacyWireChunkCodec.readAll(
-                baseline.rawSectionBytes(), sectionCount, biomeTail, baseline.snapshot());
+                baseline.rawSectionBytes(), sectionCount, biomeTail, baseline.snapshot(),
+                sectionFormat);
         List<NbtCompound> blockEntities = new ArrayList<NbtCompound>(baseline.blockEntities());
-        // 1.14/1.15 captures emit BLOCK_UPDATE / SECTION_BLOCKS_UPDATE /
-        // BLOCK_ENTITY_DATA deltas only, none of which reads a wire container,
-        // so the delta replayer's container format is irrelevant here.
+        // The capture delta kinds of this era (BLOCK_UPDATE, SECTION_BLOCKS_UPDATE,
+        // BLOCK_ENTITY_DATA) never read a wire container, so the delta replayer's
+        // container format is irrelevant here.
         new DeltaReplayer(baseline.x(), baseline.z(), minSectionY, sectionCount, sections,
                 blockEntities, baseline.snapshot()).applyAll(chunk.deltas());
         return new ChunkCanonicalizer(baseline.snapshot(), minSectionY)

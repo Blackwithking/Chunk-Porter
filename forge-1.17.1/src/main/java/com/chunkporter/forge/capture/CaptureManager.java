@@ -199,8 +199,36 @@ public final class CaptureManager {
                 // 1.17.1 wire shape (pre-1.18 split): one packet with the raw
                 // section bytes, the heightmap tag and the block-entity tags.
                 net.minecraft.network.FriendlyByteBuf buffer = packet.getReadBuffer();
-                byte[] rawSections = new byte[buffer.readableBytes()];
-                buffer.readBytes(rawSections);
+                byte[] body = new byte[buffer.readableBytes()];
+                buffer.readBytes(body);
+                int[] biomeIds = packet.getBiomes();
+                // Prepend the section mask (4-byte big-endian) and append the packet's
+                // biome ids (big-endian ints): availableSections is a BitSet over the
+                // 16 sections the server actually wrote, and 1.17.1 carries biomes in
+                // a separate field outside getReadBuffer().
+                java.util.BitSet available = packet.getAvailableSections();
+                int mask = 0;
+                for (int i = 0; i < 16; i++) {
+                    if (available.get(i)) {
+                        mask |= 1 << i;
+                    }
+                }
+                byte[] rawSections = new byte[4 + body.length
+                        + (biomeIds != null ? biomeIds.length * 4 : 0)];
+                rawSections[0] = (byte) (mask >>> 24);
+                rawSections[1] = (byte) (mask >>> 16);
+                rawSections[2] = (byte) (mask >>> 8);
+                rawSections[3] = (byte) mask;
+                System.arraycopy(body, 0, rawSections, 4, body.length);
+                if (biomeIds != null) {
+                    for (int i = 0; i < biomeIds.length; i++) {
+                        int at = 4 + body.length + i * 4;
+                        rawSections[at] = (byte) (biomeIds[i] >>> 24);
+                        rawSections[at + 1] = (byte) (biomeIds[i] >>> 16);
+                        rawSections[at + 2] = (byte) (biomeIds[i] >>> 8);
+                        rawSections[at + 3] = (byte) biomeIds[i];
+                    }
+                }
                 NbtCompound heightmaps = McNbt.convert(packet.getHeightmaps());
                 final List<NbtCompound> blockEntities = new ArrayList<NbtCompound>();
                 for (net.minecraft.nbt.CompoundTag tag : packet.getBlockEntitiesTags()) {

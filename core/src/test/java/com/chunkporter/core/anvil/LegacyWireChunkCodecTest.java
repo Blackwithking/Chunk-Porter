@@ -168,6 +168,50 @@ class LegacyWireChunkCodecTest {
     }
 
     @Test
+    void modernMaskedSectionsAndCell1024TailParse() throws Exception {
+        // 1.16.5 / 1.17.1 wire: one block container per section in the plain
+        // 1.16+ non-straddling VARINT_LENGTH form (no bits == 0 encoding).
+        WireBytes body = new WireBytes();
+        int[] pattern = new int[4096];
+        for (int i = 0; i < pattern.length; i++) {
+            pattern[i] = i % 2;
+        }
+        addModernSection(body, 4096, 5, new int[] {1, 2}, pattern);
+        addModernSection(body, 0, 4, new int[] {3}, new int[4096]);
+        // Tail id at i is (i + i / 64) % 8, so section s cell c holds (c + s) % 8.
+        WireBytes tail = new WireBytes();
+        for (int i = 0; i < 1024; i++) {
+            tail.i32((i + i / 64) % 8);
+        }
+        byte[] raw = concat(new WireBytes().i32(1 | (1 << 7)).bytes(), body.bytes(), tail.bytes());
+        List<ChunkSectionCodec> sections = LegacyWireChunkCodec.readAll(raw, SECTIONS,
+                LegacyWireChunkCodec.BiomeTail.CELL_1024, snapshot(),
+                LegacyWireChunkCodec.SectionFormat.VARINT_1_16);
+        assertEquals(SECTIONS, sections.size());
+
+        PalettedContainerCodec blocks0 = sections.get(0).blockStates();
+        assertEquals(2, blocks0.paletteSize());
+        for (int cell : new int[] {0, 1, 12, 13, 4095}) {
+            assertEquals(cell % 2, blocks0.indexAt(cell), "palette index at cell " + cell);
+        }
+        assertEquals(3, sections.get(7).blockStates().paletteId(0));
+        assertEquals(0, sections.get(1).blockStates().paletteId(0), "missing section is air");
+        for (int cell = 0; cell < 64; cell++) {
+            assertEquals((cell + 7) % 8, sections.get(7).biomes().paletteId(
+                    sections.get(7).biomes().indexAt(cell)), "biome cell " + cell);
+        }
+
+        NbtCompound data = CanonicalChunkParser.toCanonicalLegacy(chunk(raw), 0, SECTIONS,
+                LegacyWireChunkCodec.BiomeTail.CELL_1024,
+                LegacyWireChunkCodec.SectionFormat.VARINT_1_16);
+        assertEquals(SECTIONS, data.getList("sections").size());
+        assertEquals("minecraft:state_1", GoldenDumpFixture.blockStateName(data, 0, 0, 0));
+        assertEquals("minecraft:state_2", GoldenDumpFixture.blockStateName(data, 1, 0, 0));
+        assertEquals("minecraft:state_3", GoldenDumpFixture.blockStateName(data, 0, 7 * 16, 0));
+        assertEquals("minecraft:air", GoldenDumpFixture.blockStateName(data, 0, 16, 0));
+    }
+
+    @Test
     void malformedLegacyPayloadsAreRejected() throws Exception {
         byte[] good = fullMaskLegacyChunk();
         int sectionsEnd = good.length - 1024;
@@ -280,6 +324,31 @@ class LegacyWireChunkCodecTest {
         long[] packed = packStraddling(indices, bits);
         bytes.varInt(packed.length);
         bytes.longs(packed);
+    }
+
+    /** Appends one 1.16.5 / 1.17.1 section: short count, bit byte, palette, non-straddling data. */
+    private static void addModernSection(WireBytes bytes, int blockCount, int wireBits,
+                                         int[] palette, int[] indices) {
+        bytes.u16(blockCount);
+        bytes.u8(wireBits);
+        bytes.varInt(palette.length);
+        for (int id : palette) {
+            bytes.varInt(id);
+        }
+        long[] packed = packNonStraddling(indices, wireBits);
+        bytes.varInt(packed.length);
+        bytes.longs(packed);
+    }
+
+    /** Packs indices so that every cell stays inside a single long (the 1.16+ rule). */
+    private static long[] packNonStraddling(int[] indices, int bits) {
+        int perLong = 64 / bits;
+        long[] data = new long[(indices.length + perLong - 1) / perLong];
+        long mask = (1L << bits) - 1L;
+        for (int i = 0; i < indices.length; i++) {
+            data[i / perLong] |= (((long) indices[i]) & mask) << ((i % perLong) * bits);
+        }
+        return data;
     }
 
     /** Packs indices as one contiguous bit stream that may straddle long boundaries. */

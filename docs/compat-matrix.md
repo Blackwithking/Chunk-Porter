@@ -28,10 +28,10 @@
 | 1.21.1 | Forge / Fabric | PASS（29 tests / Fabric 绿） | PASS（T13/T14 离线） | 暂缓（同上） | 构建 PASS / 回归暂缓 | `qa/T25/DEFERRED-STATUS.md` |
 | 26.3 | NeoForge | PASS（JDK 25 + MDG，build 绿） | PASS（26.3 固定长度调色板 codec 单测） | 暂缓（无 26.x 客户端启动器） | 构建 PASS / 回归暂缓 | `qa/T26/verdict-PASS`、`qa/T26/DEFERRED-STATUS.md` |
 | 26.3 | Forge / Fabric | PASS（29 tests / 7 tests，JDK 25 独立构建） | PASS（同上） | 暂缓（同上） | 构建 PASS / 回归暂缓 | `qa/T27/matrix.txt`、`qa/T27/verdict-*-PASS` |
-| 1.17.1 | Forge | PASS（30 tests，JDK 16 MCP 管线） | PASS（T13/T14 离线） | 暂缓（MCP 启动器不能跑 1.17.1）＋**已知缺口 F7** | 构建 PASS / 回归暂缓 | `qa/T32/verdict-build.txt`、`qa/T32/DEFERRED-STATUS.md`、§3 |
-| 1.17.1 | Fabric | PASS | PASS（共享 core） | 暂缓（同上）＋**已知缺口 F7** | 构建 PASS / 回归暂缓 | `qa/T32/fabric-build.log` |
-| 1.16.5 | Forge | PASS（29 tests） | PASS（T13/T14 离线） | 暂缓（无 1.16.5 启动器；mixin 运行时挂载未验证）＋**已知缺口 F7** | 构建 PASS / 回归暂缓 | `qa/T31/verdict-PASS-forge`、`qa/T31/DEFERRED-STATUS.md`、§3 |
-| 1.16.5 | Fabric | PASS | PASS（共享 core） | 暂缓（同上）＋**已知缺口 F7** | 构建 PASS / 回归暂缓 | `qa/T31/verdict-PASS-fabric` |
+| 1.17.1 | Forge | PASS（30 tests，JDK 16 MCP 管线） | PASS（T13/T14 离线） | 暂缓（MCP 启动器不能跑 1.17.1）；F7 已修复（§3.3） | 构建 PASS / 回归暂缓 | `qa/T32/verdict-build.txt`、`qa/T32/DEFERRED-STATUS.md`、`qa/F7/verdict.txt` |
+| 1.17.1 | Fabric | PASS | PASS（共享 core） | 暂缓（同上）；F7 已修复（§3.3） | 构建 PASS / 回归暂缓 | `qa/T32/fabric-build.log`、`qa/F7/verdict.txt` |
+| 1.16.5 | Forge | PASS（29 tests） | PASS（T13/T14 离线） | 暂缓（无 1.16.5 启动器；mixin 运行时挂载未验证）；F7 已修复（§3.3） | 构建 PASS / 回归暂缓 | `qa/T31/verdict-PASS-forge`、`qa/T31/DEFERRED-STATUS.md`、`qa/F7/verdict.txt` |
+| 1.16.5 | Fabric | PASS | PASS（共享 core） | 暂缓（同上）；F7 已修复（§3.3） | 构建 PASS / 回归暂缓 | `qa/T31/verdict-PASS-fabric`、`qa/F7/verdict.txt` |
 | 1.15.2 | Forge | PASS（30 tests） | PASS（T13/T14 离线） | 暂缓（无启动器）；F6 已修复（§3.3） | 构建 PASS / 回归暂缓 | `qa/T30/build.log`、`qa/T30/DEFERRED-STATUS.md`、`qa/F6/verdict.txt` |
 | 1.14.4 | Forge | PASS（29 tests） | PASS（T13/T14 离线） | 暂缓（无启动器）；F6 已修复（§3.3） | 构建 PASS / 回归暂缓 | `qa/T29/build.log`、`qa/T29/DEFERRED-STATUS.md`、`qa/F6/verdict.txt` |
 | 1.12.2 | Forge（独立构建） | PASS（JDK 8 / ForgeGradle 2.3） | PASS（T34 离线全流程：wire→replay→cport→level.dat→region→read-back，JDK 8 运行时） | 暂缓（无 1.12.2 启动器） | 构建/离线 PASS / 回归暂缓 | `qa/T34/verdict-PASS`、`qa/T34/DEFERRED-STATUS.md` |
@@ -52,21 +52,24 @@
    所有 live 证据按 T17/T37 批处理政策登记为暂缓，未标注 PASS。
 2. **neoforge-1.20.2 暂缓**：可达镜像缺 NeoForge 20.2.93 的 Gradle module metadata /
    moddev-bundle 能力声明（非代码缺陷）；由 neoforge-1.20.4 覆盖同带机制。
-3. **F6（已修复，2026-12-22）：1.14.4 / 1.15.2 客户端捕获解析**。
-   - 修复内容：core 新增 legacy 线格式解码（`LegacyWireChunkCodec` +
+3. **F6 / F7（已修复，2026-12-22）：1.14.4 – 1.17.1 客户端捕获解析**。
+   - F6（1.14.4 / 1.15.2）：core 新增 legacy 线格式解码（`LegacyWireChunkCodec` +
      `PalettedContainerCodec.readBlocksLegacyStraddling/unpackStraddling`：1.14/1.15
      每段仅 1 个 block 容器、索引跨 long 连续打包、全 chunk 包只写 `availableSections`
      掩码命中的非空段）；`forge-1.14.4` / `forge-1.15.2` 的 `ExportPipeline` 固定
      `DimensionWindow.STANDARD`（0/16）并改走 `CanonicalChunkParser.toCanonicalLegacy`
      （1.14.4 = 尾随 256 个 per-column biome id；1.15.2 = 捕获层追加的 1024 个
-     BiomeContainer id）；两代 `CaptureManager` 在 `rawSectionBytes` 前置 4 字节大端掩码，
-     并忽略 partial（`!isFullChunk`）包。旧格式缓存（无掩码前缀）会被严格拒绝并跳过。
-   - 证据：`qa/F6/`（core 单测 6/6 + `:forge-1.14.4:build`/`:forge-1.15.2:build` 绿，
-     `qa/F6/build-and-test.log`、`qa/F6/NOTES.md`）；实机回归仍按 §3.1 暂缓。
-   - 遗留同族缺口 → **F7**：1.16.5 / 1.17.1 的 chunk wire 每段同样只有 block 容器
-     （无 per-section biome 容器），biome 在包的独立 `int[] biomes` 字段、段选由
-     `availableSections` 掩码（int / BitSet）控制，而两代仍用 1.20.1 的两容器/段解析、
-     且捕获只读 `getReadBuffer()`；已登记为待修复 todo。
+     BiomeContainer id）；两代 `CaptureManager` 前置 4 字节大端掩码并忽略 partial
+     （`!isFullChunk`）包。证据：`qa/F6/`。
+   - F7（1.16.5 / 1.17.1）：同一机制扩展到两版——`LegacyWireChunkCodec.SectionFormat.VARINT_1_16`
+     （每段 1 个 block 容器，1.16+ 非跨块线格式，无 bits==0 单值编码）+ 掩码前缀 +
+     1024 个 biome id 尾部（`CELL_1024`）；1.16.5 捕获加 `!isFullChunk` 守卫，1.17.1
+     把 `BitSet` availableSections 转成 4 字节掩码；两代 `CaptureManager` 追加
+     `packet.getBiomes()`，`ExportPipeline` 改走 `toCanonicalLegacy(..., CELL_1024,
+     VARINT_1_16)`。证据：`qa/F7/`。
+   - 共用捕获约定：`rawSectionBytes = [4 字节大端掩码][段体...][可选 biome id 尾部]`；
+     旧格式缓存（无掩码前缀）会被严格拒绝并跳过。实机回归仍按 §3.1 暂缓
+     （本机无 1.14–1.17 启动器）。
 4. **F5（已修复）**：delta 序列并发乱序导致缓存丢弃单条更新，已在 27 个
    `CaptureManager` 统一修复（同锁取号+投递），全模块 build 绿；
    实机确认并入后续 1.20.1 live 批次。见 `qa/F5/verdict.txt`。

@@ -13,6 +13,7 @@ import java.util.Map;
 import java.util.Set;
 
 import com.chunkporter.core.anvil.CanonicalChunkParser;
+import com.chunkporter.core.anvil.LegacyWireChunkCodec;
 import com.chunkporter.core.cache.DiskCaptureRepository;
 import com.chunkporter.core.capture.CaptureSource;
 import com.chunkporter.core.capture.CapturedChunk;
@@ -58,8 +59,10 @@ import org.apache.logging.log4j.Logger;
  *       {@link DiskCaptureRepository#load}; absent entries become the missing
  *       list;</li>
  *   <li>parse each recorded chunk with {@link CanonicalChunkParser} using the one
- *       {@link DimensionWindow} for the dimension (overworld 24 sections from
- *       {@code Y=-4}, everything else 16 sections from {@code Y=0});</li>
+ *       {@link DimensionWindow} for the live level (1.17.1 has no negative section
+ *       Y: 16 sections from {@code Y=0}), and the packet sections use the masked
+ *       one-container wire with a flat 1024-entry biome array captured after the
+ *       section body (see {@link LegacyWireChunkCodec});</li>
  *   <li>for every block entity the preflight knows as <b>synced</b>, write the
  *       captured item stacks into its {@code Items} field; unsynced containers are
  *       left exactly as the server sent them;</li>
@@ -117,8 +120,10 @@ public final class ExportPipeline {
                 continue;
             }
             try {
-                chunks.put(pos, CanonicalChunkParser.toCanonical(captured,
-                        window.minSectionY(), window.sectionCount()));
+                chunks.put(pos, CanonicalChunkParser.toCanonicalLegacy(captured,
+                        window.minSectionY(), window.sectionCount(),
+                        LegacyWireChunkCodec.BiomeTail.CELL_1024,
+                        LegacyWireChunkCodec.SectionFormat.VARINT_1_16));
             } catch (CportFormatException | RuntimeException e) {
                 missing.add(pos);
                 warnings.add("chunk " + pos + " could not be parsed and was skipped: "
