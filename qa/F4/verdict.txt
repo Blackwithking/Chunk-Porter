@@ -1,0 +1,1 @@
+F4 理想状态保真核对：IS-1~IS-9 PROVEN（9），IS-10/IS-11 DEFERRED（2，按 docs/compat-matrix.md 暂缓口径登记：28 目标 live 回归暂缓 + F6 修复中 + T40 回跳实机待跑），GAP 0；无新功能缺口，仅证据文件名与计划清单漂移（见 qa/F4/checklist.md New gap candidates §1）。
