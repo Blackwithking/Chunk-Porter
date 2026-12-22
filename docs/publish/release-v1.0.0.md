@@ -1,5 +1,15 @@
 # Chunk Porter 1.0.0 — GitHub Release notes (bilingual)
 
+> **AI-authored code** — this codebase, documentation and evidence were written by an
+> AI coding agent under human direction; review before relying on it.
+> **Testing is not yet complete (as of 2026-12-22)** — only 1.20.1 Forge has full
+> in-game regression evidence; the other targets pass build/unit/offline gates with
+> live in-game testing pending (see `docs/compat-matrix.md`).
+>
+> **代码由 AI 编写**（人工指示下由 AI 编码代理完成，使用前请自行审查）；
+> **测试尚未完全完成（2026-12-22）**——仅 1.20.1 Forge 有完整游戏内回归证据，
+> 其余目标通过构建/单测/离线验证，游戏内实测仍待补。
+
 Portable chunk and structure data for Minecraft Java Edition: export the chunks
 around you to one `.cport` file and import them into a new creative world (or an
 existing save) — for blueprints and architecture design.

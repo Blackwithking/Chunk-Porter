@@ -13,6 +13,19 @@ regression marked deferred (reasons per target). See the
 
 中文说明见下方「中文说明」章节。
 
+> **AI-authored code.** Every source file, document and evidence file in this
+> repository was written by an AI coding agent under human direction — review it
+> yourself before relying on it.
+>
+> **Testing is not yet complete (as of 2026-12-22).** Only Minecraft 1.20.1 Forge
+> has full in-game regression evidence; all other targets pass build/unit/offline
+> gates with live in-game testing still pending. See `docs/compat-matrix.md`.
+>
+> **代码由 AI 编写**：本仓库的代码、文档与测试证据由 AI 编码代理在人工指示下完成，
+> 使用前请自行审查。**测试尚未完全完成（2026-12-22）**：目前只有 1.20.1 Forge 有
+> 完整游戏内回归证据，其余目标仅通过构建/单测/离线验证，游戏内实测仍待补。
+> 详见 `docs/compat-matrix.md`。
+
 ## Supported versions and loaders
 
 | Minecraft | Forge | NeoForge | Fabric |
