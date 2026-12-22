@@ -496,6 +496,12 @@ loader-specific in 26.3:
   `ClientCommands`; loader 0.20.1.
 - Plain-JVM tests on FG7 need `SharedConstants.tryDetectVersion()` +
   `Bootstrap.bootStrap()` (see `forge-26.3`'s `MinecraftBootstrapListener`).
+- **Height accessor (26.3)**: `LevelHeightAccessor.getMinSection()` was renamed to
+  `getMinSectionY()` (`getSectionsCount()` kept its name). `40b7eb3` switched the
+  ExportPipeline windows to `level.getMinSection()` for every target while the
+  root build excludes the standalone 26.3 modules; `forge-26.3` / `neoforge-26.3`
+  failed to compile until the 1.0.0 release build caught it and the calls were
+  moved to `getMinSectionY()` (same as their `IntoCurrentImporter`).
 - Build/test evidence: `qa/T27/matrix.txt`; live-game regression deferred in
   `qa/T27/DEFERRED-STATUS.md`.
 

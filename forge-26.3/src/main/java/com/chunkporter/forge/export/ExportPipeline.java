@@ -106,7 +106,7 @@ public final class ExportPipeline {
         }
 
         List<ChunkPos> requested = ExportPlanner.chunks(request);
-        DimensionWindow window = DimensionWindow.of(level.getMinSection(), level.getSectionsCount());
+        DimensionWindow window = DimensionWindow.of(level.getMinSectionY(), level.getSectionsCount());
 
         Map<ChunkPos, NbtCompound> chunks = new LinkedHashMap<ChunkPos, NbtCompound>();
         List<ChunkPos> missing = new ArrayList<ChunkPos>();
