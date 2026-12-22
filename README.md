@@ -41,9 +41,10 @@ regression marked deferred (reasons per target). See the
 - **1.13.x is not supported** — see the FAQ below.
 - Fabric targets require **Fabric API** (declared in `fabric.mod.json`); Forge
   and NeoForge targets have no required runtime dependency.
-- Known open gap: 1.14.4 / 1.15.2 live client capture is not verified and has
-  a registered defect (legacy straddling section packing + overworld window) —
-  see `docs/compat-matrix.md` §3.
+- 1.14.4 - 1.17.1 client capture uses the pre-1.18 masked wire format
+  (one block container per section, flat biome tail); the legacy parsers are
+  covered by unit tests (F6/F7), but live client capture for those four
+  targets is not verified here — see `docs/compat-matrix.md` §3.3.
 
 ## Two modes, honestly different fidelity
 
