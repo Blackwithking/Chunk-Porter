@@ -13,3 +13,6 @@ F7 PASS (2026-12-22, on top of 8efd4f1): 1.16.5 / 1.17.1 masked one-container wi
   (qa/F7/build-and-test.log).
 - Live in-game regression for 1.16.5/1.17.1 stays DEFERRED (no launcher on this machine,
   same policy as docs/compat-matrix.md 3.1).
+
+- Root clean build after F6/F7: BUILD SUCCESSFUL in 3m 7s, 200 tasks executed
+  (qa/F7/full-clean-build.log).

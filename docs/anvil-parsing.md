@@ -152,3 +152,36 @@ semantic check — parse the same chunk, write it to an Anvil region, and compar
 source world with the imported world block by block — is deferred to T13/T17, where
 `tools/nbtdiff` diffs source vs imported worlds. Until then, chunk semantics are
 proven only against the wire layout above and the capture model's own invariants.
+
+## 6. Pre-1.18 capture wire (1.14.4 - 1.17.1)
+
+`LegacyWireChunkCodec` decodes the masked chunk-packet format of the versions before
+1.18 moved biomes into per-section containers. The capture layer of those modules
+stores `rawSectionBytes` as:
+
+```
+4-byte big-endian availableSections mask
+section body (only for mask-set bits, ascending Y)
+optional biome ids, big-endian ints: 256 per-column (1.14.4) or 1024 per-cell (1.15.2, 1.16.5, 1.17.1)
+```
+
+- Sections carry **one** block-state container: `short nonEmptyBlockCount` + paletted
+  block container. 1.14/1.15 pack palette indices as one contiguous bit stream (an
+  index may straddle a long; `PalettedContainerCodec.unpackStraddling`), and
+  1.16.5/1.17.1 pack each cell inside one long (`SectionFormat.VARINT_1_16`, the same
+  form as §1.1). None of them has the `bits == 0` single-value encoding; widths
+  `<= 4` are the 4-bit linear palette, `> 8` the global palette.
+- Mask-unset sections are air (`LegacyWireChunkCodec` fills them with the snapshot's
+  `minecraft:air` block state).
+- Biomes: 1.14.4 samples the middle of each 4x4 area from the 256 per-column ids
+  (`z * 16 + x`); the 1024-entry form maps
+  `sectionY * 64 + localY * 16 + localZ * 4 + localX`.
+- 1.14.4 / 1.16.5 captures ignore partial (`!isFullChunk`) chunk-data packets;
+  1.17.1 converts the `BitSet` mask over the 16 section bits.
+- Wire facts verified by `javap` against the mapped jars: `qa/F6/NOTES.md`
+  (1.14.4 / 1.15.2) and `qa/F7/NOTES.md` (1.16.5 / 1.17.1). Unit coverage:
+  `LegacyWireChunkCodecTest`.
+- Delta replay on top of a legacy baseline uses the same `DeltaReplayer`; the
+  capture delta kinds of this era (`BLOCK_UPDATE`, `SECTION_BLOCKS_UPDATE`,
+  `BLOCK_ENTITY_DATA`) never carry a wire container.
+
