@@ -1,0 +1,50 @@
+To honour the JVM settings for this build a new JVM will be forked. Please consider using the daemon: https://docs.gradle.org/4.9/userguide/gradle_daemon.html.
+Daemon will be stopped at the end of the build stopping after processing
+Download https://maven.minecraftforge.net/de/oceanlabs/mcp/mcinjector/3.2-SNAPSHOT/maven-metadata.xml
+
+> Configure project :
+#################################################
+         ForgeGradle 1.2-1.1.1-c3bdf03        
+   https://github.com/anatawa12/ForgeGradle-1.2  
+#################################################
+               Powered by MCP snapshot_20140925               
+             http://modcoderpack.com             
+         by: Searge, ProfMobius, Fesh0r,         
+         R4wk, ZeuX, IngisKahn, bspkrs           
+#################################################
+
+The minecraft forge's official maven repository has been moved to
+https://maven.minecraftforge.net/. Currently redirection from previous location
+previous location to new location is alive but we don't know
+when it will stop so I especially recommend to change repository url.
+
+> Task :getVersionJsonIndex UP-TO-DATE
+> Task :getVersionJson
+> Task :downloadClient
+> Task :downloadServer
+> Task :extractUserDev
+> Task :mergeJars SKIPPED
+> Task :applyBinPatches
+> Task :downloadMcpTools
+> Task :extractMcpData
+> Task :genSrgs
+> Task :deobfBinJar SKIPPED
+> Task :compileApiJava NO-SOURCE
+> Task :processApiResources NO-SOURCE
+> Task :apiClasses UP-TO-DATE
+> Task :sourceMainJava
+> Task :compileJava
+> Task :processResources
+> Task :classes
+> Task :jar
+> Task :compileTestJava NO-SOURCE
+> Task :processTestResources NO-SOURCE
+> Task :testClasses UP-TO-DATE
+> Task :test NO-SOURCE
+> Task :reobf
+> Task :assemble
+> Task :check UP-TO-DATE
+> Task :build
+
+BUILD SUCCESSFUL in 1m 18s
+14 actionable tasks: 13 executed, 1 up-to-date
